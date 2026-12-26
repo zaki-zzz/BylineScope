@@ -262,7 +262,7 @@
     const table=pin("refCSV",do46("导出 CSV",()=>save46(prefix+".csv",csv(data),"text/csv;charset=utf-8")));
     const title=data.demo?"虚构示例 · 未访问外部服务":"第 "+(at+1)+" 批核对结果";
     status.textContent=title+"　·　"+data.summary.total+" 条记录，"+data.summary.requests+" 次外部请求。";
-    report.append(bar(node("h2","逐条对照"),json,table),
+    report.append(bar(node("h2","逐条对照"),json,table,bundleButton("参考文献",()=>data,data.demo)),
       node("p","查无记录时请另查注册机构、论文版本和出版页。题名候选需核实 DOI。每个候选在 CSV 中占一行。","caption"));
     for(const row of data.rows){
       const card=node("article");

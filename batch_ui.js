@@ -140,7 +140,7 @@
     status.textContent = report.demo ? "离线示例 · 全部为虚构记录，未读取或查询你的清单。" :
       report.stopped ? "批次中止，已保留本页取得的结果。" : "本批处理结束。";
     const tools = node("div", "", "batchControls");
-    tools.append(do46("导出 JSON", () => save46(prefix+"report.json", JSON.stringify(report,null,2), "application/json")),
+    tools.append(bundleButton("批量核对",()=>report,report.demo),do46("导出 JSON", () => save46(prefix+"report.json", JSON.stringify(report,null,2), "application/json")),
       do46("作品 CSV", () => save46(prefix+"works.csv", "\uFEFF"+csv.works, "text/csv;charset=utf-8")),
       do46("更新 CSV", () => save46(prefix+"events.csv", "\uFEFF"+csv.events, "text/csv;charset=utf-8")));
     output.append(node("h2", (report.demo ? "示例　·　" : "")+"已核对 "+s.checked+" / "+s.units+"　·　收到更新 "+s.updated_works+" 篇"),

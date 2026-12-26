@@ -1,0 +1,27 @@
+#bundlePanel{overflow-wrap:anywhere;padding-bottom:35px}
+#bundlePanel details{margin:14px 0 22px;padding:12px 17px;border:1px solid #c7d0c6;border-radius:10px}
+#bundlePanel summary{cursor:pointer;color:#175d4e;font-weight:650}
+#bundlePanel form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;margin:12px 0 0}
+#bundlePanel form p{grid-column:1/-1;margin:0}
+#bundlePanel .bagBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#bundlePanel .bagBar>:first-child{margin-right:auto}
+#bundlePanel label{display:block;min-width:0;margin-bottom:14px;color:#38534c;font-size:14px;font-weight:600}
+#bundlePanel form label{margin:0}
+#bundlePanel :is(textarea,input,select):not([type=checkbox]):not([hidden]){display:block;min-width:0;width:100%;padding:11px 13px;color:#162c2a;font:400 16px/1.55 system-ui,sans-serif;margin-top:5px;border:1px solid #bdccbf;border-radius:9px;background:white}
+#bundlePanel textarea{min-height:85px;resize:vertical}
+#bundlePanel input[type=checkbox]{width:auto;vertical-align:middle;margin-left:10px}
+#bundlePanel .bagPair{display:grid;grid-template-columns:2fr 1fr;gap:15px;margin-top:12px}
+#bundlePanel article{border:1px solid #c7d0c6;border-left:4px solid #217560;background:#fff;padding:18px 23px;margin:18px 0;border-radius:10px}
+#bundlePanel article details{margin:0}
+#bundlePanel .bagObservation{color:#164536;margin:6px 0 12px;font-weight:550}
+#bundlePanel pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}
+#bundlePanel a{margin-left:14px;font-size:14px}
+#bagStatus{font-size:16px}
+#bagResult:not(:empty){padding:14px 18px;border-radius:10px;background:#e2ecde}
+#bagResult code{display:block;margin-bottom:14px;word-break:break-all}
+#bagResult button{margin-right:10px}
+#bagResult p{margin:7px 0}
+nav button{padding:10px 14px}
+@media(max-width:740px){#bundlePanel form,#bundlePanel .bagPair{grid-template-columns:minmax(0,1fr);gap:4px}
+#bundlePanel .bagBar>:first-child{flex-basis:100%}#bundlePanel article{padding:14px}
+#bundlePanel button{padding:9px 11px;font-size:14px}nav button{font-size:14px;padding:8px 10px}}

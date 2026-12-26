@@ -17,7 +17,7 @@ async function references47(rows,file,format){
  }catch{out.textContent="引用查询未完成。可先导出 CSV 或 JSON。"}
  finally{if(button.isConnected)refreshDesk()}
 }
-function targetBox47({id,key,remote,initial,readMark,showResult,attach}){
+function targetBox47({id,key,remote,initial,readMark,showResult,attach,demo=false}){
  const box=node("details","","check47"),body=node("div","","fields47"),display=node("div","","output47");
  const page=node("input"),value=node("input"),anchor=node("input"),op=node("select");
  const ops={mean:"等权均值",sum:"总和",auto:"让 Codex 选算式",difference:"差值 B − A",percent_change:"增幅 100 × (B − A) / A",percent_of:"占比 100 × B / A"};
@@ -87,6 +87,7 @@ function targetBox47({id,key,remote,initial,readMark,showResult,attach}){
     const bytes=Uint8Array.from(atob(r.archive),c=>c.charCodeAt(0));
     save46("table-"+r.sha.slice(0,10)+"-p"+r.page+"-L"+h.line+"-n"+h.cell+".zip",new Blob([bytes],{type:"application/zip"}))
    }));
+   row.append(bundleButton("表格复算",()=>({...fact,position:h}),demo));
    if(showResult)row.append(do46("在原文中看输入",()=>showResult(x,tag)));
    display.append(row,node("p","复核包含坐标、记录与 Python 脚本，需自备同一 PDF 和 pdftotext。SHA-256　"+r.sha,"caption"))
   }catch(e){if(v===stamp)display.textContent=errors[e.message]||"未能完成核查，请检查论文访问权限、网络或模型状态。"}

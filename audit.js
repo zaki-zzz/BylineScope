@@ -201,7 +201,7 @@ async function readPDF(id,file=null,demo=false){
   fill(x);report(x,doc,tag,"目标核查 / Target check");
   $("interactive").scrollIntoView({block:"start"});msg("")
  });
- const widget=targetBox47({remote:global,key:doc.key,initial:demo?{page:1,value:"4.8"}:null,showResult:locate});
+ const widget=targetBox47({remote:global,key:doc.key,demo,initial:demo?{page:1,value:"4.8"}:null,showResult:locate});
  $("target47").replaceChildren(widget);
  if(demo){
   widget.open=true;

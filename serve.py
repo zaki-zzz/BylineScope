@@ -16,7 +16,9 @@ ROOT=Path(__file__).resolve().parent
 ASSETS={"index.html":"text/html","INTEGRITY.md":"text/plain","README.md":"text/plain"}
 ASSETS.update({k+".js":"application/javascript" for k in "synthetic signals profile app audit byline directory target identity roles desk labs tools versions_ui batch_ui cv_diff cv_ui reference_ui artifact_ui".split()})
 ASSETS.update({k+".css":"text/css" for k in "style audit desk roles tools batch_ui cv_ui reference_ui artifact_ui".split()})
-ASSETS.update({k+".md":"text/plain" for k in "CV REFERENCES ARTIFACTS".split()})
+ASSETS.update({k+".md":"text/plain" for k in "CV REFERENCES ARTIFACTS BUNDLE WINDOWS PDF-TOOLS fflate-LICENSE".split()})
+ASSETS.update({"bundle.js":"application/javascript","bundle_ui.js":"application/javascript",
+               "fflate.min.js":"application/javascript","bundle.css":"text/css"})
 API={'/api/region':regions.lookup,'/api/places':lambda _:regions.options(),'/api/faculty':faculty.lookup,'/api/byline':attribution.lookup,'/api/paper':papers.lookup,'/api/career':career.career,'/api/influence':influence.influence,'/api/labs':labs.search,'/api/lab-authors':labs.people,'/api/positions':credits.positions,'/api/credit-source':credits.article,'/api/candidates':identity.candidates,'/api/history':identity.history,'/api/search':identity.search,'/api/person':bibliography.profile,'/api/doi':records.events}
 lock=threading.BoundedSemaphore(2)
 details=threading.BoundedSemaphore(4)
@@ -122,6 +124,8 @@ class Site(BaseHTTPRequestHandler):
   except (ValueError,RuntimeError,OSError,SyntaxError,KeyError,ArithmeticError):self.send(b'{"error":"lookup failed"}',code=502)
   finally:gate.release()
 if __name__=="__main__":
+ from check_setup import enable_local_pdf
+ enable_local_pdf()
  parser=argparse.ArgumentParser()
  parser.add_argument('--test',action='store_true')
  opts=parser.parse_args()

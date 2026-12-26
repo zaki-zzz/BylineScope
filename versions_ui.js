@@ -92,6 +92,7 @@
   const state={ok:"比对完成",partial:"部分信息需核对",error:"暂无可比对的记录"};
   head.append(node("h2",(demo?"合成演示 · 未联网":r.base+" · "+state[r.state])),
    do46("下载 JSON",()=>save46(demo?"byline-demo.json":"byline-versions.json",JSON.stringify(r,null,2),"application/json;charset=utf-8")));
+  head.append(bundleButton("版本比对",()=>r,demo));
   view.append(head,node("p",r.scope,"caption"));
   if(r.diff) view.append(comparison("arXiv · 首版 → 目标版",r.diff,r.first,r.target));
   view.append(node("p",metadata[r.doi_metadata]||metadata.insufficient));

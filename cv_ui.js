@@ -86,7 +86,7 @@
   for(const [key,n] of Object.entries(report.summary))pick.add(new Option(names[key]+" "+n,key));
   const json=do46("导出 JSON",()=>save46("cv-diff.json",JSON.stringify(report,null,2),"application/json"));
   const table=do46("导出 CSV",()=>save46("cv-diff.csv",csv(report),"text/csv;charset=utf-8"));
-  json.id="cvJSON";table.id="cvCSV";controls.append(pick,json,table);
+  json.id="cvJSON";table.id="cvCSV";controls.append(pick,json,table,bundleButton("简历对账",()=>report,catalog.synthetic));
   const stats=node("div","","cvStats");
   for(const [key,n] of Object.entries(report.summary))stats.append(node("span",names[key]+"　"+n,key));
   out.append(stats,controls,node("p","导出包含所有条目与人工笔记。筛选只影响当前显示。编辑原始清单或更换书目会清除当前结果。","caption"),list);

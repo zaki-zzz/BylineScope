@@ -4,11 +4,17 @@
 
 从学者、机构或一篇论文出发，查看署名、版本和出版公告。选中一个数字，导出别人能在自己电脑上重跑的复核包。
 
-[下载试用版 / Download](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.2.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
+[Windows x64 便携版 / Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.3.0/BylineScope-v0.3.0-windows-x64.zip) · [通用版与校验文件 / Other downloads](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.3.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
 
 ![虚构论文中，排第二的示例甲同时有共同一作标注。Synthetic second author with an explicit co-first note.](byline-example.png)
 
-## 0.2 新增功能
+## 0.3 开始使用
+
+- **[Windows x64 便携版](WINDOWS.md)**　解压到新的英文路径，双击 `start.cmd`。内置 Python，无需安装或管理员权限。读 PDF 可以双击 [install-pdf.cmd](PDF-TOOLS.md) 选装 Poppler，装好后重启工具。
+- **[本机证据包](BUNDLE.md)**　直接打开 `index.html`，试用「证据包 → 加入虚构示例」。在其他页面点「加入证据包」收集结果。写明依据后将 ZIP 和 SHA-256 分开保存。全程可断网操作。摘要用来核对文件是否一致。
+- **独立核验**　使用项目内的 `verify_bundle.py` 检查归档和逐项清单。便携版可在解压目录运行 `.\runtime\python.exe -B verify_bundle.py "记录.zip"`。复核材料由使用者自行保存和分享。
+
+## 更多工具
 
 - **[简历对账](CV.md)**　把本机 PDF、TXT 或粘贴的论文条目，与当前档案或以前导出的 `works/1` 清单逐行对照。导出时保留定位依据、字段差异、出版通知及人工笔记。
 - **[参考文献](REFERENCES.md)**　从文末或表格提取草稿，逐行校正后再查 Crossref。网页每批 12 条，命令行最多 120 条。默认只提交 DOI，只有明确勾选时才查缺少 DOI 的题名。姓名与年份在本机对照。
@@ -19,7 +25,7 @@
 ## 三分钟试用
 
 1. 解压 ZIP。直接打开 **index.html**，点击 **试用虚构示例**，筛选「排第二」。看一位作者怎样同时排在第二位、具有共同一作标注，再试试导出 JSON。版本比对和批量核对页也有离线示例。
-2. 完整功能需要 **Python 3.11+**，无需 pip。Windows 双击 **start.cmd**，macOS 或 Linux 在解压目录运行 `sh start.sh`。也可用 `python3 -B -X utf8 serve.py`。程序在本机随机端口打开浏览器，按 Ctrl+C 退出。空闲约一小时后服务自动关闭。
+2. **通用版**完整功能需要 Python 3.11+，无需 pip。Windows x64 便携版已内置解释器。Windows 双击 **start.cmd**，macOS 或 Linux 在解压目录运行 `sh start.sh`。也可用 `python3 -B -X utf8 serve.py`。程序在本机随机端口打开浏览器，按 Ctrl+C 退出。空闲约一小时后服务自动关闭。
 3. 如需读 PDF，安装 [Poppler](https://poppler.freedesktop.org/) 并确认命令行能运行 `pdftotext -v` 和 `pdftoppm -v`，然后重启工具。论文复算需要文字层。扫描件可以试用「仅看 PDF 首页」，不做 OCR。
 4. 打开 **论文复算 → 试算虚构论文 → 本机复算**。Glider 行的两个数是 2.0 和 6.0，等权均值为 4.0，表中故意填了 4.8。对照取数坐标、算式和舍入区间。再试第 1 页的 4.0，观察另一行的结果。
 5. 下载 **示例 PDF** 和 **离线复核包**。在复核包解压目录执行下方命令。Windows 可用 `py -3` 代替 `python3`。输出 `REPLAY MATCH` 表示同一份 PDF、取数位置与计算结果重现成功。表中报告值仍可与复算值不同。
@@ -60,9 +66,13 @@ python3 -B recheck.py /path/to/synthetic-flight.pdf
 
 BylineScope is a locally run tool for exploring computer science publications. The browser UI is in Chinese. The sample authors, correction links and example PDF are fictional. No research account, paid API or AI model is required for the walkthrough.
 
-**New in 0.2.** Match a CV to a local publications export, compare reference fields against Crossref and inspect public repository dates. Each workflow includes a synthetic walkthrough. See [CV Diff](CV.md#english), [reference checks](REFERENCES.md) and [artifact links](ARTIFACTS.md#english). Only checked identifiers and opt-in title searches leave the local reference workflow. CV text stays on the user's machine.
+**Windows x64.** [Download the portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.3.0/BylineScope-v0.3.0-windows-x64.zip), extract to a new directory and open `start.cmd`. Python is included. Use [install-pdf.cmd](PDF-TOOLS.md) to optionally download the pinned Windows Poppler build, then restart. [Portable setup](WINDOWS.md).
 
-**Try it.** Extract the ZIP and open `index.html`. Select **试用虚构示例** (sample profile) and filter by **排第二** (second author). The example shows an explicit co-first note alongside author order. For live lookup and PDF tools, install Python 3.11 or newer and double-click `start.cmd` on Windows or run `sh start.sh` on macOS/Linux. Stop the loopback server with Ctrl+C.
+**Local evidence bundles.** Open **证据包 → 加入虚构示例**, or use **加入证据包** on a result page. Review the selected snapshots and save a report ZIP and its SHA-256 separately. No account or server is needed for packaging. Use the [offline verifier](BUNDLE.md#english) from a trusted distribution to check individual files and the archive digest.
+
+**More tools.** Match a CV to a local publications export, compare reference fields against Crossref and inspect public repository dates. Each workflow includes a synthetic walkthrough. See [CV Diff](CV.md#english), [reference checks](REFERENCES.md) and [artifact links](ARTIFACTS.md#english). Only checked identifiers and opt-in title searches leave the local reference workflow. CV text stays on the user's machine.
+
+**Try it.** Extract the ZIP and open `index.html`. Select **试用虚构示例** (sample profile) and filter by **排第二** (second author). The example shows an explicit co-first note alongside author order. For live lookup and PDF tools in the generic package, install Python 3.11 or newer and double-click `start.cmd` on Windows or run `sh start.sh` on macOS/Linux. Stop the loopback server with Ctrl+C.
 
 **Reproduce one number.** Put Poppler's `pdftotext` and `pdftoppm` on PATH. Select **论文复算 → 试算虚构论文 → 本机复算**. The Glider row deliberately reports 4.8 for two values averaging 4.0. Download the sample PDF and the replay ZIP. Extract the ZIP and run `python3 -B recheck.py /path/to/synthetic-flight.pdf`. The receipt binds the calculation to the PDF bytes and cell positions. A successful replay confirms the calculation only.
 
@@ -84,7 +94,7 @@ python3 -B -X utf8 context_notes.py --demo
 python3 -B -X utf8 reference_check.py --demo
 ```
 
-For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs` to check role and CV matching. Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
+For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs` to test roles, CV matching and interoperability with the Python verifier. Set `BYLINE_PYTHON` if Python is not on PATH. Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
 
 ## 数据源和相关项目 / Sources and prior work
 

@@ -49,6 +49,9 @@ function scope46(){
  if(mode===3)return person.works;
  return selection
 }
+function worksSnapshot46(rows){
+ return {schema:"works/1",exported_at:new Date().toISOString(),source:person.demo?"synthetic":"DBLP",profile:person.name,pid:person.pid,directory:person.directory,partial:!!person.partial,works:rows}
+}
 function export46(){
  const rows=scope46().map(w=>asRecord46(w,person));
  if(!rows.length)return;
@@ -56,7 +59,7 @@ function export46(){
  const format=$("format46").selectedIndex;
  if(format>1)return references47(scope46(),file,format===2?"bib":"ris");
  if(format===1){
-  save46(file+".json",JSON.stringify({schema:"works/1",exported_at:new Date().toISOString(),source:person.demo?"synthetic":"DBLP",profile:person.name,pid:person.pid,directory:person.directory,partial:!!person.partial,works:rows},null,2),"application/json");return
+  save46(file+".json",JSON.stringify(worksSnapshot46(rows),null,2),"application/json");return
  }
  const headers=["目录署名","DBLP PID","题名","年份","会议或期刊","类型","DOI","论文","PDF","DBLP","待核类别","原文位置","待核主张","疑点依据","代码或数据","核对进度","目录国家","目录省级地区","候选机构","地点来源","所选作者序位","署名人数","作者顺序","通讯与贡献标注及来源","分会线索","字母序提醒","出版更新"];
  const data=rows.map(r=>[person.name,person.pid,r.title,r.year,r.venue,r.kind,r.doi,r.paper,r.pdf,r.dblp,
@@ -71,6 +74,7 @@ function refreshDesk(){
  const n=scope46().length,m=person.works.filter(w=>marks46.has(id46(person,w))).length;
  $("stats46").textContent="筛选 "+selection.length+"　·　已选 "+saved46().size+"　·　标注 "+m+"　·　将导出 "+n+" 条";
  $("export46").disabled=!n;
+ $("worksBag").disabled=!n;
  $("pdfScope46").disabled=!m;
 }
 function initDesk(p){
@@ -91,7 +95,9 @@ function initDesk(p){
  file.onchange=()=>{if(file.files[0])import46(file.files[0],p,message);file.value=""};
  const model=options46(targets46);model.id="allTargets46";
  const row=node("div","","row"),more=node("div","","row");
- row.append(scope,format,action,do46("恢复标注",()=>file.click()),file);
+ const bag=bundleButton("论文清单",()=>worksSnapshot46(scope46().map(w=>asRecord46(w,p))),p.demo);
+ bag.id="worksBag";
+ row.append(scope,format,action,bag,do46("恢复标注",()=>file.click()),file);
  const status=node("span","","caption");status.id="stats46";
  more.append(do46("全选筛选结果",()=>{for(const w of selection)saved46().add(id46(p,w));scope.selectedIndex=1;draw()}),
   do46("清空勾选",()=>{saved46().clear();draw()}),model,files);

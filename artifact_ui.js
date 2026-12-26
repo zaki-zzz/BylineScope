@@ -46,7 +46,7 @@
   const button=do46("导出 JSON",()=>save46(d.demo?"artifact-demo.json":"artifact.json",JSON.stringify(d,null,2),"application/json"));
   button.id="artifactExport";
   if(!d.demo)links.append(link(d.url,"打开仓库 ↗"),link(d.source,"查看 API 来源 ↗"));
-  links.append(button);
+  links.append(button,bundleButton("论文仓库",()=>d,d.demo));
   const head=[d.demo?"虚构示例":format(d.checked_at),titles[d.kind]];
   if(d.http_status)head.push("HTTP "+d.http_status);
   card.append(node("small",head.join("　·　")),title,node("p",states[d.state]||states.unverified));

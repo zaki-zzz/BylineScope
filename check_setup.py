@@ -2,9 +2,23 @@
 import argparse
 import shutil
 import sys
+import os
+from pathlib import Path
+
+
+def enable_local_pdf():
+    """Use an optional project-local installation for this process only."""
+    if sys.platform != "win32":
+        return
+    folder=Path(__file__).resolve().parent/"pdf-tools"/"Library"/"bin"
+    if all((folder/name).is_file() for name in ("pdftotext.exe","pdftoppm.exe")):
+        parts=os.environ.get("PATH","").split(os.pathsep)
+        if not parts or Path(parts[0]) != folder:
+            os.environ["PATH"]=os.pathsep.join([str(folder),*filter(None,parts)])
 
 
 def probe(require_pdf=False):
+    enable_local_pdf()
     if sys.version_info < (3,11):
         print("需要 Python 3.11+ / Please install Python 3.11 or later.")
         return 1

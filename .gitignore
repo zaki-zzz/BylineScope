@@ -21,3 +21,7 @@ review-batch-*.md
 .cursor/
 profile-*.md
 review-*.md
+/pdf-tools/
+/.pdf-tools-*/
+/runtime/
+*.sha256
