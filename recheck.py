@@ -11,12 +11,22 @@ class Problem(ValueError):
     pass
 
 
+def _portable_pdf(python):
+    # Resolve only from the embedded runtime, never from an incoming receipt.
+    runtime=Path(python).resolve().parent
+    if runtime.name.lower()!="runtime" or not (runtime/"ORIGIN.txt").is_file():
+        return None
+    binary=runtime.parent/"pdf-tools"/"Library"/"bin"/"pdftotext.exe"
+    return str(binary) if binary.is_file() else None
+
+
 def text_pages(raw,limit=PAGE_LIMIT):
     if not raw.startswith(b"%PDF-"):
         raise Problem("not_pdf")
     if len(raw)>MAX_FILE:
         raise Problem("size")
-    exe=shutil.which("pdftotext")
+    exe=_portable_pdf(sys.executable) if sys.platform=="win32" and sys.flags.isolated else None
+    exe=exe or shutil.which("pdftotext")
     if not exe:
         raise Problem("need_poppler")
     try:

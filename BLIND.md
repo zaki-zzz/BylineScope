@@ -28,7 +28,15 @@
 - 有有效公式时可下载「离线复核包」。解压到新目录，确认脚本来源和内容后，在该目录运行 `python -B -X utf8 recheck.py "paper.pdf"`。请另备同一份原件和 `pdftotext`。脚本重新提取数字、还原任务并检查原始提案，不会调用模型。
 - 复现成功只说明这组算术可以重做。它无法证明实际调用者是谁、公式适用、研究可复现或论文存在不当行为。
 
+**Windows 便携版。** 在安装了 PDF 组件的 BylineScope 解压目录中运行下列命令。可用应用自带的脚本，仅从复核包读取 JSON。请替换实际文件路径。
+
+```powershell
+.\runtime\python.exe -B -X utf8 recheck.py "C:\example\paper.pdf" "C:\example\receipt.json"
+```
+
 ## English
+
+On portable Windows, run the PowerShell command above from the trusted app folder with optional PDF tools installed. Pass the original PDF and extracted receipt. No scripts from the received ZIP need to run.
 
 Start the local server with Poppler installed. In **PDF arithmetic**, click **试算虚构论文**. In **Hide values from the assistant**, choose **Preview → No AI call**. The synthetic row reads 2.0, 6.0 and 4.8. An equal-weight mean gives 4.0, and its rounding interval misses the reported interval. Yet weights of 3 and 7 would give 4.8. Those weights are a counterexample. Read the actual methods before deciding how to combine columns.
 

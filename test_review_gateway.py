@@ -3,8 +3,10 @@ import base64
 from copy import deepcopy
 import io
 import json
+from pathlib import Path
 import shutil
 import threading
+import tempfile
 import unittest
 from unittest.mock import patch
 import zipfile
@@ -15,6 +17,22 @@ import recheck
 import review_gateway as gateway
 import serve
 import test_distribution
+
+
+class PortableReplayTests(unittest.TestCase):
+    def test_only_resolve_installer_location_relative_to_embedded_runtime(self):
+        with tempfile.TemporaryDirectory() as temp:
+            app = Path(temp).resolve() / "演示 test!"
+            runtime = app / "runtime"
+            runtime.mkdir(parents=True)
+            python = runtime / "python.exe"
+            tool = app / "pdf-tools" / "Library" / "bin" / "pdftotext.exe"
+            tool.parent.mkdir(parents=True)
+            tool.touch()
+            self.assertIsNone(recheck._portable_pdf(python))
+            (runtime / "ORIGIN.txt").touch()
+            self.assertEqual(recheck._portable_pdf(python), str(tool))
+            self.assertIsNone(recheck._portable_pdf(app / "other" / "python.exe"))
 
 
 class BlindGatewayTests(unittest.TestCase):
