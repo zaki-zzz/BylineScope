@@ -6,6 +6,15 @@
 
 [Windows x64 便携版 / Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.5.0/BylineScope-v0.5.0-windows-x64.zip) · [通用版与校验文件 / Other downloads](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.5.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
 
+| 你要做什么 / Task | 从哪里开始 / Start here | 联网情况 / Network |
+| --- | --- | --- |
+| 先试用 / Try the examples | 解压后双击 `index.html`，点「中英对照 → 试用虚构论文」。Open **English navigation → Chinese ↔ English → Try examples**. | 可离线 / Offline |
+| 读取 PDF / Read a PDF | 启动本机服务，装好 [Poppler](PDF-TOOLS.md)。Start the local app with Poppler installed. | 安装后可离线 / Offline after setup |
+| 查公开记录 / Look up records | 运行 `start.cmd` 或 `sh start.sh`，按需查作者或文献。Start the local app and choose a lookup. | 会向数据源发送查询 / Queries reach external services |
+| 复查结果 / Review findings | 展开原文，保存笔记和[本机证据包](BUNDLE.md)。Inspect the source and save notes and a local bundle. | 可离线 / Offline |
+
+**自己选材料，自己复核，自己保管。** 项目维护者接收[软件问题和功能建议](https://github.com/zaki-zzz/BylineScope/issues/new/choose)。请用虚构输入复现问题。Keep case materials and judgments on your own device. Use fictional inputs for public bug reports.
+
 ![虚构论文中，排第二的示例甲同时有共同一作标注。Synthetic second author with an explicit co-first note.](byline-example.png)
 
 ## 0.5 从一句话回到原始材料
@@ -118,7 +127,7 @@ python3 -B -X utf8 context_notes.py --demo
 python3 -B -X utf8 reference_check.py --demo
 ```
 
-For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs figure_checks.cjs figure_input_checks.cjs metric_checks.cjs baseline_checks.cjs` to test the offline modules and interoperability with the Python verifier. Set `BYLINE_PYTHON` if Python is not on PATH. Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
+For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs figure_checks.cjs figure_input_checks.cjs metric_checks.cjs baseline_checks.cjs parallel_checks.cjs parallel_docs_checks.cjs cite_map_checks.cjs` to test the offline modules and interoperability with the Python verifier. Set `BYLINE_PYTHON` if Python is not on PATH. Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
 
 ## 数据源和相关项目 / Sources and prior work
 
