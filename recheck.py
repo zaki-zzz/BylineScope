@@ -50,6 +50,22 @@ def verify(record,raw):
     if (not isinstance(target,list) or len(target)!=3 or any(type(n)!=int or n<1 for n in target)
             or digest(check)!=digest(measured) or check["positions"][-1]!=target):
         raise Problem("coordinates, extraction or arithmetic changed")
+    if "trace" in body or str(body.get("selection","")).startswith("blind-"):
+        # Reconstruct the exact task and reapply the saved coordinates offline.
+        # This cannot authenticate the CLI's identity or justify the formula.
+        import blind_table
+        trace=body.get("trace")
+        if (not isinstance(trace,dict) or trace.get("schema")!="blind-selection/1"
+                or trace.get("provider") not in ("codex","claude","antigravity","import")
+                or body.get("selection")!="blind-"+trace["provider"]):
+            raise Problem("selection trace changed")
+        doc={"sha":body["pdf_sha256"],"pages":pages}
+        task=blind_table.prepare(doc,*target)
+        handoff={"prompt":task["prompt"],"schema":task["schema"]}
+        if (trace.get("binding")!=task["binding"] or trace.get("ticket")!=task["ticket"]
+                or digest(trace.get("handoff"))!=digest(handoff)
+                or digest(blind_table.evaluate(doc,task,trace.get("proposal")))!=digest(measured)):
+            raise Problem("selection or prompt changed")
     return measured
 
 

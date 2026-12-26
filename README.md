@@ -4,7 +4,7 @@
 
 从学者、机构或一篇论文出发，查看署名、版本和出版公告。选中一个数字，导出别人能在自己电脑上重跑的复核包。
 
-[Windows x64 便携版 / Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.5.0/BylineScope-v0.5.0-windows-x64.zip) · [通用版与校验文件 / Other downloads](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.5.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
+[Windows x64 便携版 / Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.6.0/BylineScope-v0.6.0-windows-x64.zip) · [通用版与校验文件 / Other downloads](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.6.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
 
 | 你要做什么 / Task | 从哪里开始 / Start here | 联网情况 / Network |
 | --- | --- | --- |
@@ -17,7 +17,17 @@
 
 ![虚构论文中，排第二的示例甲同时有共同一作标注。Synthetic second author with an explicit co-first note.](byline-example.png)
 
-## 0.5 从一句话回到原始材料
+## 0.6 隐藏数值，让助手先选公式
+
+**第一次运行可以完全离线。** 启动本机服务，装好 [Poppler](PDF-TOOLS.md)，选「论文复算 → 运行离线自测」。解压得到的 ZIP，打开 `index.html`，查看虚构原件、复算记录、舍入范围图和替换文件后的结果。也可运行 [命令行自测](WALKTHROUGH.md)。
+
+- **[预览盲选任务](BLIND.md)**。点「试算虚构论文 → 预览任务」。上方保留本机原文，绿色区域只显示助手将看到的结构。点「试用预设回复」即可离线走完整个流程。
+- **[用自己的助手](CLI-SETUP.md)**。预览后可选择一个已登录的命令行工具。只有点击「发送结构并复算」才调用所选服务。无 CLI 时，点「文件交接」导出任务，手动导入回复。Codex 已在虚构表格上实测，Claude Code 和 Antigravity CLI 目前用模拟进程测试。
+- **[核对原件](BLIND-METHOD.md)**。模型只提议坐标与操作，具体计算由本机完成。下载复核包后可对同一份 PDF 重新检查提案与结果。等权和加权可能给出不同结论，需核对原表条件。
+
+![隐藏数值后的表头与坐标，及本机计算结果。Masked rows above an independently calculated result.](blind-example.png)
+
+## 从一句话回到原始材料
 
 **下载后自己跑。** 直接打开 `index.html`，点「中英对照 → 试用虚构论文」。这组材料展示了两个需要分开处理的问题。28 毫秒和 0.028 秒可以直接换算。同一段实验描述里的 91.4% 与 91.1% 则值得对照原表。可在标记旁展开前后段落，写笔记并导出。
 
@@ -88,18 +98,22 @@ python3 -B recheck.py /path/to/synthetic-flight.pdf
 
 - 目录首次查询会将 [CSRankings 原始文件](https://github.com/emeryberger/CSrankings/tree/4fae02d68b6920c62626173bb98c5dbf226749b5) 校验后缓存到 `.faculty-source/`。来源为 Emery Berger 等，适用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。仓库不分发该名录。其他元数据和原文各有其使用条件。
 - 本机 PDF 仅交给本机服务和 Poppler，单文件最多 24 MiB，表格读取前 160 页。点「关闭并清除」释放当前文档。报告、个人标注、下载内容及第三方资料请保存在私有目录。
-- 仅显式点击公开 PDF 的 Codex 按钮才调用使用者已登录的 Codex CLI，可能消耗个人额度。模型接收有限的候选数字、预设表头词和坐标。使用者也可单独导出 Codex、Claude Code 或 Antigravity 任务文件，手动检查后自行使用。
+- 旧版公开 PDF 的 Codex 按钮会向模型发送有限的候选数字、表头词和坐标。盲选入口仅在点击发送后提供结构、固定提示、坐标和可关联的任务编号。两种路径都可能消耗额度。使用者也可单独导出 Codex、Claude Code 或 Antigravity 任务文件，手动检查后自行使用。
 - 保存的 SHA-256 用于匹配文件字节，无法证明首次出现的时间或数据真实性。复跑时建议用相同版本的 Poppler。切勿直接执行来历未知的复核脚本。
 
 ## English
 
-BylineScope is a locally run tool for exploring computer science publications. The browser UI is in Chinese. The sample authors, correction links and example PDF are fictional. No research account, paid API or AI model is required for the walkthrough.
+BylineScope is a locally run tool for exploring computer science publications. The interface uses Chinese with English navigation and selected bilingual workflows. The sample authors, correction links and example PDF are fictional. No research account, paid API or AI model is required for the walkthrough.
 
-**New in 0.5.** Open `index.html` and choose **English navigation → Chinese ↔ English → Try examples**. [Compare two passages](PARALLEL.md#english) by terms, identifiers and quantities. Read highlighted values in context, then record observations. [Follow numbered citations](CITE-MAP.md#walkthrough) from text to bibliography and back. Both tools work offline with synthetic examples. Optional [on-device semantic retrieval](SEMANTIC.md) needs a separate Python environment and a pinned encoder. The app provides English navigation, guidance and a bilingual passage comparison. Some other forms remain in Chinese. Keep source material and findings on your machine.
+**New in 0.6.** With the local server running and Poppler installed, choose **PDF arithmetic → Download test ZIP**. Extract it and open `index.html` to inspect the synthetic experiment, rounding intervals and rejection of a changed PDF. [CLI walkthrough](WALKTHROUGH.md#english).
+
+For an interactive test choose **试算虚构论文 → Preview → No AI call**. [Inspect the masked layout](BLIND.md#english) before asking a single assistant for a formula and coordinates. Recompute on the original and export a replay ZIP. The Codex CLI has been exercised with synthetic inputs. Claude Code and Antigravity CLI adapters have subprocess simulations only. [CLI setup](CLI-SETUP.md#english).
+
+**Passages and citations.** Open `index.html` and choose **English navigation → Chinese ↔ English → Try examples**. [Compare two passages](PARALLEL.md#english) by terms, identifiers and quantities. Read highlighted values in context, then record observations. [Follow numbered citations](CITE-MAP.md#walkthrough) from text to bibliography and back. Both tools work offline with synthetic examples. Optional [on-device semantic retrieval](SEMANTIC.md) needs a separate Python environment and a pinned encoder. The app provides English navigation, guidance and a bilingual passage comparison. Some other forms remain in Chinese. Keep source material and findings on your machine.
 
 **Other local tools.** [Compare two sets of images or PDF pages](FIGURES.md#english), align selected panels and replay one pair against the original files. [Check precision, recall and F1](METRICS.md#english) using exact fractions and reported precision, or [compare a quoted baseline](BASELINES.md#english) after recording experimental conditions. All three include offline examples. Figure thresholds have only been tested on synthetic data.
 
-**Windows x64.** [Download the portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.5.0/BylineScope-v0.5.0-windows-x64.zip), extract to a new directory and open `start.cmd`. Python is included. Use [install-pdf.cmd](PDF-TOOLS.md) to optionally download the pinned Windows Poppler build, then restart. [Portable setup](WINDOWS.md).
+**Windows x64.** [Download the portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.6.0/BylineScope-v0.6.0-windows-x64.zip), extract to a new directory and open `start.cmd`. Python is included. Use [install-pdf.cmd](PDF-TOOLS.md) to optionally download the pinned Windows Poppler build, then restart. [Portable setup](WINDOWS.md).
 
 **Local evidence bundles.** Open **证据包 → 加入虚构示例**, or use **加入证据包** on a result page. Review the selected snapshots and save a report ZIP and its SHA-256 separately. No account or server is needed for packaging. Use the [offline verifier](BUNDLE.md#english) from a trusted distribution to check individual files and the archive digest.
 
@@ -111,7 +125,7 @@ BylineScope is a locally run tool for exploring computer science publications. T
 
 **Explore sources.** Search for people, institutions, tracks or works. DBLP provides author order. OpenAlex correspondence flags and explicit JATS annotations remain distinguishable. Equal contribution and co-first authorship are separate. Look up a version pair against arXiv, optionally supplying a Crossref DOI. Check the direction of correction links before reading a notice. PubPeer links open a manual search. See [versions](VERSIONS.md), [batch mode](SCREEN.md) and [anonymous context notes](CONTEXT.md).
 
-**Data handling.** Live services receive relevant search terms and identifiers. The optional region directory caches pinned CSRankings source files locally. Local PDFs stay on the user's machine. Only explicit Codex actions on public PDFs request model assistance, using the user's own CLI account. Task exports for other assistants are files for manual review. Keep your lists, PDFs and reports private. The software makes no finding about individual intent or responsibility.
+**Data handling.** Live services receive relevant search terms and identifiers. The optional region directory caches pinned CSRankings source files locally. Local PDFs stay on the user's machine. The original public-PDF Codex actions can include candidate values. Blind selection shares a derived ticket and the masked layout only on explicit send. Your selected CLI can contact its provider and consume quota. A task file can be handed off manually. Keep your lists, PDFs and reports private. The software makes no finding about individual intent or responsibility.
 
 ## 本机测试 / Local checks
 
@@ -125,6 +139,7 @@ python3 -B -X utf8 -m unittest discover
 python3 -B -X utf8 screen.py --demo --out demo-run
 python3 -B -X utf8 context_notes.py --demo
 python3 -B -X utf8 reference_check.py --demo
+python3 -B -X utf8 walkthrough.py --out sample-results
 ```
 
 For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs figure_checks.cjs figure_input_checks.cjs metric_checks.cjs baseline_checks.cjs parallel_checks.cjs parallel_docs_checks.cjs cite_map_checks.cjs` to test the offline modules and interoperability with the Python verifier. Set `BYLINE_PYTHON` if Python is not on PATH. Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
@@ -134,3 +149,5 @@ For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs 
 [DBLP](https://dblp.org/) · [ROR](https://ror.org/) · [ORCID](https://orcid.org/) · [Wikidata](https://www.wikidata.org/) · [OpenAlex](https://openalex.org/) · [Crossref updates](https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/) · [Europe PMC](https://europepmc.org/) · [arXiv](https://arxiv.org/) · [CSRankings](https://github.com/emeryberger/CSrankings)
 
 [comparxiv](https://github.com/temken/comparxiv) compares manuscript versions. [RWCheck](https://github.com/khan-lab/rwcheck) and [Retraction Radar](https://github.com/HelenoPaiva/Retraction-Radar) address retraction checks. BylineScope connects author order, contribution notes, update direction and a portable arithmetic replay in one local workflow.
+
+[paper-fact-check](https://github.com/Biajin-PKU/paper-fact-check) provides automated paper checks. BylineScope offers an additional workflow that withholds table values while the assistant selects cells. Users can replay the proposal offline against the original PDF.

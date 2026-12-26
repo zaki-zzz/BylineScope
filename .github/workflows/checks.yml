@@ -44,6 +44,7 @@ jobs:
         run: brew install poppler
       - run: python -B -X utf8 check_setup.py --require-pdf
       - run: python -B -X utf8 -m unittest discover -v
+      - run: python -B -X utf8 walkthrough.py --out sample-results
       - run: python -B -X utf8 screen.py --demo --out demo-run
       - run: python -B -X utf8 context_notes.py --demo
       - run: python -B -X utf8 reference_check.py --demo

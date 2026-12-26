@@ -8,14 +8,19 @@ ROOT=Path(__file__).resolve().parent
 Problem=pdf.Problem
 
 
-def bundle(doc,target,result,engine):
+def bundle(doc,target,result,engine,*,trace=None):
     body=dict(schema="table/1",pdf_sha256=doc["sha"],source=doc["url"],selection=engine,
               target=target,result=result)
+    if trace is not None:
+        body["trace"]=trace
     receipt=dict(calculation=body,checksum=recheck.digest(body))
     data=io.BytesIO()
     with zipfile.ZipFile(data,"w",zipfile.ZIP_DEFLATED) as z:
         z.writestr("receipt.json",json.dumps(receipt,ensure_ascii=False,indent=2).encode())
-        for name in ("recheck.py","tabcheck.py"):
+        names=["recheck.py","tabcheck.py"]
+        if trace is not None:
+            names.append("blind_table.py")
+        for name in names:
             z.writestr(name,(ROOT/name).read_bytes())
         z.writestr("README.txt",(
             "解压到空目录，用相同 PDF 离线复算。需要 Python 3.10+ 及 Poppler pdftotext。\n"

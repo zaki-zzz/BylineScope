@@ -36,7 +36,10 @@ const BylineBag=(()=>{
  // Only describe snapshots emitted by this app. Do not infer claims from uploaded text.
  function describe(label,d){
   let id="",locator="",observation="";
-  if(d.schema==="paragraph-review/1"){
+  if(d.schema==="blind-review/1"){
+   id=d.trace.provider+" · "+d.trace.ticket.slice(0,12);locator="P"+d.target[0]+" L"+d.target[1]+" #"+d.target[2];
+   observation=d.result?"盲选 "+d.result.op+"，本机计算 "+d.result.value+"，报告值 "+d.result.expected+"。请核对列含义与单位。":"本次没有提出公式。"
+  }else if(d.schema==="paragraph-review/1"){
    id=d.generated;locator=[d.left.locator,d.right.locator].filter(Boolean).join(" / ");
    observation="共 "+d.pairs.length+" 对候选段落，已记录人工意见 "+d.pairs.filter(x=>x.review.note||x.review.state!=="pending").length+" 对。"
   }else if(d.schema==="cite-map/1"){

@@ -11,6 +11,7 @@ work=threading.BoundedSemaphore(1)
 check_gate=threading.BoundedSemaphore(1)
 reference_gate=threading.BoundedSemaphore(1)
 semantic_gate=threading.BoundedSemaphore(1)
+review_gate=threading.BoundedSemaphore(1)
 order_gate=threading.BoundedSemaphore(2)
 lookup_gate=threading.BoundedSemaphore(1)
 ROOT=Path(__file__).resolve().parent
@@ -23,6 +24,8 @@ ASSETS.update({k+".css":"text/css" for k in "figure metric baseline".split()})
 ASSETS.update({k+".md":"text/plain" for k in "FIGURES FIGURE-METHOD METRICS BASELINES".split()})
 ASSETS.update({k+".js":"application/javascript" for k in "parallel_match parallel_docs parallel_ui cite_map cite_map_ui navigation".split()})
 ASSETS.update({k+".css":"text/css" for k in "parallel cite_map navigation".split()})
+ASSETS.update({"blind_ui.js":"application/javascript","blind.css":"text/css"})
+ASSETS.update({k+".md":"text/plain" for k in "BLIND BLIND-METHOD CLI-SETUP WALKTHROUGH".split()})
 ASSETS.update({k+".md":"text/plain" for k in "PARALLEL PARALLEL-METHOD CITE-MAP SEMANTIC VERSIONS SCREEN".split()})
 ASSETS.update({"bundle.js":"application/javascript","bundle_ui.js":"application/javascript",
                "fflate.min.js":"application/javascript","bundle.css":"text/css"})
@@ -35,7 +38,8 @@ class Site(BaseHTTPRequestHandler):
  def send(self,data,kind='application/json',code=200):
   self.send_response(code)
   if kind=='application/pdf':self.send_header('Content-Disposition','attachment; filename="article.pdf"')
-  self.send_header('Content-Type',kind if kind=='application/pdf' else kind+'; charset=utf-8')
+  if kind=='application/zip':self.send_header('Content-Disposition','attachment; filename="walkthrough.zip"')
+  self.send_header('Content-Type',kind if kind in ('application/pdf','application/zip') else kind+'; charset=utf-8')
   self.send_header('Cache-Control','no-store')
   self.send_header('Referrer-Policy','no-referrer')
   self.send_header('X-Content-Type-Options','nosniff')
@@ -45,16 +49,35 @@ class Site(BaseHTTPRequestHandler):
    self.end_headers()
    self.wfile.write(data)
   except ConnectionError:pass
+ def reject_post(self,code,data=b'{}'):
+  # Windows can reset the connection if the request body is still arriving
+  # when the handler closes. Send the error first, then discard a bounded
+  # small body. Never parse a rejected payload or wait on a large upload.
+  self.close_connection=True
+  self.send(data,code=code)
+  n=self.headers.get('Content-Length','')
+  if len(n)<=5 and n.isascii() and n.isdecimal() and 0<int(n)<=65536:
+   try:
+    end=time.monotonic()+0.25
+    remaining=int(n)
+    while remaining:
+     budget=end-time.monotonic()
+     if budget<=0:break
+     self.connection.settimeout(budget)
+     chunk=self.rfile.read1(remaining)
+     if not chunk:break
+     remaining-=len(chunk)
+   except OSError:pass
  def do_POST(self):
   host=f'127.0.0.1:{self.server.server_port}'
   upload=self.path in ('/api/pdf','/api/front-local','/api/extract','/api/figure-page')
   mime='application/pdf' if upload else 'application/json'
-  if self.path not in ('/api/extract','/api/references','/api/artifact','/api/front','/api/front-local','/api/versions','/api/screen','/api/pdf','/api/audit','/api/exportpdf','/api/target','/api/citations','/api/orders','/api/figure-page','/api/semantic') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('X-Study')!='1' or self.headers.get_content_type()!=mime:
-   return self.send(b'{}',code=403)
+  if self.path not in ('/api/extract','/api/references','/api/artifact','/api/front','/api/front-local','/api/versions','/api/screen','/api/pdf','/api/audit','/api/exportpdf','/api/target','/api/citations','/api/orders','/api/figure-page','/api/semantic','/api/blind','/api/walkthrough') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('X-Study')!='1' or self.headers.get_content_type()!=mime:
+   return self.reject_post(403)
   if self.path=='/api/figure-page':
    page=self.headers.get('X-Page','')
    if len(self.headers.get_all('X-Page',[]))!=1 or not (page.isascii() and page.isdigit() and len(page)<=3 and 1<=int(page)<=160):
-    return self.send(b'{"error":"page"}',code=422)
+    return self.reject_post(422,b'{"error":"page"}')
   n=self.headers.get('Content-Length','')
   limit=2100
   if self.path in ('/api/front','/api/screen'):limit=32768
@@ -62,13 +85,14 @@ class Site(BaseHTTPRequestHandler):
   if self.path=='/api/target':limit=5120
   if self.path=='/api/references':limit=131072
   if self.path=='/api/artifact':limit=8192
+  if self.path=='/api/blind':limit=65536
   if self.path=='/api/semantic':limit=4*1024*1024
   if upload:limit=evidence_pdf.MAX_FILE
   if self.path=='/api/audit':limit=4096
   if len(n)>8 or not n.isdecimal() or int(n)>limit:return self.send(b'{}',code=400)
-  gate={'/api/semantic':semantic_gate,'/api/orders':order_gate,'/api/target':check_gate,'/api/citations':reference_gate,
+  gate={'/api/blind':review_gate,'/api/semantic':semantic_gate,'/api/orders':order_gate,'/api/target':check_gate,'/api/citations':reference_gate,
         '/api/references':reference_gate,'/api/artifact':lookup_gate}.get(self.path,work)
-  if not gate.acquire(False):return self.send(b'{}',code=429)
+  if not gate.acquire(False):return self.reject_post(429)
   try:
    self.connection.settimeout(10)
    raw=self.rfile.read(int(n))
@@ -87,13 +111,23 @@ class Site(BaseHTTPRequestHandler):
     else:result=frontpage.inspect(raw) if self.path=='/api/front-local' else evidence_pdf.parse(raw)
     self.server.touched=time.monotonic()
     return self.send(json.dumps(result,ensure_ascii=False).encode())
-   obj=json.loads(raw)
+   if self.path=='/api/blind':
+    import review_gateway
+    obj=json.loads(raw,object_pairs_hook=review_gateway.unique)
+   else:obj=json.loads(raw)
    if not isinstance(obj,dict):raise ValueError()
    self.server.touched=time.monotonic()
+   if self.path=='/api/walkthrough':
+    if obj:raise ValueError()
+    import walkthrough
+    try:return self.send(walkthrough.sample_archive(),kind="application/zip")
+    except walkthrough.SelfTestError:return self.send(b'{"error":"walkthrough"}',code=422)
    if self.path=='/api/exportpdf':
     data,_=evidence_pdf.fetch_pdf(obj.get('id'))
     return self.send(data,kind="application/pdf")
-   if self.path=='/api/semantic':
+   if self.path=='/api/blind':
+    result=review_gateway.process(obj)
+   elif self.path=='/api/semantic':
     directory=getattr(self.server,"semantic_dir",None)
     if not directory:return self.send(b'{"error":"not_configured"}',code=503)
     import semantic_pairs

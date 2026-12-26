@@ -141,6 +141,10 @@ async function viewPage(n,line=0){
  if(!rows.length)$("lines44").append(node("p","此页未提取到文字。"));
  $("lines44").scrollTop=0;$("lines44").scrollLeft=0;clearMath();
  if(line)focusLine(line);
+ $("blindMount").replaceChildren(blindReviewPanel(doc,page,rows,x=>{
+  fill(x);report(x,doc,"盲选坐标 · 第 "+page+" 页","盲选 / Blind selection");
+  $("lines44").scrollIntoView({block:"nearest"})
+ }));
  show("interactive",true)
 }
 $("paperPage").onchange=()=>task("正在读取…",async()=>{const n=Number($("paperPage").value);$("paperPage").value=String(page);await viewPage(n);msg("")});
@@ -178,6 +182,7 @@ async function resetPaper(){
  if(doc)await api("forget");
  if(blob)URL.revokeObjectURL(blob);
  doc=null;blob="";page=0;anchors=[];selected=[];
+ $("blindMount").replaceChildren();
  for(const id of ["reader","interactive","clearPDF"])show(id,false);
  for(const id of ["edition","target47","report44","chosenCases","digest","guesses","selections","jumpPage","pdfHits","lines44","paperPage"])$(id).replaceChildren();
  $("term").value="";$("pdfFile").value=""
@@ -186,10 +191,11 @@ async function readPDF(id,file=null,demo=false){
  await resetPaper();
  if(file&&file.size>24*1024*1024)throw Error("size");
  doc=await api("public",{id},file);
+ doc.example=demo;
  if(file)blob=URL.createObjectURL(file);
  const global=Boolean(doc.url);
  show("clearPDF",true);show("reader",true);show("suggest44",global);
- $("aiHint44").textContent=global?"点击才会用本机 Codex 订阅发送本页至多 20 行候选数字、行号和少量预设表头关键词。模型提议算式，本机按原文取数。":"本机文件只在本机处理。可点选数字复算。";
+ $("aiHint44").textContent=global?"「Codex 找可复算项」会发送本页至多 20 行候选数字、行号和少量表头词。如希望隐藏数值，请用上方盲选公式。":"本机可直接点选数字复算。上方盲选功能仅在点击发送后才会向助手提供表格结构。";
  $("digest").textContent=(global?"公开原文":"本机文件")+"　·　"+doc.pages.length+" 页"+(doc.truncated?"（已截取前 160 页）":"")+"　·　SHA-256 "+doc.sha.slice(0,14)+"…";
  $("digest").title=doc.sha;
  $("paperPage").replaceChildren(...doc.pages.map(p=>new Option(p.number+" 页"+(p.tables.length?" · 表题线索":"")+(p.rows?" · "+p.rows+" 数字行":""),String(p.number))));
@@ -236,6 +242,19 @@ window.openPaper=doi=>{
 };
 $("findPaper").onsubmit=e=>{e.preventDefault();lookup()};
 $("pickPDF").onclick=()=>$("pdfFile").click();
+$("walkthrough54").disabled=!live;
+$("walkthrough54").onclick=async()=>{
+ const status=$("walkStatus54"),button=$("walkthrough54");
+ button.disabled=true;
+ status.textContent="正在复算虚构 PDF 并测试换件… Testing the example and a changed copy…";
+ try{
+  const r=await fetch("/api/walkthrough",{method:"POST",headers:{"Content-Type":"application/json","X-Study":"1"},body:"{}"});
+  if(!r.ok||r.headers.get("Content-Type")!=="application/zip")throw Error();
+  save46("BylineScope-walkthrough.zip",await r.blob());
+  status.textContent="自测通过。解压后打开 index.html 查看结果。 Passed. Extract the ZIP and open index.html."
+ }catch{status.textContent="自测未完成，请检查 Poppler 或稍后重试。 Check Poppler or retry when the server is idle."}
+ finally{button.disabled=false}
+};
 $("pdfFile").onchange=()=>{
  const file=$("pdfFile").files[0];if(!file)return;
  $("paperId").value="";task("正在本机提取文字…",()=>readPDF("",file))

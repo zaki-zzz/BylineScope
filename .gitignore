@@ -19,6 +19,7 @@ end-test
 *.ris
 report-*/
 demo-run/
+sample-results/
 review-batch-*.md
 .DS_Store
 .cursor/

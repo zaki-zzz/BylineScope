@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BylineScope · 学者与论文观察台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="audit.css"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="roles.css"><link rel="stylesheet" href="batch_ui.css"><link rel="stylesheet" href="cv_ui.css"><link rel="stylesheet" href="reference_ui.css"><link rel="stylesheet" href="artifact_ui.css"><link rel="stylesheet" href="bundle.css"><link rel="stylesheet" href="metric.css"><link rel="stylesheet" href="figure.css"><link rel="stylesheet" href="baseline.css"><link rel="stylesheet" href="parallel.css"><link rel="stylesheet" href="cite_map.css"><link rel="stylesheet" href="navigation.css"></head>
-<body><header><div><b><i>∴</i> BylineScope　/　学者与论文观察台</b><span>CS　·　LOCAL　0.5</span><button id="language53" type="button">English navigation</button></div></header>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BylineScope · 学者与论文观察台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="audit.css"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="roles.css"><link rel="stylesheet" href="batch_ui.css"><link rel="stylesheet" href="cv_ui.css"><link rel="stylesheet" href="reference_ui.css"><link rel="stylesheet" href="artifact_ui.css"><link rel="stylesheet" href="bundle.css"><link rel="stylesheet" href="metric.css"><link rel="stylesheet" href="figure.css"><link rel="stylesheet" href="baseline.css"><link rel="stylesheet" href="parallel.css"><link rel="stylesheet" href="cite_map.css"><link rel="stylesheet" href="navigation.css"><link rel="stylesheet" href="blind.css"></head>
+<body><header><div><b><i>∴</i> BylineScope　/　学者与论文观察台</b><span>CS　·　LOCAL　0.6</span><button id="language53" type="button">English navigation</button></div></header>
 <main><nav><button id="people">作者与论文</button><button id="paperTab">论文复算</button><button id="versionsTab">版本比对</button><button id="batchTab">批量核对</button><button id="cvTab">简历对账</button><button id="referenceTab">参考文献</button><button id="artifactTab">论文仓库</button><button id="figureTab">图像对照</button><button id="metricTab">指标核对</button><button id="citeMapTab">引文定位</button><button id="parallelTab">中英对照</button><button id="bundleTab">证据包</button></nav><div id="languageGuide53" hidden></div>
 <section id="authors"><small>01　／　DBLP　+　CROSSREF</small><h1>查学者履历，核对论文。</h1>
 <p>查找高校和研究机构，按作者位次筛选论文，核对贡献说明与公开记录。</p>
@@ -35,6 +35,8 @@
 <form id="findPaper"><input id="paperId" autocomplete="off" required maxlength="512" aria-label="DOI 或 arXiv 编号" placeholder="输入 DOI、arXiv 编号或对应链接"><button class="go" id="paperSearch">查找论文</button></form>
 <div class="row" id="loaders"><button id="examplePDF">试算虚构论文</button><button id="pickPDF">选择本机 PDF</button><input id="pdfFile" type="file" accept="application/pdf,.pdf" hidden><button id="onlyPage">仅看 PDF 首页</button><input id="pageFile" type="file" accept="application/pdf,.pdf" hidden><button id="clearPDF" hidden>关闭并清除</button></div>
 <p class="caption" id="sourceHint"></p>
+<div class="row"><button id="walkthrough54">运行离线自测 · Download test ZIP</button><a href="WALKTHROUGH.md" target="_blank" rel="noreferrer">自测说明 · Guide ↗</a></div>
+<p class="caption" id="walkStatus54" role="status"></p>
 <p role="status" id="paperMsg"></p><div id="edition"></div><div id="target47"></div>
 <div id="reader" hidden>
 <div class="row" id="readerTop"><label>页码 <select id="paperPage"></select></label><span id="jumpPage"></span><span class="caption" id="digest"></span></div>
@@ -42,6 +44,7 @@
 <div id="pdfHits"></div></div>
 <div id="chosenCases"></div><div id="report44"></div>
 <section id="interactive" hidden>
+<div id="blindMount"></div>
 <div class="row"><h2 id="pHeading"></h2><button id="suggest44">Codex 找可复算项</button></div>
 <p id="aiHint44" class="caption"></p><div id="guesses"></div>
 <p class="caption">按顺序点击至少两个输入，最后选报告值。行号和数字序号来自当前文本提取结果。横向滚动可看整行。</p>
@@ -89,7 +92,7 @@
 <script src="signals.js"></script>
 <script src="profile.js"></script>
 <script src="app.js"></script>
-<script src="audit.js"></script>
+<script src="blind_ui.js"></script><script src="audit.js"></script>
 <script src="byline.js"></script>
 <script src="directory.js"></script>
 <script src="target.js"></script>

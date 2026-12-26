@@ -71,6 +71,13 @@ class DownloadTests(unittest.TestCase):
     def test_cross_origin(self):
         self.assertEqual(self.call("/api/screen",{"demo":True},"https://example.invalid")[0],403)
 
+    def test_rejected_headers_return_status_while_small_body_is_in_flight(self):
+        # Exercise the request and response on real loopback sockets.
+        for _ in range(12):
+            self.assertEqual(self.call("/api/figure-page",b"%PDF-example",page=0)[0],422)
+            self.assertEqual(self.call("/api/extract",{"file":"wrong type"})[0],403)
+            self.assertEqual(self.call("/api/blind",{"action":"preview"},"https://example.invalid")[0],403)
+
     def test_semantic_is_opt_in(self):
         path="/api/semantic"
         doc={"schema":"paragraphs/1","left":["湖水"],"right":["lake"]}
