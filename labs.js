@@ -68,7 +68,9 @@
  toggle.onclick=()=>{
   show("territory",false);show("byText",false);show("labs49",true);
   for(const b of [$("byName"),$("byRegion"),toggle])b.setAttribute("aria-pressed",String(b===toggle));
-  reset();renderOrigin(null)
+  show("reader56",false);show("authorIntro",false);
+  reset();renderOrigin(null);atlas.activate();
+  if(location.hash!=="#institutions")location.hash="institutions";
  };
  form.onsubmit=e=>{e.preventDefault();load(0)};
  for(const [short,term,url] of sites){
@@ -78,5 +80,22 @@
  }
  submit.disabled=!live;
  feedback.setAttribute("role","status");explain.setAttribute("role","status");
- root.append(form,presets,node("p",live?"ROR 按登记机构检索，DBLP 按机构标识查署名。实验室未单独登记时可查母机构。FAIR 快捷入口检索 Meta，归属具体实验室需核对官网。":"启动本机服务可查机构及作者。官网链接可直接打开。","caption"),feedback,result,pagebar,explain,people)
+ const online=node("details"),summary=node("summary");
+ online.append(summary,form,presets,node("p",live?"ROR 按登记机构检索，DBLP 按机构标识查署名。实验室未单独登记时可查母机构。FAIR 快捷入口检索 Meta，归属具体实验室需核对官网。":"启动本机服务可查机构及作者。官网链接可直接打开。","caption"),feedback,result,pagebar);
+ root.append(online,explain,people);
+ const atlas=mountAtlas57(root,find);
+ function translate(){
+  const en=document.documentElement.dataset.guide==="en";
+  toggle.textContent=en?"Global institutions":"全球机构与实验室";
+  $("byName").textContent=en?"Name search":"姓名检索";
+  $("byRegion").textContent=en?"Browse authors by region":"按国家与省份浏览";
+  $("standardButton").textContent=en?"Review criteria":"学术诚信标准";
+  summary.textContent=en?"Live registry search and lab websites":"联网查 ROR 与实验室官网"
+ }
+ function route(){
+  if(location.hash==="#institutions"&&root.hidden)toggle.click();
+  if(!root.hidden&&location.hash==="#people")$("byName").click()
+ }
+ translate();document.addEventListener("guidechange",translate);
+ window.addEventListener("hashchange",route);window.addEventListener("DOMContentLoaded",route)
 })();

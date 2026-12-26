@@ -19,6 +19,8 @@ function external46(href,caption){
  let mode="global",page=0,ticket=0,loaded=false,regions=null;
  const sel=id=>$(id+"46");
  function selectMode(on){
+  show("authorIntro",true);show("reader56",!on);
+  if(location.hash==="#institutions")location.hash=on?"regions":"people";
   show("labs49",false);$("byLab").setAttribute("aria-pressed","false");
   show("territory",on);show("byText",!on);
   $("byName").setAttribute("aria-pressed",String(!on));$("byRegion").setAttribute("aria-pressed",String(on));

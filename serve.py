@@ -16,7 +16,7 @@ order_gate=threading.BoundedSemaphore(2)
 lookup_gate=threading.BoundedSemaphore(1)
 ROOT=Path(__file__).resolve().parent
 ASSETS={"index.html":"text/html","INTEGRITY.md":"text/plain","README.md":"text/plain"}
-ASSETS.update({k+".js":"application/javascript" for k in "synthetic signals profile app audit byline directory target identity roles desk labs tools versions_ui batch_ui cv_diff cv_ui reference_ui artifact_ui".split()})
+ASSETS.update({k+".js":"application/javascript" for k in "synthetic signals profile app audit byline directory target identity roles desk atlas_meta atlas_query atlas_engine atlas_list atlas labs atlas_data.min atlas_labels.min tools versions_ui batch_ui cv_diff cv_ui reference_ui artifact_ui".split()})
 ASSETS.update({k+".css":"text/css" for k in "style audit desk roles tools batch_ui cv_ui reference_ui artifact_ui".split()})
 ASSETS.update({k+".md":"text/plain" for k in "CV REFERENCES ARTIFACTS BUNDLE WINDOWS PDF-TOOLS fflate-LICENSE".split()})
 ASSETS.update({k+".js":"application/javascript" for k in "figure_match figure_input figure_ui metric metric_ui baseline baseline_ui".split()})
@@ -28,6 +28,7 @@ ASSETS.update({k+".js":"application/javascript" for k in "role_demo role_clips t
 ASSETS["proof.css"]="text/css"
 ASSETS.update({k+".js":"application/javascript" for k in "browser_lines browser_pdf pdfjs-browser.min".split()})
 ASSETS["PDFJS-LICENSE.md"]="text/plain"
+ASSETS.update({"atlas.css":"text/css","atlas_list.css":"text/css","ATLAS.md":"text/plain"})
 ASSETS.update({"reader.css":"text/css","reader.js":"application/javascript","READER.md":"text/plain"})
 ASSETS.update({k+".md":"text/plain" for k in "PROOF PDF-ROLES TEX-ROLES ROLE-CLIPS".split()})
 ASSETS.update({"blind_ui.js":"application/javascript","blind.css":"text/css"})

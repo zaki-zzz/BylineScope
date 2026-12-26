@@ -4,17 +4,24 @@
 
 从一篇 PDF 出发，点选姓名查看原文脚注。也可以检索学者、机构、版本和出版公告。选中一个数字，导出别人能在自己电脑上重跑的复核包。
 
-[Windows x64 便携版 / Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.8.0/BylineScope-v0.8.0-windows-x64.zip) · [通用版与校验文件 / Other downloads](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.8.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
+[Windows x64 便携版 / Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.9.0/BylineScope-v0.9.0-windows-x64.zip) · [通用版与校验文件 / Other downloads](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.9.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
+
+**[0.9 全球机构与实验室](ATLAS.md)**　解压后双击 `index.html`，点「全球机构与实验室」。检索 149,903 家机构，点名称查看上下级和中英文别名，选中多家导出 CSV 或 JSON。中国可按 34 个地区筛选，香港、澳门、台湾各有独立入口。机构目录覆盖各学科，查关联署名需单独启动本机服务。
+
+**[Global institutions](ATLAS.md#english)**　Open `index.html` and choose **English navigation → Global institutions**. Find a lab, follow a parent link and export your shortlist. Search and export work offline. The registry covers all disciplines.
+
+![离线浏览机构与上下级关系 / Browse an institution and follow a parent link offline.](byline-atlas.png)
 
 ![在浏览器中点选虚构论文首页的三位作者 / Select a byline directly on the first page.](byline-reader.png)
 
-**[0.8 直接打开 PDF](READER.md)**　解压整个文件夹，双击 `index.html`，点「试读虚构 PDF」。按顺序点选首页的三位作者，再点「查看署名证据」。无需联网或安装额外组件。换成自己的文件可继续提取引文、整理参考文献、对照图片和段落、读取简历。
+**[直接打开 PDF](READER.md)**　解压整个文件夹，双击 `index.html`，点「试读虚构 PDF」。按顺序点选首页的三位作者，再点「查看署名证据」。无需联网或安装额外组件。换成自己的文件可继续提取引文、整理参考文献、对照图片和段落、读取简历。
 
 **[Open a PDF offline](READER.md#english)**　Extract the full ZIP. Open `index.html`, switch to **English navigation** and select **Try sample**. Click all three names in order, then **Check byline**. The browser reads the actual sample file locally.
 
 | 你要做什么 / Task | 从哪里开始 / Start here | 联网情况 / Network |
 | --- | --- | --- |
 | 先试用 / Try the examples | 解压后双击 `index.html`，点「试读虚构 PDF」。Select **English navigation → Try sample**. | 可离线 / Offline |
+| 机构目录 / Institutions | 点「全球机构与实验室」或直接打开 `index.html#institutions`。Choose **Global institutions**. | 可离线 / Offline |
 | 本地 PDF / Local PDF | 点「打开 PDF」或拖到绿色区域。Choose **Open PDF** or drop a file onto the green area. | 可离线 / Offline |
 | 论文表格复算 / PDF arithmetic | 启动本机服务，装好 [Poppler](PDF-TOOLS.md)。Start the local app with Poppler installed. | 安装后可离线 / Offline after setup |
 | 查公开记录 / Look up records | 运行 `start.cmd` 或 `sh start.sh`，按需查作者或文献。Start the local app and choose a lookup. | 会向数据源发送查询 / Queries reach external services |
@@ -121,6 +128,8 @@ python3 -B recheck.py /path/to/synthetic-flight.pdf
 
 BylineScope is a locally run tool for exploring computer science publications. The interface uses Chinese with English navigation and selected bilingual workflows. The sample authors, correction links and example PDF are fictional. No research account, paid API or AI model is required for the walkthrough.
 
+**[Institution explorer](ATLAS.md#english).** Search the 149,903 active organizations in the bundled ROR snapshot. Try **MSR Asia** or **Inria** and follow a relationship. Compare up to 50 entries and export with identifiers and attribution. Wikidata supplies additional Chinese search labels. For author links, start the local service and select **Find bylines**.
+
 **Byline evidence.** Try **Byline evidence → Demo** offline. Click an author's PDF label to inspect the highlighted byline and footnote together. Switch to LaTeX to follow a shared note, compare explicit labels with available JATS or OpenAlex metadata, then save a PNG or export your notes. The [bilingual walkthrough](PROOF.md#english) explains how to reopen the same materials and restore the review.
 
 **PDF arithmetic.** With the local server running and Poppler installed, choose **PDF arithmetic → Download test ZIP**. Extract it and open `index.html` to inspect the synthetic experiment, rounding intervals and rejection of a changed PDF. [CLI walkthrough](WALKTHROUGH.md#english).
@@ -131,7 +140,7 @@ For an interactive test choose **试算虚构论文 → Preview → No AI call**
 
 **Other local tools.** [Compare two sets of images or PDF pages](FIGURES.md#english), align selected panels and replay one pair against the original files. [Check precision, recall and F1](METRICS.md#english) using exact fractions and reported precision, or [compare a quoted baseline](BASELINES.md#english) after recording experimental conditions. All three include offline examples. Figure thresholds have only been tested on synthetic data.
 
-**Windows x64.** [Download the portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.8.0/BylineScope-v0.8.0-windows-x64.zip), extract to a new directory and open `start.cmd`. Python is included. Use [install-pdf.cmd](PDF-TOOLS.md) to optionally download the pinned Windows Poppler build, then restart. [Portable setup](WINDOWS.md).
+**Windows x64.** [Download the portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.9.0/BylineScope-v0.9.0-windows-x64.zip), extract to a new directory and open `start.cmd`. Python is included. Use [install-pdf.cmd](PDF-TOOLS.md) to optionally download the pinned Windows Poppler build, then restart. [Portable setup](WINDOWS.md).
 
 **Local evidence bundles.** Open **证据包 → 加入虚构示例**, or use **加入证据包** on a result page. Review the selected snapshots and save a report ZIP and its SHA-256 separately. No account or server is needed for packaging. Use the [offline verifier](BUNDLE.md#english) from a trusted distribution to check individual files and the archive digest.
 
@@ -160,9 +169,11 @@ python3 -B -X utf8 reference_check.py --demo
 python3 -B -X utf8 walkthrough.py --out sample-results
 ```
 
-For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs figure_checks.cjs figure_input_checks.cjs metric_checks.cjs baseline_checks.cjs parallel_checks.cjs parallel_docs_checks.cjs cite_map_checks.cjs tex_role_checks.cjs pdf_role_checks.cjs role_clip_checks.cjs proof_checks.cjs browser_line_checks.cjs` to test the offline modules and interoperability with the Python verifier. Set `BYLINE_PYTHON` if Python is not on PATH. Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
+For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs figure_checks.cjs figure_input_checks.cjs metric_checks.cjs baseline_checks.cjs parallel_checks.cjs parallel_docs_checks.cjs cite_map_checks.cjs tex_role_checks.cjs pdf_role_checks.cjs role_clip_checks.cjs proof_checks.cjs browser_line_checks.cjs atlas_query_checks.cjs atlas_list_checks.cjs atlas_snapshot_checks.cjs` to test the offline modules and interoperability with the Python verifier. Set `BYLINE_PYTHON` if Python is not on PATH. Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
 
 ## 数据源和相关项目 / Sources and prior work
+
+[Institution sources, licenses and checksums / 机构数据来源、许可和校验](ATLAS.md)
 
 [DBLP](https://dblp.org/) · [ROR](https://ror.org/) · [ORCID](https://orcid.org/) · [Wikidata](https://www.wikidata.org/) · [OpenAlex](https://openalex.org/) · [Crossref updates](https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/) · [Europe PMC](https://europepmc.org/) · [arXiv](https://arxiv.org/) · [CSRankings](https://github.com/emeryberger/CSrankings)
 

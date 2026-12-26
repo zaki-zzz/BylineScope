@@ -2,3 +2,5 @@
 *.cmd text eol=crlf
 *.png binary
 pdfjs-browser.min.js binary linguist-vendored
+atlas_data.min.js binary linguist-generated
+atlas_labels.min.js binary linguist-generated

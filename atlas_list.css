@@ -1,0 +1,27 @@
+.atlasCompare{margin:16px 0;padding:14px;border:1px solid #b9cfc2;border-radius:14px;background:#f9fbf7;color:#163b36;min-width:0;overflow-wrap:anywhere}
+.atlasCompareHead{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.atlasCompareHead b{margin-right:auto}
+.atlasCompare button{font-size:14px;padding:6px 10px}
+.atlasCompareHead #atlasListCSV{background:#d6eb83;border-color:#b2c865}
+.atlasCompare p{margin:6px 0 12px}
+.atlasCompareScroll{max-height:26rem;overflow:auto;overscroll-behavior:contain;border:1px solid #d6e1d8;border-radius:8px}
+.atlasCompare table{display:table;width:100%;border-spacing:0;border-collapse:separate;table-layout:fixed;font-size:14px;background:white}
+.atlasCompare tr>*{padding:8px 10px;vertical-align:top;text-align:left;border-bottom:1px solid #d6e1d8}
+.atlasCompare thead th{position:sticky;top:0;background:#e5ede3;font-weight:650}
+.atlasCompare thead th:first-child{width:36%}
+.atlasCompare thead th:nth-child(2){width:19%}
+.atlasCompare thead th:last-child{width:144px}
+.atlasCompare tbody th{font-weight:400}
+.atlasCompare tbody th>*{display:block}
+.atlasCompare tbody a{font-size:13px}
+.atlasCompare td button{margin:1px 3px 3px 0}
+.atlasCompare tbody tr:last-child>*{border-bottom:0}
+@media(max-width:700px){
+ .atlasCompare{padding:9px}
+ .atlasCompareHead b{width:100%}
+ .atlasCompare button{padding:6px 8px}
+ .atlasCompare table,.atlasCompare tbody,.atlasCompare tbody tr,.atlasCompare tbody tr>*{display:block;width:auto}
+ .atlasCompare thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .atlasCompare tbody tr{padding:6px;border-bottom:1px solid #d6e1d8}
+ .atlasCompare tbody tr>*{padding:2px 5px;border:0}
+}
