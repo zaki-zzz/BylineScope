@@ -1,0 +1,29 @@
+name: BylineScope checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: '3.11'}
+          - {os: windows-latest, python: '3.13'}
+          - {os: macos-latest, python: '3.13'}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Enable PDF tests on Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - run: python -B -X utf8 -m unittest discover -v
+      - run: python -B -X utf8 screen.py --demo --out demo-run
+      - run: python -B -X utf8 context_notes.py --demo
+      - run: node --test role_checks.cjs

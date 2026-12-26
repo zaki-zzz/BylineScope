@@ -1,0 +1,77 @@
+# BylineScope · 学者与论文观察台
+
+**Who signed a paper, what changed across versions, and can a reader recompute a reported number?**
+
+从学者、机构或一篇论文出发，查看署名、版本和出版公告。选中一个数字，导出别人能在自己电脑上重跑的复核包。
+
+[下载试用版 / Download](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.1.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
+
+![虚构论文中，排第二的示例甲同时有共同一作标注。Synthetic second author with an explicit co-first note.](byline-example.png)
+
+## 三分钟试用
+
+1. 解压 ZIP。直接打开 **index.html**，点击 **试用虚构示例**，筛选「排第二」。看一位作者怎样同时排在第二位、具有共同一作标注，再试试导出 JSON。版本比对和批量核对页也有离线示例。
+2. 完整功能需要 **Python 3.11+**，无需 pip。Windows 双击 **start.cmd**，macOS 或 Linux 在解压目录运行 `sh start.sh`。也可用 `python3 -B -X utf8 serve.py`。程序在本机随机端口打开浏览器，按 Ctrl+C 退出。空闲约一小时后服务自动关闭。
+3. 如需读 PDF，安装 [Poppler](https://poppler.freedesktop.org/) 并确认命令行能运行 `pdftotext -v` 和 `pdftoppm -v`，然后重启工具。论文复算需要文字层。扫描件可以试用「仅看 PDF 首页」，不做 OCR。
+4. 打开 **论文复算 → 试算虚构论文 → 本机复算**。Glider 行的两个数是 2.0 和 6.0，等权均值为 4.0，表中故意填了 4.8。对照取数坐标、算式和舍入区间。再试第 1 页的 4.0，观察另一行的结果。
+5. 下载 **示例 PDF** 和 **离线复核包**。在复核包解压目录执行下方命令。Windows 可用 `py -3` 代替 `python3`。输出 `REPLAY MATCH` 表示同一份 PDF、取数位置与计算结果重现成功。表中报告值仍可与复算值不同。
+
+```sh
+python3 -B recheck.py /path/to/synthetic-flight.pdf
+```
+
+## 从哪里开始
+
+| 入口 | 可以做什么 | 读结果时注意 |
+| --- | --- | --- |
+| 作者与论文 | 中文名、英文署名、DBLP PID 或 ORCID 检索。对照公开履历、照片来源、同名候选和代表作 | 机构标签可能来自过去的署名。按被引次数或年均被引定位论文，受来源覆盖限制 |
+| 按地区浏览 | 按机构所在国家筛选，中国细分省级地区并提供中国香港、中国澳门、中国台湾快捷入口 | 地点仅表示机构位置。全球目录来自固定版本，未包含全球所有研究者 |
+| 研究院与企业实验室 | 用 ROR 搜索教育、研究、企业等单位，按 DBLP 的机构标识找关联署名 | FAIR 从 Meta 母机构查起。母机构记录无法证明具体团队归属 |
+| 署名与角色 | 第一、第二、第三及后续作者，独著、同等贡献、共一、通讯等。可按页补齐或按选中范围分批查 | 仅在身份和位置足够明确时突出本人标注。末位不默认通讯，等贡献不默认共一。STOC、FOCS、SODA、CRYPTO 显示字母序提醒 |
+| 版本比对 | arXiv v1 对指定版本或最新版，另填出版 DOI 可与 Crossref 单独对照 | 变体、重名、顺序和增减分开显示。Main、Findings、Workshop、Demo 基于显式名称或部分 DOI 规则，缺失时保持未知 |
+| 批量核对 | 输入 PID 或 DOI 清单，查看作品收到的更新、公告指向的作品和来源。导出 JSON、作品 CSV、更新 CSV | 网页每次最多 8 个作品位置。命令行最多 200 行输入。PubPeer 提供逐篇搜索入口，未抓取评论 |
+| 复算与标注 | 对照原文、记录问题与后续状态，导出 CSV、JSON、BibTeX、RIS 或复现任务 | BibTeX/RIS 每批最多 8 篇。标注保留在当前页面，刷新前导出 JSON。恢复时需打开同一档案 |
+| 匿名背景核对 | 命令行使用自备的域名清单和指定观察期的匿名合作记录 | 只显示给定范围内的背景事实。缺失覆盖单列，不能由此推断动机 |
+
+### 署名证据怎样读
+
+- **原文**。有可访问 PDF 时点署名位次查看首页。高亮只定位姓名和脚注关键词。出版版本、脚注符号和共同贡献含义由读者核实。公开全文 JATS 注释经 Europe PMC 按 DOI 查找，覆盖有限。
+- **目录和聚合记录**。DBLP 提供作者次序，OpenAlex 提供明确的通讯标志。来源缺失、记录不完整和位置冲突分开处理。两个来源都有通讯标注却列出不同位置时，保留双方信息，暂停归入本人筛选。
+- **未查到**。指本次查询没有取得相应记录。导出前按需补查所选范围，逐篇查看来源与覆盖。更正、撤稿、复算差异与正式调查结论分别处理。工具不生成个人诚信排名。
+
+### 数据留在哪里
+
+浏览器和 Python 服务只在 127.0.0.1 通信。打开示例无需第三方请求。联网查询会按功能向对应数据源发送查询词、公开标识或作品链接，相关服务可以记录这些请求。浏览器可能从 Wikimedia 读取照片。使用者在自己的设备上选择材料、核对原文和保存结果。项目不接收报告、不发送投诉、不运行论文仓库代码。
+
+- 目录首次查询会将 [CSRankings 原始文件](https://github.com/emeryberger/CSrankings/tree/4fae02d68b6920c62626173bb98c5dbf226749b5) 校验后缓存到 `.faculty-source/`。来源为 Emery Berger 等，适用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。仓库不分发该名录。其他元数据和原文各有其使用条件。
+- 本机 PDF 仅交给本机服务和 Poppler，单文件最多 24 MiB，表格读取前 160 页。点「关闭并清除」释放当前文档。报告、个人标注、下载内容及第三方资料请保存在私有目录。
+- 仅显式点击公开 PDF 的 Codex 按钮才调用使用者已登录的 Codex CLI，可能消耗个人额度。模型接收有限的候选数字、预设表头词和坐标。使用者也可单独导出 Codex、Claude Code 或 Antigravity 任务文件，手动检查后自行使用。
+- 保存的 SHA-256 用于匹配文件字节，无法证明首次出现的时间或数据真实性。复跑时建议用相同版本的 Poppler。切勿直接执行来历未知的复核脚本。
+
+## English
+
+BylineScope is a locally run tool for exploring computer science publications. The browser UI is in Chinese. The sample authors, correction links and example PDF are fictional. No research account, paid API or AI model is required for the walkthrough.
+
+**Try it.** Extract the ZIP and open `index.html`. Select **试用虚构示例** (sample profile) and filter by **排第二** (second author). The example shows an explicit co-first note alongside author order. For live lookup and PDF tools, install Python 3.11 or newer and double-click `start.cmd` on Windows or run `sh start.sh` on macOS/Linux. Stop the loopback server with Ctrl+C.
+
+**Reproduce one number.** Put Poppler's `pdftotext` and `pdftoppm` on PATH. Select **论文复算 → 试算虚构论文 → 本机复算**. The Glider row deliberately reports 4.8 for two values averaging 4.0. Download the sample PDF and the replay ZIP. Extract the ZIP and run `python3 -B recheck.py /path/to/synthetic-flight.pdf`. The receipt binds the calculation to the PDF bytes and cell positions. A successful replay confirms the calculation only.
+
+**Explore sources.** Search for people, institutions, tracks or works. DBLP provides author order. OpenAlex correspondence flags and explicit JATS annotations remain distinguishable. Equal contribution and co-first authorship are separate. Look up a version pair against arXiv, optionally supplying a Crossref DOI. Check the direction of correction links before reading a notice. PubPeer links open a manual search. See [versions](VERSIONS.md), [batch mode](SCREEN.md) and [anonymous context notes](CONTEXT.md).
+
+**Data handling.** Live services receive relevant search terms and identifiers. The optional region directory caches pinned CSRankings source files locally. Local PDFs stay on the user's machine. Only explicit Codex actions on public PDFs request model assistance, using the user's own CLI account. Task exports for other assistants are files for manual review. Keep your lists, PDFs and reports private. The software makes no finding about individual intent or responsibility.
+
+## 本机测试 / Local checks
+
+```sh
+python3 -B -X utf8 -m unittest discover
+python3 -B -X utf8 screen.py --demo --out demo-run
+python3 -B -X utf8 context_notes.py --demo
+```
+
+Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
+
+## 数据源和相关项目 / Sources and prior work
+
+[DBLP](https://dblp.org/) · [ROR](https://ror.org/) · [ORCID](https://orcid.org/) · [Wikidata](https://www.wikidata.org/) · [OpenAlex](https://openalex.org/) · [Crossref updates](https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/) · [Europe PMC](https://europepmc.org/) · [arXiv](https://arxiv.org/) · [CSRankings](https://github.com/emeryberger/CSrankings)
+
+[comparxiv](https://github.com/temken/comparxiv) compares manuscript versions. [RWCheck](https://github.com/khan-lab/rwcheck) and [Retraction Radar](https://github.com/HelenoPaiva/Retraction-Radar) address retraction checks. BylineScope connects author order, contribution notes, update direction and a portable arithmetic replay in one local workflow.

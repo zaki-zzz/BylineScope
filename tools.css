@@ -1,0 +1,13 @@
+.chips49>:first-child{background:#194b40;color:#fff;font-weight:650}
+#target47>p button{margin:5px 10px}
+#firstPage{border:1px solid #c8d6ce;background:#fcfdfa;color:#18342b;width:min(96%,960px);max-width:96vw;padding:20px;border-radius:12px;overflow-wrap:anywhere}
+#firstPage::backdrop{background:#102a2480}
+#firstPage>.row{justify-content:space-between}
+.sheet49{max-height:64vh;overflow:auto;background:white;margin-top:14px;border:1px solid #dce6dd}
+.sheet49 canvas{display:block;width:100%}
+.sheet49 .zoom{width:auto}
+#versionsForm input{min-width:0;flex:1 1 250px}
+.chips49 button{font-size:14px;padding:4px 10px;color:#065e4b}
+#try .caption{display:inline-block;margin:4px}
+#pageOutput .caption{overflow-wrap:anywhere}
+@media(max-width:640px){nav{display:flex;flex-wrap:wrap}#firstPage{padding:12px}}

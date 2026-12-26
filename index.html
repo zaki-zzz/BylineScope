@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BylineScope · 学者与论文观察台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="audit.css"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="roles.css"><link rel="stylesheet" href="batch_ui.css"></head>
+<body><header><div><b><i>∴</i> BylineScope　/　学者与论文观察台</b><span>CS　·　LOCAL　0.1</span></div></header>
+<main><nav><button id="people">作者与论文</button><button id="paperTab">论文复算</button><button id="versionsTab">版本比对</button><button id="batchTab">批量核对</button></nav>
+<section id="authors"><small>01　／　DBLP　+　CROSSREF</small><h1>查学者履历，核对论文。</h1>
+<p>查找高校和研究机构，按作者位次筛选论文，核对贡献说明与公开记录。</p>
+<div class="row" id="searchMode"><button id="byName" aria-pressed="true">姓名检索</button><button id="byRegion" aria-pressed="false">按国家与省份浏览</button><button id="byLab">研究院与企业实验室</button><button id="standardButton">学术诚信标准</button></div>
+<div id="standardHere" hidden></div>
+<section id="labs49" hidden></section><section id="territory" hidden>
+<div class="filters46">
+<label>国家或地区<select id="country46"><option value="中国">中国</option></select></label>
+<label id="provinceLabel">省级地区<select id="province46"><option value="">全部</option></select></label>
+<label>学校或机构<select id="school46"><option value="">全部</option></select></label>
+</div>
+<form id="term46"><input id="q46" maxlength="96" aria-label="筛选地区目录" placeholder="学校中文名、英文名或论文署名"><button class="go">筛选</button></form>
+<p class="caption">按收录机构的主要所在地浏览，不代表国籍、所在校区或现职。同人多种署名分别列出。选择署名后核实 DBLP 候选。</p>
+<div class="row" id="switch46"><button id="global46">全球目录</button><button id="live46" hidden>查 DBLP 机构标注</button></div>
+<div class="row" id="quick47" role="group" aria-label="中国地区快捷筛选"><span>中国</span><button type="button" data-area="">全部地区</button><button type="button" data-area="中国台湾">中国台湾</button><button type="button" data-area="中国香港">中国香港</button><button type="button" data-area="中国澳门">中国澳门</button></div>
+<p id="locMsg" role="status"></p><div id="roster46"></div>
+<div class="row" id="paging46"><button id="back46">上一页</button><span id="bounds46"></span><button id="more46">下一页</button></div>
+<p class="caption" id="credit46"></p>
+</section>
+<div id="byText"><form id="search"><input id="name" required maxlength="96" placeholder="中文名、英文署名、DBLP 编号或 ORCID" aria-label="署名"><button class="go">查找作者</button></form>
+<div id="try"><button id="demo">试用虚构示例 ↗</button><span class="caption"> 无需账号 · 可离线查看署名、筛选和导出</span></div>
+<p class="caption" id="privacy"></p></div><div id="selectedRegion" hidden></div><div role="status" id="status"></div><div id="list"></div>
+<section id="bio" hidden><div id="about"></div><section id="history48" aria-label="核对与导出公开履历"></section>
+<h2 class="catalog">署名著作</h2><p class="caption">核对署名会将 DBLP 编号和 DOI 用于 DBLP、Crossref、OpenAlex 的公开查询。核对 DOI 会查阅 Crossref 的公开更新。CSV、JSON 在本机生成。BibTeX 和 RIS 会联网核对书目署名。</p>
+<div id="orderDesk"></div><div id="workDesk"></div><div class="line"><input id="filter" aria-label="筛选论文" placeholder="按标题、年份或会议筛选"><button id="audit" class="go">核对本页 DOI</button></div>
+<p id="batch" role="status" class="caption"></p><div id="works"></div><div class="line"><button id="prev">上一页</button><span id="range"></span><button id="next">下一页</button></div></section>
+</section>
+<section id="paper" hidden>
+<small>02　／　PAPER　·　TABLES</small>
+<h1>表里的数字，能算回来吗？</h1>
+<p>用 DOI 或 arXiv 编号找论文，打开 PDF 后选取数字。原文中的输入、报告值和计算过程都可以带走。</p>
+<form id="findPaper"><input id="paperId" autocomplete="off" required maxlength="512" aria-label="DOI 或 arXiv 编号" placeholder="输入 DOI、arXiv 编号或对应链接"><button class="go" id="paperSearch">查找论文</button></form>
+<div class="row" id="loaders"><button id="examplePDF">试算虚构论文</button><button id="pickPDF">选择本机 PDF</button><input id="pdfFile" type="file" accept="application/pdf,.pdf" hidden><button id="onlyPage">仅看 PDF 首页</button><input id="pageFile" type="file" accept="application/pdf,.pdf" hidden><button id="clearPDF" hidden>关闭并清除</button></div>
+<p class="caption" id="sourceHint"></p>
+<p role="status" id="paperMsg"></p><div id="edition"></div><div id="target47"></div>
+<div id="reader" hidden>
+<div class="row" id="readerTop"><label>页码 <select id="paperPage"></select></label><span id="jumpPage"></span><span class="caption" id="digest"></span></div>
+<form id="inPDF"><input id="term" aria-label="页内或全文检索" maxlength="96" required placeholder="定位表格、指标或短语，例如 Table 2"><button>搜索全文</button></form>
+<div id="pdfHits"></div></div>
+<div id="chosenCases"></div><div id="report44"></div>
+<section id="interactive" hidden>
+<div class="row"><h2 id="pHeading"></h2><button id="suggest44">Codex 找可复算项</button></div>
+<p id="aiHint44" class="caption"></p><div id="guesses"></div>
+<p class="caption">按顺序点击至少两个输入，最后选报告值。行号和数字序号来自当前文本提取结果。横向滚动可看整行。</p>
+<div class="row" id="manual"><select id="operation" aria-label="选择算式">
+<option value="mean">等权平均</option><option value="sum">求和</option><option value="difference">差值 B − A</option><option value="percent_change">增幅 100 × (B − A) / A</option><option value="percent_of">占比 100 × B / A</option></select>
+<button class="go" id="calculate">复算所选</button><button id="clearCells">重选</button></div>
+<div id="selections" role="status"></div>
+<div id="lines44" tabindex="0" aria-label="PDF 文字层与数字"></div>
+</section>
+<p class="caption">这是表内算术核查。训练结果与实验条件需要另外复现。</p>
+</section>
+<section id="versions" hidden>
+<small>03　／　VERSIONS</small><h1>对照投稿版本的署名</h1>
+<p>输入 arXiv 编号，比较首版与指定版或最新版。另填正式出版 DOI 时，会单独查 Crossref 对照。</p>
+<form id="versionsForm" class="row"><input aria-label="arXiv" id="arxiv" required placeholder="arXiv ID 或版本链接" maxlength="170">
+<input aria-label="正式出版 DOI" id="finalDOI" placeholder="选填出版 DOI" maxlength="260"><button class="go">比对版本</button></form>
+<div id="versionsResult" role="status"></div></section>
+<section id="batchPanel" hidden></section></main>
+<footer><a href="INTEGRITY.md" target="_blank" rel="noreferrer">学术诚信核查标准</a>　·　<a href="README.md" target="_blank" rel="noreferrer">使用说明</a>　·　BylineScope　/　学术元数据与公开证据</footer>
+<dialog id="firstPage"><div class="row"><b>论文首页 · 作者与脚注</b><button id="closePage">关闭</button></div><div id="pageOutput" role="status"></div></dialog>
+<script src="synthetic.js"></script>
+<script src="signals.js"></script>
+<script src="profile.js"></script>
+<script src="app.js"></script>
+<script src="audit.js"></script>
+<script src="byline.js"></script>
+<script src="directory.js"></script>
+<script src="target.js"></script>
+<script src="identity.js"></script>
+<script src="roles.js"></script>
+<script src="desk.js"></script>
+<script src="labs.js"></script>
+<script src="tools.js"></script>
+<script src="versions_ui.js"></script><script src="batch_ui.js"></script></body></html>

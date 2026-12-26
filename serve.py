@@ -1,0 +1,121 @@
+"""Read-only author and DOI lookup on loopback. No persistent query log."""
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from pathlib import Path
+from urllib.parse import parse_qs,urlsplit
+import json, argparse, webbrowser, time, threading
+import demo_paper,target_check,identity,credits,labs,screen,frontpage,version_diff,citations
+import bibliography,papers,evidence_pdf,attribution,faculty,regions
+import records,career,influence
+work=threading.BoundedSemaphore(1)
+check_gate=threading.BoundedSemaphore(1)
+reference_gate=threading.BoundedSemaphore(1)
+order_gate=threading.BoundedSemaphore(2)
+ROOT=Path(__file__).resolve().parent
+ASSETS={"index.html":"text/html","INTEGRITY.md":"text/plain","README.md":"text/plain"}
+ASSETS.update({k+".js":"application/javascript" for k in "synthetic signals profile app audit byline directory target identity roles desk labs tools versions_ui batch_ui".split() if (ROOT/(k+".js")).is_file()})
+ASSETS.update({k+".css":"text/css" for k in "style audit desk roles tools versions_ui batch_ui".split() if (ROOT/(k+".css")).is_file()})
+API={'/api/region':regions.lookup,'/api/places':lambda _:regions.options(),'/api/faculty':faculty.lookup,'/api/byline':attribution.lookup,'/api/paper':papers.lookup,'/api/career':career.career,'/api/influence':influence.influence,'/api/labs':labs.search,'/api/lab-authors':labs.people,'/api/positions':credits.positions,'/api/credit-source':credits.article,'/api/candidates':identity.candidates,'/api/history':identity.history,'/api/search':identity.search,'/api/person':bibliography.profile,'/api/doi':records.events}
+lock=threading.BoundedSemaphore(2)
+details=threading.BoundedSemaphore(4)
+navigation=threading.BoundedSemaphore(3)
+class Site(BaseHTTPRequestHandler):
+ def log_message(self,*args):pass
+ def send(self,data,kind='application/json',code=200):
+  self.send_response(code)
+  if kind=='application/pdf':self.send_header('Content-Disposition','attachment; filename="article.pdf"')
+  self.send_header('Content-Type',kind if kind=='application/pdf' else kind+'; charset=utf-8')
+  self.send_header('Cache-Control','no-store')
+  self.send_header('Referrer-Policy','no-referrer')
+  self.send_header('X-Content-Type-Options','nosniff')
+  self.send_header('Content-Security-Policy',"default-src 'self'; img-src 'self' data: https://upload.wikimedia.org; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'")
+  self.send_header('Content-Length',str(len(data)))
+  try:
+   self.end_headers()
+   self.wfile.write(data)
+  except ConnectionError:pass
+ def do_POST(self):
+  host=f'127.0.0.1:{self.server.server_port}'
+  upload=self.path in ('/api/pdf','/api/front-local')
+  mime='application/pdf' if upload else 'application/json'
+  if self.path not in ('/api/front','/api/front-local','/api/versions','/api/screen','/api/pdf','/api/audit','/api/exportpdf','/api/target','/api/citations','/api/orders') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('X-Study')!='1' or self.headers.get_content_type()!=mime:
+   return self.send(b'{}',code=403)
+  n=self.headers.get('Content-Length','')
+  limit=2100
+  if self.path in ('/api/front','/api/screen'):limit=32768
+  if self.path in ('/api/citations','/api/orders'):limit=65536
+  if self.path=='/api/target':limit=5120
+  if upload:limit=evidence_pdf.MAX_FILE
+  if self.path=='/api/audit':limit=4096
+  if len(n)>8 or not n.isdecimal() or int(n)>limit:return self.send(b'{}',code=400)
+  gate={'/api/orders':order_gate,'/api/target':check_gate,'/api/citations':reference_gate}.get(self.path,work)
+  if not gate.acquire(False):return self.send(b'{}',code=429)
+  try:
+   self.connection.settimeout(10)
+   raw=self.rfile.read(int(n))
+   if len(raw)!=int(n):raise ValueError()
+   if upload:
+    result=frontpage.inspect(raw) if self.path=='/api/front-local' else evidence_pdf.parse(raw)
+    self.server.touched=time.monotonic()
+    return self.send(json.dumps(result,ensure_ascii=False).encode())
+   obj=json.loads(raw)
+   if not isinstance(obj,dict):raise ValueError()
+   self.server.touched=time.monotonic()
+   if self.path=='/api/exportpdf':
+    data,_=evidence_pdf.fetch_pdf(obj.get('id'))
+    return self.send(data,kind="application/pdf")
+   if self.path=='/api/orders':
+    try:result=credits.orders(obj)
+    except ValueError:return self.send(b'{"error":"invalid"}',code=422)
+   elif self.path=='/api/target':result=target_check.check(obj)
+   elif self.path=='/api/citations':
+    try:result=citations.export(obj)
+    except ValueError:return self.send(b'{"error":"invalid"}',code=422)
+   elif self.path=='/api/audit':result=evidence_pdf.action(obj)
+   elif self.path=='/api/front':
+    data,_=evidence_pdf.fetch_pdf(obj.get("id"))
+    result=frontpage.inspect(data,obj.get("terms",[]))
+   elif self.path=='/api/versions':result=version_diff.compare(obj.get("arxiv",""),obj.get("doi",""))
+   elif self.path=='/api/screen':result=screen.web(obj)
+   else:raise ValueError()
+   self.send(json.dumps(result,ensure_ascii=False).encode())
+  except evidence_pdf.Problem as exc:return self.send(json.dumps({'error':str(exc)}).encode(),code=422)
+  except ValueError:self.send(b'{"error":"invalid"}',code=422)
+  except Exception:self.send(b'{"error":"no review"}',code=502)
+  finally:gate.release()
+ def do_GET(self):
+  if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}' or len(self.path)>1700:
+   return self.send(b'{}',code=403)
+  u=urlsplit(self.path)
+  name='index.html' if u.path=='/' else u.path[1:]
+  if name=="example.pdf":return self.send(demo_paper.build(),kind="application/pdf")
+  if name in ASSETS:return self.send((ROOT/name).read_bytes(),ASSETS[name])
+  if u.path not in API:return self.send(b'{}',code=404)
+  if self.headers.get('Sec-Fetch-Site','same-origin')!='same-origin' or self.headers.get('X-Study')!='1':
+   return self.send(b'{}',code=403)
+  gate=details if u.path in ('/api/career','/api/influence','/api/history','/api/positions','/api/credit-source') else (
+    navigation if u.path in ('/api/faculty','/api/places','/api/region','/api/labs','/api/lab-authors') else lock)
+  if not gate.acquire(timeout=2):return self.send(b'{}',code=429)
+  try:
+   q=parse_qs(u.query).get('q',[])
+   if len(q)!=1 or not q[0] or len(q[0])>512:raise ValueError()
+   self.server.touched=time.monotonic()
+   result=API[u.path](q[0])
+   self.send(json.dumps(result,ensure_ascii=False).encode())
+  except (ValueError,RuntimeError,OSError,SyntaxError,KeyError,ArithmeticError):self.send(b'{"error":"lookup failed"}',code=502)
+  finally:gate.release()
+if __name__=="__main__":
+ parser=argparse.ArgumentParser()
+ parser.add_argument('--test',action='store_true')
+ opts=parser.parse_args()
+ with ThreadingHTTPServer(('127.0.0.1',0),Site) as server:
+  server.timeout=1
+  url='http://127.0.0.1:'+str(server.server_port)+'/'
+  print(url,flush=True)
+  if not opts.test:webbrowser.open(url)
+  server.touched=time.monotonic()
+  try:
+   while time.monotonic()-server.touched<(420 if opts.test else 3600):
+    if opts.test and (ROOT/'end-test').exists():break
+    server.handle_request()
+    with evidence_pdf.GUARD:evidence_pdf.expire()
+  except KeyboardInterrupt:pass
