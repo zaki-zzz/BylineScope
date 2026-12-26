@@ -29,14 +29,19 @@ class DownloadTests(unittest.TestCase):
         cls.server.server_close()
         cls.thread.join(timeout=2)
 
-    def call(self,path,obj=None,origin=None):
+    def call(self,path,obj=None,origin=None,declared_length=None):
         port=self.server.server_port
         conn=http.client.HTTPConnection("127.0.0.1",port,timeout=20)
         try:
             pdf=isinstance(obj,bytes)
             headers={"Origin":origin or "http://127.0.0.1:"+str(port),"X-Study":"1",
                      "Content-Type":"application/pdf" if pdf else "application/json"}
-            if obj is None:
+            if declared_length is not None:
+                # The handler rejects a declared oversize body before reading it.
+                # Sending it anyway races an intentional socket close on Windows.
+                headers["Content-Length"]=str(declared_length)
+                conn.request("POST",path,headers=headers)
+            elif obj is None:
                 conn.request("GET",path,headers=headers)
             else:
                 conn.request("POST",path,obj if pdf else json.dumps(obj),headers)
@@ -67,7 +72,8 @@ class DownloadTests(unittest.TestCase):
     def test_offline_batch(self):
         with patch("records._read",side_effect=AssertionError):
             self.assertTrue(self.ok("/api/screen",{"demo":True})["demo"])
-        self.assertEqual(self.call("/api/screen",{"csv":"a"*33200})[0],400)
+        self.assertEqual(self.call("/api/screen",declared_length=32769)[0],400)
+        self.assertEqual(self.call("/api/screen",{"csv":"a"*5000})[0],422)
 
     def test_versions(self):
         with patch("serve.version_diff.compare",return_value={"state":"partial"}) as compare:
