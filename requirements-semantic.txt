@@ -1,0 +1,5 @@
+# Optional CPU runtime for the offline semantic CLI, Python 3.11-3.13.
+--only-binary=:all:
+numpy==2.3.5
+onnxruntime==1.32.0
+tokenizers==0.22.2

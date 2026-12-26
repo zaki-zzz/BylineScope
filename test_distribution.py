@@ -71,6 +71,24 @@ class DownloadTests(unittest.TestCase):
     def test_cross_origin(self):
         self.assertEqual(self.call("/api/screen",{"demo":True},"https://example.invalid")[0],403)
 
+    def test_semantic_is_opt_in(self):
+        path="/api/semantic"
+        doc={"schema":"paragraphs/1","left":["湖水"],"right":["lake"]}
+        self.assertEqual(self.call(path,doc,origin="https://example.invalid")[0],403)
+        self.assertEqual(self.call(path,b"wrong type")[0],403)
+        self.assertEqual(self.call(path,doc,declared_length=4194305)[0],400)
+        self.assertEqual(self.call(path,doc)[0],503)
+        with patch.object(self.server,"semantic_dir","private-model-dir",create=True):
+            self.assertEqual(self.call(path,{"schema":"other"})[0],422)
+            with patch("semantic_pairs.score",return_value={"pairs":[]}) as score:
+                self.assertEqual(self.ok(path,doc),{"pairs":[]})
+                score.assert_called_once_with(doc,"private-model-dir")
+                score.side_effect=RuntimeError("private-model-dir")
+                status,raw=self.call(path,doc)
+                self.assertEqual(status,503)
+                self.assertNotIn(b"private-model-dir",raw)
+        self.assertEqual(self.call(path,doc)[0],503)
+
     def test_figure_post_checks_page_origin_and_type(self):
         path="/api/figure-page"
         raw=b"%PDF-example"

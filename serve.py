@@ -10,6 +10,7 @@ import hashlib,recheck
 work=threading.BoundedSemaphore(1)
 check_gate=threading.BoundedSemaphore(1)
 reference_gate=threading.BoundedSemaphore(1)
+semantic_gate=threading.BoundedSemaphore(1)
 order_gate=threading.BoundedSemaphore(2)
 lookup_gate=threading.BoundedSemaphore(1)
 ROOT=Path(__file__).resolve().parent
@@ -20,6 +21,9 @@ ASSETS.update({k+".md":"text/plain" for k in "CV REFERENCES ARTIFACTS BUNDLE WIN
 ASSETS.update({k+".js":"application/javascript" for k in "figure_match figure_input figure_ui metric metric_ui baseline baseline_ui".split()})
 ASSETS.update({k+".css":"text/css" for k in "figure metric baseline".split()})
 ASSETS.update({k+".md":"text/plain" for k in "FIGURES FIGURE-METHOD METRICS BASELINES".split()})
+ASSETS.update({k+".js":"application/javascript" for k in "parallel_match parallel_docs parallel_ui cite_map cite_map_ui navigation".split()})
+ASSETS.update({k+".css":"text/css" for k in "parallel cite_map navigation".split()})
+ASSETS.update({k+".md":"text/plain" for k in "PARALLEL PARALLEL-METHOD CITE-MAP SEMANTIC VERSIONS SCREEN".split()})
 ASSETS.update({"bundle.js":"application/javascript","bundle_ui.js":"application/javascript",
                "fflate.min.js":"application/javascript","bundle.css":"text/css"})
 API={'/api/region':regions.lookup,'/api/places':lambda _:regions.options(),'/api/faculty':faculty.lookup,'/api/byline':attribution.lookup,'/api/paper':papers.lookup,'/api/career':career.career,'/api/influence':influence.influence,'/api/labs':labs.search,'/api/lab-authors':labs.people,'/api/positions':credits.positions,'/api/credit-source':credits.article,'/api/candidates':identity.candidates,'/api/history':identity.history,'/api/search':identity.search,'/api/person':bibliography.profile,'/api/doi':records.events}
@@ -45,7 +49,7 @@ class Site(BaseHTTPRequestHandler):
   host=f'127.0.0.1:{self.server.server_port}'
   upload=self.path in ('/api/pdf','/api/front-local','/api/extract','/api/figure-page')
   mime='application/pdf' if upload else 'application/json'
-  if self.path not in ('/api/extract','/api/references','/api/artifact','/api/front','/api/front-local','/api/versions','/api/screen','/api/pdf','/api/audit','/api/exportpdf','/api/target','/api/citations','/api/orders','/api/figure-page') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('X-Study')!='1' or self.headers.get_content_type()!=mime:
+  if self.path not in ('/api/extract','/api/references','/api/artifact','/api/front','/api/front-local','/api/versions','/api/screen','/api/pdf','/api/audit','/api/exportpdf','/api/target','/api/citations','/api/orders','/api/figure-page','/api/semantic') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('X-Study')!='1' or self.headers.get_content_type()!=mime:
    return self.send(b'{}',code=403)
   if self.path=='/api/figure-page':
    page=self.headers.get('X-Page','')
@@ -58,10 +62,11 @@ class Site(BaseHTTPRequestHandler):
   if self.path=='/api/target':limit=5120
   if self.path=='/api/references':limit=131072
   if self.path=='/api/artifact':limit=8192
+  if self.path=='/api/semantic':limit=4*1024*1024
   if upload:limit=evidence_pdf.MAX_FILE
   if self.path=='/api/audit':limit=4096
   if len(n)>8 or not n.isdecimal() or int(n)>limit:return self.send(b'{}',code=400)
-  gate={'/api/orders':order_gate,'/api/target':check_gate,'/api/citations':reference_gate,
+  gate={'/api/semantic':semantic_gate,'/api/orders':order_gate,'/api/target':check_gate,'/api/citations':reference_gate,
         '/api/references':reference_gate,'/api/artifact':lookup_gate}.get(self.path,work)
   if not gate.acquire(False):return self.send(b'{}',code=429)
   try:
@@ -88,7 +93,13 @@ class Site(BaseHTTPRequestHandler):
    if self.path=='/api/exportpdf':
     data,_=evidence_pdf.fetch_pdf(obj.get('id'))
     return self.send(data,kind="application/pdf")
-   if self.path=='/api/orders':
+   if self.path=='/api/semantic':
+    directory=getattr(self.server,"semantic_dir",None)
+    if not directory:return self.send(b'{"error":"not_configured"}',code=503)
+    import semantic_pairs
+    try:result=semantic_pairs.score(obj,directory)
+    except (RuntimeError,OSError,ImportError):return self.send(b'{"error":"model_unavailable"}',code=503)
+   elif self.path=='/api/orders':
     try:result=credits.orders(obj)
     except ValueError:return self.send(b'{"error":"invalid"}',code=422)
    elif self.path=='/api/target':result=target_check.check(obj)
@@ -140,8 +151,11 @@ if __name__=="__main__":
  enable_local_pdf()
  parser=argparse.ArgumentParser()
  parser.add_argument('--test',action='store_true')
+ parser.add_argument('--semantic-dir',type=Path,help="Optional local encoder directory. No automatic model download.")
  opts=parser.parse_args()
+ if opts.semantic_dir and not opts.semantic_dir.is_dir():parser.error("Local semantic model directory not found")
  with ThreadingHTTPServer(('127.0.0.1',0),Site) as server:
+  server.semantic_dir=opts.semantic_dir
   server.timeout=1
   url='http://127.0.0.1:'+str(server.server_port)+'/'
   print(url,flush=True)

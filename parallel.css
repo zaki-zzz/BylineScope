@@ -1,0 +1,38 @@
+#parallelPanel{padding-bottom:28px;overflow-wrap:anywhere}
+#parallelPanel [hidden]{display:none}
+#parallelPanel .paraBar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}
+#parallelPanel .paraBar>*{max-width:100%;min-width:0}
+#parallelPanel .paraBar a,#parallelPanel .paraBar h2{margin-right:auto}
+#parallelPanel .paraBar a{font-size:14px}
+#parallelPanel .paraBar h2{font-size:19px}
+#parallelPanel :is(input,select,button,textarea){border-radius:8px;padding:9px 12px;font-size:15px}
+#parallelPanel :is(input,select,textarea){background:#fff;border:1px solid #b9cabe;max-width:100%;color:inherit;font-family:inherit}
+#parallelPanel textarea{display:block;width:100%;min-height:155px;resize:vertical;line-height:1.65}
+#parallelPanel label>span{display:block;font-size:14px;margin:8px 0 4px;color:#37564d}
+#parallelPanel input[type=checkbox]{width:auto;vertical-align:middle;margin-left:9px}
+#parallelPanel .paraBar label{font-size:14px}
+#parallelPanel .paraBar label>span{display:inline-block;margin-right:8px}
+#parallelPanel .paraColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.paraSide,#parallelPanel .paraCard{background:#fff;border:1px solid #ccd5cb;border-radius:13px;padding:15px 20px}
+#parallelPanel .paraSide .paraBar:first-child{margin-top:0}
+#parallelPanel .paraSide p{margin-bottom:0}
+#parallelPanel details{border-radius:9px;padding:12px 14px;margin:12px 0;border:1px solid #c5d5cc}
+#parallelPanel summary{cursor:pointer;font-weight:600;color:#1a5f4e}
+.paraMessage{color:#165d4d;font-weight:600}
+#parallelPanel .paraCard{margin:17px 0;padding-top:8px}
+#parallelPanel .paraQuote p:not(.caption){white-space:pre-wrap;color:#1c3933}
+#parallelPanel .paraQuote .caption{margin:8px 0}
+#parallelPanel .paraQuote details{margin:8px 0}
+#parallelPanel .paraQuote details[open]{max-height:355px;overflow:auto}
+.paraCurrent{border-left:3px solid #acbd5c;padding:10px;background:#f0f4d7}
+#parallelPanel .paraHits{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:14px;margin:8px 0}
+.paraScore,.paraHits span{background:#e5f0e9;color:#175642;padding:4px 10px;border-radius:6px;font-size:14px}
+.paraScore{font-variant-numeric:tabular-nums;font-weight:650}
+.paraHits strong{min-width:5em}
+#parallelPanel :is(.paraDelta span,mark){background:#ffe6ac;color:#603d08;font-weight:650}
+#parallelPanel mark{border-radius:3px;box-shadow:0 0 0 2px #ffe6ac}
+#parallelPanel .paraWarning{color:#745117;background:#fbf1d7;padding:10px 13px;border-radius:8px}
+#paraResults{scroll-margin-top:16px}
+@media(max-width:785px){#parallelPanel .paraColumns{grid-template-columns:minmax(0,1fr)}
+#parallelPanel :is(.paraSide,.paraCard){padding:12px}
+#parallelPanel :is(input,select,button,textarea){padding:8px 9px;font-size:14px}}

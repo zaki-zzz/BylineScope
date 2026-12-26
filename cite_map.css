@@ -1,0 +1,36 @@
+#citeMapPanel{padding-bottom:36px;overflow-wrap:anywhere}
+#citeMapPanel [hidden]{display:none}
+#citeMapPanel textarea,#citeMapPanel select,#citeMapPanel input:not([type=file]){
+ background:#fff;border:1px solid #b3c6be;border-radius:9px;padding:9px 12px;
+ color:inherit;font:inherit;min-width:0;max-width:100%
+}
+#citeMapPanel label{font-weight:600;display:block;margin:14px 0}
+#citeMapPanel label :is(input,textarea){font-size:15px;font-weight:400;display:block;width:100%;margin-top:5px}
+#citeMapPanel textarea{resize:vertical;min-height:140px}
+#citeMapPanel :is(button,select){font-size:14px;padding:9px 12px}
+#citeMapPanel .cmBar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+#citeMapPanel .cmBar>*{max-width:100%;min-width:0}
+#citeMapPanel .cmBar p{margin:0;flex:1 1 220px}
+#citeMapPanel .cmBar a{margin-left:auto;font-size:14px}
+#citeMapPanel .cmStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+#citeMapPanel .cmStats div{padding:14px;background:#e2ece3;border-radius:10px}
+#citeMapPanel .cmStats b{display:block;font-size:24px}
+#citeMapPanel .cmStats span{font-size:14px}
+#citeMapPanel .cmRecord{border:1px solid #c6d4ce;border-left:4px solid #74978d;padding:15px 20px;margin:14px 0}
+#citeMapPanel .cmRecord[data-state=missing],#citeMapPanel .cmRecord[data-state=duplicate]{border-left-color:#bb8437}
+#citeMapPanel .cmRecord :is(p,details){margin:8px 0}
+#citeMapPanel .cmRecord .cmBar:first-child{justify-content:space-between;margin-top:0}
+#citeMapPanel .cmEntry{border-top:1px solid #c6d4ce;margin:10px 0;padding:8px 0}
+#citeMapPanel .cmEntry p:not(.caption),#citeMapPanel .cmExcerpt{white-space:pre-wrap}
+#citeMapPanel .cmEntry button{padding:3px 0;color:#17644f;border:0}
+#citeMapPanel mark{background:#def393;color:#142f2d;font-weight:650;padding:1px 2px}
+#citeMapContext{width:min(780px,94vw);max-height:80vh;overflow:auto;background:#fff;color:#142f2d;border:1px solid #b5cbbc;border-radius:15px}
+#citeMapContext::backdrop{background:rgba(6,27,25,.52)}
+#citeMapContext .cmBar{justify-content:space-between}
+#citeMapContext .cmReader div{display:grid;grid-template-columns:58px minmax(0,1fr);padding:8px 0;border-top:1px solid #dae3dc;white-space:pre-wrap}
+@media(max-width:650px){
+ #citeMapPanel .cmStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #citeMapPanel .cmRecord{padding:12px}
+ #citeMapPanel .cmBar a{margin-left:0}
+ #citeMapPanel .cmRecord select{width:100%}
+}

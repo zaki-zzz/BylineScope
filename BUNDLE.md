@@ -9,7 +9,7 @@
 
 ### 能收进来什么
 
-- 论文清单、版本比对、批量核对、简历对账、参考文献、论文仓库、定点表格复算、图像对照、指标核对和基线对照都有「加入证据包」。只保存按下按钮那一刻的结构化结果，包括当时的标注、来源和可用的计算依据。修改原记录后应移除旧快照再加入，或在两份材料上标明版本。加入的快照独立保留到从证据包移除、清空或刷新页面。
+- 论文清单、版本比对、批量核对、简历对账、参考文献、论文仓库、定点表格复算、图像对照、指标核对、基线对照、引文定位和中英对照都有「加入证据包」。只保存按下按钮那一刻的结构化结果，包括当时的标注、来源和可用的计算依据。修改原记录后应移除旧快照再加入，或在两份材料上标明版本。加入的快照独立保留到从证据包移除、清空或刷新页面。
 - 需要原始材料时，自己选择可分享的 PDF、局部截图、JSON、TXT、CSV、Markdown、BibTeX、RIS 或离线复算 ZIP。表格结果包含 PDF 摘要和取数位置。要重新计算，另附同一份可分享的 PDF 与「下载离线复核包」的 ZIP，或让复核人自行从来源取得 PDF。普通证据包不包含自动运行的脚本。
 - 每包最多 24 项，合计最多 64 MiB。原始文件按字节保存，文件名改为数字序号，扩展名保留。**文件内文、元数据、截图、笔记和嵌套压缩包仍可能暴露个人信息**。请先脱敏。证据包没有加密。操作只发生在当前页面，工具不接收报告。
 - 内置示例有标记。外部文件不一定可识别，请自行标记混入的示例。人工状态仅针对描述的具体记录。程序没有验证身份、首发日期、主观动机或学术责任。
@@ -30,7 +30,11 @@ python3 -B -X utf8 verify_bundle.py ./byline-example.zip --sha256 HEX
 
 图像对照支持单对或逐对结果归档。另存单对 JSON 后，可按[图像回放说明](FIGURES.md)从同一份原件重新框选并计算。图片和 PDF 需要自行保存。指标与基线报告保留原始输入、单位和计算口径。
 
+[引文定位](CITE-MAP.md)会附上被定位的原句与文末条目。[中英对照](PARALLEL.md)包括所有候选段落、位置、摘要和笔记。分享前检查引用权限和个人信息。
+
 ## English
+
+[Citation maps](CITE-MAP.md) contain excerpts and reference entries. [Passage comparisons](PARALLEL.md) include candidate text, locations, digests and notes. Review each attachment before sharing.
 
 Open **证据包** and try **加入虚构示例**. On a results page, **加入证据包** takes a snapshot. **从本机添加** attaches files, **移除** removes one item, **清空材料** clears the collection. Decisions need an explanation. **导出证据包 ZIP** saves the archive. Save the SHA-256 receipt separately. Refreshing the page clears this collection. No upload, account or Python installation is needed to create a bundle.
 

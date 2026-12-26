@@ -3,6 +3,9 @@
 .idea/
 .vscode/
 .venv/
+.encoder/
+BylineScope-model/
+*.onnx
 __pycache__/
 *.py[cod]
 .env*

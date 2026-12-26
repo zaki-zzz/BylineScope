@@ -4,11 +4,21 @@
 
 从学者、机构或一篇论文出发，查看署名、版本和出版公告。选中一个数字，导出别人能在自己电脑上重跑的复核包。
 
-[Windows x64 便携版 / Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.4.0/BylineScope-v0.4.0-windows-x64.zip) · [通用版与校验文件 / Other downloads](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.4.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
+[Windows x64 便携版 / Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.5.0/BylineScope-v0.5.0-windows-x64.zip) · [通用版与校验文件 / Other downloads](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.5.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
 
 ![虚构论文中，排第二的示例甲同时有共同一作标注。Synthetic second author with an explicit co-first note.](byline-example.png)
 
-## 0.4 试用三个虚构案例
+## 0.5 从一句话回到原始材料
+
+**下载后自己跑。** 直接打开 `index.html`，点「中英对照 → 试用虚构论文」。这组材料展示了两个需要分开处理的问题。28 毫秒和 0.028 秒可以直接换算。同一段实验描述里的 91.4% 与 91.1% 则值得对照原表。可在标记旁展开前后段落，写笔记并导出。
+
+- [中英对照](PARALLEL.md)支持粘贴、TXT 和本机 PDF 文字层。按中英术语、单位、标识符和专名找候选，按页和行定位。另可[自选本机语义模型](SEMANTIC.md)，在本机 CPU 比对或导入离线计算结果。
+- [引文定位](CITE-MAP.md)将正文中的 `[1, 3–5]` 展开，回到文末条目。可回看双方原句、查看重复和未定位编号，附上之前导出的参考文献查询结果。
+- **材料由使用者保管。** 两个工具都能断网试用。请勿在 GitHub 上传待查论文、个人简历、名单或未公开的核查笔记。报告和证据包含原文，分享前自行检查。
+
+![中英虚构段落与数值定位。Synthetic passages and reported values.](parallel-example.png)
+
+## 更多虚构案例
 
 打开 `index.html`，下列案例直接在浏览器运行。无需上传文件或登录模型服务。
 
@@ -76,9 +86,11 @@ python3 -B recheck.py /path/to/synthetic-flight.pdf
 
 BylineScope is a locally run tool for exploring computer science publications. The browser UI is in Chinese. The sample authors, correction links and example PDF are fictional. No research account, paid API or AI model is required for the walkthrough.
 
-**New in 0.4.** [Compare two sets of images or PDF pages](FIGURES.md#english), align selected panels and replay one pair against the original files. [Check precision, recall and F1](METRICS.md#english) using exact fractions and reported precision, or [compare a quoted baseline](BASELINES.md#english) after recording experimental conditions. All three include offline examples. Figure thresholds have only been tested on synthetic data.
+**New in 0.5.** Open `index.html` and choose **English navigation → Chinese ↔ English → Try examples**. [Compare two passages](PARALLEL.md#english) by terms, identifiers and quantities. Read highlighted values in context, then record observations. [Follow numbered citations](CITE-MAP.md#walkthrough) from text to bibliography and back. Both tools work offline with synthetic examples. Optional [on-device semantic retrieval](SEMANTIC.md) needs a separate Python environment and a pinned encoder. The app provides English navigation, guidance and a bilingual passage comparison. Some other forms remain in Chinese. Keep source material and findings on your machine.
 
-**Windows x64.** [Download the portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.4.0/BylineScope-v0.4.0-windows-x64.zip), extract to a new directory and open `start.cmd`. Python is included. Use [install-pdf.cmd](PDF-TOOLS.md) to optionally download the pinned Windows Poppler build, then restart. [Portable setup](WINDOWS.md).
+**Other local tools.** [Compare two sets of images or PDF pages](FIGURES.md#english), align selected panels and replay one pair against the original files. [Check precision, recall and F1](METRICS.md#english) using exact fractions and reported precision, or [compare a quoted baseline](BASELINES.md#english) after recording experimental conditions. All three include offline examples. Figure thresholds have only been tested on synthetic data.
+
+**Windows x64.** [Download the portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.5.0/BylineScope-v0.5.0-windows-x64.zip), extract to a new directory and open `start.cmd`. Python is included. Use [install-pdf.cmd](PDF-TOOLS.md) to optionally download the pinned Windows Poppler build, then restart. [Portable setup](WINDOWS.md).
 
 **Local evidence bundles.** Open **证据包 → 加入虚构示例**, or use **加入证据包** on a result page. Review the selected snapshots and save a report ZIP and its SHA-256 separately. No account or server is needed for packaging. Use the [offline verifier](BUNDLE.md#english) from a trusted distribution to check individual files and the archive digest.
 

@@ -1,0 +1,34 @@
+# 引文定位 · Citation map
+
+[English](#walkthrough)
+
+想核对一句话旁边的 `[1, 3–5]`？打开「引文定位」，点击「虚构示例」。第一行会展开为 1、3、4、5 四条记录。点击位置按钮，正文和文末两端都能回看上下文。试着切换到「重复编号」，同号的两条文献会并排保留在同一张卡片里。
+
+## 在自己的电脑上复查
+
+1. 粘贴带文末参考文献的全文，点「定位引文」。也可选择 UTF-8 TXT 或用本地服务读取 PDF 文字层。可在来源栏填写稿件版本和原书页码。
+2. 让 `References`、`Bibliography` 或「参考文献」单独占一行。文末每个条目应从新一行起，以 `[1]`、`【1】`、`(1)` 或 `1.` 加空格等编号开头。必要时先整理分栏和换行。
+3. 按状态筛选。唯一对应表示定位到了一个同号条目。编号有重复时，所有候选均保留。正文找不到文末编号或文末没有清晰的正文位置时，先核对排版和版本。图号、年份、区间、可能的公式和不支持的数字组合单列待辨。缺标题、无可用编号、出现部分解析或仅有模糊提及时，不能确认的缺口会标为待核。
+4. 可选用「参考文献」页已导出的 `references/1` JSON。只在条目含一个明确 DOI、该 DOI 在文末及快照输入各出现一条、唯一返回候选 DOI 相同且比对字段状态一致时展示原查询的字段。重复查询、纯题名检索或未收录都会分别处理。示例只能配示例快照。此处不会重新访问 Crossref。导入比对的是快照内输入值，不能据此判断被引论文是否支持正文观点。
+5. 核对原始材料后，逐条标记「已回看原文」「需补材料」或「非引文或提取有误」，写下依据，导出 JSON 或加入本地资料包。修改正文、切换稿件或清空前先保存。导出包括命中节选、识别的文末条目、来源说明、快照字段和人工笔记，分享前请检查权限及敏感内容。
+
+## Walkthrough
+
+Open **引文定位 / Citation map → Demo**. The fictional paper contains a range, one missing key, two entries numbered 2, an unused entry and two ambiguous numeric spans. Select a card’s body or bibliography position to inspect the marked passage. Review the surrounding claims and the cited source yourself.
+
+Paste the paper with a standalone **References**, **Bibliography** or **参考文献** heading, or choose a UTF-8 TXT file. Start the local server with Poppler for PDF extraction. Use the optional source field to identify the edition. Each entry starts on a separate line with a numeric label such as `[1]`, `(1)` or `1. `. The page makes no external queries. PDF text extraction uses only the local `/api/extract` endpoint.
+
+You can attach a previously exported `references/1` report. A single distinct DOI in the entry must identify one bibliography item, one DOI input and one matching candidate with consistent check flags. Expand **Imported fields** to inspect the earlier input and response. Title-only searches and duplicate DOI rows stay unresolved. Demo and user materials are kept separate. The imported data describes an earlier query. Evaluating support for a claim requires reading the cited passage in context.
+
+Review states record personal follow-up. Export JSON or save to the local bundle before editing, replacing or clearing a paper. Exports contain excerpts, parsed references, supplied source labels, imported fields and notes. Check these before sharing.
+
+## 数据结构与边界 · Format and limits
+
+- `cite-map/1` includes `generated` (UTC), `demo`, `source`, `summary`, `rows` and `entries`. In the UI, `source.sha256` identifies the unedited file when provided. `textSha256` identifies the text in the editor with normalized line endings. `source.references` records the attached snapshot hash and original check time if present.
+- `summary.spans` counts numeric-looking bracket groups. `mentions` counts expanded body keys. `total` also includes uncertain groups and bibliography rows without clear mentions. `entryIds` and `mentions` refer to zero-based IDs. The same key within one bracket group counts once. `review` stores a decision and note independently of the machine state.
+- `page`, `line` and `column` start at 1. PDF pages follow physical file order. TXT and pasted text use form feeds as page boundaries. Columns count UTF-16 code units in extracted text. Context preserves the marker and up to 120 units per side on the same line. Locations refer to text, not image coordinates.
+- The map recognizes bracketed numeric keys on one line. Author–year citations, superscripts, OCR, split markers and complex layouts need manual reading. An unrecognized bracket may be skipped. Ambiguous numbers can still produce false links. Only text before the first recognized heading is scanned for mentions. The result describes the supplied text and does not establish misconduct.
+- 每批上限 / Limits per run — PDF 24 MiB, TXT or JSON 4 MiB, 160 pages, 1.5 million UTF-16 units, 60,000 lines, 1,000 entries of up to 4,096 units, 50 distinct keys per group, 4,000 result rows, 24 entries per key, 12,000 candidate associations and 120 snapshot rows. PDF extraction may apply lower limits.
+- 本地测试 / Local tests — `node --test cite_map_checks.cjs`. The examples use invented text and DOI strings.
+
+相关项目 / Related projects — [PaperTrace](https://github.com/defraction0/PaperTrace) explores claim-to-source evidence. [RefChecker](https://github.com/markrussinovich/refchecker) checks references. This module focuses on local navigation from numeric markers to bibliography entries and reusing user-supplied metadata.

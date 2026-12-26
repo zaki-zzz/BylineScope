@@ -59,7 +59,7 @@ const bundleButton=(()=>{
  }
  function update(){
   const n=items.length,example=items.some(r=>r.origin==="example"||r.example);
-  $("bundleTab").textContent=n?"证据包 · "+n:"证据包";
+  $("bundleTab").textContent=(document.documentElement.dataset.guide==="en"?"Bundle":"证据包")+(n?" · "+n:"");
   count.textContent=n+" / 24 项　·　"+human(items.reduce((a,x)=>a+x.data.length,0))+(example?"　·　含虚构示例":"");
   action.disabled=!n;clear.disabled=!n&&!summary.value&&!title.value;list.hidden=!n
  }
@@ -133,7 +133,7 @@ const bundleButton=(()=>{
  const guide=node("a","格式与复核说明 ↗");guide.href="BUNDLE.md";guide.target="_blank";guide.rel="noreferrer";
  editor.append(bar,node("p","最多 24 项，共 64 MiB。自选文件按原样打包。请先去掉无关的个人信息和无权分享的原文。","caption"),
   labelled("记录标题",title),list,labelled("人工小结",summary),action,guide);
- panel.append(node("small","10　／　BAGIT　·　SHA-256"),node("h1","把复核过程交给下一位读者。"),intro,compare(),editor,status,results);
+ panel.append(node("small","12　／　BAGIT　·　SHA-256"),node("h1","把复核过程交给下一位读者。"),intro,compare(),editor,status,results);
  draw();
  return function button(label,get,demo){
   const control=do46("加入证据包",()=>{
