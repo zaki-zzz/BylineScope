@@ -193,6 +193,24 @@ class Site(BaseHTTPRequestHandler):
    self.send(json.dumps(result,ensure_ascii=False).encode())
   except (ValueError,RuntimeError,OSError,SyntaxError,KeyError,ArithmeticError):self.send(b'{"error":"lookup failed"}',code=502)
   finally:gate.release()
+# A system-assigned port may still be on the browser's restricted list.
+# Non-privileged entries in https://fetch.spec.whatwg.org/#port-blocking
+_WEB_BLOCKED={1719,1720,1723,2049,3659,4045,4190,5060,5061,6000,6566,
+              6665,6666,6667,6668,6669,6679,6697,10080}
+
+def local_server():
+ """Keep rejected bindings until the OS picks a different loopback port."""
+ held=[]
+ try:
+  for _ in range(len(_WEB_BLOCKED)+1):
+   server=ThreadingHTTPServer(('127.0.0.1',0),Site)
+   if server.server_port>=1024 and server.server_port not in _WEB_BLOCKED:
+    return server
+   held.append(server)
+  raise OSError("No browser-compatible loopback port available")
+ finally:
+  for server in held:server.server_close()
+
 if __name__=="__main__":
  from check_setup import enable_local_pdf
  enable_local_pdf()
@@ -201,7 +219,7 @@ if __name__=="__main__":
  parser.add_argument('--semantic-dir',type=Path,help="Optional local encoder directory. No automatic model download.")
  opts=parser.parse_args()
  if opts.semantic_dir and not opts.semantic_dir.is_dir():parser.error("Local semantic model directory not found")
- with ThreadingHTTPServer(('127.0.0.1',0),Site) as server:
+ with local_server() as server:
   server.semantic_dir=opts.semantic_dir
   server.timeout=1
   url='http://127.0.0.1:'+str(server.server_port)+'/'
