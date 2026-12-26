@@ -8,33 +8,35 @@
  const body=tag("Text",node("textarea")),source=fileInput("File",".pdf,.txt,application/pdf,text/plain");
  const refs=fileInput("Refs",".json,application/json"),loc=tag("Locator",node("input"));
  const info=tag("Info",node("p","","caption")),message=tag("Status",node("p","","caption"));
- const out=tag("Result",node("div")),edit=node("div"),clear=tag("Clear",do46("清空 · Clear",reset));
- const run=tag("Run",do46("定位引文 · Map",calculate,"go"));
- const demo=tag("Demo",do46("虚构示例 · Demo",()=>{
+ const en=()=>document.documentElement.dataset.guide==="en";
+ const t=(zh,eng)=>en()?eng:zh;
+ const out=tag("Result",node("div")),edit=node("div"),clear=tag("Clear",do46("清空",reset));
+ const run=tag("Run",do46("定位引文",calculate,"go"));
+ const demo=tag("Demo",do46("试用虚构示例",()=>{
   reset();sample=true;kind="example";body.value=M.sample.join("\f");calculate()
  }));
  const remove=tag("Drop",do46("移除 JSON",()=>{snapshot=null;refHash="";if(report)calculate();else hint()}));
- const reader=tag("Context",node("dialog")),guide=node("a","说明 · Guide ↗");
+ const reader=tag("Context",node("dialog")),guide=node("a","使用说明 ↗");
  const captions={attached:"按唯一 DOI 对应导入的字段",no_doi:"未提取到 DOI",multiple_dois:"条目含多个 DOI",
   repeated_doi:"文末多个条目共用该 DOI",no_row:"快照未含该 DOI 查询",repeated_row:"快照重复查询该 DOI",
   not_indexed:"原快照未收录",unavailable:"原快照查询不可用",skipped:"原快照未查询",invalid:"原查询格式待核",unverified:"未确认唯一同一 DOI"};
  const known={match:"相符",different:"不同",unknown:"未查到",omitted:"未填写"};
- const decisions={pending:"待核对 · Pending",read:"已回看原文 · Inspected",followup:"需补材料 · Follow up",other:"非引文或提取有误 · Parsing issue"};
+ const decisions={pending:"待核对",read:"已回看原文",followup:"需补材料",other:"非引文或提取有误"};
  const labels={linked:"按编号对应。请看被引原文及适用条件。",missing:"在已识别的文末列表中没有对应编号。请核对分栏、断行和版本。",
   duplicate:"文末同号多条，未自动选择。",uncertain:"可能是数值、图号、公式或不支持的范围，未自动绑定。",
   unknown:"现有编号、文档范围或格式不足以确认对应关系。",unseen:"当前正文中未定位到清晰的同号标记。请核对其他引用格式。"};
  let layoutPartial=false,engine="";
  let version=0,kind="paste",sample=false,truncated=false,fileHash="",refHash="",snapshot=null,report=null,lines=[];
  body.rows=6;body.spellcheck=false;body.placeholder="A clock follows the earlier design [1].\nReferences\n[1] Example. Folding a clock. 2020.";
- loc.maxLength=400;loc.placeholder="文章标题、版本、印刷页码 · Paper & version";
+ loc.maxLength=400;loc.placeholder="论文题名、版本或页码";
  guide.href="CITE-MAP.md";guide.target="_blank";guide.rel="noreferrer";
- message.setAttribute("role","status");reader.setAttribute("aria-label","原文上下文 · Source context");
- const kindNames={paste:"粘贴文字",pdf:"PDF 文字层 / Text layer",text:"TXT",edited:"已编辑文字",example:"虚构示例"};
+ message.setAttribute("role","status");reader.setAttribute("aria-label","原文上下文");
+ const kindNames={paste:"粘贴文字",pdf:"PDF 文字层",text:"TXT",edited:"已编辑文字",example:"虚构示例"};
  function busy(on){edit.inert=out.inert=on;panel.setAttribute("aria-busy",String(on))}
  function hint(){
   remove.hidden=!snapshot;
-  info.textContent=[kindNames[kind],engine,layoutPartial?"请核对文字框 / Check layout":"",sample&&kind!=="example"?"含示例":"",truncated?"仅前 160 页":"",fileHash?"源文件 SHA-256  "+fileHash:"",
-   snapshot?(snapshot.demo?"虚构快照":"已加载参考文献快照")+" · "+snapshot.rows.length+" 条":"未加载参考文献 JSON"].filter(Boolean).join("　·　")
+  info.textContent=[kindNames[kind],engine,layoutPartial?"请核对文字框":"",sample&&kind!=="example"?"含示例":"",truncated?"仅前 160 页":"",fileHash?"源文件 SHA-256 "+fileHash:"",
+   snapshot?(snapshot.demo?"虚构快照":"已加载参考文献快照")+" · "+snapshot.rows.length+" 条":"未加载参考文献 JSON"].filter(Boolean).join(" · ")
  }
  function forget(){
   report=null;lines=[];out.replaceChildren();message.textContent="";if(reader.open)reader.close();reader.replaceChildren()
@@ -103,18 +105,33 @@
   finally{if(token===version)busy(false)}
  }
  for(const el of [source,refs])el.onchange=()=>{const file=el.files[0];el.value="";if(file)load(file,el===refs)};
- const alt=bar(do46("打开 · Open PDF / TXT",()=>source.click()),do46("附加参考文献 · Load references JSON",()=>refs.click()),remove,source,refs);
- edit.append(label46("正文与参考文献 · Body and references",body),label46("来源（可选）· Source",loc),alt,info,bar(run,demo,guide));
- panel.append(node("small","10　／　CITATION MAP"),node("h1","从正文编号回到文末条目。"),
-  node("p","粘贴含 References 或参考文献标题的全文。识别 [1, 3–5] 等数字引文，可附加「参考文献」页的已查 JSON。带文字层的 PDF 可离线读取。 Open a searchable PDF offline. This page makes no external queries."),
-  edit,bar(clear,message),out,reader);
+ const openBtn=do46("打开 PDF / TXT",()=>source.click()),attachBtn=do46("附加参考文献 JSON",()=>refs.click());
+ const bodyLabel=label46("正文与参考文献",body),locLabel=label46("来源或版本（可选）",loc);
+ const pageTitle=node("h1","正文引文定位"),pageLead=node("p","识别 [1, 3–5] 等数字引文并匹配文末条目，可离线读取带文字层的 PDF 或附加参考文献核对快照。");
+ const alt=bar(openBtn,attachBtn,remove,source,refs);
+ edit.append(bodyLabel,locLabel,alt,info,bar(run,demo,clear,guide));
+ panel.append(pageTitle,pageLead,edit,message,out,reader);
+ document.addEventListener("guidechange",()=>{
+  pageTitle.textContent=t("正文引文定位","Citation map");
+  pageLead.textContent=t("识别 [1, 3–5] 等数字引文并匹配文末条目，可离线读取带文字层的 PDF 或附加参考文献核对快照。","Match numbered in-text citations to bibliography entries offline, with optional reference check JSON.");
+  openBtn.textContent=t("打开 PDF / TXT","Open PDF / TXT");
+  attachBtn.textContent=t("附加参考文献 JSON","Attach references JSON");
+  remove.textContent=t("移除 JSON","Remove JSON");
+  run.textContent=t("定位引文","Map citations");
+  demo.textContent=t("试用虚构示例","Try sample");
+  clear.textContent=t("清空","Clear");
+  guide.textContent=t("使用说明 ↗","Guide ↗");
+  bodyLabel.firstChild.nodeValue=t("正文与参考文献","Body and references");
+  locLabel.firstChild.nodeValue=t("来源或版本（可选）","Source or version (optional)");
+  loc.placeholder=t("论文题名、版本或页码","Title, version or page");
+ });
  reset();
  function locationLabel(obj){return "第 "+obj.page+" 页 · 第 "+obj.line+" 行 · 第 "+obj.column+" 列"}
  function locate(obj){
   const heading=locationLabel(obj),mark=obj.context?.marker||obj.marker;
   const list=lines[obj.page-1],i=obj.line-1;
   const wrap=node("div","","cmReader");
-  reader.replaceChildren(bar(node("b",heading),do46("关闭 · Close",()=>reader.close())),wrap);
+  reader.replaceChildren(bar(node("b",heading),do46(t("关闭","Close"),()=>reader.close())),wrap);
   const start=Math.max(0,i-2),last=Math.min(i+3,list.length);
   for(let j=start;j<last;j++){
    const line=node("div"),full=list[j];line.append(node("small",String(j+1)));

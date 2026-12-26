@@ -1,13 +1,16 @@
 #artifactPanel form{display:block}
-#artifactPanel .artifactFields,#artifactPanel dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
-#artifactPanel label{min-width:0;display:block;font-size:14px;font-weight:650}
-#artifactPanel input{display:block;min-width:0;max-width:100%;min-height:48px;margin-top:5px;font:400 16px/1.5 system-ui,sans-serif;padding:10px 12px}
-#artifactPanel .artifactControls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+#artifactPanel .artifactFields,#artifactPanel dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+#artifactPanel label{min-width:0;display:block;font-size:13.5px;font-weight:600}
+#artifactPanel input{display:block;min-width:0;max-width:100%;min-height:40px;margin-top:4px;font:400 14.5px/1.5 system-ui,sans-serif;padding:8px 12px}
+#artifactPanel .artifactControls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
 #artifactPanel .artifactControls a{margin:0}
-#artifactPanel .artifactControls button{width:auto;padding:10px 15px}
-#artifactPanel dl{grid-template-columns:repeat(3,minmax(0,1fr))}
-#artifactPanel dt{font-size:14px;color:#526861}
-#artifactPanel dd{margin:4px 0 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-#artifactPanel .artifactCompare{border-left:3px solid #498270;padding:12px;background:#f0f6f1;color:#175f50}
+#artifactPanel .artifactControls button{width:auto;padding:8px 14px}
+#artifactPanel dl{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
+#artifactPanel dt{font-size:13px;color:var(--muted)}
+#artifactPanel dd{margin:2px 0 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;font-weight:550}
+#artifactPanel .artifactCompare{border:1px solid var(--edge);border-radius:var(--radius-md);padding:10px 13px;background:var(--surface-subtle);color:#175f50}
 #artifactStatus:empty{display:none}
-@media(max-width:700px){#artifactPanel .artifactFields,#artifactPanel dl{grid-template-columns:minmax(0,1fr)}#artifactPanel article{padding:15px}}
+@media(max-width:700px){
+ #artifactPanel .artifactFields,#artifactPanel dl{grid-template-columns:minmax(0,1fr)}
+ #artifactPanel article{padding:13px}
+}

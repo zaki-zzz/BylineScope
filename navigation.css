@@ -1,13 +1,19 @@
-#language53{background:#1f423d;color:#fff;border:1px solid #587971;padding:7px 12px;font-size:14px}
-#language53[aria-pressed=true]{color:#17352c;background:#d6eb83}
-header>div>span{margin-left:auto}
-main>nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 6px;margin-bottom:28px}
-main>nav button{padding:9px 4px;font-size:15px;line-height:1.2;min-height:43px;overflow-wrap:anywhere}
-#bundleTab{grid-column:span 2}
-main>nav button:hover{background:#e6eee6}
-main>nav button.on:hover{background:#153833}
-#languageGuide53:not([hidden]){display:grid;grid-template-columns:auto 1fr auto;gap:12px;background:#eaf1e8;border-left:3px solid #387163;border-radius:6px;padding:14px;margin:0 0 20px;font-size:14px;align-items:start}
-@media(max-width:780px){#bundleTab{grid-column:span 4}main>nav{grid-template-columns:repeat(4,minmax(0,1fr))}#languageGuide53:not([hidden]){grid-template-columns:1fr;gap:4px}}
-@media(max-width:545px){#bundleTab{grid-column:span 3}main>nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-bottom:20px}
-main>nav button{font-size:14px;min-height:37px;padding:7px 1px}
-header>div>span{margin-left:0}header>div>b{width:100%}#language53{font-size:13px;padding:5px 9px}}
+#language53{background:#1f423d;color:#fff;border:1px solid #4e7068;padding:5px 11px;font-size:13px;border-radius:var(--radius-sm);min-height:0}
+#language53:hover{background:#29524c}
+#language53[aria-pressed=true]{color:#142f2d;background:var(--accent);border-color:var(--accent-edge)}
+main>nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:0 0 10px;margin:0 0 18px;border-bottom:1px solid var(--edge)}
+main>nav button{padding:6px 10px;font-size:13.5px;line-height:1.25;min-height:32px;border-radius:var(--radius-sm);font-weight:550;white-space:nowrap}
+main>nav button:hover{background:var(--surface-subtle);color:var(--ink)}
+main>nav button.on{font-weight:650}
+main>nav button.on:hover{background:var(--brand);color:#fff}
+#languageGuide53:not([hidden]){display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;background:var(--surface-subtle);border:1px solid var(--edge);border-radius:var(--radius-md);padding:10px 14px;margin:0 0 16px;font-size:13.5px;align-items:center}
+@media(max-width:780px){
+ #languageGuide53:not([hidden]){grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:545px){
+ header div{padding:8px 0}
+ header b{font-size:14px}
+ #language53{font-size:12.5px;padding:4px 9px}
+ main>nav{gap:3px;padding-bottom:8px;margin-bottom:14px}
+ main>nav button{font-size:12.5px;min-height:29px;padding:4px 7px}
+}

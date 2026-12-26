@@ -94,9 +94,9 @@
     e.message==="invalid"?"请提供完整 HTTPS 仓库首页链接，去掉子目录、查询参数和锚点，检查日期格式。":"查询未完成，请检查本机服务。"
   }finally{pending=false;submit.disabled=!live}
  };
- panel.append(node("small","GITHUB　／　HUGGING FACE"),node("h1","论文里的仓库，今天还能访问吗？"),
-  node("p","查看单个仓库的公开记录、创建日期和最近更新。文件下载权限、代码完整性和实验复现需另行确认。"),
-  form,node("p",live?"支持 GitHub 和 Hugging Face 的模型、数据集及 Space 首页。仅点击查询时向对应平台发送仓库标识。录用日期仅在本机使用。":"当前为静态预览。可以试用离线示例，实时查询请先启动本机服务。","caption"),status,result);
+ panel.append(node("h1","论文仓库元数据核查"),
+  node("p","查询 GitHub 或 Hugging Face 仓库公开创建与最近更新时间，可与论文录用日期对照。"),
+  form,node("p",live?"仅在点击查询时请求对应平台公开接口；录用日期仅留在本机。":"当前为离线预览，可查看离线示例；实时查询请先启动本机服务。","caption"),status,result);
  function sample(){
   return {schema:"artifact/1",demo:true,checked_at:null,kind:"github",name:"fictional-lab/glider",url:"",source:"synthetic",
    accepted:"2025-04-02",state:"metadata",http_status:null,created:"2025-04-09T12:00:00Z",modified:"2025-06-15T12:00:00Z",

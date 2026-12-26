@@ -18,17 +18,17 @@
  menu.onchange=()=>{BrowserPdf.choose(menu.value==="browser");refresh()};
  const about=tag("a","使用说明 ↗","Guide ↗");about.href="READER.md";about.target="_blank";about.rel="noreferrer";
  const modeHint=node("span");
- settings.append(tag("b","本地 PDF","Local PDFs"),menu,modeHint,about);
+ settings.append(tag("b","PDF 读取：","PDF reader:"),menu,modeHint,about);
  const head=node("div","","readIntro"),intro=node("div"),toolbar=node("div","","readActions");
  const picker=node("input");picker.type="file";picker.hidden=true;picker.accept=".pdf,application/pdf";picker.id="readFile";
- const open=action("Open","打开 PDF","Open PDF",()=>picker.click(),"go");
+ const open=action("Open","打开 PDF","Open PDF",()=>picker.click());
  const demo=action("Demo","试读虚构 PDF","Try sample",()=>{
   const bytes=Uint8Array.from(atob(RoleDemoPage.sample),c=>c.charCodeAt(0));
   start(new File([bytes],"aeroplane.pdf",{type:"application/pdf"}),true)
  });
- intro.append(tag("small","本机阅读　／　PDF.js","LOCAL READER　／　PDF.js"),
-  tag("h2","点选原文中的姓名，追到脚注。","Pick a name. Follow the footnote."),
-  tag("p","拖入论文或选择文件，浏览器直接读取。文件上限 24 MiB。","Drop a paper here or choose a file. Read up to 24 MiB in this browser."));
+ intro.append(
+  tag("h2","读取本机 PDF 首页核对署名","Read local PDF first page"),
+  tag("p","拖入或选择 24 MiB 以内 PDF，在浏览器内提取首页署名与脚注。","Drop or choose a PDF up to 24 MiB to extract first-page authors and footnotes locally."));
  toolbar.append(open,demo,picker);head.append(intro,toolbar);
  const status=node("div","","readStatus");status.id="readStatus";status.setAttribute("role","status");
  const clear=action("Clear","移除原件","Remove PDF",()=>{if(canReplace())reset()});
@@ -67,9 +67,9 @@
   const route=location.hash.slice(1);
   settings.hidden=!["proof","figures","cv","references","parallel","cite-map"].includes(route);
   menu.hidden=!live;
-  modeHint.textContent=live?(BrowserPdf.active()?t("浏览器读取新文件","New files open in the browser"):
-    t("需已安装 Poppler，可切换 PDF.js","Requires Poppler or switch to PDF.js")):
-    t("浏览器读取 · 无需安装","Browser reader · No installation");
+  modeHint.textContent=live?(BrowserPdf.active()?t("浏览器内置解析","Browser PDF.js"):
+    t("本机 Poppler（可切换 PDF.js）","Local Poppler (or switch to PDF.js)")):
+    t("浏览器内置解析（离线可用）","Built-in browser reader (offline)");
   if(!record)return;
   const {page,sample,file}=record;
   meta.textContent=(sample?t("虚构论文","Fictional paper"):file.name)+"　·　1 / "+page.total+"　·　"+page.engine;

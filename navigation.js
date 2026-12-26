@@ -1,47 +1,98 @@
 "use strict";
 (()=>{
  const toggle=$("language53"),guide=$("languageGuide53");
- const entries={
-  people:["Authors","Read a local PDF directly, or launch the server to look up authors. Try 试用虚构示例 (fictional profile), then select a byline position and export a works list. Check identity and dates before interpreting affiliation.","README"],
-  proof:["Byline evidence","Check an author label against the first page, TeX notes or linked metadata. Choose Demo, then open any evidence row to see the source. A shared contribution need not imply joint first authorship.","PROOF"],
-  paper:["PDF arithmetic","With the local server and Poppler, choose 试算虚构论文 → Preview → No AI call to try a saved proposal. Send layout uses the selected assistant. Review the coordinates before saving a replay ZIP.","BLIND"],
-  versions:["Versions","Compare named arXiv versions and optionally supply a separate publication DOI. 试用合成示例 shows possible changes and ambiguous names without contacting a catalog.","VERSIONS"],
-  batch:["Batch lookup","Enter a short list of DBLP identifiers or DOIs. Inspect coverage and the direction of publication updates. Try the fictional batch using 离线示例.","SCREEN"],
-  cv:["CV comparison","Import a publications list and compare it with your CV. 试用虚构简历 loads a sample. Review the candidates, note differences and export before leaving.","CV"],
-  references:["References","Check which fields will go to Crossref before requesting a lookup. Start with an offline sample, or edit the parsed list first. Missing records can reflect limited coverage.","REFERENCES"],
-  artifact:["Repositories","Enter a public GitHub or Hugging Face repository homepage and an optional acceptance date. 查看离线示例 shows a fictional repository. Creation time alone cannot date code.","ARTIFACTS"],
-  figures:["Figures","Select two images or PDF pages. Drag to select a panel, try 试用虚构图表 (sample charts), then compare the overlay and grayscale difference. Reopen a single-pair JSON with the same originals to replay.","FIGURES"],
-  metrics:["Metrics","Enter precision, recall and F1 with their original precision. Select a compatible averaging method. Expand 基线对照 below to check a directly quoted baseline against its original table.","METRICS"],
-  "cite-map":["Citation map","Match numbered citations to bibliography entries. Click a location on either side to read the passage in context. Inspect the cited work before deciding whether it supports the statement.","CITE-MAP"],
-  parallel:["Chinese ↔ English","Compare passages offline. Amber highlights show quantities found on only one side. Check units, negation and attribution. The optional model runs locally on request.","PARALLEL"],
-  bundle:["Bundle","Collect snapshots with 加入证据包 (add to bundle). Add observations before exporting the ZIP and saving a separate SHA-256 receipt. Attachments stay unencrypted. Refreshing clears this tab.","BUNDLE"]
+ const navNames={
+  people:"Authors",proof:"Byline evidence",paper:"Table check",versions:"Versions",
+  batch:"Batch lookup",cv:"CV check",references:"References",artifact:"Repositories",
+  figures:"Figures",metrics:"Metrics","cite-map":"Citation map",parallel:"Parallel text",bundle:"Bundle"
  };
+ const pageCopy=[
+  ["#authorIntro h1","作者与论文核查","Authors and publications"],
+  ["#authorIntro p","检索学者公开书目、按作者序位筛选论文，或在下方直接读取本机 PDF 首页。","Search public bibliographies, filter papers by byline position, or inspect a local PDF first page below."],
+  ["#search button.go","查找作者","Find author"],
+  ["#demo","试用虚构示例","Try sample profile"],
+  ["#paper > h1","论文表格复算","Table arithmetic check"],
+  ["#paper > p:first-of-type","输入 DOI、arXiv 编号或打开本机 PDF，选取表内数字核对算术与舍入范围。","Open a paper by DOI/arXiv or select a local PDF to verify table calculations within rounding bounds."],
+  ["#paperSearch","查找论文","Open paper"],
+  ["#examplePDF","试算虚构论文","Try sample PDF"],
+  ["#pickPDF","选择本机 PDF","Open local PDF"],
+  ["#onlyPage","仅看 PDF 首页","First page only"],
+  ["#clearPDF","关闭并清除","Close and clear"],
+  ["#walkthrough54","下载离线自测包","Download self-test ZIP"],
+  ["#walkGuide54","自测说明 ↗","Self-test guide ↗"],
+  ["#versions > h1","投稿版本署名比对","Submission version comparison"],
+  ["#versions > p","输入 arXiv 编号比较首版与目标版署名变化，选填出版 DOI 对照 Crossref 记录。","Compare arXiv first and target version bylines, with optional Crossref DOI check."],
+  ["#versionsForm button.go","比对版本","Compare versions"],
+  ["#batchPanel > h1","批量核对出版更新","Batch publication updates"],
+  ["#batchPanel > p","按 DOI 或 DBLP 编号集中检查更正、撤稿、关注声明与恢复记录。","Check lists of DOIs or DBLP IDs for corrections, retractions and expressions of concern."],
+  ["#cvPanel > h1","简历与书目对账","CV and catalog comparison"],
+  ["#cvPanel > p","使用本机书目核对署名序位、会议类别和出版更新，简历仅在本机处理。","Compare a CV publication list against a local author catalog offline."],
+  ["#cvDemo","试用虚构简历","Try sample CV"],
+  ["#cvClear","清空本页","Clear"],
+  ["#cvUse","读取当前档案","Use open profile"],
+  ["#cvLoad","导入书目 JSON","Load catalog JSON"],
+  ["#cvRun","开始本机对账","Compare locally"],
+  ["#referencePanel > h1","参考文献字段核对","Reference field check"],
+  ["#referencePanel > p","先在本机提取并校对条目，确认后再向 Crossref 查询（默认仅发送 DOI）。","Extract and review entries locally before querying Crossref (DOIs only by default)."],
+  ["#refParse","提取条目","Extract entries"],
+  ["#refAdd","手动添加","Add row"],
+  ["#refDemo","查看离线示例","Try sample"],
+  ["#refClear","清空","Clear"],
+  ["#artifactPanel > h1","论文仓库元数据核查","Repository metadata check"],
+  ["#artifactPanel > p:first-of-type","查询 GitHub 或 Hugging Face 仓库公开创建与最近更新时间，可与论文录用日期对照。","Inspect public GitHub or Hugging Face repository timestamps against an optional acceptance date."],
+  ["#artifactQuery","查询公开记录","Check repository"],
+  ["#artifactDemo","查看离线示例","Try sample"],
+  ["#artifactClear","清空","Clear"],
+  ["#figurePanel > h1","论文图像对照","Figure comparison"],
+  ["#figurePanel > p:first-of-type","选择两侧 PNG、JPEG 或 PDF 页面，拖动框选子图，对比叠图与灰度绝对差值（PDF 可在浏览器内离线渲染）。","Select PNG, JPEG or PDF pages on each side, crop panels, and inspect overlay and grayscale differences offline."],
+  ["#figureDemo","试用虚构图表","Try sample figures"],
+  ["#figureClear","清空两侧","Clear both"],
+  ["#figureRun","比对当前两图","Compare pair"],
+  ["#metricPanel > h1","精确率、召回率与 F1 核对","Precision, recall and F1 check"],
+  ["#metricPanel > p:first-of-type","粘贴同一实验的 P、R、F1（及可选 TP、FP、FN），在本机核对显示精度能否解释差异。","Paste P, R, F1 (and optional TP, FP, FN) to check consistency within rounding precision locally."],
+  ["#metricRun","核对指标","Check metrics"],
+  ["#metricDemo","试用虚构示例","Try sample"],
+  ["#metricClear","清空","Clear"],
+  ["#bundleHead > h1","证据包打包与校验","Evidence bundle"],
+  ["#bundlePanel > p:first-of-type","汇总各页保存的核对快照或本机附件，导出带 SHA-256 清单的 ZIP（关闭或刷新标签页前请先导出）。","Collect snapshots and local files into a manifest-checked SHA-256 ZIP before refreshing."],
+  ["#bagDemo","加入虚构示例","Add sample"],
+  ["#bagClear","清空材料","Clear"],
+  ["#bagExport","导出证据包 ZIP","Export bundle ZIP"]
+ ];
+ const placeholders=[
+  ["#name","中文名、英文署名、DBLP 编号或 ORCID","Name, DBLP PID or ORCID"],
+  ["#paperId","输入 DOI、arXiv 编号或对应链接","Enter DOI, arXiv ID or URL"],
+  ["#arxiv","arXiv ID 或版本链接（如 2401.00001v2）","arXiv ID or version URL (e.g. 2401.00001v2)"],
+  ["#finalDOI","选填正式出版 DOI","Optional published DOI"]
+ ];
  const labels=views50.map(([,,b])=>$(b).textContent.split(" · ")[0]);
  function draw(){
   const en=document.documentElement.dataset.guide==="en";
-  toggle.textContent=en?"中文导航":"English navigation";toggle.setAttribute("aria-pressed",String(en));
-  toggle.title=en?"Switch navigation and text comparison back to Chinese":"英文导航与各页导读。部分工具保留中文。";
-  document.querySelector("header b").lastChild.nodeValue=en?" BylineScope　/　Publication review":" BylineScope　/　学者与论文观察台";
+  toggle.textContent=en?"中文":"English";toggle.setAttribute("aria-pressed",String(en));
+  toggle.title=en?"切换回中文界面":"Switch interface to English";
+  document.querySelector("header b").textContent=en?"BylineScope · Publication review":"BylineScope · 学者与论文核查";
   const foot=document.querySelector("footer");
-  foot.querySelector("a").textContent=en?"Review criteria":"学术诚信核查标准";
+  foot.querySelector("a").textContent=en?"Review criteria":"核查标准";
   foot.querySelector("a:last-of-type").textContent=en?"User guide":"使用说明";
-  foot.lastChild.nodeValue=en?"　·　BylineScope　/　Academic metadata and public evidence":"　·　BylineScope　/　学术元数据与公开证据";
-  guide.hidden=!en;guide.replaceChildren();
+  if($("privacy")&&!live)$("privacy").textContent=en?"Offline mode: inspect local files directly, or run start.cmd / sh start.sh for live lookups.":"本地文件可直接核对。实时检索需启动 start.cmd 或 sh start.sh。";
+  for(const [sel,zh,eng] of pageCopy){
+   const el=document.querySelector(sel);if(el)el.textContent=en?eng:zh
+  }
+  for(const [sel,zh,eng] of placeholders){
+   const el=document.querySelector(sel);if(el)el.placeholder=en?eng:zh
+  }
+  guide.hidden=true;guide.replaceChildren();
   for(const [i,[route,,id]] of views50.entries()){
-   const button=$(id),label=entries[route][0],receiving=route==="bundle"&&location.hash==="#receive";
+   const button=$(id),label=navNames[route];
    const number=id==="bundleTab"?(button.textContent.match(/ · [0-9]+$/)?.[0]||""):"";
    button.textContent=(en?label:labels[i])+number;
-   button.title=en?labels[i]:label;
-   if(en&&button.classList.contains("on")){
-    const a=node("a","Read the guide ↗");a.href=entries[route][2]+".md";a.target="_blank";a.rel="noreferrer";
-    if(receiving)a.href="REVIEW.md";
-    guide.append(node("b",label),node("span",receiving?"Open a local evidence ZIP. Record your observations, then compare with an earlier review or a second sheet. Save your sheet before refreshing.":entries[route][1]),a)
-   }
+   button.title=en?labels[i]:label
   }
  }
  toggle.onclick=()=>{
   document.documentElement.dataset.guide=document.documentElement.dataset.guide==="en"?"zh":"en";
   draw();document.dispatchEvent(new Event("guidechange"))
  };
- guide.lang="en";window.addEventListener("hashchange",draw);draw()
+ guide.lang="en";window.addEventListener("hashchange",draw);
+ window.addEventListener("DOMContentLoaded",draw);draw()
 })();

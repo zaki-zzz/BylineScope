@@ -1,10 +1,12 @@
 "use strict";
 const openProof55=(()=>{
  const panel=$("proofPanel"),P=RoleProof;
- const roles={equal:"同等贡献 / Equal",cofirst:"共同一作 / Joint first",colast:"共同末位 / Joint last",corresponding:"通讯 / Corresponding",cocorresponding:"共同通讯 / Joint contact"};
- const tiers={original:"原始材料 / Primary",full_text_annotation:"全文注释 / Full text",aggregated_metadata:"汇总记录 / Aggregated"};
- const decisions={pending:"待看原文 / Pending",confirmed:"文字支持 / Supported",uncertain:"仍有疑问 / Unclear",excluded:"关联有误 / Wrong link"};
- const warns={tex_order:"LaTeX 署名顺序或人数不同 / TeX roster differs",registry_order:"目录署名顺序或人数不同 / Catalog roster differs",duplicate_names:"名单含重名 / Repeated names",tex_partial:"LaTeX 提取不完整 / Partial TeX extraction"};
+ const en=()=>document.documentElement.dataset.guide==="en";
+ const t=(zh,eng)=>en()?eng:zh;
+ const roles=k=>t(...({equal:["同等贡献","Equal"],cofirst:["共同一作","Joint first"],colast:["共同末位","Joint last"],corresponding:["通讯作者","Corresponding"],cocorresponding:["共同通讯","Joint contact"]})[k]);
+ const tiers=k=>t(...({original:["原始材料","Primary"],full_text_annotation:["全文注释","Full text"],aggregated_metadata:["汇总记录","Aggregated"]})[k]);
+ const decisions=k=>t(...({pending:["待看原文","Pending"],confirmed:["文字支持","Supported"],uncertain:["仍有疑问","Unclear"],excluded:["关联有误","Wrong link"]})[k]);
+ const warns=k=>t(...({tex_order:["LaTeX 署名顺序或人数不同","TeX roster differs"],registry_order:["目录署名顺序或人数不同","Catalog roster differs"],duplicate_names:["名单含重名","Repeated names"],tex_partial:["LaTeX 提取不完整","Partial TeX extraction"]})[k]);
  const id=(el,k)=>{el.id="proof"+k;return el};
  const button=(k,name,fn,cls="")=>id(do46(name,fn,cls),k);
  const bar=(...els)=>{const wrap=node("div","","proofBar");wrap.append(...els);return wrap};
@@ -15,7 +17,7 @@ const openProof55=(()=>{
   el.placeholder=placeholder;el.setAttribute("aria-label",placeholder);el.spellcheck=false;
   return el
  };
- const loc=field("Title","题名、版本或 DOI / Work and version"),names=field("Names","按原文顺序，每行一人 / One name per line",4),tex=field("Tex","粘贴署名相关源码 / Paste TeX author declarations",5);
+ const loc=field("Title","题名、版本或 DOI"),names=field("Names","按原文顺序，每行一人",4),tex=field("Tex","粘贴署名相关 LaTeX 源码",5);
  loc.maxLength=400;
  const note=id(node("div","","caption"),"Status"),edit=node("div"),summary=node("div"),out=id(node("div"),"Result");
  note.setAttribute("role","status");
@@ -77,15 +79,15 @@ const openProof55=(()=>{
   forget();tex.value=value;fileText=hash;refresh()
  });
  for(const el of [names,tex,loc])el.oninput=()=>{if(el===tex)fileText=null;forget();refresh()};
- const remote=button("Fetch","读取公开首页 / Fetch PDF",()=>task(async()=>{
+ const remote=button("Fetch","读取公开首页",()=>task(async()=>{
   const data=await request47("front",{id:catalog.identifier,byline:true});
   forget();page=data;source=data.source||"public";refresh();await calculate()
  }));
- const drop=button("Drop","移除 PDF / Remove",()=>{forget();page=null;source=null;refresh()});
+ const drop=button("Drop","移除 PDF",()=>{forget();page=null;source=null;refresh()});
  function refresh(){
-  pdfLabel.textContent=page?(page.engine||"Poppler")+" · "+page.lines.length+" 行 / lines · SHA-256 "+page.sha256:
-   "本地 PDF 首页 · 24 MiB 以内 / Local PDF up to 24 MiB";
-  picked.textContent=(example?"含虚构材料 · Example　":"")+(catalog?"从论文列表载入 / Loaded from list　"+catalog.title:"");
+  pdfLabel.textContent=page?(page.engine||"Poppler")+" · "+page.lines.length+t(" 行"," lines")+" · SHA-256 "+page.sha256:
+   t("支持 24 MiB 以内本地 PDF 首页","Local PDF first page up to 24 MiB");
+  picked.textContent=(example?t("含虚构示例　","Synthetic sample　"):"")+(catalog?t("从论文列表载入：","Loaded from list: ")+catalog.title:"");
   remote.hidden=!live||!catalog?.identifier;
   drop.hidden=!page
  }
@@ -115,103 +117,131 @@ const openProof55=(()=>{
   active.reviews=reviews;draw();
   note.textContent="材料与识别结果一致，已载入笔记。 Sources and extraction match. Notes loaded."
  });
- const demo=button("Demo","试用虚构论文 / Demo",()=>task(async()=>{
+ const demo=button("Demo","试用虚构论文",()=>task(async()=>{
   if(!canReplace())return;
   clear();example=true;loc.value="Timing a paper aeroplane · synthetic";
   page=RoleDemoPage;source="example";tex.value=TexRoles.demo;
   names.value="Ada Demo\nBo Example\nCy Fixture";refresh();await calculate()
  }));
  const a=node("div"),b=node("div"),pair=node("div","","proofSides");
- const selectPdf=button("Open","打开 PDF / Open",()=>local.click());
- a.append(label46("署名顺序 / Byline",names),bar(selectPdf,remote,drop,local),pdfLabel);
- b.append(label46("LaTeX",tex),bar(button("Choose","打开 TeX / Open",()=>texFile.click()),texFile,guide("TEX-ROLES","语法 / Syntax")),node("p","只读文本，不编译。空名单时使用源码顺序。 Static parsing. A blank roster uses the TeX order.","caption"));
+ const selectPdf=button("Open","打开 PDF",()=>local.click());
+ const clearBtn=button("Clear","清空",clear),guideProof=guide("PROOF","操作说明");
+ const chooseTex=button("Choose","打开 TeX",()=>texFile.click()),guideTex=guide("TEX-ROLES","语法说明");
+ const runBtn=button("Run","对照署名",()=>task(calculate),"go"),loadBtn=button("Load","载入已存笔记",()=>load.click());
+ const bylineLabel=label46("署名顺序",names),texLabel=label46("LaTeX 源码",tex);
+ const texHint=node("p","静态解析文本，不执行编译；名单留空时使用源码顺序。","caption");
+ const saveHint=node("p","修改输入前请先导出；载入笔记需先在相同材料上运行对照。","caption");
+ const pageTitle=node("h1","署名证据核对"),pageLead=node("p","并排核对 PDF 首页、LaTeX 源码与目录记录中的姓名、贡献说明和通讯标记。");
+ a.append(bylineLabel,bar(selectPdf,remote,drop,local),pdfLabel);
+ b.append(texLabel,bar(chooseTex,texFile,guideTex),texHint);
  pair.append(a,b);
- edit.append(bar(demo,button("Clear","清空 / Clear",clear),guide("PROOF","操作 / Guide")),picked,loc,pair,
-  bar(button("Run","对照署名 / Compare",()=>task(calculate),"go"),button("Load","核对报告并载入笔记 / Restore",()=>load.click()),load),
-  node("p","更改输入前先导出。加载笔记需先在相同材料上运行比对。 Save before editing. Compare the same inputs before restoring notes.","caption"));
- panel.append(node("small","BYLINE　／　SOURCES"),node("h1","从署名追到原文脚注。"),node("p","并排核对姓名、贡献说明与通讯标记。 Trace each label to the author line and original note."),edit,note,summary,out);refresh();
+ edit.append(bar(demo,clearBtn,guideProof),picked,loc,pair,bar(runBtn,loadBtn,load),saveHint);
+ panel.append(pageTitle,pageLead,edit,note,summary,out);
+ function syncProofLang(){
+  pageTitle.textContent=t("署名证据核对","Byline evidence");
+  pageLead.textContent=t("并排核对 PDF 首页、LaTeX 源码与目录记录中的姓名、贡献说明和通讯标记。","Compare author order, contribution notes and correspondence markers across PDF, LaTeX and catalog records.");
+  demo.textContent=t("试用虚构论文","Try sample");
+  clearBtn.textContent=t("清空","Clear");
+  guideProof.textContent=t("操作说明 ↗","Guide ↗");
+  selectPdf.textContent=t("打开 PDF","Open PDF");
+  remote.textContent=t("读取公开首页","Fetch PDF");
+  drop.textContent=t("移除 PDF","Remove PDF");
+  chooseTex.textContent=t("打开 TeX","Open TeX");
+  guideTex.textContent=t("语法说明 ↗","Syntax ↗");
+  runBtn.textContent=t("对照署名","Compare byline");
+  loadBtn.textContent=t("载入已存笔记","Restore notes");
+  bylineLabel.firstChild.nodeValue=t("署名顺序","Byline order");
+  texLabel.firstChild.nodeValue=t("LaTeX 源码","LaTeX source");
+  loc.placeholder=t("题名、版本或 DOI","Title, version or DOI");
+  names.placeholder=t("按原文顺序，每行一人","One author name per line");
+  tex.placeholder=t("粘贴署名相关 LaTeX 源码","Paste TeX author declarations");
+  texHint.textContent=t("静态解析文本，不执行编译；名单留空时使用源码顺序。","Static parsing only. Leave byline blank to use TeX order.");
+  saveHint.textContent=t("修改输入前请先导出；载入笔记需先在相同材料上运行对照。","Export before editing. Run comparison on identical inputs before restoring notes.");
+  refresh();if(active)draw()
+ }
+ document.addEventListener("guidechange",syncProofLang);refresh();
  function draw(){
   summary.replaceChildren();out.replaceChildren();
   const state=active,f=state.facts,totals=f.summary;
   const banner=node("div","","proofTotals");
-  for(const [label,value] of [["署名 / Names",totals.authors],["角色依据 / Entries",totals.entries],["待关联 / Unbound",totals.unresolved],["名单差异 / Differences",totals.differences]]){
+  for(const [label,value] of [[t("署名人数","Authors"),totals.authors],[t("角色依据","Entries"),totals.entries],[t("待关联","Unbound"),totals.unresolved],[t("名单差异","Differences"),totals.differences]]){
    const tile=node("div");tile.append(node("b",String(value)),node("span",label));banner.append(tile)
   }
   summary.append(banner);
-  if(f.example)summary.append(node("b","含虚构材料 / Includes synthetic material"));
-  if(f.pdf&&!f.pdf.lines)summary.append(node("p","未定位到可用的文字行，请查看完整首页。 No usable text lines. Inspect the full page.","proofWarn"));
-  if(f.pdf&&!totals.authors)summary.append(node("p","请按原文输入署名名单，或载入同一版本的 TeX。 Add the byline or matching TeX to link names.","proofWarn"));
-  if(f.alpha)summary.append(node("p","可能按字母排序，位次不能说明贡献比例。 Check alphabetical ordering.","proofWarn"));
-  for(const w of f.warnings)summary.append(node("p",warns[w],"proofWarn"));
+  if(f.example)summary.append(node("b",t("含虚构材料","Includes synthetic material")));
+  if(f.pdf&&!f.pdf.lines)summary.append(node("p",t("未定位到可用的文字行，请查看完整首页。","No usable text lines. Inspect the full page."),"proofWarn"));
+  if(f.pdf&&!totals.authors)summary.append(node("p",t("请按原文输入署名名单，或载入同一版本的 TeX。","Add the byline or matching TeX to link names."),"proofWarn"));
+  if(f.alpha)summary.append(node("p",t("可能按字母排序，位次不能说明贡献比例。","Check alphabetical ordering."),"proofWarn"));
+  for(const w of f.warnings)summary.append(node("p",warns(w),"proofWarn"));
   for(const record of f.comparisons.filter(x=>x.state==="different")){
-   summary.append(node("p",roles[record.kind]+"　·　名单不一致，分开保留 / Lists differ.　"+
-    record.sources.map(s=>s.origin+" "+s.positions.map(i=>"#"+i).join(", ")+(s.partial?" (?)":"")).join("　/　"),"proofWarn"))
+   summary.append(node("p",roles(record.kind)+" · "+t("名单不一致，分开保留：","Lists differ: ")+
+    record.sources.map(s=>s.origin+" "+s.positions.map(i=>"#"+i).join(", ")+(s.partial?" (?)":"")).join(" / "),"proofWarn"))
   }
   const more=node("details");
-  more.append(node("summary","来源与提取范围 / Coverage"));
-  if(f.pdf)more.append(node("p","PDF SHA-256　"+f.pdf.sha256),f.pdf.source.startsWith("https://")?link(f.pdf.source,"打开原件 / Source ↗"):node("p",f.pdf.source));
+  more.append(node("summary",t("来源与提取范围","Sources and coverage")));
+  if(f.pdf)more.append(node("p","PDF SHA-256　"+f.pdf.sha256),f.pdf.source.startsWith("https://")?link(f.pdf.source,t("打开原件 ↗","Source ↗")):node("p",f.pdf.source));
   if(f.tex)more.append(node("p","TeX SHA-256　"+f.tex.sha256),node("p","TeX　"+f.tex.names.join(" · ")));
   if(f.registry.length)more.append(node("p","DBLP　"+f.registry.join(" · ")));
   if(f.notes.length)more.open=true;
   for(const n of f.notes)more.append(node("p",n,"caption"));
-  more.append(bar(guide("PDF-ROLES","PDF"),guide("ROLE-CLIPS","截图 / Clips")));
+  more.append(bar(guide("PDF-ROLES","PDF"),guide("ROLE-CLIPS",t("截图说明","Clips"))));
   summary.append(more);
   if(page?.image){
-   const full=node("details"),img=new Image();img.alt="PDF 首页 / First page";img.src="data:image/png;base64,"+page.image;
-   full.append(node("summary","查看完整首页 / Full first page"),img);summary.append(full)
+   const full=node("details"),img=new Image();img.alt=t("PDF 首页","First page");img.src="data:image/png;base64,"+page.image;
+   full.append(node("summary",t("查看完整首页","Full first page")),img);summary.append(full)
   }
   const list=node("div","","proofRoster");
   for(const r of f.authors){
    const row=node("div"),name=node("b","#"+r.position+"　"+r.name);
    row.append(name);
-   if(!r.entries.length)row.append(node("span","未查到标记 / No label found","caption"));
+   if(!r.entries.length)row.append(node("span",t("未查到标记","No label found"),"caption"));
    for(const index of r.entries){
-    const x=f.items[index-1],chip=do46(x.origin+"　"+roles[x.kind],()=>select(x.id));
+    const x=f.items[index-1],chip=do46(x.origin+"　"+roles(x.kind),()=>select(x.id));
     chip.dataset.entry=String(x.id);if(r.disputed.includes(x.kind))chip.classList.add("disputed");
     row.append(chip)
    }
    list.append(row)
   }
-  summary.append(node("p","名单序号仅代表排列位置。未标明的通讯、共同一作等维持未知。 Order alone establishes no role. Select a label to see the evidence.","caption"),list);
+  summary.append(node("p",t("序号仅代表排列位置，未标明的角色保持未知。点标签查看原文依据。","Order alone establishes no role. Select a label to inspect its source."),"caption"),list);
   if(f.unbound.length){
    const d=node("details");
-   d.append(node("summary","未关联的 PDF 线索 / Unbound　"+f.unbound.length));
+   d.append(node("summary",t("未关联的 PDF 线索 ","Unbound PDF lines ")+f.unbound.length));
    for(const x of f.unbound)d.append(node("p","L"+x.line+"　"+x.basis),node("p",x.reason,"caption"));
    summary.append(d)
   }
-  const menu=id(node("select"),"Entry");menu.setAttribute("aria-label","署名线索 / Evidence");
-  for(const x of f.items)menu.add(new Option("#"+x.id+" · "+x.origin+" · "+(x.name||"—")+" · "+roles[x.kind]+(x.reason?"　?":""),x.id));
+  const menu=id(node("select"),"Entry");menu.setAttribute("aria-label",t("署名线索","Evidence"));
+  for(const x of f.items)menu.add(new Option("#"+x.id+" · "+x.origin+" · "+(x.name||"—")+" · "+roles(x.kind)+(x.reason?"　?":""),x.id));
   menu.hidden=!f.items.length;
   const evidence=id(node("div"),"Evidence");
   menu.onchange=()=>select(+menu.value,false);
-  const download=button("JSON","导出 JSON / Save",()=>save(example?"example-authorship":"authorship",report()));
-  out.append(bar(menu,download,bundleButton("署名证据",report,example)),node("p","记录含署名、原文片段、摘要和笔记，截图需单独保存。 Reports contain names, excerpts, digests and notes. Save images separately.","caption"),evidence);
+  const download=button("JSON",t("导出 JSON","Export JSON"),()=>save(example?"example-authorship":"authorship",report()));
+  out.append(bar(menu,download,bundleButton("署名证据",report,example)),node("p",t("JSON 含署名、原文片段、摘要和笔记，截图需单独保存。","JSON includes names, excerpts, digests and notes. Save screenshots separately."),"caption"),evidence);
   let revision=0;
   if(f.items.length)select(1,false);
-  else evidence.append(node("p","尚未定位到明确角色。请查看原件或补充材料。 No role statement located. Check the original."));
+  else evidence.append(node("p",t("尚未定位到明确角色声明，请查看原件。","No explicit role statement located. Check the original.")));
   async function select(index,scroll=true){
    if(state!==active)return;
    const ticket=++revision;
    menu.value=String(index);
    for(const chip of list.querySelectorAll("button"))chip.classList.toggle("picked",chip.dataset.entry===String(index));
    const x=f.items[index-1],r=state.reviews[index-1];
-   const title=node("h2",(x.name||"—")+"　"+roles[x.kind]);
-   evidence.replaceChildren(title,node("small",x.origin+"　/　"+tiers[x.level]));
-   if(x.reason)evidence.append(node("p","待核对姓名、次序或覆盖，未归入名单。 No unique roster match or incomplete source.　"+x.reason,"proofWarn"));
-   if(x.marker)evidence.append(node("p","标记 / Marker　"+x.marker));
+   const title=node("h2",(x.name||"—")+"　"+roles(x.kind));
+   evidence.replaceChildren(title,node("small",x.origin+" · "+tiers(x.level)));
+   if(x.reason)evidence.append(node("p",t("待核对姓名、次序或覆盖，未归入名单：","Unmatched or incomplete source: ")+x.reason,"proofWarn"));
+   if(x.marker)evidence.append(node("p",t("标记 ","Marker ")+x.marker));
    evidence.append(node("p",x.basis,"proofExcerpt"));
-   if(x.source)evidence.append(link(x.source,"查看来源 / Read source ↗"));
+   if(x.source)evidence.append(link(x.source,t("查看来源 ↗","Read source ↗")));
    const preview=node("div","","proofClip");
-   const choice=id(node("select"),"Decision"),comment=field("Note","原文依据、不同版本或待确认问题 / Review note",2);comment.maxLength=700;
-   choice.setAttribute("aria-label","人工复核 / Review");
-   for(const k of P.decisions)choice.add(new Option(decisions[k],k));
+   const choice=id(node("select"),"Decision"),comment=field("Note",t("记录原文依据、版本差异或待确认问题","Record source basis, version differences or open questions"),2);comment.maxLength=700;
+   choice.setAttribute("aria-label",t("人工复核","Review"));
+   for(const k of P.decisions)choice.add(new Option(decisions(k),k));
    choice.value=r.state;choice.onchange=()=>r.state=choice.value;
    comment.value=r.note;comment.oninput=()=>r.note=comment.value;
    evidence.append(preview,bar(choice,comment));
    if(scroll)evidence.scrollIntoView({block:"start"});
    if(!x.line)return;
-   const via=x.markerLine&&x.markerLine!==x.line?"　→　标记 / Marker L"+x.markerLine:"";
-   preview.append(node("p","署名 / Name L"+x.authorLine+via+"　→　声明 / Statement L"+x.line+(x.end!==x.line?"–"+x.end:""),"caption"));
+   const via=x.markerLine&&x.markerLine!==x.line?" → "+t("标记 L","Marker L")+x.markerLine:"";
+   preview.append(node("p",t("署名 L","Name L")+x.authorLine+via+" → "+t("声明 L","Statement L")+x.line+(x.end!==x.line?"–"+x.end:""),"caption"));
    if(x.origin==="LaTeX"){
     const lines=tex.value.split(/\r\n?|\n/);
     const indices=new Set([x.authorLine,x.markerLine,x.line,x.end]);

@@ -89,7 +89,7 @@
   toggle.textContent=en?"Global institutions":"全球机构与实验室";
   $("byName").textContent=en?"Name search":"姓名检索";
   $("byRegion").textContent=en?"Browse authors by region":"按国家与省份浏览";
-  $("standardButton").textContent=en?"Review criteria":"学术诚信标准";
+  $("standardButton").textContent=en?"Review criteria":"核查标准";
   summary.textContent=en?"Live registry search and lab websites":"联网查 ROR 与实验室官网"
  }
  function route(){

@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BylineScope · 学者与论文观察台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="audit.css"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="roles.css"><link rel="stylesheet" href="batch_ui.css"><link rel="stylesheet" href="cv_ui.css"><link rel="stylesheet" href="reference_ui.css"><link rel="stylesheet" href="artifact_ui.css"><link rel="stylesheet" href="bundle.css"><link rel="stylesheet" href="metric.css"><link rel="stylesheet" href="figure.css"><link rel="stylesheet" href="baseline.css"><link rel="stylesheet" href="parallel.css"><link rel="stylesheet" href="cite_map.css"><link rel="stylesheet" href="navigation.css"><link rel="stylesheet" href="blind.css"><link rel="stylesheet" href="proof.css"><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="atlas_list.css"><link rel="stylesheet" href="received.css"></head>
-<body><header><div><b><i>∴</i> BylineScope　/　学者与论文观察台</b><span>CS　·　LOCAL　0.10</span><button id="language53" type="button">English navigation</button></div></header>
+<body><header><div><b>BylineScope · 学者与论文核查</b><button id="language53" type="button">English</button></div></header>
 <main><nav><button id="people">作者与论文</button><button id="proofTab">署名证据</button><button id="paperTab">论文复算</button><button id="versionsTab">版本比对</button><button id="batchTab">批量核对</button><button id="cvTab">简历对账</button><button id="referenceTab">参考文献</button><button id="artifactTab">论文仓库</button><button id="figureTab">图像对照</button><button id="metricTab">指标核对</button><button id="citeMapTab">引文定位</button><button id="parallelTab">中英对照</button><button id="bundleTab">证据包</button></nav><div id="languageGuide53" hidden></div>
 <div id="engine56"></div>
 <section id="proofPanel" hidden></section>
-<section id="authors"><div id="authorIntro"><small>01　／　DBLP　+　CROSSREF</small><h1>查学者履历，核对论文。</h1>
-<p>查找高校和研究机构，按作者位次筛选论文，核对贡献说明与公开记录。</p></div>
-<div class="row" id="searchMode"><button id="byName" aria-pressed="true">姓名检索</button><button id="byRegion" aria-pressed="false">按国家与省份浏览</button><button id="byLab">全球机构与实验室</button><button id="standardButton">学术诚信标准</button></div>
-<section id="reader56"></section>
+<section id="authors"><div id="authorIntro"><h1>作者与论文核查</h1>
+<p>检索学者公开书目、按作者序位筛选论文，或在下方直接读取本机 PDF 首页。</p></div>
+<div class="row" id="searchMode"><button id="byName" aria-pressed="true">姓名检索</button><button id="byRegion" aria-pressed="false">按国家与省份浏览</button><button id="byLab">全球机构与实验室</button><button id="standardButton">核查标准</button></div>
 <div id="standardHere" hidden></div>
+<div id="byText"><form id="search"><input id="name" required maxlength="96" placeholder="中文名、英文署名、DBLP 编号或 ORCID" aria-label="署名"><button class="go">查找作者</button></form>
+<div class="row" id="try"><button id="demo" type="button">试用虚构示例</button><span class="caption" id="privacy"></span></div></div>
+<section id="reader56"></section>
 <section id="labs49" hidden></section><section id="territory" hidden>
 <div class="filters46">
 <label>国家或地区<select id="country46"><option value="中国">中国</option></select></label>
@@ -23,22 +25,18 @@
 <div class="row" id="paging46"><button id="back46">上一页</button><span id="bounds46"></span><button id="more46">下一页</button></div>
 <p class="caption" id="credit46"></p>
 </section>
-<div id="byText"><form id="search"><input id="name" required maxlength="96" placeholder="中文名、英文署名、DBLP 编号或 ORCID" aria-label="署名"><button class="go">查找作者</button></form>
-<div id="try"><button id="demo">试用虚构示例 ↗</button><span class="caption"> 无需账号 · 可离线查看署名、筛选和导出</span></div>
-<p class="caption" id="privacy"></p></div><div id="selectedRegion" hidden></div><div role="status" id="status"></div><div id="list"></div>
+<div id="selectedRegion" hidden></div><div role="status" id="status"></div><div id="list"></div>
 <section id="bio" hidden><div id="about"></div><section id="history48" aria-label="核对与导出公开履历"></section>
 <h2 class="catalog">署名著作</h2><p class="caption">核对署名会将 DBLP 编号和 DOI 用于 DBLP、Crossref、OpenAlex 的公开查询。核对 DOI 会查阅 Crossref 的公开更新。CSV、JSON 在本机生成。BibTeX 和 RIS 会联网核对书目署名。</p>
 <div id="orderDesk"></div><div id="workDesk"></div><div class="line"><input id="filter" aria-label="筛选论文" placeholder="按标题、年份或会议筛选"><button id="audit" class="go">核对本页 DOI</button></div>
 <p id="batch" role="status" class="caption"></p><div id="works"></div><div class="line"><button id="prev">上一页</button><span id="range"></span><button id="next">下一页</button></div></section>
 </section>
 <section id="paper" hidden>
-<small>02　／　PAPER　·　TABLES</small>
-<h1>表里的数字，能算回来吗？</h1>
-<p>用 DOI 或 arXiv 编号找论文，打开 PDF 后选取数字。原文中的输入、报告值和计算过程都可以带走。</p>
+<h1>论文表格复算</h1>
+<p>输入 DOI、arXiv 编号或打开本机 PDF，选取表内数字核对算术与舍入范围。</p>
 <form id="findPaper"><input id="paperId" autocomplete="off" required maxlength="512" aria-label="DOI 或 arXiv 编号" placeholder="输入 DOI、arXiv 编号或对应链接"><button class="go" id="paperSearch">查找论文</button></form>
-<div class="row" id="loaders"><button id="examplePDF">试算虚构论文</button><button id="pickPDF">选择本机 PDF</button><input id="pdfFile" type="file" accept="application/pdf,.pdf" hidden><button id="onlyPage">仅看 PDF 首页</button><input id="pageFile" type="file" accept="application/pdf,.pdf" hidden><button id="clearPDF" hidden>关闭并清除</button></div>
+<div class="row" id="loaders"><button id="examplePDF" type="button">试算虚构论文</button><button id="pickPDF" type="button">选择本机 PDF</button><input id="pdfFile" type="file" accept="application/pdf,.pdf" hidden><button id="onlyPage" type="button">仅看 PDF 首页</button><input id="pageFile" type="file" accept="application/pdf,.pdf" hidden><button id="clearPDF" type="button" hidden>关闭并清除</button><button id="walkthrough54" type="button">下载离线自测包</button><a id="walkGuide54" href="WALKTHROUGH.md" target="_blank" rel="noreferrer">自测说明 ↗</a></div>
 <p class="caption" id="sourceHint"></p>
-<div class="row"><button id="walkthrough54">运行离线自测 · Download test ZIP</button><a href="WALKTHROUGH.md" target="_blank" rel="noreferrer">自测说明 · Guide ↗</a></div>
 <p class="caption" id="walkStatus54" role="status"></p>
 <p role="status" id="paperMsg"></p><div id="edition"></div><div id="target47"></div>
 <div id="reader" hidden>
@@ -57,39 +55,38 @@
 <div id="selections" role="status"></div>
 <div id="lines44" tabindex="0" aria-label="PDF 文字层与数字"></div>
 </section>
-<p class="caption">这是表内算术核查。训练结果与实验条件需要另外复现。</p>
+<p class="caption">仅核对表内算术，训练与实验条件需另行复现。</p>
 </section>
 <section id="versions" hidden>
-<small>03　／　VERSIONS</small><h1>对照投稿版本的署名</h1>
-<p>输入 arXiv 编号，比较首版与指定版或最新版。另填正式出版 DOI 时，会单独查 Crossref 对照。</p>
-<form id="versionsForm" class="row"><input aria-label="arXiv" id="arxiv" required placeholder="arXiv ID 或版本链接" maxlength="170">
-<input aria-label="正式出版 DOI" id="finalDOI" placeholder="选填出版 DOI" maxlength="260"><button class="go">比对版本</button></form>
+<h1>投稿版本署名比对</h1>
+<p>输入 arXiv 编号比较首版与目标版署名变化，选填出版 DOI 对照 Crossref 记录。</p>
+<form id="versionsForm" class="row"><input aria-label="arXiv" id="arxiv" required placeholder="arXiv ID 或版本链接（如 2401.00001v2）" maxlength="170">
+<input aria-label="正式出版 DOI" id="finalDOI" placeholder="选填正式出版 DOI" maxlength="260"><button class="go">比对版本</button></form>
 <div id="versionsResult" role="status"></div></section>
 <section id="batchPanel" hidden></section><section id="cvPanel" hidden>
-<small>05　／　CV DIFF</small>
-<h1>逐条对照简历与论文书目</h1>
-<p>使用本机书目核对署名、会议类别和出版更新。简历只在本机处理。</p>
-<div class="cvActions"><button id="cvDemo" class="go">试用虚构简历</button><button id="cvClear">清空本页</button><a href="CV.md" target="_blank" rel="noreferrer">对账说明</a></div>
+<h1>简历与书目对账</h1>
+<p>使用本机书目核对署名序位、会议类别和出版更新，简历仅在本机处理。</p>
+<div class="cvActions"><button id="cvDemo" type="button">试用虚构简历</button><button id="cvClear" type="button">清空本页</button><a href="CV.md" target="_blank" rel="noreferrer">对账说明 ↗</a></div>
 <div class="cvSetup">
-<section><h2>1　选择对照书目</h2>
-<p>可在「作者与论文」打开档案，补查署名和 DOI，再回来读取。也可选择已导出的 JSON。</p>
-<div class="cvActions"><button id="cvUse">读取当前档案</button><button id="cvLoad">导入书目 JSON</button></div>
+<section><h2>选择对照书目</h2>
+<p>读取「作者与论文」中已打开的档案，或导入书目 JSON。</p>
+<div class="cvActions"><button id="cvUse" type="button">读取当前档案</button><button id="cvLoad" type="button">导入书目 JSON</button></div>
 <input type="file" id="cvCatalog" hidden accept="application/json,.json">
 <p id="cvSource" role="status">还未选择书目</p>
 </section>
-<section><h2>2　添加论文条目</h2>
-<p>选择本机 PDF 或 TXT，也可只粘贴论文部分。请在下方预览并删除无关内容。</p>
-<button id="cvChoose">选择 PDF 或 TXT</button><input type="file" id="cvFile" hidden accept="application/pdf,.pdf,text/plain,.txt">
+<section><h2>导入简历论文清单</h2>
+<p>选择本机 PDF 或 TXT 提取文本，也可直接在下方粘贴。</p>
+<button id="cvChoose" type="button">选择 PDF 或 TXT</button><input type="file" id="cvFile" hidden accept="application/pdf,.pdf,text/plain,.txt">
 <p id="cvFileInfo" role="status"></p></section>
 </div>
-<label for="cvText">论文清单　·　推荐每行一篇，保留 DOI、作者位次和会议类别</label>
-<textarea id="cvText" rows="6" maxlength="200000" autocomplete="off" spellcheck="false" placeholder="例如　可折叠图书馆的最短路径，SODA，共同一作"></textarea>
-<div class="cvActions"><button class="go" id="cvRun">开始本机对账</button><span class="caption">报告包含选中条目的文字和人工笔记，请私下保存。</span></div>
+<label for="cvText">论文清单（每行一篇，保留 DOI、作者序位和会议类别）</label>
+<textarea id="cvText" rows="6" maxlength="200000" autocomplete="off" spellcheck="false" placeholder="例如：可折叠图书馆的最短路径，SODA，共同一作"></textarea>
+<div class="cvActions"><button class="go" id="cvRun" type="button">开始本机对账</button><span class="caption">导出报告含所选条目与人工笔记，请妥善保存。</span></div>
 <p id="cvStatus" role="status"></p><div id="cvReport"></div>
 </section>
 <section id="referencePanel" hidden></section>
 <section id="artifactPanel" hidden></section><section id="figurePanel" hidden></section><section id="metricPanel" hidden></section><section id="citeMapPanel" hidden></section><section id="parallelPanel" hidden></section><section id="bundlePanel" hidden></section></main>
-<footer><a href="INTEGRITY.md" target="_blank" rel="noreferrer">学术诚信核查标准</a>　·　<a href="README.md" target="_blank" rel="noreferrer">使用说明</a>　·　BylineScope　/　学术元数据与公开证据</footer>
+<footer><a href="INTEGRITY.md" target="_blank" rel="noreferrer">核查标准</a><a href="README.md" target="_blank" rel="noreferrer">使用说明</a><span>BylineScope</span></footer>
 <dialog id="firstPage"><div class="row"><b>论文首页 · 作者与脚注</b><button id="closePage">关闭</button></div><div id="pageOutput" role="status"></div></dialog>
 <script src="synthetic.js"></script>
 <script src="signals.js"></script>

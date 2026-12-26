@@ -84,7 +84,7 @@ function mountAtlas57(host,lookup){
   const {row,parents,children,total,offset}=focus;
   const close=btn(t("关闭详情","Close"),()=>{++view;focus=null;renderDetail()});
   const header=node("div","","atlasHead");
-  header.append(node("small",t("机构关系　／　ROR","RELATIONSHIPS　／　ROR")),close);
+  header.append(node("small",t("机构详情","Institution details")),close);
   detail.append(header,node("h2",titleOf(row)),fieldsFor(row),actions(row));
   if(row[3].length)detail.append(node("p","ROR · "+row[3].join(" / "),"caption"));
   if(row[7]?.length){
@@ -133,9 +133,9 @@ function mountAtlas57(host,lookup){
   sync()
  }
  function fill(){
-  intro.replaceChildren(node("small",t("机构目录　／　离线","ORGANIZATIONS　／　OFFLINE")),
-    node("h2",n(meta.status.active)+t(" 家机构"," active institutions")),
-    node("p",meta.date+"　·　"+Object.keys(meta.locations).length+t(" 个 ROR 地区代码"," ROR area codes")));
+  intro.replaceChildren(
+    node("h2",t("全球机构目录","Global institution directory")),
+    node("p",t("离线检索 ROR 收录机构、上下级关系与地区分布。","Search ROR institutions, hierarchy links and regional records offline.")));
   source.replaceChildren(anchor("https://doi.org/"+meta.doi,"ROR "+meta.version+" ↗"),anchor("ATLAS.md",t("范围与来源 ↗","Coverage ↗")));
   const names=[t("名称、城市或 ROR","Name, city or ROR"),t("国家或地区","Country or area"),t("省级地区","Region"),t("机构类型","Type")];
   fields.forEach((el,i)=>el.textContent=names[i]);q.placeholder=t("如 清华大学、HKU、Inria","e.g. HKU, Inria, Cambridge");

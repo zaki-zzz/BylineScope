@@ -1,8 +1,9 @@
 "use strict";
 (()=>{
  const panel=$("bundlePanel"),root=node("section"),enter=node("button");
- root.id="receive58";enter.id="receiveOpen";
- panel.prepend(enter,root);
+ root.id="receive58";enter.id="receiveOpen";enter.type="button";
+ ($("bundleHead")||panel).append(enter);
+ panel.prepend(root);
  const language=()=>document.documentElement.dataset.guide==="en"?"en":"zh";
  const t=(zh,en)=>language()==="en"?en:zh;
  const label=status=>language()==="en"?({pending:"To review",confirmed:"Fact checked",excluded:"Concern resolved",uncertain:"Uncertain"})[status]:BylineBag.states[status];
@@ -93,11 +94,11 @@
  function sidebar(){
   collection.replaceChildren();
   const total=entries.length,done=entries.filter(x=>x.status!=="pending"&&x.note.trim()).length;
-  collection.append(node("small",t("有依据的意见","WITH REASONS")+"　"+done+" / "+total));
+  collection.append(node("small",t("已填依据","With reasons")+" "+done+" / "+total));
   bag.review.items.forEach((x,i)=>{
    const b=button("", "",()=>{index=i;sidebar();itemView();detail.focus()},"rvItem");
    b.dataset.pos=i;b.setAttribute("aria-pressed",String(i===index));
-   b.append(node("strong",String(i+1).padStart(2,"0")+"　"+x.label),
+   b.append(node("strong","#"+(i+1)+" "+x.label),
     node("span",label(entries[i].status)+(entries[i].status!=="pending"&&!entries[i].note.trim()?t(" · 缺依据"," · reason needed"):"")));
    collection.append(b)
   })
@@ -234,12 +235,12 @@
   if(compare)checked(sheet=>showComparison(sheet))
  }
  function draw(){
-  enter.textContent=t("收到证据包？打开并独立复核 →","Open a received bundle →");
-  const back=button("Back",t("← 制作证据包","← Build a bundle"),()=>{location.hash="bundle"});
-  const link=node("a",t("复核指南 ↗","Guide ↗"));link.href="REVIEW.md";link.target="_blank";link.rel="noreferrer";
+  enter.textContent=t("打开收到的证据包 →","Open received bundle →");
+  const back=button("Back",t("← 返回打包证据包","← Build bundle"),()=>{location.hash="bundle"});
+  const link=node("a",t("复核说明 ↗","Guide ↗"));link.href="REVIEW.md";link.target="_blank";link.rel="noreferrer";
   const nav=el("div","","rvBetween");nav.append(back,link);
-  title.replaceChildren(nav,node("small",t("证据包　／　离线复核","EVIDENCE　／　OFFLINE REVIEW")),
-   node("h1",bag?t("逐项复核","Review evidence"):t("打开收到的证据包","Open a received bundle")));
+  title.replaceChildren(nav,
+   node("h1",bag?t("逐项独立复核","Independent evidence review"):t("打开收到的证据包","Open received bundle")));
   intro.replaceChildren();body.replaceChildren();
   if(bag)working();else opening()
  }

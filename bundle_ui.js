@@ -36,7 +36,7 @@ const bundleButton=(()=>{
   const box=node("article"),top=node("div","","bagBar"),fields=node("div","","bagPair"),pick=node("select");
   for(const [v,s] of Object.entries(B.states))pick.add(new Option(s,v));
   pick.value=row.status;pick.onchange=()=>{row.status=pick.value;changed()};
-  const badge=node("small",String(i+1).padStart(2,"0")+"　/　"+B.sources[row.origin]+"　·　"+row.ext.toUpperCase()+"　·　"+human(row.data.length));
+  const badge=node("small","#"+(i+1)+" · "+B.sources[row.origin]+" · "+row.ext.toUpperCase()+" · "+human(row.data.length));
   const remove=do46("移除",()=>{items.splice(i,1);draw()});
   remove.setAttribute("aria-label","移除第 "+(i+1)+" 项");top.append(badge,remove);
   fields.append(field(row,"label","材料说明",100,"例如 表 2 的核对记录"),labelled("人工复核",pick));
@@ -129,11 +129,13 @@ const bundleButton=(()=>{
  status.id="bagStatus";status.setAttribute("role","status");action.id="bagExport";results.id="bagResult";
  choose.id="bagFiles";sample.id="bagDemo";list.id="bagList";clear.id="bagClear";
  bar.append(count,picker,sample,clear,choose);
- const intro=node("p","在各页点「加入证据包」保存当时的结果，或从本机选文件。材料只留在此标签页，刷新前请导出。");
+ const head=node("div","","bagHead");head.id="bundleHead";
+ head.append(node("h1","证据包打包与校验"));
+ const intro=node("p","汇总各页保存的核对快照或本机附件，导出带 SHA-256 清单的 ZIP（关闭或刷新标签页前请先导出）。");
  const guide=node("a","格式与复核说明 ↗");guide.href="BUNDLE.md";guide.target="_blank";guide.rel="noreferrer";
- editor.append(bar,node("p","最多 24 项，共 64 MiB。自选文件按原样打包。请先去掉无关的个人信息和无权分享的原文。","caption"),
+ editor.append(bar,node("p","最多 24 项、共 64 MiB，文件按原字节打包。请先移除无关个人信息与无权分享的原文。","caption"),
   labelled("记录标题",title),list,labelled("人工小结",summary),action,guide);
- panel.append(node("small","12　／　BAGIT　·　SHA-256"),node("h1","把复核过程交给下一位读者。"),intro,compare(),editor,status,results);
+ panel.append(head,intro,compare(),editor,status,results);
  draw();
  return function button(label,get,demo){
   const control=do46("加入证据包",()=>{

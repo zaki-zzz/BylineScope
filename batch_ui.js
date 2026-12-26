@@ -37,8 +37,8 @@
   input.append(bind("粘贴 CSV 清单", text), fields,
     node("p", "表头可用 tag、pid、doi，至少包含 pid 或 doi 一列。两个编号都有时仅查 DOI，署名关系需另行核对。每批最多 4 KiB，展开后最多 8 条。", "caption"),
     controls, status);
-  panel.append(node("small", "BYLINESCOPE　/　BATCH REVIEW"), node("h1", "批量核对出版更新"),
-    node("p", "按 DOI 查看更正、撤稿、关注声明和恢复记录。只有点击核对才会向 DBLP 或 Crossref 查询公开编号。分组代号留在本机，清单和结果仅在本页临时使用。"),
+  panel.append(node("h1", "批量核对出版更新"),
+    node("p", "按 DOI 或 DBLP 编号集中检查更正、撤稿、关注声明与恢复记录。"),
     input, output);
 
   function busy(on) {

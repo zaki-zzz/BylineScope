@@ -29,10 +29,10 @@ function blindReviewPanel(doc,page,rows,locate){
   catch(e){message.textContent=(errors[e.message]||errors.invalid)+(output.childElementCount?" 下方仍是上次结果。 Previous result retained.":"")}
   finally{body.inert=false;busy=false;root.removeAttribute("aria-busy")}
  }
- const title=node("summary","盲选公式 · Hide values from the assistant");
- const text=node("p","先选一个报告值。助手只看表格结构，提出公式和坐标。数字由本机从 PDF 读取。 Choose a reported value. The assistant proposes a formula from the layout, then this computer reads the numbers.");
+ const title=node("summary","盲选公式（对助手隐藏表格数值）");
+ const text=node("p","先选一个报告值。助手仅根据表格行列结构提出公式与坐标，实际数值只在本机从 PDF 读取。");
  const target=tag(node("select"),"Target"),hint=node("p","","blindLine");
- target.setAttribute("aria-label","报告值 / Target cell");
+ target.setAttribute("aria-label","报告值");
  const candidates=[];
  let sample="";
  for(const r of rows){
@@ -43,15 +43,15 @@ function blindReviewPanel(doc,page,rows,locate){
    if(demo&&/Glider/.test(r.text)&&c.text==="4.8")sample=key
   }
  }
- if(!candidates.length){root.append(title,node("p","本页没有可用数字。 No eligible numeric cells on this page."));return root}
+ if(!candidates.length){root.append(title,node("p","本页没有可用数字。"));return root}
  const search=tag(node("input"),"Filter");search.type="search";search.maxLength=60;
- search.placeholder="筛选数字或同行文字 / Filter";search.setAttribute("aria-label",search.placeholder);
- const preview=click("Preview","预览任务 · Preview",()=>run("正在本机准备… Preparing locally…",prepare),"go");
+ search.placeholder="筛选数字或同行文字";search.setAttribute("aria-label",search.placeholder);
+ const preview=click("Preview","预览任务",()=>run("正在本机准备…",prepare),"go");
  const step=tag(node("div"),"Ready");
  let current=null;
  function change(){
   current=candidates.find(c=>c.key===target.value)||null;
-  hint.textContent=current?.raw||"未找到匹配数字。 No matching values.";
+  hint.textContent=current?.raw||"未找到匹配数字。";
   preview.disabled=!current;message.textContent="";step.replaceChildren();output.replaceChildren()
  }
  function populate(){
@@ -60,10 +60,10 @@ function blindReviewPanel(doc,page,rows,locate){
   target.replaceChildren(...matched.slice(0,300).map(c=>new Option(c.label,c.key)));
   if(!term&&sample)target.value=sample;
   change();
-  if(matched.length>300)message.textContent="仅列出前 300 格，请缩小范围。 Filter to reach cells beyond the first 300."
+  if(matched.length>300)message.textContent="仅列出前 300 格，请缩小范围。"
  }
  target.onchange=change;search.oninput=populate;populate();
- body.append(node("small","仅在本机 · Original on this computer"),bar(search,target,preview),hint,step);
+ body.append(bar(search,target,preview),hint,step);
  root.append(title,text,body,message,output);
  root.open=demo;
  const providers={codex:"Codex",claude:"Claude Code",antigravity:"Antigravity"};

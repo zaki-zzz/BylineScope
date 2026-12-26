@@ -127,8 +127,8 @@
   bar(local,exporter,importer,picker,guide("SEMANTIC","安装与运行 ↗","Setup guide ↗")));
  controls.append(bar(demo,clear,guide("PARALLEL","操作与限制 ↗","How to compare ↗")),inputs,
   bar(label("已知关系","Document relationship",relation),start),advanced);
- P.append(node("small","11　／　TEXT PAIRS"),words("h1","把两种语言的段落放在一起读。","Read two texts side by side."),
-  words("p","按术语、数字、方法名和标识符定位候选段落。请核对文献版本、翻译声明和上下文。可离线打开带文字层的 PDF。","Find passages by shared concepts, numbers, methods and identifiers. Check versions, translations and context. PDFs with selectable text open offline."),
+ P.append(words("h1","中英段落对照","Parallel passage comparison"),
+  words("p","按共有术语、数值、方法名和标识符定位候选段落，高亮单侧出现的数量差异。","Match passages by shared concepts, numbers and identifiers, highlighting asymmetric quantities."),
   controls,status,out);
  function download(file,data){save46(file,JSON.stringify(data,null,2),"application/json")}
  function run(method,file){

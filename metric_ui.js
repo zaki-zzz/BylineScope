@@ -33,12 +33,12 @@
  for(const field of [average,unit,rows,where])field.addEventListener("input",invalidate);
  line.append(run,demo,clear,guide);
  setup.append(label46("指标口径",average),label46("未写百分号的数值",unit));
- panel.append(node("small","P　／　R　／　F1　·　LOCAL"),
-  node("h1","核对精确率、召回率与 F1。"),
-  node("p","把同一实验的三列数值粘贴进来，核对显示精度能否解释差异。计算只在本页进行。"),
+ panel.append(
+  node("h1","精确率、召回率与 F1 核对"),
+  node("p","粘贴同一实验的 P、R、F1（及可选 TP、FP、FN），在本机核对显示精度能否解释差异。"),
   setup,label46("来源或定位（可选）",where),
-  label46("每行填写 P　R　F1，可在末尾补 TP　FP　FN",rows),
-  node("p","可在首列加文字标签。用空格、制表符或逗号分列，保留原表末尾的零。三个指标都带 % 时按百分数读取。每批最多 120 行。","caption"),
+  label46("每行填写 P　R　F1（末尾可补 TP　FP　FN）",rows),
+  node("p","首列可加标签，支持空格、制表符或逗号分列，请保留原表末位零。每批最多 120 行。","caption"),
   line,status,out);
  function interval(x){return "["+M.approx(x.lower)+", "+M.approx(x.upper)+"]"}
  function describe(box,r){

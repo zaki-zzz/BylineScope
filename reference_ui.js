@@ -39,15 +39,15 @@
   opt.autocomplete="off";
   status.setAttribute("role","status");
   const box=node("article");
-  box.append(label("粘贴参考文献",text),label("或选择本机文件 / Open PDF, TXT, TSV",file),
+  box.append(label("粘贴参考文献",text),label("导入本机文件（PDF、TXT、TSV）",file),
     bar(parse,add,demo,clear),notes);
   const consent=label("",opt);
   consent.className="refConsent";
   consent.append("允许把缺少 DOI 的题名发到 Crossref 查候选");
   rules.append(consent,preview,run);
   workspace.append(paging,rows,rules);
-  panel.append(node("small","BYLINESCOPE　/　REFERENCES"),node("h1","核对参考文献"),
-    node("p","先在本机提取、校对条目。只有点击核对才会向 Crossref 查询。默认仅发送 DOI，作者与年份留在本机。"),
+  panel.append(node("h1","参考文献字段核对"),
+    node("p","先在本机提取并校对条目，确认后再向 Crossref 查询（默认仅发送 DOI）。"),
     box,workspace,status,report);
 
   // Preserve explicit TSV fields. Free text is a draft, not a resolved citation.
@@ -151,7 +151,7 @@
     }
     preview.replaceChildren(node("b","将向 Crossref 查询的字段"),lines);
     preview.append(node("p","重复查询可能合并。未提供的题名、作者或年份无法对照。","caption"));
-    if(!live)preview.append(node("p","可离线提取和编辑条目。查询 Crossref 需启动本机服务。 Extract and edit offline. Start the local app for Crossref queries."));
+    if(!live)preview.append(node("p","可离线提取和编辑条目；查询 Crossref 需启动本机服务。","caption"));
     run.disabled=working||!live||!valid||!n;
     run.textContent="核对本批文献（"+n+" 条可查询）"
   }

@@ -1,62 +1,16 @@
-#batchPanel .batchControls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  margin: 12px 0;
-  overflow-wrap: anywhere;
-}
-
-#batchPanel .batchFields {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 14px;
-  margin: 8px 0 13px;
-}
-
-#batchPanel label {
-  display: block;
-  font-weight: 650;
-  font-size: 14px;
-  min-width: 0;
-}
-
-#batchPanel :is(input, textarea, select) {
-  display: block;
-  min-width: 0;
-  width: 100%;
-  min-height: 44px;
-  margin-top: 6px;
-  color: inherit;
-  font: 400 15px/1.6 system-ui, sans-serif;
-  border: 1px solid #b6c8bd;
-  background: white;
-  border-radius: 9px;
-  padding: 9px 12px;
-}
-
-#batchPanel textarea {
-  resize: vertical;
-  font-family: ui-monospace, monospace;
-}
-
-#batchPanel .batchEvent {
-  margin: 9px 0;
-  padding: 10px 14px;
-  border-left: 3px solid #498270;
-  background: #f0f6f1;
-  font-size: 15px;
-  overflow-wrap: anywhere;
-}
-
-#batchPanel .batchEvent strong { margin-right: 12px }
-#batchPanel [role=status] { color: #175f50 }
-#batchPanel [role=status]:empty { display: none }
-#batchPanel h2 { overflow-wrap: anywhere }
-#batchPanel .batchControls a { min-width: 0 }
-
-@media (max-width: 620px) {
-  #batchPanel .batchFields { grid-template-columns: minmax(0, 1fr) }
-  #batchPanel article { padding: 14px }
-  #batchPanel .batchEvent strong { display: block }
+#batchPanel .batchControls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0;overflow-wrap:anywhere}
+#batchPanel .batchFields{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;margin:8px 0 12px}
+#batchPanel label{display:block;font-weight:600;font-size:13.5px;min-width:0}
+#batchPanel :is(input,textarea,select){display:block;min-width:0;width:100%;min-height:38px;margin-top:4px;color:inherit;font:400 14px/1.55 system-ui,sans-serif;border:1px solid var(--edge-strong);background:var(--surface);border-radius:var(--radius-md);padding:8px 11px}
+#batchPanel textarea{resize:vertical;font-family:Consolas,ui-monospace,monospace}
+#batchPanel .batchEvent{margin:8px 0;padding:10px 13px;border:1px solid var(--edge);border-radius:var(--radius-md);background:var(--surface-subtle);font-size:14px;overflow-wrap:anywhere}
+#batchPanel .batchEvent strong{margin-right:10px}
+#batchPanel [role=status]{color:#175f50}
+#batchPanel [role=status]:empty{display:none}
+#batchPanel h2{overflow-wrap:anywhere}
+#batchPanel .batchControls a{min-width:0}
+@media(max-width:620px){
+ #batchPanel .batchFields{grid-template-columns:minmax(0,1fr)}
+ #batchPanel article{padding:13px}
+ #batchPanel .batchEvent strong{display:block}
 }
