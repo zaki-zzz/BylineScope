@@ -46,4 +46,5 @@ jobs:
       - run: python -B -X utf8 -m unittest discover -v
       - run: python -B -X utf8 screen.py --demo --out demo-run
       - run: python -B -X utf8 context_notes.py --demo
-      - run: node --test role_checks.cjs
+      - run: python -B -X utf8 reference_check.py --demo
+      - run: node --test role_checks.cjs cv_checks.cjs

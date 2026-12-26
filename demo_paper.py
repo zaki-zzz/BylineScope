@@ -14,6 +14,11 @@ def build():
         (10, 52, 90, "Corresponding author: Cy Fixture, fixture@example.invalid"),
         (9, 52, 42, "Synthetic data for software testing. No real people, results or publications.")
     ]
+    return _page(lines)
+
+
+def _page(lines):
+    """Build a local fixture from hard-coded ASCII labels."""
     stream = "".join(f"BT /F1 {pt} Tf {x} {y} Td ({text}) Tj ET\n"
                      for pt, x, y, text in lines).encode("ascii")
     objects = [

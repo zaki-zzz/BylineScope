@@ -1,0 +1,320 @@
+"use strict";
+(() => {
+  const panel = $("referencePanel");
+  if (!panel) return;
+  const MAX = 12;
+  const labels = {doi:"DOI", title:"题名", author:"一位作者的姓或署名", year:"年份"};
+  const limits = {doi:512, title:1000, author:240, year:4};
+  const fields = Object.keys(labels);
+  const compare = ["title","author","year"];
+  const states = {
+    matched:"所查字段相符", different:"有字段差异", partial:"部分可核对", not_indexed:"本次未收录",
+    invalid:"格式待核", unavailable:"来源不可用", skipped:"未查询", candidate:"题名候选",
+    ambiguous:"多个候选", no_candidate:"未找到候选"
+  };
+  const checks = {match:"相符",different:"有差异",unknown:"未查到",omitted:"未提供"};
+  function pin(id,el){el.id=id;return el}
+  function label(caption,el){const l=node("label",caption);l.append(el);return l}
+  function bar(...children){const el=node("div","","refActions");el.append(...children);return el}
+  const text=pin("refPaste",node("textarea")), file=pin("refFile",node("input"));
+  const parse=pin("refParse",do46("提取条目",()=>ingest(text.value,false),"go"));
+  const add=pin("refAdd",do46("手动添加",()=>addEntry()));
+  const demo=pin("refDemo",do46("查看离线示例",()=>submit(true)));
+  const clear=pin("refClear",do46("清空",()=>reset()));
+  const rows=pin("refRows",node("div")), preview=pin("refPreview",node("div"));
+  const status=pin("refStatus",node("p","","caption")), report=pin("refReport",node("div"));
+  const opt=pin("refTitles",node("input")), run=pin("refRun",do46("核对本批文献",()=>submit(false),"go"));
+  const next=do46("下一批",()=>move(1)), prev=do46("上一批",()=>move(-1)), count=node("b");
+  const paging=bar(prev,count,next), notes=node("p","","caption"), workspace=node("div"), rules=node("article");
+  let batches=[], at=0, ticket=0, working=false;
+  const current=()=>batches[at] || [];
+
+  text.placeholder="每行一条，或粘贴含 [1]、[2] 等编号的参考文献。\n也支持四列，用制表符分隔 DOI、题名、作者、年份。";
+  text.rows=4;
+  text.spellcheck=false;
+  text.autocomplete="off";
+  file.type="file";
+  file.accept=".txt,.tsv,.pdf,text/plain,text/tab-separated-values,application/pdf";
+  opt.type="checkbox";
+  opt.autocomplete="off";
+  status.setAttribute("role","status");
+  const box=node("article");
+  box.append(label("粘贴参考文献",text),label("或选择本机 PDF、TXT、TSV",file),
+    bar(parse,add,demo,clear),notes);
+  const consent=label("",opt);
+  consent.className="refConsent";
+  consent.append("允许把缺少 DOI 的题名发到 Crossref 查候选");
+  rules.append(consent,preview,run);
+  workspace.append(paging,rows,rules);
+  panel.append(node("small","BYLINESCOPE　/　REFERENCES"),node("h1","核对参考文献"),
+    node("p","先在本机提取、校对条目。只有点击核对才会向 Crossref 查询。默认仅发送 DOI，作者与年份留在本机。"),
+    box,workspace,status,report);
+
+  // Preserve explicit TSV fields. Free text is a draft, not a resolved citation.
+  const marker=/^\s*(?:\[\s*\d{1,4}\s*\]|【\d{1,4}】|\(\d{1,3}\)|\d{1,3}[.、)](?=\s|\p{L}))\s*/u;
+  const heading=/^\s*(?:\d{1,2}[.]?\s*)?(?:references(?:\s+cited)?|bibliography|参\s*考\s*文\s*[献獻])\s*[:：]?\s*$/i;
+  const sectionEnd=/^\s*(?:appendix(?:\s+[A-Z])?|acknowledg(?:e)?ments?|附录[一二三四A-Z]?|致谢)\s*[:：]?\s*$/i;
+  const DOI=/(?:https?:\/\/(?:dx\.)?doi\.org\/|doi\s*[:：]?\s*)?(10\.\d{4,9}\/[^\s<>"，。；、【】]+)/ig;
+  function entry(row,raw=""){
+    return {data:{doi:"",title:"",author:"",year:"",...row},raw}
+  }
+  function tidyDoi(doi){
+    let s=doi.replace(/[.,;:!?'"”’]+$/g,"");
+    for(const [open,close] of [["(",")"],["[","]"],["{","}"]]){
+      if(s.endsWith(close)&&s.split(close).length>s.split(open).length)s=s.slice(0,-1)
+    }
+    return s
+  }
+  function draft(raw){
+    const clean=raw.replace(marker,"").trim();
+    const found=Array.from(clean.matchAll(DOI),m=>tidyDoi(m[1]));
+    if(found.length>1)return found.map(doi=>entry({doi},raw));
+    const tail=clean.replace(DOI,"").replace(/\s+/g," ").trim();
+    const date=tail.match(/\b(?:18|19|20)\d{2}(?=[a-z]?[).,;:\s]|$)/i);
+    const quoted=tail.match(/["“《]([^"”》]+)["”》]/);
+    let title=quoted?.[1]||"";
+    if(!title && date){
+      const before=tail.slice(0,date.index).trim();
+      const after=tail.slice(date.index+4).replace(/^[a-z]?[).:，,。;\s]+/i,"");
+      if(after && /[.。(]$/.test(before))title=after.split(/[。]|[.]\s+|\s+In:\s+/)[0];
+    }
+    if(!title && !date && !found.length)title=tail;
+    return [entry({doi:found[0]||"",title:title.trim(),year:date?.[0]||""},raw)]
+  }
+  function parseText(s,pdf){
+    const lines=s.replace(/^\uFEFF/,"").replace(/\u00ad/g,"").split(/\r\n?|\n|\f/);
+    const start=lines.findIndex(l=>heading.test(l));
+    const body=lines.slice(start+1);
+    const end=start>=0?body.findIndex(l=>sectionEnd.test(l)):-1;
+    const linesOnly=body.slice(0,end<0?body.length:end).filter(l=>l.trim());
+    if(!pdf && linesOnly.length && linesOnly.every(l=>l.split("\t").length===4)){
+      if(/^doi\t(?:title|题名)\t/i.test(linesOnly[0]))linesOnly.shift();
+      return {items:linesOnly.map(l=>{
+        const [doi,title,author,year]=l.split("\t").map(v=>v.trim());
+        return entry({doi,title,author,year},l)
+      }),hint:"已按四列 TSV 读入。"}
+    }
+    const grouped=[], numbered=linesOnly.some(l=>marker.test(l));
+    for(const line of linesOnly){
+      if(!numbered||marker.test(line))grouped.push([line]);
+      else if(grouped.length)grouped.at(-1).push(line);
+      else if(/10\.\d{4,9}\//.test(line))grouped.push([line])
+    }
+    let items=grouped.flatMap(g=>draft(g.join("\n").replace(/(10\.\d{4,9}\/(?:\S*[-/])?)\n\s*/g,"$1").replace(/\s+/g," ")));
+    let hint=start>=0?"从参考文献标题后提取。":"未找到独立的参考文献标题。";
+    if(pdf && !numbered){
+      items=items.filter(x=>x.data.doi);
+      hint+=" PDF 未识别到编号，暂取含 DOI 的行，请手动补充其他文献。"
+    }else if(!pdf && !numbered)hint+=" 按非空行提取。";
+    else hint+=" 按编号合并续行。";
+    return {items,hint}
+  }
+
+  function payload(){
+    return {search_titles:opt.checked,rows:current().map(({data})=>{
+      const item={};
+      for(const k of fields)item[k]=data[k].trim().replace(/\s+/g," ");
+      item.doi=item.doi.replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi\s*:\s*)/i,"").toLowerCase();
+      return item
+    })}
+  }
+  function refresh(){
+    workspace.hidden=!current().length;
+    prev.disabled=at===0; next.disabled=at+1>=batches.length;
+    prev.hidden=next.hidden=batches.length<2;
+    count.textContent="第 "+(at+1)+" / "+batches.length+" 批　·　本批 "+current().length+" / "+MAX+" 条";
+    add.disabled=working||current().length>=MAX;
+    parse.disabled=working||!text.value.trim();
+    demo.disabled=working;
+    file.disabled=working;
+    text.disabled=working;
+    workspace.inert=working;
+    const lines=node("ol"), planned=payload();
+    let valid=true, n=0;
+    for(const item of planned.rows){
+      const bad=fields.find(k=>Array.from(item[k]).length>limits[k]||/[\x00-\x1f\x7f]/.test(item[k]));
+      let msg;
+      if(bad){
+        valid=false;msg=labels[bad]+"超长或含控制符，请编辑（最多 "+limits[bad]+" 字符）"
+      }else if(item.year&&!/^[1-9]\d{3}$/.test(item.year)){
+        msg="请检查四位年份";valid=false
+      }else if(item.doi&&(!/^10\.\d{4,9}\/[^\s<>@＠"\\]+$/i.test(item.doi)||/%[0-9a-f]{2}|\/$/i.test(item.doi))){
+        msg="DOI 格式待核，请修改或移除该编号";valid=false
+      }else if(item.doi){
+        msg="DOI　"+item.doi;n++
+      }else if(item.title&&opt.checked&&(/[@＠]|https?:\/\//i.test(item.title)||!/[\p{L}\p{N}]/u.test(item.title))){
+        msg="请填写不含邮箱和网址的纯题名。";valid=false
+      }else if(item.title&&opt.checked){
+        msg="题名　"+item.title;n++
+      }else msg=item.title?"不发送 · 缺少 DOI":"不发送 · 请补充 DOI 或题名";
+      lines.append(node("li",msg))
+    }
+    preview.replaceChildren(node("b","将向 Crossref 查询的字段"),lines);
+    preview.append(node("p","重复查询可能合并。未提供的题名、作者或年份无法对照。","caption"));
+    if(!live)preview.append(node("p","静态预览只提供编辑和虚构示例。运行本机服务可查真实条目。"));
+    run.disabled=working||!live||!valid||!n;
+    run.textContent="核对本批文献（"+n+" 条可查询）"
+  }
+  function invalidate(){
+    ++ticket;working=false;
+    status.textContent="";report.replaceChildren()
+  }
+  function redraw(){
+    rows.replaceChildren();
+    current().forEach(({data,raw},i)=>{
+      const row=node("article"), grid=node("div","","refGrid");
+      const remove=do46("移除",()=>{
+        invalidate();opt.checked=false;
+        current().splice(i,1);
+        if(!current().length){batches.splice(at,1);at=Math.max(0,at-1)}
+        redraw()
+      });
+      remove.setAttribute("aria-label","移除第 "+(i+1)+" 条");
+      row.append(bar(node("b","文献 "+(i+1)),remove));
+      if(raw)row.append(node("p",raw,"refSource"));
+      for(const k of fields){
+        const field=node("input");
+        field.name=k;field.spellcheck=false;field.autocomplete="off";
+        field.value=data[k];
+        field.placeholder=k==="doi"?"缺少 DOI":k==="year"?"四位年份":"未提取，可补充";
+        if(k==="year")field.inputMode="numeric";
+        field.oninput=()=>{
+          data[k]=field.value;
+          if(k==="title"||k==="doi")opt.checked=false;
+          invalidate();refresh()
+        };
+        grid.append(label(labels[k],field))
+      }
+      row.append(grid);rows.append(row)
+    });
+    refresh()
+  }
+
+  function move(by){
+    if(working||!batches[at+by])return;
+    invalidate();at+=by;opt.checked=false;redraw()
+  }
+  function addEntry(){
+    if(working||current().length>=MAX)return;
+    invalidate();opt.checked=false;
+    if(!batches.length)batches.push([]);
+    current().push(entry({}));redraw();
+    rows.lastChild.querySelector("input").focus()
+  }
+  function reset(keepText=false){
+    invalidate();batches=[];at=0;opt.checked=false;
+    if(!keepText)text.value="";
+    file.value="";
+    notes.textContent="每批至多 12 条。PDF 需启动本机服务并安装 Poppler。切换批次或编辑条目前请先保存已有报告。";
+    redraw()
+  }
+  function ingest(source,pdf,truncated=false){
+    reset(true);
+    if(source.length>4400000){notes.textContent="内容过长。请仅粘贴文末参考文献。";return}
+    const {items,hint}=parseText(source,pdf);
+    for(let i=0;i<items.length;i+=MAX)batches.push(items.slice(i,i+MAX));
+    notes.textContent=hint+" 共提取 "+items.length+" 条。"+
+      (truncated?"PDF 提取达到页数上限，文末可能缺失。":"")+
+      (items.length>MAX?"已分为 "+batches.length+" 批，每批至多 12 条。切换前请先导出报告。":"")+
+      (items.length?"请逐行校对，尤其是分栏、断行、数字和作者。":"请粘贴参考文献或手动添加。");
+    redraw()
+  }
+  opt.onchange=()=>{invalidate();refresh()};
+  text.oninput=()=>reset(true);
+  file.onchange=async()=>{
+    const f=file.files[0];
+    if(!f||working)return;
+    reset();
+    const code=ticket;
+    working=true;refresh();
+    const pdf=f.type==="application/pdf"||/\.pdf$/i.test(f.name);
+    try{
+      if(pdf&&(!live||!window.extractText50)){notes.textContent="读取 PDF 需先启动本机服务。也可粘贴参考文献。";return}
+      if(f.size>(pdf?24:1)*1024*1024){notes.textContent="文件过大，PDF 最大 24 MiB，文本最大 1 MiB。";return}
+      notes.textContent="正在本机提取…";
+      if(pdf){
+        const result=await window.extractText50(f);
+        if(code===ticket)ingest(result.pages.join("\n"),true,result.truncated)
+      }else{
+        const source=await f.text();
+        if(code===ticket){text.value=source;ingest(source,false)}
+      }
+    }catch{
+      if(code===ticket)notes.textContent="读取失败，请检查 PDF 文字层、Poppler 或文本编码。可改用粘贴。"
+    }finally{if(code===ticket){working=false;refresh()}}
+  };
+
+  function csv(data){
+    const records=[["demo","checked_at","line",...fields,"state","reason","source","candidate","indexed_doi",
+      "indexed_title","indexed_authors","indexed_years","url","title_check","author_check","year_check","year_sources"]];
+    for(const row of data.rows){
+      (row.candidates.length?row.candidates:[null]).forEach((c,i)=>{
+        records.push([data.demo,data.checked_at,row.line,...fields.map(k=>row.input[k]),row.state,row.reason,row.source,
+          c?i+1:"",c?.doi,c?.title,c?.authors.join(" | "),c?.years.join(" | "),c?.url,
+          ...compare.map(k=>(c?.checks||row.checks)[k]),c?.dates?JSON.stringify(c.dates):""])
+      })
+    }
+    return "\uFEFF"+records.map(r=>r.map(clean46).join(",")).join("\r\n")
+  }
+  function render(data){
+    const prefix=data.demo?"references-demo":"references-batch-"+(at+1);
+    const json=pin("refJSON",do46("导出 JSON",()=>save46(prefix+".json",JSON.stringify(data,null,2),"application/json")));
+    const table=pin("refCSV",do46("导出 CSV",()=>save46(prefix+".csv",csv(data),"text/csv;charset=utf-8")));
+    const title=data.demo?"虚构示例 · 未访问外部服务":"第 "+(at+1)+" 批核对结果";
+    status.textContent=title+"　·　"+data.summary.total+" 条记录，"+data.summary.requests+" 次外部请求。";
+    report.append(bar(node("h2","逐条对照"),json,table),
+      node("p","查无记录时请另查注册机构、论文版本和出版页。题名候选需核实 DOI。每个候选在 CSV 中占一行。","caption"));
+    for(const row of data.rows){
+      const card=node("article");
+      const h=bar(node("b","文献 "+row.line),node("b",states[row.state]||row.state,"refBadge"));
+      if(!data.demo&&row.source.startsWith("https://api.crossref.org/works"))h.append(link(row.source,"Crossref 记录 ↗"));
+      card.append(h,node("p",row.reason));
+      const source=fields.map(k=>row.input[k]).filter(Boolean).join(" · ");
+      card.append(node("p","填写内容　"+source,"refSource"));
+      for(const [i,c] of row.candidates.entries()){
+        const r=node("div","","refResult");
+        const caption=row.input.doi?"DOI 记录":"题名候选 "+(i+1);
+        r.append(node("b",caption+"　"),!data.demo&&c.url.startsWith("https://doi.org/")?link(c.url,c.doi+" ↗"):node("span",c.doi));
+        const dateTypes={"published-print":"印刷版","published-online":"网络版","published":"发表","issued":"发行"};
+        const dates=Object.entries(c.dates||{}).map(([key,year])=>(dateTypes[key]||key)+" "+year);
+        const values={title:c.title,author:c.authors.join(" · "),year:(dates.length?dates:c.years).join("、")};
+        for(const k of compare){
+          const detail=node("div","","refDetails");
+          const state=(row.input.doi?row.checks:c.checks)[k];
+          detail.append(node("b",k==="author"?"作者":labels[k]),
+            node("span",checks[state]||"未提供",state==="different"?"refDiff":"caption"),
+            node("span","填写　"+(row.input[k]||"未提供")+"　·　来源　"+(values[k]||"未列出")));
+          r.append(detail)
+        }
+        if(c.authors_incomplete||c.title_truncated)r.append(node("p","来源字段不全或被截取，请查看原始记录。","caption"));
+        card.append(r)
+      }
+      report.append(card)
+    }
+    status.scrollIntoView({block:"nearest"})
+  }
+  function staticDemo(){
+    const input={doi:"10.0000/fold",title:"Folding a calendar",author:"Fixture",year:"2015"};
+    const checks={title:"different",author:"different",year:"different"};
+    const candidate={doi:input.doi,title:"Folding a clock",authors:["A. Example"],years:["2020","2021"],url:"",checks};
+    const row={line:1,input,state:"different",reason:"题名、作者和年份存在差异。请对照出版页面。",source:"",checks,candidates:[candidate]};
+    return {schema:"references/1",demo:true,search_titles:false,checked_at:"",rows:[row],summary:{total:1,requests:0,counts:{different:1}}}
+  }
+  async function submit(example){
+    if(working||(!example&&run.disabled))return;
+    invalidate();working=true;
+    const seq=ticket;
+    if(example)opt.checked=false;
+    refresh();
+    status.textContent=example?"正在读取虚构示例…":"正在核对本批文献…";
+    try{
+      const data=example&&!live?staticDemo():await request47("references",example?{demo:true}:payload());
+      if(ticket===seq)render(data)
+    }catch(e){
+      if(ticket!==seq)return;
+      report.replaceChildren();
+      status.textContent=e.message==="busy"?"本机服务繁忙，请稍后重试。":"未取得核对结果。请检查本机服务、字段格式和网络。"
+    }finally{if(ticket===seq){working=false;refresh()}}
+  }
+  reset()
+})();

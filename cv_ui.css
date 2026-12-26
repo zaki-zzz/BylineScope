@@ -1,0 +1,19 @@
+#cvPanel{overflow-wrap:anywhere}
+.cvActions,.cvStats{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0}
+.cvActions>*{max-width:100%;min-width:0}
+.cvSetup{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.cvSetup>section{background:white;padding:22px;border:1px solid #ceded5;border-radius:14px;min-width:0}
+.cvSetup p{font-size:14px;margin:10px 0}
+#cvSource,#cvFileInfo{color:#20584b;font-size:13px}
+#cvText{box-sizing:border-box;display:block;background:white;resize:vertical;margin:6px 0;padding:15px;border-radius:10px;border:1px solid #aac6b7;font:inherit;line-height:1.6;color:inherit;width:100%}
+#cvReport select{padding:10px 12px;font:inherit;border:1px solid #b7cabe;border-radius:9px;background:white;color:inherit}
+#cvReport{scroll-margin-top:22px}
+.cvStats>span,#cvReport b{background:#e4eee7;color:#175442;font-size:14px;border-radius:6px;padding:5px 9px}
+#cvReport .different{background:#faedd8;color:#70420b}
+#cvReport :is(.unknown,.candidate,.none){background:#f1f0ed;color:#534e44}
+#cvReport .context{background:#e3edf4;color:#25475b}
+.cvCheck{display:grid;gap:10px;align-items:center;grid-template-columns:1fr 1.3fr 1.7fr auto;border-top:1px solid #e1e9df;padding:10px 0;font-size:15px}
+#cvReport .cvOriginal{font-weight:650;color:#142f2d;font-size:18px;margin-bottom:12px}
+#cvReport details{padding:10px 14px;font-size:14px}
+#cvReport .cvActions input{width:auto;flex:1 1 210px}
+@media(max-width:700px){.cvSetup{grid-template-columns:minmax(0,1fr)}.cvCheck{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cvCheck b{justify-self:start}.cvSetup>section{padding:14px}main>nav{gap:4px}main>nav button{padding:9px 10px}}

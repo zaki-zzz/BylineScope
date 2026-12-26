@@ -80,6 +80,35 @@ class DownloadTests(unittest.TestCase):
             self.assertEqual(self.ok("/api/versions",{"arxiv":"mock","doi":""})["state"],"partial")
             compare.assert_called_once_with("mock","")
 
+    def test_reference_and_artifact_demos_are_self_contained(self):
+        with patch("records._read",side_effect=AssertionError), patch("artifact_check._fetch", side_effect=AssertionError):
+            refs=self.ok("/api/references",{"demo":True})
+            self.assertEqual(refs["summary"]["total"],5)
+            self.assertEqual(refs["summary"]["requests"],0)
+            self.assertEqual(self.ok("/api/artifact",{"demo":True})["days"],7)
+            self.assertEqual(self.call("/api/references",{"rows":[{}]*13})[0],422)
+            self.assertEqual(self.call("/api/artifact",{"url":"http://example.invalid"})[0],422)
+
+    def test_cv_route_is_local_and_transient(self):
+        with patch("serve.recheck.text_pages",return_value=([["References","A"],["B"]],True)), \
+             patch("serve.evidence_pdf.parse",side_effect=AssertionError),patch("records._read",side_effect=AssertionError):
+            r=self.ok("/api/extract",b"%PDF-1.4")
+            self.assertEqual(r["pages"],["References\nA","B"])
+            self.assertTrue(r["truncated"])
+            self.assertNotIn("key",r)
+            self.assertEqual(self.call("/api/extract",b"test","https://example.invalid")[0],403)
+            self.assertEqual(self.call("/api/extract",{"file":"x.pdf"})[0],403)
+
+    @unittest.skipUnless(shutil.which("pdftotext"), "Install Poppler for PDF text")
+    def test_cv_and_bibliography_fixture(self):
+        lines=["Selected Publications","[1] Imaginary calendar study. 10.0000/demo First author",
+               "References","[1] A. Demo. 2020. Paper planes. 10.0000/clocks.","[2] A short note.","Appendix"]
+        pdf=demo_paper._page([(11,32,600-25*i,text) for i,text in enumerate(lines)])
+        r=self.ok("/api/extract",pdf)
+        self.assertEqual(r["sha256"],hashlib.sha256(pdf).hexdigest())
+        self.assertIn("[2] A short note.",r["pages"][0])
+        self.assertFalse(r["truncated"])
+
     @unittest.skipUnless(shutil.which("pdftotext"), "Install Poppler for table tests")
     def test_offline_replay(self):
         status,pdf=self.call("/example.pdf")

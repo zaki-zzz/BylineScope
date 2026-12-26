@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BylineScope · 学者与论文观察台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="audit.css"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="roles.css"><link rel="stylesheet" href="batch_ui.css"></head>
-<body><header><div><b><i>∴</i> BylineScope　/　学者与论文观察台</b><span>CS　·　LOCAL　0.1</span></div></header>
-<main><nav><button id="people">作者与论文</button><button id="paperTab">论文复算</button><button id="versionsTab">版本比对</button><button id="batchTab">批量核对</button></nav>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BylineScope · 学者与论文观察台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="audit.css"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="roles.css"><link rel="stylesheet" href="batch_ui.css"><link rel="stylesheet" href="cv_ui.css"><link rel="stylesheet" href="reference_ui.css"><link rel="stylesheet" href="artifact_ui.css"></head>
+<body><header><div><b><i>∴</i> BylineScope　/　学者与论文观察台</b><span>CS　·　LOCAL　0.2</span></div></header>
+<main><nav><button id="people">作者与论文</button><button id="paperTab">论文复算</button><button id="versionsTab">版本比对</button><button id="batchTab">批量核对</button><button id="cvTab">简历对账</button><button id="referenceTab">参考文献</button><button id="artifactTab">论文仓库</button></nav>
 <section id="authors"><small>01　／　DBLP　+　CROSSREF</small><h1>查学者履历，核对论文。</h1>
 <p>查找高校和研究机构，按作者位次筛选论文，核对贡献说明与公开记录。</p>
 <div class="row" id="searchMode"><button id="byName" aria-pressed="true">姓名检索</button><button id="byRegion" aria-pressed="false">按国家与省份浏览</button><button id="byLab">研究院与企业实验室</button><button id="standardButton">学术诚信标准</button></div>
@@ -59,7 +59,30 @@
 <form id="versionsForm" class="row"><input aria-label="arXiv" id="arxiv" required placeholder="arXiv ID 或版本链接" maxlength="170">
 <input aria-label="正式出版 DOI" id="finalDOI" placeholder="选填出版 DOI" maxlength="260"><button class="go">比对版本</button></form>
 <div id="versionsResult" role="status"></div></section>
-<section id="batchPanel" hidden></section></main>
+<section id="batchPanel" hidden></section><section id="cvPanel" hidden>
+<small>05　／　CV DIFF</small>
+<h1>逐条对照简历与论文书目</h1>
+<p>使用本机书目核对署名、会议类别和出版更新。简历只在本机处理。</p>
+<div class="cvActions"><button id="cvDemo" class="go">试用虚构简历</button><button id="cvClear">清空本页</button><a href="CV.md" target="_blank" rel="noreferrer">对账说明</a></div>
+<div class="cvSetup">
+<section><h2>1　选择对照书目</h2>
+<p>可在「作者与论文」打开档案，补查署名和 DOI，再回来读取。也可选择已导出的 JSON。</p>
+<div class="cvActions"><button id="cvUse">读取当前档案</button><button id="cvLoad">导入书目 JSON</button></div>
+<input type="file" id="cvCatalog" hidden accept="application/json,.json">
+<p id="cvSource" role="status">还未选择书目</p>
+</section>
+<section><h2>2　添加论文条目</h2>
+<p>选择本机 PDF 或 TXT，也可只粘贴论文部分。请在下方预览并删除无关内容。</p>
+<button id="cvChoose">选择 PDF 或 TXT</button><input type="file" id="cvFile" hidden accept="application/pdf,.pdf,text/plain,.txt">
+<p id="cvFileInfo" role="status"></p></section>
+</div>
+<label for="cvText">论文清单　·　推荐每行一篇，保留 DOI、作者位次和会议类别</label>
+<textarea id="cvText" rows="6" maxlength="200000" autocomplete="off" spellcheck="false" placeholder="例如　可折叠图书馆的最短路径，SODA，共同一作"></textarea>
+<div class="cvActions"><button class="go" id="cvRun">开始本机对账</button><span class="caption">报告包含选中条目的文字和人工笔记，请私下保存。</span></div>
+<p id="cvStatus" role="status"></p><div id="cvReport"></div>
+</section>
+<section id="referencePanel" hidden></section>
+<section id="artifactPanel" hidden></section></main>
 <footer><a href="INTEGRITY.md" target="_blank" rel="noreferrer">学术诚信核查标准</a>　·　<a href="README.md" target="_blank" rel="noreferrer">使用说明</a>　·　BylineScope　/　学术元数据与公开证据</footer>
 <dialog id="firstPage"><div class="row"><b>论文首页 · 作者与脚注</b><button id="closePage">关闭</button></div><div id="pageOutput" role="status"></div></dialog>
 <script src="synthetic.js"></script>
@@ -75,4 +98,5 @@
 <script src="desk.js"></script>
 <script src="labs.js"></script>
 <script src="tools.js"></script>
-<script src="versions_ui.js"></script><script src="batch_ui.js"></script></body></html>
+<script src="versions_ui.js"></script><script src="batch_ui.js"></script><script src="cv_diff.js"></script><script src="cv_ui.js"></script>
+<script src="reference_ui.js"></script><script src="artifact_ui.js"></script></body></html>

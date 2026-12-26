@@ -1,0 +1,13 @@
+#artifactPanel form{display:block}
+#artifactPanel .artifactFields,#artifactPanel dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+#artifactPanel label{min-width:0;display:block;font-size:14px;font-weight:650}
+#artifactPanel input{display:block;min-width:0;max-width:100%;min-height:48px;margin-top:5px;font:400 16px/1.5 system-ui,sans-serif;padding:10px 12px}
+#artifactPanel .artifactControls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+#artifactPanel .artifactControls a{margin:0}
+#artifactPanel .artifactControls button{width:auto;padding:10px 15px}
+#artifactPanel dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+#artifactPanel dt{font-size:14px;color:#526861}
+#artifactPanel dd{margin:4px 0 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#artifactPanel .artifactCompare{border-left:3px solid #498270;padding:12px;background:#f0f6f1;color:#175f50}
+#artifactStatus:empty{display:none}
+@media(max-width:700px){#artifactPanel .artifactFields,#artifactPanel dl{grid-template-columns:minmax(0,1fr)}#artifactPanel article{padding:15px}}

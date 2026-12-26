@@ -6,14 +6,17 @@ import json, argparse, webbrowser, time, threading
 import demo_paper,target_check,identity,credits,labs,screen,frontpage,version_diff,citations
 import bibliography,papers,evidence_pdf,attribution,faculty,regions
 import records,career,influence
+import hashlib,recheck
 work=threading.BoundedSemaphore(1)
 check_gate=threading.BoundedSemaphore(1)
 reference_gate=threading.BoundedSemaphore(1)
 order_gate=threading.BoundedSemaphore(2)
+lookup_gate=threading.BoundedSemaphore(1)
 ROOT=Path(__file__).resolve().parent
 ASSETS={"index.html":"text/html","INTEGRITY.md":"text/plain","README.md":"text/plain"}
-ASSETS.update({k+".js":"application/javascript" for k in "synthetic signals profile app audit byline directory target identity roles desk labs tools versions_ui batch_ui".split() if (ROOT/(k+".js")).is_file()})
-ASSETS.update({k+".css":"text/css" for k in "style audit desk roles tools versions_ui batch_ui".split() if (ROOT/(k+".css")).is_file()})
+ASSETS.update({k+".js":"application/javascript" for k in "synthetic signals profile app audit byline directory target identity roles desk labs tools versions_ui batch_ui cv_diff cv_ui reference_ui artifact_ui".split()})
+ASSETS.update({k+".css":"text/css" for k in "style audit desk roles tools batch_ui cv_ui reference_ui artifact_ui".split()})
+ASSETS.update({k+".md":"text/plain" for k in "CV REFERENCES ARTIFACTS".split()})
 API={'/api/region':regions.lookup,'/api/places':lambda _:regions.options(),'/api/faculty':faculty.lookup,'/api/byline':attribution.lookup,'/api/paper':papers.lookup,'/api/career':career.career,'/api/influence':influence.influence,'/api/labs':labs.search,'/api/lab-authors':labs.people,'/api/positions':credits.positions,'/api/credit-source':credits.article,'/api/candidates':identity.candidates,'/api/history':identity.history,'/api/search':identity.search,'/api/person':bibliography.profile,'/api/doi':records.events}
 lock=threading.BoundedSemaphore(2)
 details=threading.BoundedSemaphore(4)
@@ -35,26 +38,34 @@ class Site(BaseHTTPRequestHandler):
   except ConnectionError:pass
  def do_POST(self):
   host=f'127.0.0.1:{self.server.server_port}'
-  upload=self.path in ('/api/pdf','/api/front-local')
+  upload=self.path in ('/api/pdf','/api/front-local','/api/extract')
   mime='application/pdf' if upload else 'application/json'
-  if self.path not in ('/api/front','/api/front-local','/api/versions','/api/screen','/api/pdf','/api/audit','/api/exportpdf','/api/target','/api/citations','/api/orders') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('X-Study')!='1' or self.headers.get_content_type()!=mime:
+  if self.path not in ('/api/extract','/api/references','/api/artifact','/api/front','/api/front-local','/api/versions','/api/screen','/api/pdf','/api/audit','/api/exportpdf','/api/target','/api/citations','/api/orders') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('X-Study')!='1' or self.headers.get_content_type()!=mime:
    return self.send(b'{}',code=403)
   n=self.headers.get('Content-Length','')
   limit=2100
   if self.path in ('/api/front','/api/screen'):limit=32768
   if self.path in ('/api/citations','/api/orders'):limit=65536
   if self.path=='/api/target':limit=5120
+  if self.path=='/api/references':limit=131072
+  if self.path=='/api/artifact':limit=8192
   if upload:limit=evidence_pdf.MAX_FILE
   if self.path=='/api/audit':limit=4096
   if len(n)>8 or not n.isdecimal() or int(n)>limit:return self.send(b'{}',code=400)
-  gate={'/api/orders':order_gate,'/api/target':check_gate,'/api/citations':reference_gate}.get(self.path,work)
+  gate={'/api/orders':order_gate,'/api/target':check_gate,'/api/citations':reference_gate,
+        '/api/references':reference_gate,'/api/artifact':lookup_gate}.get(self.path,work)
   if not gate.acquire(False):return self.send(b'{}',code=429)
   try:
    self.connection.settimeout(10)
    raw=self.rfile.read(int(n))
    if len(raw)!=int(n):raise ValueError()
    if upload:
-    result=frontpage.inspect(raw) if self.path=='/api/front-local' else evidence_pdf.parse(raw)
+    if self.path=='/api/extract':
+     # One-shot text only. Do not retain CV bytes or create a reusable paper session.
+     pages,truncated=recheck.text_pages(raw)
+     result=dict(pages=["\n".join(page) for page in pages],truncated=truncated,
+                 sha256=hashlib.sha256(raw).hexdigest())
+    else:result=frontpage.inspect(raw) if self.path=='/api/front-local' else evidence_pdf.parse(raw)
     self.server.touched=time.monotonic()
     return self.send(json.dumps(result,ensure_ascii=False).encode())
    obj=json.loads(raw)
@@ -76,6 +87,13 @@ class Site(BaseHTTPRequestHandler):
     result=frontpage.inspect(data,obj.get("terms",[]))
    elif self.path=='/api/versions':result=version_diff.compare(obj.get("arxiv",""),obj.get("doi",""))
    elif self.path=='/api/screen':result=screen.web(obj)
+   elif self.path=='/api/references':
+    import reference_check
+    try:result=reference_check.web(obj)
+    except ValueError as exc:return self.send(json.dumps({'error':str(exc)[:160]}).encode(),code=422)
+   elif self.path=='/api/artifact':
+    import artifact_check
+    result=artifact_check.web(obj)
    else:raise ValueError()
    self.send(json.dumps(result,ensure_ascii=False).encode())
   except evidence_pdf.Problem as exc:return self.send(json.dumps({'error':str(exc)}).encode(),code=422)

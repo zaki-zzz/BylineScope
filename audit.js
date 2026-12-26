@@ -230,11 +230,10 @@ function lookup(){
  })
 }
 window.openPaper=doi=>{
- location.hash="paper";tab(false,false,true);window.scrollTo(0,0);
+ location.hash="paper";fromLink();window.scrollTo(0,0);
  if(loading)return;
  $("paperId").value=doi;lookup()
 };
-$("paperTab").onclick=()=>{location.hash="paper";tab(false,false,true)};
 $("findPaper").onsubmit=e=>{e.preventDefault();lookup()};
 $("pickPDF").onclick=()=>$("pdfFile").click();
 $("pdfFile").onchange=()=>{

@@ -8,14 +8,17 @@ function link(url,text){
  return a;
 }
 const show=(id,on)=>{$(id).hidden=!on};
-function tab(code,own=false,paper=false,versions=false,batch=false){
- for(const [id,b,on] of [["authors","people",!paper&&!versions&&!batch],["batchPanel","batchTab",batch],["paper","paperTab",paper],["versions","versionsTab",versions]]){
-  show(id,on);$(b).classList.toggle("on",on)
+const views50=[["people","authors","people"],["paper","paper","paperTab"],["versions","versions","versionsTab"],
+ ["batch","batchPanel","batchTab"],["cv","cvPanel","cvTab"],["references","referencePanel","referenceTab"],
+ ["artifact","artifactPanel","artifactTab"]];
+function fromLink(){
+ const hash=location.hash.slice(1),activePage=views50.some(([url])=>url===hash)?hash:"people";
+ for(const [url,id,b] of views50){
+  const on=url===activePage;
+  show(id,on);$(b).classList.toggle("on",on);$(b).setAttribute("aria-pressed",String(on))
  }
 }
-$("people").onclick=()=>{location.hash="people";tab(false)};
-$("versionsTab").onclick=()=>{location.hash="versions";tab(false,false,false,true)};
-function fromLink(){tab(false,false,location.hash==="#paper",location.hash==="#versions",location.hash==="#batch")}
+for(const [url,,id] of views50)$(id).onclick=()=>{location.hash=url;fromLink()};
 window.onhashchange=fromLink;fromLink();
 let active=0,person,selection=[],page=0,lookups=new Map(),busy=false,drawId=0;
 $("privacy").textContent=live?"姓名、DBLP 编号或 ORCID 用于查询 DBLP，中文署名还会查询 Wikidata。选定后会核对 Wikidata 和公开照片，并用 OpenAlex 匹配 DOI。无查询日志。":"离线预览可看虚构示例。双击同目录的 start.cmd 开启实时检索。";

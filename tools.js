@@ -1,5 +1,14 @@
 "use strict";
-$("batchTab").onclick=()=>{location.hash="batch";fromLink()};
+window.extractText50=async function(file){
+ if(!live)throw Error("使用 PDF 请先启动本机服务。");
+ if(!file.size||file.size>24*1024*1024)throw Error("PDF 大小须在 24 MiB 以内。");
+ const r=await fetch("/api/extract",{method:"POST",headers:{"Content-Type":"application/pdf","X-Study":"1"},body:file});
+ const data=await r.json();
+ if(!r.ok)throw Error(r.status===429?"上个任务还在运行，请稍后重试。":({
+  need_poppler:"请在本机安装 Poppler 后重试。",no_text:"未能提取文字层，请改用纯文本。",not_pdf:"请选择 PDF 文件。"
+ })[data.error]||"读取 PDF 失败，请检查文字层和 Poppler。");
+ return data
+};
 $("closePage").onclick=()=>$("firstPage").close();
 let generation49=0;
 $("firstPage").onclose=()=>{++generation49;$("pageOutput").replaceChildren()};

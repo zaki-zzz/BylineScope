@@ -1,0 +1,26 @@
+#referencePanel {overflow-wrap:anywhere}
+#referencePanel .refActions {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:10px 0}
+#referencePanel .refActions>* {max-width:100%}
+#referencePanel .refGrid {display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,2fr) minmax(90px,1fr);gap:10px}
+#referencePanel label {display:block;font-size:14px;font-weight:650;min-width:0;margin:8px 0}
+#referencePanel input:not([type=checkbox]), #referencePanel textarea {
+  display:block;width:100%;margin-top:6px;min-width:0;padding:9px 10px;border:1px solid #b6c8bd;
+  border-radius:9px;background:#fff;font:400 15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:inherit
+}
+#referencePanel textarea {resize:vertical}
+#referencePanel .refConsent {display:flex;gap:8px;align-items:center}
+#referencePanel .refConsent input {flex:none;width:18px;height:18px;accent-color:#175e50}
+#referencePanel .refSource {font-size:14px;max-height:8em;overflow:auto;color:#4c625c;background:#f3f7f4;border-radius:8px;padding:9px 12px}
+#referencePanel .refBadge {font-size:14px;background:#e5efeb;color:#154739;border-radius:8px;padding:3px 9px}
+#referencePanel .refResult {margin:12px 0 0;border-top:1px solid #d8e3db;padding:10px 0 0}
+#referencePanel .refDetails {display:grid;grid-template-columns:3em 5em minmax(0,1fr);font-size:14px;align-items:baseline;margin:5px 0;overflow-wrap:anywhere}
+#referencePanel .refDiff {color:#955006;font-weight:650}
+#referencePanel [hidden]{display:none}
+#refRows button{padding:5px 12px;font-size:14px}
+#refPreview{padding:10px 0}
+#refPreview ol{margin:6px 0;padding-left:24px}
+#refStatus{margin-top:12px}
+@media(max-width:850px){#referencePanel .refGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#referencePanel .refGrid{grid-template-columns:minmax(0,1fr);gap:0}
+ #referencePanel .refDetails{grid-template-columns:3em 1fr}
+ #referencePanel .refDetails span:last-child{grid-column:1/-1}}

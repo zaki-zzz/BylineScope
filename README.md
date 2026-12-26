@@ -4,9 +4,17 @@
 
 从学者、机构或一篇论文出发，查看署名、版本和出版公告。选中一个数字，导出别人能在自己电脑上重跑的复核包。
 
-[下载试用版 / Download](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.1.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
+[下载试用版 / Download](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.2.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
 
 ![虚构论文中，排第二的示例甲同时有共同一作标注。Synthetic second author with an explicit co-first note.](byline-example.png)
+
+## 0.2 新增功能
+
+- **[简历对账](CV.md)**　把本机 PDF、TXT 或粘贴的论文条目，与当前档案或以前导出的 `works/1` 清单逐行对照。导出时保留定位依据、字段差异、出版通知及人工笔记。
+- **[参考文献](REFERENCES.md)**　从文末或表格提取草稿，逐行校正后再查 Crossref。网页每批 12 条，命令行最多 120 条。默认只提交 DOI，只有明确勾选时才查缺少 DOI 的题名。姓名与年份在本机对照。
+- **[论文仓库](ARTIFACTS.md)**　填写单个 GitHub 或 Hugging Face 仓库首页和可选录用日，查看公开状态与时间线。不会下载源码或执行脚本。
+
+三处均有虚构示例。没有安装 Python 时，直接打开 index.html 可试用简历匹配和仓库示例，参考文献页显示精简示例。
 
 ## 三分钟试用
 
@@ -52,6 +60,8 @@ python3 -B recheck.py /path/to/synthetic-flight.pdf
 
 BylineScope is a locally run tool for exploring computer science publications. The browser UI is in Chinese. The sample authors, correction links and example PDF are fictional. No research account, paid API or AI model is required for the walkthrough.
 
+**New in 0.2.** Match a CV to a local publications export, compare reference fields against Crossref and inspect public repository dates. Each workflow includes a synthetic walkthrough. See [CV Diff](CV.md#english), [reference checks](REFERENCES.md) and [artifact links](ARTIFACTS.md#english). Only checked identifiers and opt-in title searches leave the local reference workflow. CV text stays on the user's machine.
+
 **Try it.** Extract the ZIP and open `index.html`. Select **试用虚构示例** (sample profile) and filter by **排第二** (second author). The example shows an explicit co-first note alongside author order. For live lookup and PDF tools, install Python 3.11 or newer and double-click `start.cmd` on Windows or run `sh start.sh` on macOS/Linux. Stop the loopback server with Ctrl+C.
 
 **Reproduce one number.** Put Poppler's `pdftotext` and `pdftoppm` on PATH. Select **论文复算 → 试算虚构论文 → 本机复算**. The Glider row deliberately reports 4.8 for two values averaging 4.0. Download the sample PDF and the replay ZIP. Extract the ZIP and run `python3 -B recheck.py /path/to/synthetic-flight.pdf`. The receipt binds the calculation to the PDF bytes and cell positions. A successful replay confirms the calculation only.
@@ -71,9 +81,10 @@ python3 -B -X utf8 check_setup.py
 python3 -B -X utf8 -m unittest discover
 python3 -B -X utf8 screen.py --demo --out demo-run
 python3 -B -X utf8 context_notes.py --demo
+python3 -B -X utf8 reference_check.py --demo
 ```
 
-Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
+For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs` to check role and CV matching. Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
 
 ## 数据源和相关项目 / Sources and prior work
 
