@@ -131,7 +131,7 @@ def _box(words, scale, width, height, kind):
         return dict(x=x, y=y, w=right-x, h=bottom-y, kind=kind)
 
 
-def _layout(xml, width, height, patterns, notes):
+def _page(xml, width, height):
     # Discard the XHTML header and metadata. Do not resolve DTDs or entities.
     start = xml.index(b"<page ")
     page = ET.fromstring(xml[start:xml.index(b"</page>", start) + 7])
@@ -143,6 +143,31 @@ def _layout(xml, width, height, patterns, notes):
     scale = max(width, height) / max(pw, ph)
     if abs(min(width, height) - min(pw, ph) * scale) > 2:
         raise ValueError
+    return page, scale
+
+
+def _anchors(xml, width, height):
+    """One row per Poppler line. Keep the printed symbols for source review."""
+    page, scale = _page(xml, width, height)
+    rows = []
+    length = 0
+    for line in page.iter("line"):
+        words = [w for w in line.findall("word") if w.text and w.text.strip()]
+        if not words:
+            continue
+        text = " ".join(w.text.strip() for w in words)
+        length += len(text)
+        if len(rows) >= 4096 or length > 524288:
+            raise ValueError("page too large")
+        box = _box(words, scale, width, height, "line")
+        if not box:
+            raise ValueError("line outside page")
+        rows.append(dict(text=text, **box))
+    return rows
+
+
+def _layout(xml, width, height, patterns, notes):
+    page, scale = _page(xml, width, height)
     boxes, found_text = [], False
     for block in page.iter("block"):
         text, owners = _lines(block)
@@ -167,8 +192,8 @@ def _layout(xml, width, height, patterns, notes):
     return boxes
 
 
-def inspect(raw: bytes, terms: list[str] | None = None):
-    """Render only the supplied PDF's first page. Return no extracted text."""
+def inspect(raw: bytes, terms: list[str] | None = None, *, include_lines=False):
+    """Render page one. Only explicit byline review requests receive anchored text."""
     if not isinstance(raw, bytes) or len(raw) > _MAX_PDF or not raw.startswith(b"%PDF-"):
         raise ValueError("请提供不超过 24 MiB 的 PDF 文件。")
     patterns = list(_patterns([] if terms is None else terms))
@@ -183,12 +208,18 @@ def inspect(raw: bytes, terms: list[str] | None = None):
     if not (0 < width <= _SIDE and 0 < height <= _SIDE):
         raise RuntimeError("PDF 首页图片尺寸超限。")
     notes = ["高亮仅定位首页文字，请对照脚注符号和作者栏核实署名。"]
+    lines = []
     try:
         xml = _run("pdftotext", [*_FIRST, "-bbox-layout", "-enc", "UTF-8", "-", "-"],
                    raw, _MAX_LAYOUT, deadline)
         boxes = _layout(xml, width, height, patterns, notes)
+        if include_lines:
+            lines = _anchors(xml, width, height)
     except (RuntimeError, ValueError, ET.ParseError, OverflowError, KeyError):
         boxes = []
         notes.append("文字坐标不可用，请查看首页原图。")
-    return dict(image=base64.b64encode(png).decode("ascii"), width=width, height=height,
-                boxes=boxes, sha256=hashlib.sha256(raw).hexdigest(), notes=notes)
+    result = dict(image=base64.b64encode(png).decode("ascii"), width=width, height=height,
+                  boxes=boxes, sha256=hashlib.sha256(raw).hexdigest(), notes=notes)
+    if include_lines:
+        result["lines"] = lines
+    return result

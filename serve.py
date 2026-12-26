@@ -24,6 +24,9 @@ ASSETS.update({k+".css":"text/css" for k in "figure metric baseline".split()})
 ASSETS.update({k+".md":"text/plain" for k in "FIGURES FIGURE-METHOD METRICS BASELINES".split()})
 ASSETS.update({k+".js":"application/javascript" for k in "parallel_match parallel_docs parallel_ui cite_map cite_map_ui navigation".split()})
 ASSETS.update({k+".css":"text/css" for k in "parallel cite_map navigation".split()})
+ASSETS.update({k+".js":"application/javascript" for k in "role_demo role_clips tex_roles pdf_roles proof_model proof_ui".split()})
+ASSETS["proof.css"]="text/css"
+ASSETS.update({k+".md":"text/plain" for k in "PROOF PDF-ROLES TEX-ROLES ROLE-CLIPS".split()})
 ASSETS.update({"blind_ui.js":"application/javascript","blind.css":"text/css"})
 ASSETS.update({k+".md":"text/plain" for k in "BLIND BLIND-METHOD CLI-SETUP WALKTHROUGH".split()})
 ASSETS.update({k+".md":"text/plain" for k in "PARALLEL PARALLEL-METHOD CITE-MAP SEMANTIC VERSIONS SCREEN".split()})
@@ -108,7 +111,10 @@ class Site(BaseHTTPRequestHandler):
      pages,truncated=recheck.text_pages(raw)
      result=dict(pages=["\n".join(page) for page in pages],truncated=truncated,
                  sha256=hashlib.sha256(raw).hexdigest())
-    else:result=frontpage.inspect(raw) if self.path=='/api/front-local' else evidence_pdf.parse(raw)
+    elif self.path=='/api/front-local':
+     if self.headers.get('X-Byline')=='1':result=frontpage.inspect(raw,include_lines=True)
+     else:result=frontpage.inspect(raw)
+    else:result=evidence_pdf.parse(raw)
     self.server.touched=time.monotonic()
     return self.send(json.dumps(result,ensure_ascii=False).encode())
    if self.path=='/api/blind':
@@ -142,8 +148,9 @@ class Site(BaseHTTPRequestHandler):
     except ValueError:return self.send(b'{"error":"invalid"}',code=422)
    elif self.path=='/api/audit':result=evidence_pdf.action(obj)
    elif self.path=='/api/front':
-    data,_=evidence_pdf.fetch_pdf(obj.get("id"))
-    result=frontpage.inspect(data,obj.get("terms",[]))
+    data,url=evidence_pdf.fetch_pdf(obj.get("id"))
+    if obj.get("byline") is True:result=dict(frontpage.inspect(data,include_lines=True),source=url)
+    else:result=frontpage.inspect(data,obj.get("terms",[]))
    elif self.path=='/api/versions':result=version_diff.compare(obj.get("arxiv",""),obj.get("doi",""))
    elif self.path=='/api/screen':result=screen.web(obj)
    elif self.path=='/api/references':

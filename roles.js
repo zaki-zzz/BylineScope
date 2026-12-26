@@ -84,6 +84,18 @@ function bind49(w,card,p){
   if(hints.length)view.append(node("p",hints.join("、")+" · "+(state.pending?"读取中":x.jats==="ok"||x.openalex==="ok"?"已查来源未列明":"暂无已核实记录"),"caption"));
   if(order&&order.state!=="ok")view.append(node("p",order.reason,"caption"));
   const actions=node("div","","ops49");
+  if(typeof openProof55==="function"){
+   actions.append(do46("对照署名证据",()=>{
+    const items=x.evidence.map(e=>{
+     const source=e.origin==="JATS"?state.jats:order?.openalex;
+     const count=source?.count??source?.items?.length;
+     const aligned=count===x.authors.length&&source?.items?.filter(r=>name49(r.name)===name49(e.name)).length===1;
+     return {...e,coverage:aligned?e.coverage:"partial"}
+    });
+    openProof55({title:w.title,identifier:p.demo?"":w.pdf_url||w.doi||"",demo:!!p.demo,alpha:x.alpha,
+     names:x.authors.map(a=>a.name),items,doi:w.doi||"",key:w.key})
+   }))
+  }
   if(live&&w.doi)actions.append(do46(state.checking?"读取中…":"查原文署名注释",()=>getJats49(w,p)));
   if(w.doi)actions.append(link("https://pubpeer.com/search?q="+encodeURIComponent(w.doi),"查 PubPeer ↗"));
   const detail=node("details");

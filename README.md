@@ -4,11 +4,11 @@
 
 从学者、机构或一篇论文出发，查看署名、版本和出版公告。选中一个数字，导出别人能在自己电脑上重跑的复核包。
 
-[Windows x64 便携版 / Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.6.0/BylineScope-v0.6.0-windows-x64.zip) · [通用版与校验文件 / Other downloads](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.6.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
+[Windows x64 便携版 / Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.7.0/BylineScope-v0.7.0-windows-x64.zip) · [通用版与校验文件 / Other downloads](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.7.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
 
 | 你要做什么 / Task | 从哪里开始 / Start here | 联网情况 / Network |
 | --- | --- | --- |
-| 先试用 / Try the examples | 解压后双击 `index.html`，点「中英对照 → 试用虚构论文」。Open **English navigation → Chinese ↔ English → Try examples**. | 可离线 / Offline |
+| 先试用 / Try the examples | 解压后双击 `index.html`，点「署名证据 → 试用虚构论文」。Open **English navigation → Byline evidence → Demo**. | 可离线 / Offline |
 | 读取 PDF / Read a PDF | 启动本机服务，装好 [Poppler](PDF-TOOLS.md)。Start the local app with Poppler installed. | 安装后可离线 / Offline after setup |
 | 查公开记录 / Look up records | 运行 `start.cmd` 或 `sh start.sh`，按需查作者或文献。Start the local app and choose a lookup. | 会向数据源发送查询 / Queries reach external services |
 | 复查结果 / Review findings | 展开原文，保存笔记和[本机证据包](BUNDLE.md)。Inspect the source and save notes and a local bundle. | 可离线 / Offline |
@@ -16,6 +16,15 @@
 **自己选材料，自己复核，自己保管。** 项目维护者接收[软件问题和功能建议](https://github.com/zaki-zzz/BylineScope/issues/new/choose)。请用虚构输入复现问题。Keep case materials and judgments on your own device. Use fictional inputs for public bug reports.
 
 ![虚构论文中，排第二的示例甲同时有共同一作标注。Synthetic second author with an explicit co-first note.](byline-example.png)
+
+## 0.7 点开署名，看到对应的脚注
+
+打开「[署名证据](PROOF.md) → 试用虚构论文」。点第二位作者的 PDF 标签，查看姓名和两人共用的星号脚注。切到 LaTeX，查看这条声明在哪一行被复用。两份材料都写了同等贡献，是否共同一作仍需另找明确说明。
+
+![从署名到声明，两块裁自同一虚构 PDF 首页的高亮选区。Two highlighted crops from a fictional PDF.](byline-proof.png)
+
+- **核对来源**。从论文列表带入已经查到的 JATS 或 OpenAlex 记录，也可以直接打开自己的文件。重名、未匹配的脚注和不同的通讯名单会分别提示。
+- **带走证据**。选中一条依据，保存截图、复核意见和 JSON。在相同材料上重跑后可载入笔记。示例和 TeX 解析可离线运行。读取自己的 PDF 需本机服务和 [Poppler](PDF-TOOLS.md)。
 
 ## 0.6 隐藏数值，让助手先选公式
 
@@ -88,7 +97,7 @@ python3 -B recheck.py /path/to/synthetic-flight.pdf
 
 ### 署名证据怎样读
 
-- **原文**。有可访问 PDF 时点署名位次查看首页。高亮只定位姓名和脚注关键词。出版版本、脚注符号和共同贡献含义由读者核实。公开全文 JATS 注释经 Europe PMC 按 DOI 查找，覆盖有限。
+- **原文**。有可访问 PDF 时点署名位次查看首页。点「对照署名证据」可进一步追踪显式声明和同版源码。出版版本、脚注符号和共同贡献含义由读者核实。公开全文 JATS 注释经 Europe PMC 按 DOI 查找，覆盖有限。
 - **目录和聚合记录**。DBLP 提供作者次序，OpenAlex 提供明确的通讯标志。来源缺失、记录不完整和位置冲突分开处理。两个来源都有通讯标注却列出不同位置时，保留双方信息，暂停归入本人筛选。
 - **未查到**。指本次查询没有取得相应记录。导出前按需补查所选范围，逐篇查看来源与覆盖。更正、撤稿、复算差异与正式调查结论分别处理。工具不生成个人诚信排名。
 
@@ -105,7 +114,9 @@ python3 -B recheck.py /path/to/synthetic-flight.pdf
 
 BylineScope is a locally run tool for exploring computer science publications. The interface uses Chinese with English navigation and selected bilingual workflows. The sample authors, correction links and example PDF are fictional. No research account, paid API or AI model is required for the walkthrough.
 
-**New in 0.6.** With the local server running and Poppler installed, choose **PDF arithmetic → Download test ZIP**. Extract it and open `index.html` to inspect the synthetic experiment, rounding intervals and rejection of a changed PDF. [CLI walkthrough](WALKTHROUGH.md#english).
+**New in 0.7.** Try **Byline evidence → Demo** offline. Click an author's PDF label to inspect the highlighted byline and footnote together. Switch to LaTeX to follow a shared note, compare explicit labels with available JATS or OpenAlex metadata, then save a PNG or export your notes. The [bilingual walkthrough](PROOF.md#english) explains how to reopen the same materials and restore the review.
+
+**PDF arithmetic.** With the local server running and Poppler installed, choose **PDF arithmetic → Download test ZIP**. Extract it and open `index.html` to inspect the synthetic experiment, rounding intervals and rejection of a changed PDF. [CLI walkthrough](WALKTHROUGH.md#english).
 
 For an interactive test choose **试算虚构论文 → Preview → No AI call**. [Inspect the masked layout](BLIND.md#english) before asking a single assistant for a formula and coordinates. Recompute on the original and export a replay ZIP. The Codex CLI has been exercised with synthetic inputs. Claude Code and Antigravity CLI adapters have subprocess simulations only. [CLI setup](CLI-SETUP.md#english).
 
@@ -113,7 +124,7 @@ For an interactive test choose **试算虚构论文 → Preview → No AI call**
 
 **Other local tools.** [Compare two sets of images or PDF pages](FIGURES.md#english), align selected panels and replay one pair against the original files. [Check precision, recall and F1](METRICS.md#english) using exact fractions and reported precision, or [compare a quoted baseline](BASELINES.md#english) after recording experimental conditions. All three include offline examples. Figure thresholds have only been tested on synthetic data.
 
-**Windows x64.** [Download the portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.6.0/BylineScope-v0.6.0-windows-x64.zip), extract to a new directory and open `start.cmd`. Python is included. Use [install-pdf.cmd](PDF-TOOLS.md) to optionally download the pinned Windows Poppler build, then restart. [Portable setup](WINDOWS.md).
+**Windows x64.** [Download the portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.7.0/BylineScope-v0.7.0-windows-x64.zip), extract to a new directory and open `start.cmd`. Python is included. Use [install-pdf.cmd](PDF-TOOLS.md) to optionally download the pinned Windows Poppler build, then restart. [Portable setup](WINDOWS.md).
 
 **Local evidence bundles.** Open **证据包 → 加入虚构示例**, or use **加入证据包** on a result page. Review the selected snapshots and save a report ZIP and its SHA-256 separately. No account or server is needed for packaging. Use the [offline verifier](BUNDLE.md#english) from a trusted distribution to check individual files and the archive digest.
 
@@ -142,7 +153,7 @@ python3 -B -X utf8 reference_check.py --demo
 python3 -B -X utf8 walkthrough.py --out sample-results
 ```
 
-For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs figure_checks.cjs figure_input_checks.cjs metric_checks.cjs baseline_checks.cjs parallel_checks.cjs parallel_docs_checks.cjs cite_map_checks.cjs` to test the offline modules and interoperability with the Python verifier. Set `BYLINE_PYTHON` if Python is not on PATH. Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
+For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs figure_checks.cjs figure_input_checks.cjs metric_checks.cjs baseline_checks.cjs parallel_checks.cjs parallel_docs_checks.cjs cite_map_checks.cjs tex_role_checks.cjs pdf_role_checks.cjs role_clip_checks.cjs proof_checks.cjs` to test the offline modules and interoperability with the Python verifier. Set `BYLINE_PYTHON` if Python is not on PATH. Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
 
 ## 数据源和相关项目 / Sources and prior work
 

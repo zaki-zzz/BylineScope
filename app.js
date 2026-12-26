@@ -8,7 +8,7 @@ function link(url,text){
  return a;
 }
 const show=(id,on)=>{$(id).hidden=!on};
-const views50=[["people","authors","people"],["paper","paper","paperTab"],["versions","versions","versionsTab"],
+const views50=[["people","authors","people"],["proof","proofPanel","proofTab"],["paper","paper","paperTab"],["versions","versions","versionsTab"],
  ["batch","batchPanel","batchTab"],["cv","cvPanel","cvTab"],["references","referencePanel","referenceTab"],
  ["artifact","artifactPanel","artifactTab"],["figures","figurePanel","figureTab"],
  ["metrics","metricPanel","metricTab"],["cite-map","citeMapPanel","citeMapTab"],
