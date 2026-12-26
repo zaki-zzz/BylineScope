@@ -129,6 +129,6 @@ const BylineBag=(()=>{
   const archive=zip({...tags,...payload},{level:0,mtime:new Date(2000,0,1)});
   return {archive,sha256:await hash(archive),review}
  }
- return {states,sources,extensions,extension,check,hash,build,bytes,example,describe,max,limit}
+ return {states,sources,extensions,extension,check,hash,build,bytes,example,describe,max,limit,report}
 })();
 if(typeof module!=="undefined")module.exports=BylineBag;

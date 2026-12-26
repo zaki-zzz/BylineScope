@@ -120,7 +120,7 @@ const bundleButton=(()=>{
    finally{form.inert=false}
   };
   form.append(labelled("本机 ZIP",file),labelled("独立取得的摘要",expected),button,out,
-   node("p","此处仅比对整个 ZIP 的字节。要核对包内文件和清单，请使用项目中的 verify_bundle.py。","caption"));
+   node("p","此处仅比对整个 ZIP。要核对包内材料和清单，可点上方「打开并独立复核」，也可运行 verify_bundle.py。","caption"));
   return details(form,"收到他人的 ZIP？在本机比对摘要")
  }
  title.placeholder="例如 论文修订版 · 表 2";title.maxLength=120;

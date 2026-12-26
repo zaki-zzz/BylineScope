@@ -28,13 +28,14 @@
   foot.lastChild.nodeValue=en?"　·　BylineScope　/　Academic metadata and public evidence":"　·　BylineScope　/　学术元数据与公开证据";
   guide.hidden=!en;guide.replaceChildren();
   for(const [i,[route,,id]] of views50.entries()){
-   const button=$(id),label=entries[route][0];
+   const button=$(id),label=entries[route][0],receiving=route==="bundle"&&location.hash==="#receive";
    const number=id==="bundleTab"?(button.textContent.match(/ · [0-9]+$/)?.[0]||""):"";
    button.textContent=(en?label:labels[i])+number;
    button.title=en?labels[i]:label;
    if(en&&button.classList.contains("on")){
     const a=node("a","Read the guide ↗");a.href=entries[route][2]+".md";a.target="_blank";a.rel="noreferrer";
-    guide.append(node("b",label),node("span",entries[route][1]),a)
+    if(receiving)a.href="REVIEW.md";
+    guide.append(node("b",label),node("span",receiving?"Open a local evidence ZIP. Record your observations, then compare with an earlier review or a second sheet. Save your sheet before refreshing.":entries[route][1]),a)
    }
   }
  }

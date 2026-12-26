@@ -29,6 +29,8 @@ ASSETS["proof.css"]="text/css"
 ASSETS.update({k+".js":"application/javascript" for k in "browser_lines browser_pdf pdfjs-browser.min".split()})
 ASSETS["PDFJS-LICENSE.md"]="text/plain"
 ASSETS.update({"atlas.css":"text/css","atlas_list.css":"text/css","ATLAS.md":"text/plain"})
+ASSETS.update({k+".js":"application/javascript" for k in "received_bag second_review reader_task reader_task_ui received_ui".split()})
+ASSETS.update({"received.css":"text/css","REVIEW.md":"text/plain"})
 ASSETS.update({"reader.css":"text/css","reader.js":"application/javascript","READER.md":"text/plain"})
 ASSETS.update({k+".md":"text/plain" for k in "PROOF PDF-ROLES TEX-ROLES ROLE-CLIPS".split()})
 ASSETS.update({"blind_ui.js":"application/javascript","blind.css":"text/css"})

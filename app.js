@@ -14,7 +14,7 @@ const views50=[["people","authors","people"],["proof","proofPanel","proofTab"],[
  ["metrics","metricPanel","metricTab"],["cite-map","citeMapPanel","citeMapTab"],
  ["parallel","parallelPanel","parallelTab"],["bundle","bundlePanel","bundleTab"]];
 function fromLink(){
- const hash=location.hash.slice(1),activePage=views50.some(([url])=>url===hash)?hash:"people";
+ const hash=location.hash.slice(1),activePage=hash==="receive"?"bundle":views50.some(([url])=>url===hash)?hash:"people";
  for(const [url,id,b] of views50){
   const on=url===activePage;
   show(id,on);$(b).classList.toggle("on",on);$(b).setAttribute("aria-pressed",String(on))

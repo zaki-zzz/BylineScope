@@ -1,11 +1,13 @@
 # 本机证据包 / Local evidence bundle
 
+**[收到 ZIP 的读者](REVIEW.md)**　点「打开并独立复核」即可在浏览器内核对包内清单、材料和报告，保留自己的回执，并对照第二份意见。原包不会被改写。
+
 ## 两分钟试用
 
 1. 直接打开 `index.html`。进入「证据包」，点「加入虚构示例」，展开「查看材料内容」。这里记录的 Glider 行报告值是 4.8，2 和 6 的等权均值是 4.0。
 2. 到「论文仓库」点「查看离线示例」和「加入证据包」。现在有两份材料。在第一份填上原文位置和人工意见。如果把状态改为「已确认该项事实」「存疑」或「已排除该项疑点」，请简述核对依据。
 3. 点「导出证据包 ZIP」，再点「保存 SHA-256」。把 ZIP 和摘要分开保管。每次打包都会记录本机时间，同样的材料也可能得到不同的 ZIP 摘要。
-4. 另开一页，打开「收到他人的 ZIP？」。选择 ZIP 并粘贴独立保存的 64 位摘要。改动任一位重新比对，结果应变为不一致。核对包内结构和逐项摘要请用下方命令。
+4. 另开一页，打开「收到他人的 ZIP？」。选择 ZIP 并粘贴独立保存的 64 位摘要。改动任一位重新比对，结果应变为不一致。要检查包内文件，可选择「打开并独立复核」或运行下方命令。
 
 ### 能收进来什么
 
@@ -35,6 +37,8 @@ python3 -B -X utf8 verify_bundle.py ./byline-example.zip --sha256 HEX
 [引文定位](CITE-MAP.md)会附上被定位的原句与文末条目。[中英对照](PARALLEL.md)包括所有候选段落、位置、摘要和笔记。分享前检查引用权限和个人信息。
 
 ## English
+
+**[Receiving a ZIP](REVIEW.md#english).** Choose **Open a received bundle**. Check the manifests and report in your browser, save an independent review and compare decisions. The ZIP stays unchanged.
 
 [Citation maps](CITE-MAP.md) contain excerpts and reference entries. [Passage comparisons](PARALLEL.md) include candidate text, locations, digests and notes. Review each attachment before sharing.
 
