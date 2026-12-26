@@ -2,6 +2,12 @@
 
 检查每一行引用和 Crossref 返回的记录在哪些字段上相符、不同或缺少信息。结果保留原始行号、规范化后的输入、实际比对字段及来源链接。题名检索只列候选。作者匹配只比较署名文本，不确认人的身份。
 
+## 从 PDF 离线提取
+
+直接打开 `index.html`，进入「参考文献」，选择带文字层的 PDF。随包的 PDF.js 可离线读取不超过 24 MiB 文件的前 160 页。运行本机服务时也可使用 [Poppler](PDF-TOOLS.md)。先检查文末列表是否完整、编号是否准确。无法识别编号时会暂取含 DOI 的行，其他条目需要手工补充。
+
+提取和编辑条目不会发出外部请求。若要联网核对，请用本机启动器打开工具，载入文献并检查本批将发送的字段，点「核对本批文献」。每批最多 12 条。
+
 ## 试用与命令行
 
 从项目目录运行。Windows 上可将 `python3` 换为 `py -3`。演示和单元测试使用虚构条目，不联网。
@@ -53,6 +59,8 @@ cmd.exe /c "py -3 -B -X utf8 reference_check.py --stdin < refs.csv > report.json
 题名比较第一个非空标题，统一字符宽度、大小写、空白及末尾句号，保留内部标点。署名比较姓氏和两种姓名顺序，可识别部分中文姓名。不按缩写、重音或拼音猜测同一人。最多比较前 80 名作者，名单截断或缺失时，未匹配到的作者标为未知。年份取 published-print、published-online、published、issued，任一相符即为匹配。录入日期不作为出版年份。
 
 ## English
+
+Open `index.html` and choose **References → Open PDF, TXT, TSV**. The bundled PDF.js reader extracts selectable text offline from the first 160 pages of a PDF up to 24 MiB. The local app also supports [Poppler](PDF-TOOLS.md#english). If the parser cannot find numbered entries, it keeps lines containing a DOI. Check for missing entries, especially after the page limit. Extraction and editing stay local. To query Crossref, start the local app, load the references, inspect the outgoing fields and click **核对本批文献**.
 
 Run the offline demo and tests above, then supply a UTF-8 CSV on standard input with `--stdin`. Use one paper per row. The four available columns are `doi`, `title`, `author` (one family name or byline string) and `year`. Include at least the DOI or title column. The CLI accepts up to 120 rows and 512 KiB. The web API accepts 12 rows per call.
 

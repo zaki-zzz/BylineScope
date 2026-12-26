@@ -1,0 +1,131 @@
+"use strict";
+// Reconstruct nearby runs in content-stream order. A text box estimates a font's
+// extent, not the ink of each glyph. No reading-order inference across columns.
+const BrowserLines=(()=>{
+ const maxUnits=524288,maxLines=4096;
+ const marker=/^(?:[*†‡§¶#✉]{1,2}|[⁰¹²³⁴⁵⁶⁷⁸⁹\d]{1,3}[,*†‡]?)$/u;
+ const cjk=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]$/u;
+ const startsCjk=/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+ const warning={
+  invalid:"部分文字超出页面或缺少有效坐标，已跳过。 / Off-page or unpositioned text omitted.",
+  clipped:"部分文字框在页边被裁切。 / Some text boxes cross the page edge.",
+  tall:"过高的文字行仅保留文字和位置，无法截取选区。 / Tall lines retained for reading only.",
+  break:"单个文字片段含换行，请回看版面。 / Embedded line break. Check the page layout."
+ };
+ function matrix(m){
+  if(!(Array.isArray(m)||ArrayBuffer.isView(m))||m.length!==6)return false;
+  for(let i=0;i<6;i++)if(!Number.isFinite(m[i]))return false;
+  const det=m[0]*m[3]-m[1]*m[2];
+  return Number.isFinite(det)&&det!==0
+ }
+ const limit=()=>{throw Error("limit")};
+ // The viewport contains the page offset, rotation, user unit and display scale.
+ // The advance is already in page units. Font size applies only to the cross axis.
+ function measure(item,style,v){
+  const t=item.transform;
+  if(!matrix(t))return null;
+  const [a,b,c,d,e,f]=v;
+  const x=a*t[4]+c*t[5]+e,y=b*t[4]+d*t[5]+f;
+  const ax=a*t[0]+c*t[1],ay=b*t[0]+d*t[1],bx=a*t[2]+c*t[3],by=b*t[2]+d*t[3];
+  const sx=Math.hypot(ax,ay),em=Math.hypot(bx,by);
+  const vertical=style?.vertical||item.dir==="ttb";
+  const size=vertical?item.height:item.width;
+  if(!Number.isFinite(size)||size<=0||!(sx>0&&em>0))return null;
+  const length=vertical?size*em/Math.hypot(t[2],t[3]):size*sx/Math.hypot(t[0],t[1]);
+  const u=(vertical?-ay:ax)/sx,w=(vertical?ax:ay)/sx;
+  const ascent=style?.ascent,descent=style?.descent;
+  const asc=Number.isFinite(ascent)&&ascent>0&&ascent<=2?ascent:0.8;
+  const desc=Number.isFinite(descent)&&descent<=0&&descent>=-1?descent:-0.2;
+  const upX=vertical?w*em:bx,upY=vertical?-u*em:by;
+  const dx=u*length,dy=w*length;
+  const left=x+Math.min(0,dx)+Math.min(asc*upX,desc*upX);
+  const right=x+Math.max(0,dx)+Math.max(asc*upX,desc*upX);
+  const top=y+Math.min(0,dy)+Math.min(asc*upY,desc*upY);
+  const bottom=y+Math.max(0,dy)+Math.max(asc*upY,desc*upY);
+  if(![left,right,top,bottom,length].every(Number.isFinite)||right<=left||bottom<=top)return null;
+  return {x,y,u,w,length,em,left,right,top,bottom,dir:item.dir||"ltr"}
+ }
+ // Project the gap along the previous run and the baseline offset across the
+ // first regular run. Do not let a series of small shifts drift into another row.
+ function separator(row,next,space){
+  const base=row.base,last=row.last;
+  if(base.dir!==next.dir||base.u*next.u+base.w*next.w<0.999)return null;
+  const em=Math.max(base.em,next.em);
+  const gap=(next.x-last.x)*last.u+(next.y-last.y)*last.w-last.length;
+  const rise=(next.x-base.x)*base.w-(next.y-base.y)*base.u;
+  const raised=next.mark&&next.em<=base.em&&rise>0||
+   base.mark&&base.em<=next.em&&rise<0;
+  if(Math.abs(rise)>(raised?0.65:0.2)*em||!raised&&Math.min(base.em,next.em)<0.64*em)return null;
+  if(gap<-0.22*em||gap>Math.min(52,em*(raised?0.4:1.04)))return null;
+  if(space)return " ";
+  if(gap<0.13*em||cjk.test(last.text)&&startsCjk.test(next.text))return "";
+  return " "
+ }
+ function read(content,viewport){
+  if(!matrix(viewport?.transform)||![viewport.width,viewport.height].every(n=>Number.isFinite(n)&&n>0&&n<=4096))throw Error("viewport");
+  if(!Array.isArray(content?.items))throw Error("text");
+  if(content.items.length>maxUnits)limit();
+  const width=Math.ceil(viewport.width),height=Math.ceil(viewport.height);
+  const lines=[],notes=new Set(),v=viewport.transform;
+  let row=null,space=false,raw=0,units=0;
+  function emit(rect,text){
+   const x=Math.max(0,Math.floor(rect.left)),y=Math.max(0,Math.floor(rect.top));
+   const w=Math.min(width,Math.ceil(rect.right))-x,h=Math.min(height,Math.ceil(rect.bottom))-y;
+   units+=text.length;
+   if(lines.length>=maxLines||units>maxUnits)limit();
+   if(h>224)notes.add(warning.tall);
+   lines.push({text,x,y,w,h,kind:"line"});
+  }
+  function flush(){
+   space=false;
+   if(row)emit(row,row.parts.join(""));
+   row=null
+  }
+  for(const item of content.items){
+   if(typeof item?.str!=="string"){if(item?.hasEOL)flush();continue}
+   const s=item.str;
+   raw+=s.length;
+   if(raw>maxUnits)limit();
+   const hard=/[\r\n\f\u2028\u2029]/u.test(s);
+   if(hard)flush();
+   const text=s.trim().replace(/\s+/gu," ");
+   if(!text){
+    if(item.hasEOL||hard)flush();
+    else if(s)space=true;
+    continue
+   }
+   if(hard)notes.add(warning.break);
+   const run=measure(item,content.styles?.[item.fontName],v);
+   if(!run||run.left>=viewport.width||run.top>=viewport.height||run.right<=0||run.bottom<=0){
+    notes.add(warning.invalid);flush();continue
+   }
+   if(run.left<0||run.top<0||run.right>width||run.bottom>height)notes.add(warning.clipped);
+   if(hard){
+    // No per-character geometry is available. Keep the original box on each
+    // separate fragment so a break never manufactures a new statement.
+    for(const part of s.split(/[\r\n\f\u2028\u2029]+/u)){
+     const clean=part.trim().replace(/\s+/gu," ");
+     if(clean)emit(run,clean)
+    }
+    continue
+   }
+   run.text=text;run.mark=marker.test(text);
+   const sep=row?separator(row,run,space||/^\s/u.test(s)):null;
+   if(sep===null){
+    flush();
+    row={base:run,parts:[text],left:run.left,right:run.right,top:run.top,bottom:run.bottom}
+   }else{
+    row.parts.push(sep,text);
+    if(row.base.mark&&!run.mark)row.base=run;
+    row.left=Math.min(row.left,run.left);row.right=Math.max(row.right,run.right);
+    row.top=Math.min(row.top,run.top);row.bottom=Math.max(row.bottom,run.bottom)
+   }
+   row.last=run;space=/\s$/u.test(s);
+   if(item.hasEOL)flush()
+  }
+  flush();
+  return {lines,notes:[...notes]}
+ }
+ return Object.freeze({read})
+})();
+if(typeof module!=="undefined")module.exports=BrowserLines;

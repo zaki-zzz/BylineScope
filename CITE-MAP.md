@@ -6,7 +6,7 @@
 
 ## 在自己的电脑上复查
 
-1. 粘贴带文末参考文献的全文，点「定位引文」。也可选择 UTF-8 TXT 或用本地服务读取 PDF 文字层。可在来源栏填写稿件版本和原书页码。
+1. 粘贴带文末参考文献的全文，点「定位引文」。也可选择 UTF-8 TXT 或带文字层的 PDF。直接打开 `index.html` 时，随包的 PDF.js 在浏览器内离线提取文字。运行本机服务时也可使用 [Poppler](PDF-TOOLS.md)。两种引擎的行列编号可能不同，可在来源栏填写所用引擎、稿件版本和原书页码。
 2. 让 `References`、`Bibliography` 或「参考文献」单独占一行。文末每个条目应从新一行起，以 `[1]`、`【1】`、`(1)` 或 `1.` 加空格等编号开头。必要时先整理分栏和换行。
 3. 按状态筛选。唯一对应表示定位到了一个同号条目。编号有重复时，所有候选均保留。正文找不到文末编号或文末没有清晰的正文位置时，先核对排版和版本。图号、年份、区间、可能的公式和不支持的数字组合单列待辨。缺标题、无可用编号、出现部分解析或仅有模糊提及时，不能确认的缺口会标为待核。
 4. 可选用「参考文献」页已导出的 `references/1` JSON。只在条目含一个明确 DOI、该 DOI 在文末及快照输入各出现一条、唯一返回候选 DOI 相同且比对字段状态一致时展示原查询的字段。重复查询、纯题名检索或未收录都会分别处理。示例只能配示例快照。此处不会重新访问 Crossref。导入比对的是快照内输入值，不能据此判断被引论文是否支持正文观点。
@@ -16,7 +16,7 @@
 
 Open **引文定位 / Citation map → Demo**. The fictional paper contains a range, one missing key, two entries numbered 2, an unused entry and two ambiguous numeric spans. Select a card’s body or bibliography position to inspect the marked passage. Review the surrounding claims and the cited source yourself.
 
-Paste the paper with a standalone **References**, **Bibliography** or **参考文献** heading, or choose a UTF-8 TXT file. Start the local server with Poppler for PDF extraction. Use the optional source field to identify the edition. Each entry starts on a separate line with a numeric label such as `[1]`, `(1)` or `1. `. The page makes no external queries. PDF text extraction uses only the local `/api/extract` endpoint.
+Paste the paper with a standalone **References**, **Bibliography** or **参考文献** heading. You can also choose UTF-8 TXT or a PDF with selectable text. Opening `index.html` directly uses the bundled PDF.js reader offline. The local app also supports [Poppler](PDF-TOOLS.md#english). Use the optional source field to record the edition and reader, since line and column numbers can differ across engines. Each entry starts on a separate line with a numeric label such as `[1]`, `(1)` or `1. `. The page makes no external queries.
 
 You can attach a previously exported `references/1` report. A single distinct DOI in the entry must identify one bibliography item, one DOI input and one matching candidate with consistent check flags. Expand **Imported fields** to inspect the earlier input and response. Title-only searches and duplicate DOI rows stay unresolved. Demo and user materials are kept separate. The imported data describes an earlier query. Evaluating support for a claim requires reading the cited passage in context.
 

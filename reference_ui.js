@@ -39,7 +39,7 @@
   opt.autocomplete="off";
   status.setAttribute("role","status");
   const box=node("article");
-  box.append(label("粘贴参考文献",text),label("或选择本机 PDF、TXT、TSV",file),
+  box.append(label("粘贴参考文献",text),label("或选择本机文件 / Open PDF, TXT, TSV",file),
     bar(parse,add,demo,clear),notes);
   const consent=label("",opt);
   consent.className="refConsent";
@@ -151,7 +151,7 @@
     }
     preview.replaceChildren(node("b","将向 Crossref 查询的字段"),lines);
     preview.append(node("p","重复查询可能合并。未提供的题名、作者或年份无法对照。","caption"));
-    if(!live)preview.append(node("p","静态预览只提供编辑和虚构示例。运行本机服务可查真实条目。"));
+    if(!live)preview.append(node("p","可离线提取和编辑条目。查询 Crossref 需启动本机服务。 Extract and edit offline. Start the local app for Crossref queries."));
     run.disabled=working||!live||!valid||!n;
     run.textContent="核对本批文献（"+n+" 条可查询）"
   }
@@ -205,16 +205,16 @@
     invalidate();batches=[];at=0;opt.checked=false;
     if(!keepText)text.value="";
     file.value="";
-    notes.textContent="每批至多 12 条。PDF 需启动本机服务并安装 Poppler。切换批次或编辑条目前请先保存已有报告。";
+    notes.textContent="每批至多 12 条，带文字层的 PDF 可离线读取。切换批次或编辑条目前请先保存已有报告。 Open a searchable PDF offline. Review up to 12 entries per batch.";
     redraw()
   }
-  function ingest(source,pdf,truncated=false){
+  function ingest(source,pdf,truncated=false,partial=false){
     reset(true);
     if(source.length>4400000){notes.textContent="内容过长。请仅粘贴文末参考文献。";return}
     const {items,hint}=parseText(source,pdf);
     for(let i=0;i<items.length;i+=MAX)batches.push(items.slice(i,i+MAX));
     notes.textContent=hint+" 共提取 "+items.length+" 条。"+
-      (truncated?"PDF 提取达到页数上限，文末可能缺失。":"")+
+      (truncated?"PDF 提取达到页数上限，文末可能缺失。":"")+(partial?"文字框不完整，请检查原件。 Check original layout. ":"")+
       (items.length>MAX?"已分为 "+batches.length+" 批，每批至多 12 条。切换前请先导出报告。":"")+
       (items.length?"请逐行校对，尤其是分栏、断行、数字和作者。":"请粘贴参考文献或手动添加。");
     redraw()
@@ -229,18 +229,17 @@
     working=true;refresh();
     const pdf=f.type==="application/pdf"||/\.pdf$/i.test(f.name);
     try{
-      if(pdf&&(!live||!window.extractText50)){notes.textContent="读取 PDF 需先启动本机服务。也可粘贴参考文献。";return}
-      if(f.size>(pdf?24:1)*1024*1024){notes.textContent="文件过大，PDF 最大 24 MiB，文本最大 1 MiB。";return}
-      notes.textContent="正在本机提取…";
+      if(!f.size||f.size>(pdf?24:1)*1024*1024){notes.textContent="文件为空或过大。 Empty file or over the limit (PDF 24 MiB, TXT/TSV 1 MiB).";return}
+      notes.textContent="正在本机提取… / Extracting locally…";
       if(pdf){
         const result=await window.extractText50(f);
-        if(code===ticket)ingest(result.pages.join("\n"),true,result.truncated)
+        if(code===ticket)ingest(result.pages.join("\n"),true,result.truncated,result.layoutPartial)
       }else{
         const source=await f.text();
         if(code===ticket){text.value=source;ingest(source,false)}
       }
-    }catch{
-      if(code===ticket)notes.textContent="读取失败，请检查 PDF 文字层、Poppler 或文本编码。可改用粘贴。"
+    }catch(e){
+      if(code===ticket)notes.textContent=(pdf&&e.message?e.message+" ":"")+"请检查 PDF 文字层或文本编码，也可粘贴。 Check the text layer or encoding, or paste the references."
     }finally{if(code===ticket){working=false;refresh()}}
   };
 

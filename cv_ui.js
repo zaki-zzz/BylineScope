@@ -41,26 +41,27 @@
   }catch(e){source.textContent=e.message}
  };
  $("cvClear").onclick=reset;
+ $("cvChoose").textContent="选择 PDF 或 TXT / Open PDF or TXT";
  $("cvChoose").onclick=()=>file.click();
  file.onchange=async()=>{
   const f=file.files[0];if(!f)return;file.value="";
   const seq=++pdfTicket;
   sourcePDF=null;invalidate();paper.value="";
-  info.textContent="正在本机提取…";
+  info.textContent="正在本机提取… / Extracting locally…";
   try{
    let value="",note="";
    if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){
     const d=await window.extractText50(f);
     if(pdfTicket!==seq)return;
     value=d.pages.map((s,i)=>"--- PDF "+(i+1)+" ---\n"+s).join("\n");
-    note=d.pages.length+" 页 · "+(d.truncated?"仅提取前 160 页 · ":"")+"SHA-256 "+d.sha256;
-    sourcePDF={sha256:d.sha256,pages:d.pages.length,truncated:d.truncated,edited:false}
+    note=(d.engine?d.engine+" · ":"")+d.pages.length+" 页 / pages · "+(d.truncated?"仅前 160 页 / First 160 pages · ":"")+(d.layoutPartial?"请核对文字框 / Check layout · ":"")+"SHA-256 "+d.sha256;
+    sourcePDF={sha256:d.sha256,pages:d.pages.length,truncated:d.truncated,edited:false,...(d.engine?{engine:d.engine,layoutPartial:!!d.layoutPartial}:{})}
    }else{
     if(f.size>1000000)throw Error("请改用精简的 TXT 论文清单。");
     value=await f.text();note="已导入文本，请检查分行。"
    }
    if(pdfTicket!==seq)return;
-   if(value.length>paper.maxLength)throw Error("内容超过 200,000 字符，请只粘贴论文部分。");
+   if(value.length>paper.maxLength)throw Error("内容超过 200,000 字符，请只粘贴论文部分。 Paste only publications (up to 200,000 characters).");
    paper.value=value;info.textContent=note
   }catch(e){if(pdfTicket===seq){info.textContent=e.message;sourcePDF=null}}
  };

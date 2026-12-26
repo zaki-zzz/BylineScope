@@ -1,6 +1,6 @@
 # Windows 可选 PDF 支持 / Optional PDF tools on Windows
 
-查书目、使用虚构示例和导出清单都可以跳过这一步。阅读论文首页、提取本地 PDF 文字和复算 PDF 表格需要 Poppler 的 `pdftotext` 和 `pdftoppm`。如果已经装好两个工具且应用能识别它们，直接使用即可。
+查书目、使用虚构示例和导出清单都可以跳过这一步。[浏览器阅读器](READER.md)可以直接读取本地 PDF。服务端读取、在线首页和复算 PDF 表格需要 Poppler 的 `pdftotext` 和 `pdftoppm`。如果已经装好两个工具且应用能识别它们，直接使用即可。
 
 1. 在 Windows x64 电脑上把 BylineScope 完整解压到自己能写入的短路径，例如 `D:\Apps\BylineScope`。建议路径仅含英文、数字和常用英文符号。某些 Windows 环境下，Poppler 从含中文的路径加载部分字符映射时会出错。
 2. 在解压目录双击 **install-pdf.cmd**。脚本优先使用便携包的 Python，也可使用系统 Python 3.11 及以上版本。查看下载地址、大小、校验值和目标路径，输入 `y` 并回车才会联网。直接回车即可取消。
@@ -16,7 +16,7 @@
 
 ## English
 
-Metadata searches, synthetic previews and list exports work without this step. PDF text extraction, first-page rendering and table checks use Poppler. Skip setup if the app already finds both tools.
+Metadata searches, synthetic previews and list exports work without this step. The [browser reader](READER.md#english) opens local PDFs directly. Server extraction, public PDF retrieval and table checks use Poppler. Skip setup if the app already finds both tools.
 
 1. Extract the whole release into a writable folder on Windows x64. Prefer a short ASCII-only path such as `D:\Apps\BylineScope`. Some Windows configurations cannot load all Poppler character maps from paths containing non-ASCII characters.
 2. Run **install-pdf.cmd**. It uses the portable Python runtime if present or system Python 3.11+. Check the displayed source, size, digest and destination. Enter `y` to connect to GitHub. Press Enter to cancel.

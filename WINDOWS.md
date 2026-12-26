@@ -2,6 +2,8 @@
 
 ## 下载与运行
 
+只想看本地 PDF 时，解压后打开 [浏览器阅读器](READER.md) 即可。For local files, you can open `index.html` directly. [Browser reader](READER.md#english).
+
 1. 在[发布页](https://github.com/zaki-zzz/BylineScope/releases)下载 **Windows x64** 便携 ZIP 和同名 `.sha256`。在 PowerShell 用 `Get-FileHash -Algorithm SHA256 .\下载的文件.zip` 比对摘要。普通源码 ZIP 需要另装 Python。
 2. **全部解压**到一个新的本机文件夹，打开 `BylineScope`，双击 **start.cmd**。内置 Python 无需安装或管理员权限。等待浏览器打开。如果没有自动跳转，复制窗口中的 `http://127.0.0.1:端口/` 到浏览器。保持窗口打开，按 Ctrl+C 停止。
 3. 点击「试用虚构示例」即可离线体验。查询外部书目和论文需要联网。更新时把新版本解压到新目录，分别保存自己的报告和资料。

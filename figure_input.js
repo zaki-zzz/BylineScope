@@ -69,6 +69,7 @@ const FigureInput=(()=>{
  }
  function describe(item,small){
   return {kind:item.kind,sha256:item.sha256,page:item.page||null,locator:item.locator.trim(),demo:!!item.demo,
+   ...(item.kind==="pdf"?{engine:item.engine||"Poppler"}:{}),
    display:{width:item.canvas.width,height:item.canvas.height},crop:{...item.crop},sample:{width:small.width,height:small.height}}
  }
  async function raster(file){
@@ -80,29 +81,41 @@ const FigureInput=(()=>{
    return section(img,full(img),1800)
   }finally{img.close()}
  }
- async function pageImage(file,page,digest,signal){
+ async function poppler(file,page,signal){
   const r=await fetch("/api/figure-page",{method:"POST",headers:{"Content-Type":"application/pdf","X-Page":String(page),"X-Study":"1"},body:file,signal});
   if(!r.ok)throw Error(r.status===503?"未能调用 pdftoppm。请检查 Poppler 或改用截图。":r.status===429?"本机正在处理其他文档，请稍后重试。":"无法读取第 "+page+" 页，请检查页码、文件格式和加密情况。");
-  const doc=await r.json();
-  if(doc.sha256!==digest||doc.page!==page||!doc.image?.startsWith("data:image/png;base64,"))throw Error("页面来源或页码不一致，请重新载入。");
+  return {...await r.json(),engine:"Poppler"}
+ }
+ async function pageImage(render,file,page,digest,signal){
+  const doc=await render(file,page,signal);
+  signal.throwIfAborted();
+  if(doc?.sha256!==digest||doc.page!==page||typeof doc.image!=="string"||!doc.image.startsWith("data:image/png;base64,")||
+     typeof doc.engine!=="string"||!doc.engine.trim())throw Error("页面来源或页码不一致，请重新载入。");
+  if(![doc.width,doc.height].every(n=>Number.isInteger(n)&&n>0&&n<=1800))throw Error("返回页面尺寸不符。");
   const img=new Image();img.src=doc.image;
   await img.decode();
-  if(img.naturalWidth!==doc.width||img.naturalHeight!==doc.height||Math.max(doc.width,doc.height)>1800)throw Error("返回页面尺寸不符。");
+  signal.throwIfAborted();
+  if(img.naturalWidth!==doc.width||img.naturalHeight!==doc.height)throw Error("返回页面尺寸不符。");
   const c=canvas(doc.width,doc.height);context(c).drawImage(img,0,0);
-  return make(c,{kind:"pdf",sha256:digest,page,localName:file.name})
+  return make(c,{kind:"pdf",sha256:digest,page,engine:doc.engine,localName:file.name})
  }
  async function read(files,range,signal,notify){
   if(!files.length||files.length>maxItems)throw Error("每组选择 1 至 8 张图片，或单个 PDF。");
   const pdf=files.some(f=>/\.pdf$/i.test(f.name)||f.type==="application/pdf");
-  if(pdf&&(!live||files.length>1))throw Error(live?"单次只能选一个 PDF，可指定多页。":"读取 PDF 请用本机启动器和 Poppler，也可直接选择图片。");
+  if(pdf&&files.length>1)throw Error("单次只能选一个 PDF，可指定多页。");
   if(files.some(f=>!f.size||f.size>(pdf?24:12)*MiB)||files.reduce((n,f)=>n+f.size,0)>48*MiB)
    throw Error("PDF 上限 24 MiB，单图 12 MiB，单批图片合计 48 MiB，不接受空文件。");
   const result=[];
   if(pdf){
+   signal.throwIfAborted();
+   // Fix the renderer for all selected pages. Never resend a failed local read to a server.
+   const reader=globalThis.BrowserPdf;
+   const render=reader?.active?.()?reader.raster.bind(reader):live?poppler:null;
+   if(!render)throw Error("找不到浏览器 PDF 组件。请完整解压，或使用本机启动器和 Poppler。");
    const selection=pages(range),digest=await BylineBag.hash(await files[0].arrayBuffer());
    for(const n of selection){
     signal.throwIfAborted();notify("正在本机渲染第 "+n+" 页…");
-    result.push(await pageImage(files[0],n,digest,signal))
+    result.push(await pageImage(render,files[0],n,digest,signal))
    }
   }else{
    for(const f of files){
@@ -144,6 +157,9 @@ const FigureInput=(()=>{
  function restore(items,snapshot){
   const index=items.findIndex(x=>x.sha256===snapshot?.sha256&&x.kind===snapshot.kind&&(x.page||null)===snapshot.page);
   if(index<0)throw Error("没有载入相同的原文件与页码。请按原顺序载入两组材料。");
+  // Older figure-pair/1 records only supported Poppler.
+  if(snapshot.kind==="pdf"&&(items[index].engine??"Poppler")!==(snapshot.engine??"Poppler"))
+   throw Error("PDF 渲染引擎不同。请按原记录选择相同的引擎并重新载入。 Use the original PDF renderer.");
   const c=items[index].canvas;
   if(c.width!==snapshot.display?.width||c.height!==snapshot.display?.height)throw Error("渲染尺寸发生变化，无法按原坐标复现。");
   const {x,y,width,height}=snapshot.crop||{};

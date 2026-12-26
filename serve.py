@@ -26,6 +26,9 @@ ASSETS.update({k+".js":"application/javascript" for k in "parallel_match paralle
 ASSETS.update({k+".css":"text/css" for k in "parallel cite_map navigation".split()})
 ASSETS.update({k+".js":"application/javascript" for k in "role_demo role_clips tex_roles pdf_roles proof_model proof_ui".split()})
 ASSETS["proof.css"]="text/css"
+ASSETS.update({k+".js":"application/javascript" for k in "browser_lines browser_pdf pdfjs-browser.min".split()})
+ASSETS["PDFJS-LICENSE.md"]="text/plain"
+ASSETS.update({"reader.css":"text/css","reader.js":"application/javascript","READER.md":"text/plain"})
 ASSETS.update({k+".md":"text/plain" for k in "PROOF PDF-ROLES TEX-ROLES ROLE-CLIPS".split()})
 ASSETS.update({"blind_ui.js":"application/javascript","blind.css":"text/css"})
 ASSETS.update({k+".md":"text/plain" for k in "BLIND BLIND-METHOD CLI-SETUP WALKTHROUGH".split()})
@@ -46,7 +49,7 @@ class Site(BaseHTTPRequestHandler):
   self.send_header('Cache-Control','no-store')
   self.send_header('Referrer-Policy','no-referrer')
   self.send_header('X-Content-Type-Options','nosniff')
-  self.send_header('Content-Security-Policy',"default-src 'self'; img-src 'self' data: https://upload.wikimedia.org; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'")
+  self.send_header('Content-Security-Policy',"default-src 'self'; worker-src 'self' blob:; img-src 'self' data: https://upload.wikimedia.org; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'")
   self.send_header('Content-Length',str(len(data)))
   try:
    self.end_headers()

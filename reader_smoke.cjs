@@ -1,0 +1,99 @@
+"use strict";
+// Optional Playwright run with a synthetic PDF. No author lookups or downloads from a server.
+const {chromium}=require("playwright-core"),assert=require("node:assert/strict");
+const {pathToFileURL}=require("node:url"),path=require("node:path"),fs=require("node:fs");
+const {createHash}=require("node:crypto");
+const channel=process.env.BYLINE_BROWSER||(process.platform==="win32"?"msedge":"chrome");
+const base=process.argv[2]||pathToFileURL(path.join(__dirname,"index.html")).href;
+const local=base.startsWith("file:");
+if(!local&&!/^http:\/\/127\.0\.0\.1:\d+\/$/.test(base))throw Error("Expected a loopback URL");
+async function smoke(){
+ const browser=await chromium.launch({channel});
+ try{
+  const context=await browser.newContext({viewport:{width:1120,height:990},offline:local});
+  const errors=[],net=[];
+  await context.route(/^https?:/i,r=>{
+   if(!local&&r.request().url().startsWith(base)&&r.request().method()==="GET")return r.continue();
+   net.push(r.request().url());return r.abort()
+  });
+  const page=await context.newPage();
+  page.setDefaultTimeout(16000);
+  page.on("pageerror",e=>{errors.push(e.stack);console.error(e.stack)});
+  page.on("dialog",async d=>d.accept());
+  const click=selector=>page.locator(selector).click();
+  const file=(selector,buffer,name="sample.pdf")=>page.setInputFiles(selector,{name,mimeType:"application/pdf",buffer});
+  const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Horizontal overflow at "+page.url());
+  const json=async selector=>{
+   const [result]=await Promise.all([page.waitForEvent("download"),click(selector)]);
+   return JSON.parse(fs.readFileSync(await result.path(),"utf8"))
+  };
+  const snapshot=async name=>{
+   if(process.env.BYLINE_QA_DIR)await page.locator("#reader56").screenshot({path:path.join(process.env.BYLINE_QA_DIR,name+".png")})
+  };
+  await page.goto(base+"#people");
+  assert.equal(await page.evaluate(()=>typeof globalThis.BylinePdfAssets),"undefined");
+  await click("#readDemo");await page.waitForSelector(".readPage button");
+  for(const n of [5,6,7])await click('.readPage button[title^="L'+n+' · "]');
+  assert.equal(await page.inputValue("#readNames"),"Ada Demo\nBo Example\nCy Fixture");
+  await click('.readPage button[title^="L6 · "]');
+  assert.equal(await page.inputValue("#readNames"),"Ada Demo\nCy Fixture");
+  await click("#readUndo");
+  for(const n of [6,7])await click('.readPage button[title^="L'+n+' · "]');
+  assert.equal(await page.locator('.readPage button[aria-pressed="true"]').count(),3);
+  await fit();await snapshot("byline-reader");
+  await click("#readProof");await page.waitForSelector("#proofPNG");
+  const sample=await json("#proofJSON");
+  assert.equal(sample.demo,true);
+  assert.deepEqual(sample.facts.authors.map(a=>a.roles),[["equal"],["equal"],["corresponding"]]);
+  assert.deepEqual(sample.facts.items.map(x=>[x.authorLine,x.line]),[[5,23],[6,23],[7,24]]);
+  assert.match(sample.facts.pdf.engine,/^PDF\.js /);
+  await click("#proofClear");await click("#people");await click("#readClear");
+  assert.equal(await page.locator(".readPage button").count(),0);
+  assert.equal(await page.inputValue("#readNames"),"");
+  const fixture=await context.newPage();
+  await fixture.setContent('<!doctype html><meta charset=utf-8><style>body{font:18px Arial, sans-serif;margin:40px}section{break-before:page}</style><h1>Fictional paper</h1><p>Ada Demo * </p><p>Bo Example *</p><p>Cy Fixture</p><p>* Ada Demo and Bo Example contributed equally.</p><p>Corresponding author: Cy Fixture</p><p>Test paragraph [1].</p><section>Second page</section><p>References</p><p>[1] Example. Test source. 2012. 10.0000/fold</p>');
+  const pdf=await fixture.pdf({format:"A4"});
+  const digest=createHash("sha256").update(pdf).digest("hex");
+  await fixture.close();
+  await file("#readFile",pdf);
+  await page.waitForSelector(".readPage button");
+  assert.match(await page.innerText(".readHead"),/1 \/ 2/);
+  assert(await page.locator(".readPage button").count()>=7);
+  assert.equal(await page.locator('.readPage button[title*="Second page"]').count(),0);
+  await click("#language53");await page.setViewportSize({width:360,height:840});await fit();
+  assert.equal(await page.innerText("#readOpen"),"Open PDF");
+  await click("#language53");await page.setViewportSize({width:1120,height:990});
+  await fit();await snapshot("multi-reader");
+  await click("#readTocvFile");
+  await page.waitForFunction(()=>document.querySelector("#cvText").value.includes("Second page"));
+  assert((await page.textContent("#cvFileInfo")).includes(digest));
+  assert.equal(await page.inputValue("#pdfMode56"),"browser");
+  await click("#people");await click("#readToparaAFile");
+  await page.waitForFunction(()=>document.querySelector("#paraAText").value.includes("Second page"));
+  assert(await page.locator("#paraAText").evaluate(x=>x.readOnly));
+  await click("#people");await click("#readTociteMapFile");
+  await page.waitForSelector("#citeMapJSON");
+  assert((await page.inputValue("#citeMapText")).includes("Test paragraph"));
+  await click("#people");await click("#readTorefFile");
+  await page.waitForFunction(()=>[...document.querySelectorAll("#refRows input")].some(x=>x.value.includes("10.0000/fold")));
+  if(local)assert(await page.isDisabled("#refRun"));
+  await click("#people");await click("#readTofigAFiles");
+  await page.waitForFunction(()=>document.querySelector("#figAList").options.length&&document.querySelector("#figurePanel").innerText.includes("PDF.js"));
+  await page.fill("#figBPages","2");await file("#figBFiles",pdf);
+  await page.waitForFunction(()=>document.querySelector("#figBList").options.length>0);
+  await click("#proofTab");await file("#proofPDF",pdf);
+  await page.waitForFunction(d=>document.querySelector("#proofPanel").textContent.includes(d),digest);
+  await page.fill("#proofNames","Ada Demo\nBo Example\nCy Fixture");
+  await click("#proofRun");await page.waitForSelector("#proofPNG");
+  const own=await json("#proofJSON");
+  assert.equal(own.demo,false);assert.equal(own.facts.pdf.sha256,digest);
+  assert.deepEqual(own.facts.authors.map(a=>a.roles),[["equal"],["equal"],["corresponding"]]);
+  await click("#people");await click("#readClear");
+  await file("#readFile",Buffer.from("bad"));
+  await page.waitForFunction(()=>document.querySelector("#readStatus").textContent.includes("PDF header"));
+  assert.equal(await page.locator(".readPage button").count(),0);
+  assert.deepEqual(net,[]);assert.deepEqual(errors,[]);
+  console.log(local?"offline file":"loopback browser mode","byline, CV, text, citations, references and figures OK")
+ }finally{await browser.close()}
+}
+smoke().catch(e=>{console.error(e);process.exitCode=1});

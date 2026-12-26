@@ -23,7 +23,7 @@ function fromLink(){
 for(const [url,,id] of views50)$(id).onclick=()=>{location.hash=url;fromLink()};
 window.onhashchange=fromLink;fromLink();
 let active=0,person,selection=[],page=0,lookups=new Map(),busy=false,drawId=0;
-$("privacy").textContent=live?"姓名、DBLP 编号或 ORCID 用于查询 DBLP，中文署名还会查询 Wikidata。选定后会核对 Wikidata 和公开照片，并用 OpenAlex 匹配 DOI。无查询日志。":"离线预览可看虚构示例。双击同目录的 start.cmd 开启实时检索。";
+$("privacy").textContent=live?"姓名、DBLP 编号或 ORCID 用于查询 DBLP，中文署名还会查询 Wikidata。选定后会核对 Wikidata 和公开照片，并用 OpenAlex 匹配 DOI。无查询日志。":"本地文件可直接核对。实时检索需启动 start.cmd 或 sh start.sh。";
 async function query(type,q){
  if(!live)throw Error();
  const r=await fetch("/api/"+type+"?q="+encodeURIComponent(q),{headers:{"X-Study":"1"}});

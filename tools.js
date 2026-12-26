@@ -1,6 +1,6 @@
 "use strict";
 window.extractText50=async function(file){
- if(!live)throw Error("使用 PDF 请先启动本机服务。");
+ if(BrowserPdf.active())return BrowserPdf.extract(file);
  if(!file.size||file.size>24*1024*1024)throw Error("PDF 大小须在 24 MiB 以内。");
  const r=await fetch("/api/extract",{method:"POST",headers:{"Content-Type":"application/pdf","X-Study":"1"},body:file});
  const data=await r.json();

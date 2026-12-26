@@ -2,7 +2,7 @@
 (()=>{
  const toggle=$("language53"),guide=$("languageGuide53");
  const entries={
-  people:["Authors","Find an author by name, DBLP PID or ORCID. Try 试用虚构示例 (fictional profile), then select a byline position and export a works list. Check identity and dates before interpreting affiliation.","README"],
+  people:["Authors","Read a local PDF directly, or launch the server to look up authors. Try 试用虚构示例 (fictional profile), then select a byline position and export a works list. Check identity and dates before interpreting affiliation.","README"],
   proof:["Byline evidence","Check an author label against the first page, TeX notes or linked metadata. Choose Demo, then open any evidence row to see the source. A shared contribution need not imply joint first authorship.","PROOF"],
   paper:["PDF arithmetic","With the local server and Poppler, choose 试算虚构论文 → Preview → No AI call to try a saved proposal. Send layout uses the selected assistant. Review the coordinates before saving a replay ZIP.","BLIND"],
   versions:["Versions","Compare named arXiv versions and optionally supply a separate publication DOI. 试用合成示例 shows possible changes and ambiguous names without contacting a catalog.","VERSIONS"],

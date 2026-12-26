@@ -23,23 +23,24 @@
  const labels={linked:"按编号对应。请看被引原文及适用条件。",missing:"在已识别的文末列表中没有对应编号。请核对分栏、断行和版本。",
   duplicate:"文末同号多条，未自动选择。",uncertain:"可能是数值、图号、公式或不支持的范围，未自动绑定。",
   unknown:"现有编号、文档范围或格式不足以确认对应关系。",unseen:"当前正文中未定位到清晰的同号标记。请核对其他引用格式。"};
+ let layoutPartial=false,engine="";
  let version=0,kind="paste",sample=false,truncated=false,fileHash="",refHash="",snapshot=null,report=null,lines=[];
  body.rows=6;body.spellcheck=false;body.placeholder="A clock follows the earlier design [1].\nReferences\n[1] Example. Folding a clock. 2020.";
  loc.maxLength=400;loc.placeholder="文章标题、版本、印刷页码 · Paper & version";
  guide.href="CITE-MAP.md";guide.target="_blank";guide.rel="noreferrer";
  message.setAttribute("role","status");reader.setAttribute("aria-label","原文上下文 · Source context");
- const kindNames={paste:"粘贴文字",pdf:"PDF 文字层",text:"TXT",edited:"已编辑文字",example:"虚构示例"};
+ const kindNames={paste:"粘贴文字",pdf:"PDF 文字层 / Text layer",text:"TXT",edited:"已编辑文字",example:"虚构示例"};
  function busy(on){edit.inert=out.inert=on;panel.setAttribute("aria-busy",String(on))}
  function hint(){
   remove.hidden=!snapshot;
-  info.textContent=[kindNames[kind],sample&&kind!=="example"?"含示例":"",truncated?"仅前 160 页":"",fileHash?"源文件 SHA-256  "+fileHash:"",
+  info.textContent=[kindNames[kind],engine,layoutPartial?"请核对文字框 / Check layout":"",sample&&kind!=="example"?"含示例":"",truncated?"仅前 160 页":"",fileHash?"源文件 SHA-256  "+fileHash:"",
    snapshot?(snapshot.demo?"虚构快照":"已加载参考文献快照")+" · "+snapshot.rows.length+" 条":"未加载参考文献 JSON"].filter(Boolean).join("　·　")
  }
  function forget(){
   report=null;lines=[];out.replaceChildren();message.textContent="";if(reader.open)reader.close();reader.replaceChildren()
  }
  function reset(){
-  version++;kind="paste";truncated=sample=false;snapshot=null;
+  version++;kind="paste";layoutPartial=false;engine="";truncated=sample=false;snapshot=null;
   body.value=loc.value=source.value=refs.value=fileHash=refHash="";
   busy(false);forget();hint()
  }
@@ -60,8 +61,8 @@
    if(text.length>M.maxText)throw Error("请缩小输入范围，每次最多 150 万字符。");
    const textHash=await hash(BylineBag.bytes(text));if(token!==version)return;
    const pages=text.split("\f");
-   const mapped=M.analyze(pages,{kind,demo:sample,truncated,sha256:fileHash,locator:loc.value,snapshot,snapshotSha256:refHash});
-   mapped.source.textSha256=textHash;
+   const mapped=M.analyze(pages,{kind,demo:sample,truncated,layoutPartial,sha256:fileHash,locator:loc.value,snapshot,snapshotSha256:refHash});
+   mapped.source.textSha256=textHash;if(engine)mapped.source.engine=engine;
    if(prior?.source.textSha256===textHash)for(const r of mapped.rows)r.review=prior.rows[r.id].review;
    lines=pages.map(s=>s.split(/\r\n?|\n/));report=mapped;draw()
   }catch(e){if(token===version)message.textContent=e.message}
@@ -70,7 +71,7 @@
  async function load(file,asRef){
   const token=++version;busy(true);
   const pdf=!asRef&&(/\.pdf$/i.test(file.name)||file.type==="application/pdf");
-  message.textContent="正在本机读取…";
+  message.textContent="正在本机读取… / Reading locally…";
   try{
    if(!file.size||file.size>(pdf?24:4)*1024*1024)throw Error("请选择不超过 24 MiB 的 PDF 或 4 MiB 的 UTF-8 TXT / JSON。");
    if(asRef){
@@ -83,11 +84,10 @@
     if(body.value.trim())return calculate();
     message.textContent="先载入论文或粘贴原文。"
    }else{
-    let text,digest,cut=false;
+    let text,digest,cut=false,partial=false,readerEngine="";
     if(pdf){
-     if(!live||!window.extractText50)throw Error("读取 PDF 需启动本机服务并安装 Poppler。可改用粘贴。");
      const d=await window.extractText50(file);
-     text=d.pages.join("\f");digest=d.sha256;cut=d.truncated
+     text=d.pages.join("\f");digest=d.sha256;cut=d.truncated;partial=!!d.layoutPartial;readerEngine=d.engine||""
     }else{
      const raw=await file.arrayBuffer();digest=await hash(raw);
      text=new TextDecoder("utf-8",{fatal:true}).decode(raw)
@@ -95,18 +95,18 @@
     if(token!==version)return;
     if(text.length>M.maxText||!text.trim()||text.includes("\0"))throw Error("请检查文字层和编码，每次最多 150 万字符。");
     if(body.value.trim()||snapshot?.demo){snapshot=null;refHash="";loc.value=""}
-    forget();body.value=text;kind=pdf?"pdf":"text";sample=false;truncated=cut;fileHash=digest;
+    forget();body.value=text;kind=pdf?"pdf":"text";sample=false;truncated=cut;fileHash=digest;engine=readerEngine;layoutPartial=partial;
     return calculate()
    }
   }catch(e){if(token===version)message.textContent=(e instanceof SyntaxError?"请选择参考文献报告 JSON。":
-    e instanceof TypeError?"请检查文件编码或本机服务。":e.message)+" 本次未替换材料。"}
+    e instanceof TypeError?"请检查文件编码和文字层。 Check encoding and text layer.":e.message)+" 本次未替换材料。 Previous inputs retained."}
   finally{if(token===version)busy(false)}
  }
  for(const el of [source,refs])el.onchange=()=>{const file=el.files[0];el.value="";if(file)load(file,el===refs)};
- const alt=bar(do46("打开 · PDF / TXT",()=>source.click()),do46("附加参考文献 · Load references JSON",()=>refs.click()),remove,source,refs);
+ const alt=bar(do46("打开 · Open PDF / TXT",()=>source.click()),do46("附加参考文献 · Load references JSON",()=>refs.click()),remove,source,refs);
  edit.append(label46("正文与参考文献 · Body and references",body),label46("来源（可选）· Source",loc),alt,info,bar(run,demo,guide));
  panel.append(node("small","10　／　CITATION MAP"),node("h1","从正文编号回到文末条目。"),
-  node("p","粘贴含 References 或参考文献标题的全文。识别 [1, 3–5] 等数字引文，可附加「参考文献」页的已查 JSON。PDF 只发给本机服务，此页不向外部查询。"),
+  node("p","粘贴含 References 或参考文献标题的全文。识别 [1, 3–5] 等数字引文，可附加「参考文献」页的已查 JSON。带文字层的 PDF 可离线读取。 Open a searchable PDF offline. This page makes no external queries."),
   edit,bar(clear,message),out,reader);
  reset();
  function locationLabel(obj){return "第 "+obj.page+" 页 · 第 "+obj.line+" 行 · 第 "+obj.column+" 列"}

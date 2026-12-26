@@ -96,6 +96,35 @@ test("emails, affiliations, order, numeric superscripts and unsupported symbols 
  assert.equal(scan(["Corresponding author: fixture@example.invalid"]).items.length,0);
  assert.equal(scan(["Ada Demo**","* Corresponding author"]).items.length,0)
 });
+test("a shared numeral cannot distinguish a contribution note from affiliation 1",()=>{
+ for(const [authors,lab,equal,first] of [
+  [names,"Fictional lab","These authors contributed equally.","Joint first authors."],
+  [["示例甲","示例乙","示例丙"],"示例实验室","同等贡献。","共同第一作者。"]
+ ]){
+  for(const digit of ["1","１","¹","₁"]){
+   const rows=[...authors.map(name=>name+digit),"1 "+lab];
+   for(const [kind,note] of [["equal",equal],["cofirst",first]]){
+    const statement=digit+" "+note;
+    const r=P.scan([...rows,statement],authors);
+    assert.deepEqual(r.items,[],statement);
+    assert.deepEqual(r.unbound.map(v=>[v.line,v.kind,v.basis]),[[5,kind,statement]])
+   }
+  }
+ }
+});
+test("explicit names or distinct stars bind only the two authors sharing the note",()=>{
+ for(const [authors,lab,note,kind] of [
+  [names,"1 Fictional lab","Ada Demo and Bo Example contributed equally.","equal"],
+  [["示例甲","示例乙","示例丙"],"１ 示例实验室","＊ 共同第一作者。","cofirst"]
+ ]){
+  const star=kind==="cofirst"?"＊":"";
+  const rows=[authors[0]+"¹"+star,authors[1]+"１"+star,authors[2]+"₁",lab,note];
+  const r=P.scan(rows,authors);
+  assert.deepEqual(pairs(r),[[authors[0],kind],[authors[1],kind]]);
+  assert.deepEqual(r.items.map(v=>[v.authorLine,v.line]),[[1,5],[2,5]]);
+  assert.deepEqual(r.unbound,[])
+ }
+});
 test("reject invalid types and oversized inputs rather than hiding truncation",()=>{
  for(const args of [[{},[]],[[1],[]],[[],[{}]],[[null],[]],[["x"],null]])assert.throws(()=>P.scan(...args));
  assert.throws(()=>P.scan(Array(4097).fill("")));

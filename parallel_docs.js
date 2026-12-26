@@ -49,7 +49,7 @@ const ParallelDocs=(()=>{
   const hashes=await Promise.all(texts.map(sha));
   const metadata={kind:source.kind,locator:String(source.locator||"").trim().slice(0,500),
    file_sha256:source.fileHash||null,text_sha256:await sha(JSON.stringify(source.pages)),pages:source.pages.length,
-   truncated:!!source.truncated,mode:settings.mode||"paragraph",omit:settings.omit!==false,excluded,
+   truncated:!!source.truncated,...(source.engine?{engine:source.engine,layoutPartial:!!source.layoutPartial}:{}),mode:settings.mode||"paragraph",omit:settings.omit!==false,excluded,
    segments:segments.map(({text,...q},i)=>({...q,sha256:hashes[i]}))};
   return {metadata,texts,hashes}
  }

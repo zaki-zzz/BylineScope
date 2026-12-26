@@ -66,7 +66,8 @@
   function update(){
    const msg=file?(file.kind==="pdf"?t("PDF · "+file.pages.length+" 页","PDF · "+file.pages.length+" pages"):"TXT"):
     (demo?t("含虚构示例","Fictional example"):t("粘贴文本","Pasted text"));
-   info.textContent=msg+" · "+input.value.length+t(" 字符"," characters")+
+   info.textContent=msg+(file?.engine?" · "+file.engine:"")+" · "+input.value.length+t(" 字符"," characters")+
+    (file?.layoutPartial?t(" · 请核对文字框"," · Check text boxes"):"")+
     (file?.truncated?t(" · 只提取了前 160 页"," · Limited to first 160 pages"):"")+
     (input.readOnly?t(" · 只读，清空后可粘贴"," · Read-only. Clear before pasting."):"")
   }
@@ -83,15 +84,13 @@
    const raw=files.files[0];files.value="";if(!raw)return;
    task(async()=>{
     say("正在本机读取 "+k+"…","Reading "+k+" locally…");
-    let pages,kind,truncated=false;
+    let pages,kind,truncated=false,engine="",layoutPartial=false;
     if(!raw.size||raw.size>24*1024*1024)throw Error(t("文件为空或超过 24 MiB。","Empty file or larger than 24 MiB."));
     const fileHash=await BylineBag.hash(await raw.arrayBuffer());
-    if(/\.pdf$/i.test(raw.name)){
-     if(!live)throw Error(t("PDF 需启动本机服务并安装 Poppler。也可直接粘贴文本。","Start the local app with Poppler for PDFs or paste text."));
-     const r=await fetch("/api/extract",{method:"POST",headers:{"Content-Type":"application/pdf","X-Study":"1"},body:raw});
-     if(!r.ok)throw Error(t("未能提取 PDF，请确认文字层、Poppler 和文件大小。","PDF extraction failed. Check text layer, Poppler and size."));
-     const payload=await r.json();pages=payload.pages;kind="pdf";truncated=!!payload.truncated;
-     if(payload.sha256!==fileHash)throw Error(t("文件摘要不同。","The original file has changed."))
+    if(/\.pdf$/i.test(raw.name)||raw.type==="application/pdf"){
+     const payload=await window.extractText50(raw);
+     if(payload.sha256!==fileHash)throw Error(t("文件摘要不同。","The original file has changed."));
+     pages=payload.pages;kind="pdf";truncated=!!payload.truncated;engine=payload.engine||"";layoutPartial=!!payload.layoutPartial
     }else if(/\.txt$/i.test(raw.name)){
      kind="txt";
      try{pages=[new TextDecoder("utf-8",{fatal:true}).decode(await raw.arrayBuffer())]}
@@ -99,7 +98,7 @@
     }else throw Error(t(...alerts.format));
     if(pages.join("\n\n").length>D.maxChars)throw Error(t(...alerts.large));
     if(!pages.some(x=>x.trim()))throw Error(t(...alerts.empty));
-    replace({kind,pages,fileHash,truncated})
+    replace({kind,pages,fileHash,truncated,engine,layoutPartial})
    })
   };
   for(const el of [input,mode,omit,locator])el.oninput=()=>{reset();update()};
@@ -129,7 +128,7 @@
  controls.append(bar(demo,clear,guide("PARALLEL","操作与限制 ↗","How to compare ↗")),inputs,
   bar(label("已知关系","Document relationship",relation),start),advanced);
  P.append(node("small","11　／　TEXT PAIRS"),words("h1","把两种语言的段落放在一起读。","Read two texts side by side."),
-  words("p","按术语、数字、方法名和标识符定位候选段落。请核对文献版本、翻译声明和上下文。PDF 只在本机提取文字。","Find passages by shared concepts, numbers, methods and identifiers. Check versions, translations and context. PDF extraction stays local."),
+  words("p","按术语、数字、方法名和标识符定位候选段落。请核对文献版本、翻译声明和上下文。可离线打开带文字层的 PDF。","Find passages by shared concepts, numbers, methods and identifiers. Check versions, translations and context. PDFs with selectable text open offline."),
   controls,status,out);
  function download(file,data){save46(file,JSON.stringify(data,null,2),"application/json")}
  function run(method,file){
@@ -232,6 +231,7 @@
   const label=(letter,d)=>{
    let text=letter+" "+d.texts.length+t(" 段"," segments");
    if(d.metadata.excluded)text+=t(" · 文末略过"," · references excluded");
+   if(d.metadata.layoutPartial)text+=t(" · 请核对文字框"," · Check text boxes");
    if(d.metadata.truncated)text+=t(" · PDF 截断"," · PDF truncated");
    return text
   };

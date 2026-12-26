@@ -26,13 +26,13 @@ const openProof55=(()=>{
  const errors={roster:"名单最多 512 人，每人 180 字。 Check the author list.",
   different:"当前材料、版本或提取结果与报告不同。 Original sources or results differ.",
   review:"复核记录格式错误。 Malformed notes.",encoding:"需 UTF-8 纯文本。 Use UTF-8 text.",
-  pdf:"无法读取首页。请检查 24 MiB 限制、文字层及 Poppler。 Check PDF size, text layer and Poppler.",
+  pdf:"无法读取首页。请检查大小，或选择浏览器引擎。 Check file size or choose the browser engine.",
   limit:"材料过大，请缩小范围。 Reduce the input size.",
   empty:"请提供 PDF、LaTeX 或从论文列表载入记录。 Add a source first."};
  async function task(fn){
   if(busy)return;
   busy=true;edit.inert=out.inert=true;panel.setAttribute("aria-busy","true");note.textContent="";
-  try{await fn()}catch(err){note.textContent=(errors[err.message]||"请核对当前材料的格式和长度。 Check file format and limits.")+(active?" 保留上次结果。 Previous results retained.":"")}
+  try{await fn()}catch(err){note.textContent=((err.code&&err.message)||errors[err.message]||"请核对当前材料的格式和长度。 Check file format and limits.")+(active?" 保留上次结果。 Previous results retained.":"")}
   finally{busy=false;edit.inert=out.inert=false;panel.removeAttribute("aria-busy")}
  }
  function picker(k,accept,work){
@@ -59,11 +59,16 @@ const openProof55=(()=>{
    confirm("更换当前材料并清除笔记？ Replace inputs and notes?")
  }
  const local=picker("PDF",".pdf",async f=>{
-  if(!live||f.size>24*1024*1024||!f.size)throw Error("pdf");
+  if(f.size>24*1024*1024||!f.size)throw Error("pdf");
   const digest=await sha(await f.arrayBuffer());
-  const r=await fetch("/api/front-local",{method:"POST",headers:{"X-Study":"1","X-Byline":"1","Content-Type":"application/pdf"},body:f});
-  if(!r.ok)throw Error("pdf");
-  const data=await r.json();if(data.sha256!==digest)throw Error("pdf");
+  let data;
+  if(BrowserPdf.active())data=await BrowserPdf.front(f);
+  else{
+   const r=await fetch("/api/front-local",{method:"POST",headers:{"X-Study":"1","X-Byline":"1","Content-Type":"application/pdf"},body:f});
+   if(!r.ok)throw Error("pdf");
+   data=await r.json()
+  }
+  if(data.sha256!==digest)throw Error("pdf");
   forget();page=data;source="local";refresh()
  });
  const texFile=picker("File",".tex,.txt",async f=>{
@@ -78,8 +83,8 @@ const openProof55=(()=>{
  }));
  const drop=button("Drop","移除 PDF / Remove",()=>{forget();page=null;source=null;refresh()});
  function refresh(){
-  pdfLabel.textContent=page?"PDF · "+page.lines.length+" 行 / lines · SHA-256 "+page.sha256:
-   live?"可选同版 PDF 首页。仅在本机读取。 Optional local PDF.":"启动服务并安装 Poppler 可读 PDF。 Start the app with Poppler for PDF files.";
+  pdfLabel.textContent=page?(page.engine||"Poppler")+" · "+page.lines.length+" 行 / lines · SHA-256 "+page.sha256:
+   "本地 PDF 首页 · 24 MiB 以内 / Local PDF up to 24 MiB";
   picked.textContent=(example?"含虚构材料 · Example　":"")+(catalog?"从论文列表载入 / Loaded from list　"+catalog.title:"");
   remote.hidden=!live||!catalog?.identifier;
   drop.hidden=!page
@@ -89,10 +94,11 @@ const openProof55=(()=>{
   const draft=tex.value.trim()?TexRoles.scan(tex.value):null;
   const typed=list(),authors=typed.length?typed:P.roster(draft?.names||[]);
   const scan=page?PdfRoles.scan(page.lines.map(r=>r.text),authors):null;
+  if(page?.engine)scan.notes.push(...page.notes);
   const match=P.compare({names:authors,tex:draft,pdf:scan,registry:catalog});
   const facts={...match,title:loc.value.trim(),doi:catalog?.doi||"",work:catalog?.key||"",alpha:!!catalog?.alpha,
    roster:typed.length?"input":authors.length?"LaTeX":"none",example,registry:catalog?catalog.names:[],
-   pdf:page?{sha256:page.sha256,source,lines:page.lines.length,layout:await sha(BylineBag.bytes(JSON.stringify(page.lines)))}:null,
+   pdf:page?{sha256:page.sha256,source,...(page.engine?{engine:page.engine}:{}),lines:page.lines.length,layout:await sha(BylineBag.bytes(JSON.stringify(page.lines)))}:null,
    tex:draft?{sha256:await sha(BylineBag.bytes(tex.value)),original:fileText,names:draft.names}:null,
    notes:[...(draft?.notes||[]),...(scan?.notes||[])]};
   const previous=active&&P.canonical(active.facts)===P.canonical(facts)?active.reviews:null;
@@ -116,7 +122,7 @@ const openProof55=(()=>{
   names.value="Ada Demo\nBo Example\nCy Fixture";refresh();await calculate()
  }));
  const a=node("div"),b=node("div"),pair=node("div","","proofSides");
- const selectPdf=button("Open","打开 PDF / Open",()=>local.click());selectPdf.disabled=!live;
+ const selectPdf=button("Open","打开 PDF / Open",()=>local.click());
  a.append(label46("署名顺序 / Byline",names),bar(selectPdf,remote,drop,local),pdfLabel);
  b.append(label46("LaTeX",tex),bar(button("Choose","打开 TeX / Open",()=>texFile.click()),texFile,guide("TEX-ROLES","语法 / Syntax")),node("p","只读文本，不编译。空名单时使用源码顺序。 Static parsing. A blank roster uses the TeX order.","caption"));
  pair.append(a,b);
@@ -231,7 +237,13 @@ const openProof55=(()=>{
  }
  return data=>{
   if(busy||!canReplace())return;
-  clear();catalog=data;example=data.demo;loc.value=(data.title||"").slice(0,400);
+  clear();
+  if(data.page){
+   page=data.page;source="local";example=!!data.demo;
+   loc.value=data.title;names.value=data.names;refresh();location.hash="proof";fromLink();
+   panel.scrollIntoView();task(calculate);return
+  }
+  catalog=data;example=data.demo;loc.value=(data.title||"").slice(0,400);
   names.value=data.names.join("\n");refresh();location.hash="proof";fromLink();
   panel.scrollIntoView();task(calculate)
  }

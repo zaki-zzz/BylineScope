@@ -81,6 +81,7 @@
    const c=it.canvas,b=it.crop;
    stage.width=c.width;stage.height=c.height;draw(b);
    note.textContent=it.localName+"　·　"+c.width+" × "+c.height+"　·　选区 "+b.width+" × "+b.height+
+    (it.engine?"　·　"+it.engine:"")+
     (it.demo?"　·　虚构示例":"");
    [b.x,b.y,b.width,b.height].forEach((v,k)=>coords[k].value=v)
   }
@@ -257,8 +258,8 @@
  bar.append(demo,clear,help);more.append(run,batch,do46("从本对 JSON 复现",()=>replay.click()),replay,node("span","每侧最多 8 项，逐对比较最多 64 对。","caption"));
  work.append(bar,sides,more,matrix,result);
  P.append(node("small","08　／　FIGURE COMPARISON"),node("h1","把两篇论文里的图放在一起看。"),
-  node("p","选 PNG、JPEG 或一份 PDF。先填页码再选 PDF，例如 2,4-6。拖动框选图表，或保留整幅图。"+
-   (live?"本机渲染 PDF，文件名只在本页显示。":"离线可直接比对图片。PDF 需启动本机服务并安装 Poppler。")),
+  node("p","每侧选 PNG、JPEG 或一份 PDF。先填页码再选 PDF，例如 2,4-6。拖动框选图表，或保留整幅图。文件名只在本页显示。"),
+  node("p","PDF 可在浏览器内离线读取。复现时请使用原来的渲染引擎。 / Read PDF pages offline. Use the same renderer for replay.","caption"),
   row(status,stop),work);
  left.load([]);right.load([])
 })();

@@ -85,7 +85,7 @@ const CiteMap=(()=>{
     namesLimited:!!source.authors_incomplete||source.authors?.length>12,
     years:Array.isArray(source.years)?source.years.slice(0,4).map(s=>bounded(s,4)):[]}}
  }
- function analyze(pages,{kind="text",truncated=false,sha256="",locator="",snapshot=null,snapshotSha256="",demo=false}={}){
+ function analyze(pages,{kind="text",truncated=false,layoutPartial=false,sha256="",locator="",snapshot=null,snapshotSha256="",demo=false}={}){
   if(!Array.isArray(pages)||!pages.length||pages.length>160||pages.some(p=>typeof p!=="string")||
     pages.reduce((n,p)=>n+p.length,0)>maxText)throw Error("请分批处理。每次最多 160 页、150 万个字符。");
   const lines=[];
@@ -130,8 +130,8 @@ const CiteMap=(()=>{
     unparsed++;current=null
    }else if(!/^\s*[-–—]?\s*\d{1,4}\s*[-–—]?\s*$/.test(text))append(loc)
   }
-  const coverage=split<0?"no_heading":!entries.length?"no_keys":truncated||unparsed?"partial":"numbered";
-  const source={kind,locator:bounded(locator,400),sha256:bounded(sha256,64),pages:pages.length,truncated:!!truncated,coverage,unparsed,
+  const coverage=split<0?"no_heading":!entries.length?"no_keys":truncated||layoutPartial||unparsed?"partial":"numbered";
+  const source={kind,locator:bounded(locator,400),sha256:bounded(sha256,64),pages:pages.length,truncated:!!truncated,...(layoutPartial?{layoutPartial:true}:{}),coverage,unparsed,
    heading:split>=0?{...lines[split]}:null};
   const summary={total:0,spans:0,entries:entries.length,duplicateKeys:[...groups.values()].filter(xs=>xs.length>1).length,attached:0};
   for(const k of Object.keys(states))summary[k]=0;

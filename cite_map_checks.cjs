@@ -49,6 +49,11 @@ test("formulae, intervals, years, ordinals and unsupported lists stay unbound",(
  assert.ok(r.rows.filter(x=>x.type==="mention").every(x=>!x.entryIds.length));
  assert.ok(r.entries.every(x=>x.possible.length))
 });
+test("incomplete text boxes keep citation gaps unresolved without a false page limit",()=>{
+ const r=parse("Observe [1].\nReferences\n[2] Fixture.",{kind:"pdf",layoutPartial:true});
+ assert.equal(r.source.layoutPartial,true);assert.equal(r.source.truncated,false);
+ assert.equal(r.source.coverage,"partial");assert.equal(r.summary.missing+r.summary.unseen,0)
+});
 test("missing or incomplete sections leave gaps unresolved",()=>{
  for(const [text,coverage,truncated] of [
   ["Prior work [1]","no_heading",false],
