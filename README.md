@@ -62,7 +62,12 @@ BylineScope is a locally run tool for exploring computer science publications. T
 
 ## 本机测试 / Local checks
 
+Windows 可以用 `py -3 -B -X utf8 check_setup.py` 查看实际使用的 PDF 工具路径并试读虚构论文。若能找到命令却无法试读，检查 PATH 是否优先选中了其他同名工具。macOS 和 Linux 请用下方命令。运行 `check_setup.py --require-pdf` 可在 PDF 部件不完整时返回非零退出码。
+
+Check which PDF utilities are actually on PATH and test them against the sample before opening a research document. Add `--require-pdf` to fail if PDF support is incomplete.
+
 ```sh
+python3 -B -X utf8 check_setup.py
 python3 -B -X utf8 -m unittest discover
 python3 -B -X utf8 screen.py --demo --out demo-run
 python3 -B -X utf8 context_notes.py --demo
