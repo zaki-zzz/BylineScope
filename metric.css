@@ -1,0 +1,28 @@
+#metricPanel{overflow-wrap:anywhere;padding-bottom:32px}
+#metricPanel label{display:block;min-width:0;margin:0 0 15px;color:#38534c;font-size:14px;font-weight:600}
+#metricPanel :is(select,input,textarea){display:block;min-width:0;width:100%;margin-top:6px;padding:11px 14px;color:#162c2a;background:white;border:1px solid #bdccbf;border-radius:9px;font:400 16px/1.55 system-ui,sans-serif}
+#metricPanel textarea{font:15px/1.65 Consolas,monospace;resize:vertical;min-height:110px;tab-size:6}
+#metricPanel .metricActions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+#metricPanel .metricActions>*{min-width:0;max-width:100%}
+#metricPanel .metricActions select{width:auto;margin:0}
+#metricPanel .metricActions a{font-size:14px;margin-left:auto}
+#metricPanel .metricPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#metricResult article{border-left:4px solid #94a69d}
+#metricResult article:is([data-state="exact"],[data-state="compatible"]){border-left-color:#2e8069}
+#metricResult article:is([data-state="outside"],[data-state="invalid"]){border-left-color:#a25e26}
+#metricResult article .metricActions{justify-content:space-between;margin-top:0}
+#metricResult h3{margin:0;font-size:18px}
+#metricResult .metricState{color:#305e50;background:#e8efe7;padding:4px 10px;border-radius:6px;font-size:14px}
+#metricResult :is([data-state="outside"],[data-state="invalid"]) .metricState{color:#78450d;background:#fff1df}
+#metricResult .metricPair{margin:13px 0;gap:10px}
+#metricResult .metricPair>div{background:#f4f6f1;padding:12px 16px;border-radius:10px;font-variant-numeric:tabular-nums}
+#metricResult .metricPair b{display:block;font-size:21px}
+#metricResult details{padding:10px 12px;margin:12px 0 0;font-size:14px}
+#metricStatus{color:#184a3f;font-size:15px}
+@media(max-width:700px){
+ #metricPanel .metricPair{grid-template-columns:minmax(0,1fr);gap:0}
+ #metricPanel article .metricPair{gap:7px}
+ #metricPanel button{font-size:14px;padding:9px 11px}
+ #metricPanel .metricActions a{margin-left:0}
+ #metricPanel .metricActions select{flex-basis:100%}
+}

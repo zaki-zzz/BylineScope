@@ -4,11 +4,21 @@
 
 从学者、机构或一篇论文出发，查看署名、版本和出版公告。选中一个数字，导出别人能在自己电脑上重跑的复核包。
 
-[Windows x64 便携版 / Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.3.0/BylineScope-v0.3.0-windows-x64.zip) · [通用版与校验文件 / Other downloads](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.3.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
+[Windows x64 便携版 / Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.4.0/BylineScope-v0.4.0-windows-x64.zip) · [通用版与校验文件 / Other downloads](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.4.0) · [English guide](#english) · [核查标准](INTEGRITY.md) · [批量输入](SCREEN.md) · [版本比较](VERSIONS.md) · [匿名背景核对](CONTEXT.md)
 
 ![虚构论文中，排第二的示例甲同时有共同一作标注。Synthetic second author with an explicit co-first note.](byline-example.png)
 
-## 0.3 开始使用
+## 0.4 试用三个虚构案例
+
+打开 `index.html`，下列案例直接在浏览器运行。无需上传文件或登录模型服务。
+
+- **[跨论文图像对照](FIGURES.md)**　点「图像对照 → 试用虚构图表」。B1 翻转并缩小原图，B2 沿用坐标轴并替换数据。在两对结果间切换，试试差值放大。一次最多比较 8 × 8 对，可按单对 JSON 找回原件上的选区和计算结果。
+- **[指标核对](METRICS.md)**　同一正类的 P、R、F1 能否同时成立？每批最多 120 行，保留原表精度，可补 TP、FP、FN 对照。仅有宏平均或多次实验均值时，查看为什么应跳过换算。
+- **[基线对照](BASELINES.md)**　在「指标核对」页展开「基线对照」。填写两张表的数据版本、评测条件和引用关系，区分直接转引、重新运行和无法比较。三项结果都可以加入证据包。
+
+![同一虚构图表的水平翻转和缩小版本。A synthetic chart and a mirrored, resized copy.](figure-example.png)
+
+## 开始使用
 
 - **[Windows x64 便携版](WINDOWS.md)**　解压到新的英文路径，双击 `start.cmd`。内置 Python，无需安装或管理员权限。读 PDF 可以双击 [install-pdf.cmd](PDF-TOOLS.md) 选装 Poppler，装好后重启工具。
 - **[本机证据包](BUNDLE.md)**　直接打开 `index.html`，试用「证据包 → 加入虚构示例」。在其他页面点「加入证据包」收集结果。写明依据后将 ZIP 和 SHA-256 分开保存。全程可断网操作。摘要用来核对文件是否一致。
@@ -66,7 +76,9 @@ python3 -B recheck.py /path/to/synthetic-flight.pdf
 
 BylineScope is a locally run tool for exploring computer science publications. The browser UI is in Chinese. The sample authors, correction links and example PDF are fictional. No research account, paid API or AI model is required for the walkthrough.
 
-**Windows x64.** [Download the portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.3.0/BylineScope-v0.3.0-windows-x64.zip), extract to a new directory and open `start.cmd`. Python is included. Use [install-pdf.cmd](PDF-TOOLS.md) to optionally download the pinned Windows Poppler build, then restart. [Portable setup](WINDOWS.md).
+**New in 0.4.** [Compare two sets of images or PDF pages](FIGURES.md#english), align selected panels and replay one pair against the original files. [Check precision, recall and F1](METRICS.md#english) using exact fractions and reported precision, or [compare a quoted baseline](BASELINES.md#english) after recording experimental conditions. All three include offline examples. Figure thresholds have only been tested on synthetic data.
+
+**Windows x64.** [Download the portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.4.0/BylineScope-v0.4.0-windows-x64.zip), extract to a new directory and open `start.cmd`. Python is included. Use [install-pdf.cmd](PDF-TOOLS.md) to optionally download the pinned Windows Poppler build, then restart. [Portable setup](WINDOWS.md).
 
 **Local evidence bundles.** Open **证据包 → 加入虚构示例**, or use **加入证据包** on a result page. Review the selected snapshots and save a report ZIP and its SHA-256 separately. No account or server is needed for packaging. Use the [offline verifier](BUNDLE.md#english) from a trusted distribution to check individual files and the archive digest.
 
@@ -94,7 +106,7 @@ python3 -B -X utf8 context_notes.py --demo
 python3 -B -X utf8 reference_check.py --demo
 ```
 
-For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs` to test roles, CV matching and interoperability with the Python verifier. Set `BYLINE_PYTHON` if Python is not on PATH. Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
+For developers with Node.js 20+, run `node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs figure_checks.cjs figure_input_checks.cjs metric_checks.cjs baseline_checks.cjs` to test the offline modules and interoperability with the Python verifier. Set `BYLINE_PYTHON` if Python is not on PATH. Use a new output directory for each batch. Tests use synthetic records, mocked upstream responses and a loopback server. Without Poppler, rendering and extraction tests that require it are skipped. Network availability, rate limits and missing metadata can affect real queries.
 
 ## 数据源和相关项目 / Sources and prior work
 

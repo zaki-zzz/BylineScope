@@ -47,4 +47,4 @@ jobs:
       - run: python -B -X utf8 screen.py --demo --out demo-run
       - run: python -B -X utf8 context_notes.py --demo
       - run: python -B -X utf8 reference_check.py --demo
-      - run: node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs
+      - run: node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs figure_checks.cjs figure_input_checks.cjs metric_checks.cjs baseline_checks.cjs

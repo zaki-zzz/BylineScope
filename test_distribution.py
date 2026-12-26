@@ -29,13 +29,15 @@ class DownloadTests(unittest.TestCase):
         cls.server.server_close()
         cls.thread.join(timeout=2)
 
-    def call(self,path,obj=None,origin=None,declared_length=None):
+    def call(self,path,obj=None,origin=None,declared_length=None,page=None):
         port=self.server.server_port
         conn=http.client.HTTPConnection("127.0.0.1",port,timeout=20)
         try:
             pdf=isinstance(obj,bytes)
             headers={"Origin":origin or "http://127.0.0.1:"+str(port),"X-Study":"1",
                      "Content-Type":"application/pdf" if pdf else "application/json"}
+            if page is not None:
+                headers["X-Page"]=str(page)
             if declared_length is not None:
                 # The handler rejects a declared oversize body before reading it.
                 # Sending it anyway races an intentional socket close on Windows.
@@ -68,6 +70,35 @@ class DownloadTests(unittest.TestCase):
 
     def test_cross_origin(self):
         self.assertEqual(self.call("/api/screen",{"demo":True},"https://example.invalid")[0],403)
+
+    def test_figure_post_checks_page_origin_and_type(self):
+        path="/api/figure-page"
+        raw=b"%PDF-example"
+        with patch("figure_page.render",return_value={"page":2}) as render:
+            for invalid in [None,0,161,"+1","1.0","1,2","0001"]:
+                self.assertEqual(self.call(path,raw,page=invalid)[0],422)
+            self.assertEqual(self.call(path,raw,origin="https://example.invalid",page=2)[0],403)
+            self.assertEqual(self.call(path,{"raw":"text"},page=2)[0],403)
+            self.assertEqual(self.call(path,raw,declared_length=24*1024*1024+1,page=2)[0],400)
+            render.assert_not_called()
+            self.assertEqual(json.loads(self.call(path,raw,page=2)[1]),{"page":2})
+            render.assert_called_once_with(raw,2)
+            render.side_effect=RuntimeError("not installed")
+            self.assertEqual(self.call(path,raw,page=2)[0],503)
+            render.side_effect=ValueError("out of range")
+            self.assertEqual(self.call(path,raw,page=2)[0],422)
+
+    @unittest.skipUnless(shutil.which("pdftoppm"), "Poppler required")
+    def test_selected_page_post(self):
+        pdf=demo_paper.build()
+        code,data=self.call("/api/figure-page",pdf,page=1)
+        self.assertEqual(code,200)
+        response=json.loads(data)
+        self.assertEqual(response["page"],1)
+        self.assertEqual(response["sha256"],hashlib.sha256(pdf).hexdigest())
+        self.assertTrue(response["image"].startswith("data:image/png;base64,"))
+        self.assertNotIn("key",response)
+        self.assertEqual(self.call("/api/figure-page",pdf,page=149)[0],422)
 
     def test_offline_batch(self):
         with patch("records._read",side_effect=AssertionError):

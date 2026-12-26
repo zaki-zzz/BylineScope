@@ -10,7 +10,8 @@ function link(url,text){
 const show=(id,on)=>{$(id).hidden=!on};
 const views50=[["people","authors","people"],["paper","paper","paperTab"],["versions","versions","versionsTab"],
  ["batch","batchPanel","batchTab"],["cv","cvPanel","cvTab"],["references","referencePanel","referenceTab"],
- ["artifact","artifactPanel","artifactTab"],["bundle","bundlePanel","bundleTab"]];
+ ["artifact","artifactPanel","artifactTab"],["figures","figurePanel","figureTab"],
+ ["metrics","metricPanel","metricTab"],["bundle","bundlePanel","bundleTab"]];
 function fromLink(){
  const hash=location.hash.slice(1),activePage=views50.some(([url])=>url===hash)?hash:"people";
  for(const [url,id,b] of views50){

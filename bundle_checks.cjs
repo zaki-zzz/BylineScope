@@ -6,6 +6,15 @@ const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
 const {spawnSync}=require("node:child_process");
 const {zipSync,unzipSync}=require("./fflate.min.js");
 const B=require("./bundle.js");
+test("metric, baseline and figure cards distinguish review states",()=>{
+ const report={schema:"metric-check/1",summary:{outside:2,total:10,skipped:1,undefined:2,invalid:0}};
+ assert.match(B.describe("指标",report).observation,/不相容 2 行，未计算 3 行/);
+ assert.equal(B.describe("基线",{schema:"baseline-check/1",reason:"重跑"}).observation,"重跑");
+ const pairs=["candidate","different","insufficient"].map(status=>({match:{status}}));
+ assert.match(B.describe("图像",{schema:"figure-batch/1",pairs}).observation,/共 3 对图像，其中 1 对/);
+ assert.equal(B.describe("对照",{schema:"figure-pair/1",pair:"A1 × B1",left:{locator:"p.3"},
+  right:{locator:"p.9"}}).locator,"p.3 / p.9")
+})
 const now=new Date("2024-03-01T09:21:04.111Z");
 const fixture=(overrides={})=>({data:B.bytes('{"source":"synthetic"}'),status:"pending",origin:"file",ext:"json",
  label:"论文版本",localName:"test-user-sensitive-filename.json",added:now.toISOString(),...overrides});

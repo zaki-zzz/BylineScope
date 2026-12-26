@@ -133,7 +133,7 @@ const bundleButton=(()=>{
  const guide=node("a","格式与复核说明 ↗");guide.href="BUNDLE.md";guide.target="_blank";guide.rel="noreferrer";
  editor.append(bar,node("p","最多 24 项，共 64 MiB。自选文件按原样打包。请先去掉无关的个人信息和无权分享的原文。","caption"),
   labelled("记录标题",title),list,labelled("人工小结",summary),action,guide);
- panel.append(node("small","08　／　BAGIT　·　SHA-256"),node("h1","把复核过程交给下一位读者。"),intro,compare(),editor,status,results);
+ panel.append(node("small","10　／　BAGIT　·　SHA-256"),node("h1","把复核过程交给下一位读者。"),intro,compare(),editor,status,results);
  draw();
  return function button(label,get,demo){
   const control=do46("加入证据包",()=>{

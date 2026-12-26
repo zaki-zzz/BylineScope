@@ -36,7 +36,18 @@ const BylineBag=(()=>{
  // Only describe snapshots emitted by this app. Do not infer claims from uploaded text.
  function describe(label,d){
   let id="",locator="",observation="";
-  if(d.schema==="artifact/1"){
+  if(d.schema==="baseline-check/1"){
+   id=d.generated;locator=d.locator;observation=d.reason
+  }else if(d.schema==="metric-check/1"){
+   id=d.generated;locator=d.locator;
+   const s=d.summary;
+   observation="共 "+s.total+" 行，所选口径下区间不相容 "+s.outside+" 行，未计算 "+(s.invalid+s.undefined+s.skipped)+" 行。"
+  }else if(d.schema==="figure-pair/1"){
+   id=d.pair;locator=[d.left.locator,d.right.locator].filter(Boolean).join(" / ");
+   observation=d.observation
+  }else if(d.schema==="figure-batch/1"){
+   id=d.generated;observation="共 "+d.pairs.length+" 对图像，其中 "+d.pairs.filter(p=>p.match.status==="candidate").length+" 对需进一步比对。"
+  }else if(d.schema==="artifact/1"){
    id=d.name;locator=d.url||d.name;
    const timing={after:"晚",before:"早"}[d.relation];
    if(timing&&Number.isFinite(d.days))observation="平台记录的创建日期比填写的录用日"+timing+" "+Math.abs(d.days)+" 天。创建日期不代表代码写作时间。";

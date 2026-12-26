@@ -1,0 +1,25 @@
+#baselineDesk{margin-top:28px;border-top:4px solid #296555}
+#baselineDesk>summary{font-size:18px;font-weight:650;color:#154a3e}
+#baselineDesk[open]>summary{margin-bottom:14px}
+#baselineDesk .baseActions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+#baselineDesk .baseActions>*{max-width:100%;min-width:0}
+#baselineDesk .baseActions a{margin-left:auto;font-size:14px}
+#baselineDesk .basePair,#baselineDesk .baseScores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+#baselineDesk .baseScores{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+#baselineDesk fieldset{border:1px solid #c7d0c6;border-radius:12px;min-width:0;margin:0;padding:16px;background:#f7f8f3}
+#baselineDesk legend{font-size:17px;font-weight:650;letter-spacing:1px;color:#175d4e}
+#baselineDesk textarea{min-height:80px}
+#baselineDesk article{border-left:4px solid #356f5f}
+#baselineDesk [data-state=outside],#baselineDesk [data-state=invalid]{border-left-color:#b26825}
+#baselineDesk h3{margin:0;font-size:18px}
+#baselineResult .basePair>div{border-radius:10px;padding:12px;background:#f4f6f1;font-variant-numeric:tabular-nums}
+#baselineResult strong{display:block;font-size:21px}
+#baselineResult details{margin:10px 0;padding:10px 12px;font-size:14px}
+@media(max-width:810px){
+ #baselineDesk .basePair{grid-template-columns:minmax(0,1fr)}
+ #baselineDesk fieldset,#baselineDesk article{padding:12px}
+}
+@media(max-width:420px){
+ #baselineDesk .baseScores{grid-template-columns:minmax(0,1fr);gap:0}
+ #baselineDesk .baseActions a{margin-left:0}
+}

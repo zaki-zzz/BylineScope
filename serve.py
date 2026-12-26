@@ -17,6 +17,9 @@ ASSETS={"index.html":"text/html","INTEGRITY.md":"text/plain","README.md":"text/p
 ASSETS.update({k+".js":"application/javascript" for k in "synthetic signals profile app audit byline directory target identity roles desk labs tools versions_ui batch_ui cv_diff cv_ui reference_ui artifact_ui".split()})
 ASSETS.update({k+".css":"text/css" for k in "style audit desk roles tools batch_ui cv_ui reference_ui artifact_ui".split()})
 ASSETS.update({k+".md":"text/plain" for k in "CV REFERENCES ARTIFACTS BUNDLE WINDOWS PDF-TOOLS fflate-LICENSE".split()})
+ASSETS.update({k+".js":"application/javascript" for k in "figure_match figure_input figure_ui metric metric_ui baseline baseline_ui".split()})
+ASSETS.update({k+".css":"text/css" for k in "figure metric baseline".split()})
+ASSETS.update({k+".md":"text/plain" for k in "FIGURES FIGURE-METHOD METRICS BASELINES".split()})
 ASSETS.update({"bundle.js":"application/javascript","bundle_ui.js":"application/javascript",
                "fflate.min.js":"application/javascript","bundle.css":"text/css"})
 API={'/api/region':regions.lookup,'/api/places':lambda _:regions.options(),'/api/faculty':faculty.lookup,'/api/byline':attribution.lookup,'/api/paper':papers.lookup,'/api/career':career.career,'/api/influence':influence.influence,'/api/labs':labs.search,'/api/lab-authors':labs.people,'/api/positions':credits.positions,'/api/credit-source':credits.article,'/api/candidates':identity.candidates,'/api/history':identity.history,'/api/search':identity.search,'/api/person':bibliography.profile,'/api/doi':records.events}
@@ -40,10 +43,14 @@ class Site(BaseHTTPRequestHandler):
   except ConnectionError:pass
  def do_POST(self):
   host=f'127.0.0.1:{self.server.server_port}'
-  upload=self.path in ('/api/pdf','/api/front-local','/api/extract')
+  upload=self.path in ('/api/pdf','/api/front-local','/api/extract','/api/figure-page')
   mime='application/pdf' if upload else 'application/json'
-  if self.path not in ('/api/extract','/api/references','/api/artifact','/api/front','/api/front-local','/api/versions','/api/screen','/api/pdf','/api/audit','/api/exportpdf','/api/target','/api/citations','/api/orders') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('X-Study')!='1' or self.headers.get_content_type()!=mime:
+  if self.path not in ('/api/extract','/api/references','/api/artifact','/api/front','/api/front-local','/api/versions','/api/screen','/api/pdf','/api/audit','/api/exportpdf','/api/target','/api/citations','/api/orders','/api/figure-page') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('X-Study')!='1' or self.headers.get_content_type()!=mime:
    return self.send(b'{}',code=403)
+  if self.path=='/api/figure-page':
+   page=self.headers.get('X-Page','')
+   if len(self.headers.get_all('X-Page',[]))!=1 or not (page.isascii() and page.isdigit() and len(page)<=3 and 1<=int(page)<=160):
+    return self.send(b'{"error":"page"}',code=422)
   n=self.headers.get('Content-Length','')
   limit=2100
   if self.path in ('/api/front','/api/screen'):limit=32768
@@ -62,7 +69,12 @@ class Site(BaseHTTPRequestHandler):
    raw=self.rfile.read(int(n))
    if len(raw)!=int(n):raise ValueError()
    if upload:
-    if self.path=='/api/extract':
+    if self.path=='/api/figure-page':
+     import figure_page
+     try:result=figure_page.render(raw,int(page))
+     except RuntimeError:return self.send(b'{"error":"renderer"}',code=503)
+     except ValueError:return self.send(b'{"error":"pdf"}',code=422)
+    elif self.path=='/api/extract':
      # One-shot text only. Do not retain CV bytes or create a reusable paper session.
      pages,truncated=recheck.text_pages(raw)
      result=dict(pages=["\n".join(page) for page in pages],truncated=truncated,
