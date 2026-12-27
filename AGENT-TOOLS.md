@@ -18,9 +18,24 @@ For 0.10 and 0.11 the exact mean is 21/200. A printed mean of 0.11 lands on a ro
 npx skills add zaki-zzz/BylineScope --skill bylinescope
 ```
 
-Installation retrieves the [skill](skills/bylinescope/SKILL.md) and its two Python scripts. The skill includes its own arithmetic engine. CI compares it with [tabcheck.py](tabcheck.py). Try `python -I -B scripts/byline.py demo` from the installed directory. Each request stays in the process. A connected assistant may send tool arguments and responses to its provider. For sensitive rows use the CLI directly.
+Installation retrieves the [skill](skills/bylinescope/SKILL.md) and its Python scripts. The skill includes its own arithmetic engine. CI compares it with [tabcheck.py](tabcheck.py). Try `python -I -B scripts/byline.py demo` from the installed directory. Each request stays in the process. A connected assistant may send tool arguments and responses to its provider. For sensitive rows use the CLI directly.
 
-安装需联网，计算本身离线。技能目录包含两份 Python 脚本，测试要求算术内核与主程序相同。接入云端助手时对话和工具输入输出可能送往其服务商，敏感表格请直接使用本地 CLI。
+安装需联网，计算本身离线。技能自带 Python 脚本，测试要求算术内核与主程序相同。接入云端助手时对话和工具输入输出可能送往其服务商，敏感表格请直接使用本地 CLI。
+
+### Verify an exact setting · 核实精确参数
+
+From the installed skill directory, use the paths of three files you selected. See the [mapping and sample](ALIGNMENT.md) for the CSV, JSON configuration and comparison plan. Choose an unused output name. The repository examples live in the source archive, outside the installed skill.
+
+在安装后的技能目录中运行以下命令，使用自己选定的三个文件路径，输出文件名须尚未被占用。[格式与示例](ALIGNMENT.md)中的示例数据随仓库源码分发，单独安装技能时需自行提供。
+
+```sh
+python -I -B scripts/align.py table.csv config.json mapping.json --out reproduce_spec.json
+python -I -B scripts/align.py table.csv config.json mapping.json --verify reproduce_spec.json
+```
+
+A replay match confirms that the same inputs produce the same result, including any reported differences. The MCP tool below only recalculates arithmetic and cannot open local configuration files.
+
+复核通过说明输入与结果可重复，已标出的参数差异仍然保留。下面的 MCP 工具只做算术复核，无法打开本地配置文件。
 
 ## MCP stdio · 标准输入输出
 
