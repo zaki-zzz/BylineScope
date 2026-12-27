@@ -4,6 +4,8 @@
 
 [简体中文](README.zh-CN.md) · [Download Windows x64 Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1-windows-x64.zip) · [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1.zip) · [SHA-256 checksums](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.11.1) · [Review Criteria](INTEGRITY.md)
 
+[Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`
+
 <a id="english"></a>
 
 Audit author order against first-page PDF footnotes and LaTeX declarations, compare arXiv submission versions, check table arithmetic and P/R/F1 rounding intervals, inspect figure panel similarity, and package findings into a manifest-checked SHA-256 evidence ZIP — all on your own machine.

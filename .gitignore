@@ -29,3 +29,5 @@ review-*.md
 /.pdf-tools-*/
 /runtime/
 *.sha256
+!/evidence/claim.json
+!/evidence/means.json

@@ -1,0 +1,25 @@
+{
+  "scope": "32 synthetic rounded means with known hidden values and 32 injected discrepancies.",
+  "overlap": "GRIM checks granularity constraints. Paper fact-checking tools already test internal consistency.",
+  "difference": "Quantify false flags from strict printed equality using known pre-rounding values and a three-unit perturbation control.",
+  "baseline": "Exact equality on the printed decimal mean",
+  "method": "Closed half-unit intervals for inputs and output",
+  "unit": "False flags on 32 clean displayed means",
+  "limits": "Synthetic arithmetic only. No head-to-head result against another product, OCR, identity or misconduct inference.",
+  "sources": [
+    "https://github.com/phoughton/grim_test",
+    "https://github.com/Biajin-PKU/paper-fact-check",
+    "https://github.com/LagouSage/NoFake"
+  ],
+  "inputs": {
+    "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59"
+  },
+  "checked": "2026-12-27",
+  "expected": {
+    "baseline": 19,
+    "clean": 32,
+    "injected": 32,
+    "missed_injections": 0,
+    "observed": 0
+  }
+}

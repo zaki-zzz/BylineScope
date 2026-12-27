@@ -4,6 +4,8 @@
 
 [English](README.md) · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1-windows-x64.zip) · [通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1.zip) · [SHA-256 校验文件](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.11.1) · [学术诚信核查标准](INTEGRITY.md)
 
+[一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`
+
 从一篇本机 PDF 或公开书目出发：核对署名顺序与原文脚注/LaTeX 声明、比较 arXiv 各版本署名变化、按显示精度复算表内数字与 P/R/F1 区间、框选对照跨论文图表，并将核对快照打包为他人可离线独立复验的 SHA-256 证据包。
 
 ![浏览器离线读取虚构 PDF 首页并点选署名追查脚注](byline-reader.png)
