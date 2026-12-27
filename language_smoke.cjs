@@ -74,6 +74,25 @@ async function main(){
   await click("byLab");
   await p.waitForSelector("#atlasRows article");
   assert.match(await p.innerText("#atlasGo"),/Search/);
+  const labs=p.locator("#liveLabs");
+  await labs.locator("summary").click();
+  const region=labs.locator("select").first(),kind=labs.locator("select").last();
+  await region.selectOption("HK");
+  await kind.selectOption("company");
+  await labs.locator("input").fill("机构关键词");
+  for(const lang of ["en","zh-CN","en"]){
+   if(await p.getAttribute("html","lang")!==lang)await click("language53");
+   assert.equal(await region.inputValue(),"HK");
+   assert.equal(await kind.inputValue(),"company");
+   assert.equal(await labs.locator("input").inputValue(),"机构关键词");
+   assert.equal(await region.locator("option:checked").innerText(),lang==="en"?"Hong Kong, China":"中国香港");
+   assert.equal(await kind.locator("option:checked").innerText(),lang==="en"?"Company":"企业");
+   if(lang==="en"){
+    assert.doesNotMatch(await labs.innerText(),/[一-鿿]/);
+    assert.doesNotMatch(await labs.locator("input").getAttribute("placeholder"),/[一-鿿]/);
+    for(const field of await labs.locator("input,select").all())assert.doesNotMatch(await field.getAttribute("aria-label"),/[一-鿿]/);
+   }
+  }
   await click("bundleTab");
   await click("receiveOpen");
   await p.waitForSelector("#rvDemo");

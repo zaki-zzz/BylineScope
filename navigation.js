@@ -116,7 +116,7 @@
  function draw(){
   const en=document.documentElement.dataset.guide==="en";
   document.documentElement.lang=en?"en":"zh-CN";
-  document.title=en?"BylineScope · Publication review":"BylineScope · 学者与论文核查";
+  document.title=en?"BylineScope · Paper review":"BylineScope · 学者与论文核查";
   toggle.textContent=en?"中文":"English";toggle.setAttribute("aria-pressed",String(en));
   toggle.title=en?"切换回中文界面":"Switch interface to English";
   if(soundBtn){
@@ -124,7 +124,7 @@
    soundBtn.setAttribute("aria-pressed",String(soundOn));
    soundBtn.title=en?"Toggle procedural tactile UI audio (zero external assets)":"切换零素材程序化触感微声效"
   }
-  document.querySelector("header b").textContent=en?"BylineScope · Publication review":"BylineScope · 学者与论文核查";
+  document.querySelector("header b").textContent=en?"BylineScope · Paper review":"BylineScope · 学者与论文核查";
   const foot=document.querySelector("footer");
   foot.querySelector("a").textContent=en?"Review criteria":"核查标准";
   foot.querySelector("a:last-of-type").textContent=en?"User guide":"使用说明";

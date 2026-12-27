@@ -2,7 +2,7 @@
 
 **本地优先的学术署名、表格算术与公开证据复核工具。**
 
-[English](README.md) · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.0/BylineScope-v0.11.0-windows-x64.zip) · [通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.0/BylineScope-v0.11.0.zip) · [SHA-256 校验文件](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.11.0) · [学术诚信核查标准](INTEGRITY.md)
+[English](README.md) · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1-windows-x64.zip) · [通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1.zip) · [SHA-256 校验文件](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.11.1) · [学术诚信核查标准](INTEGRITY.md)
 
 从一篇本机 PDF 或公开书目出发：核对署名顺序与原文脚注/LaTeX 声明、比较 arXiv 各版本署名变化、按显示精度复算表内数字与 P/R/F1 区间、框选对照跨论文图表，并将核对快照打包为他人可离线独立复验的 SHA-256 证据包。
 
@@ -20,7 +20,7 @@
 
 ### 1. 浏览器直接打开（无需安装 Python）
 
-1. 下载并完整解压[通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.0/BylineScope-v0.11.0.zip)（或克隆本仓库）。
+1. 下载并完整解压[通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1.zip)（或克隆本仓库）。
 2. 双击打开 **`index.html`**，直接体验内置虚构案例（全程 0 外部请求）：
    - **本机 PDF 署名追查**：在首页「读取本机 PDF 首页核对署名」点 **试读虚构 PDF**，按顺序点选三位作者姓名，再点 **查看署名证据 →**（[READER.md](READER.md)）。
    - **离线全球机构目录**：点击 **全球机构与实验室**，断网检索 149,903 家机构（含中国 34 个省级与港澳台快捷筛选及 Wikidata 中文检索名），查看上下级关系并导出 CSV/JSON（[ATLAS.md](ATLAS.md)）。
@@ -28,7 +28,7 @@
 
 ### 2. 启动本机服务（联网查公开书目 + Poppler 表格复算）
 
-- **Windows x64 便携版**：解压 [BylineScope-v0.11.0-windows-x64.zip](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.0/BylineScope-v0.11.0-windows-x64.zip) 到纯英文路径，双击 **`start.cmd`**（已内置 CPython 运行时；需要 PDF 表格复算时双击 [`install-pdf.cmd`](PDF-TOOLS.md) 选装固定校验的便携 Poppler，详见 [WINDOWS.md](WINDOWS.md)）。
+- **Windows x64 便携版**：解压 [BylineScope-v0.11.1-windows-x64.zip](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1-windows-x64.zip) 到纯英文路径，双击 **`start.cmd`**（已内置 CPython 运行时；需要 PDF 表格复算时双击 [`install-pdf.cmd`](PDF-TOOLS.md) 选装固定校验的便携 Poppler，详见 [WINDOWS.md](WINDOWS.md)）。
 - **macOS / Linux / 通用源码版**：需要 Python 3.11+（仅用标准库，无需 `pip`）；表格复算需安装 [Poppler](https://poppler.freedesktop.org/)（确保命令行可运行 `pdftotext` 与 `pdftoppm`）：
 
 ```sh

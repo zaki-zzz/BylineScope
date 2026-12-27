@@ -2,7 +2,7 @@
 
 **Local-first academic paper and bibliography verification workbench.**
 
-[简体中文](README.zh-CN.md) · [Download Windows x64 Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.0/BylineScope-v0.11.0-windows-x64.zip) · [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.0/BylineScope-v0.11.0.zip) · [SHA-256 checksums](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.11.0) · [Review Criteria](INTEGRITY.md)
+[简体中文](README.zh-CN.md) · [Download Windows x64 Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1-windows-x64.zip) · [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1.zip) · [SHA-256 checksums](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.11.1) · [Review Criteria](INTEGRITY.md)
 
 <a id="english"></a>
 
@@ -22,7 +22,7 @@ Audit author order against first-page PDF footnotes and LaTeX declarations, comp
 
 ### 1. Instant Browser Mode (No Python or Installation Required)
 
-1. Download and extract the [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.0/BylineScope-v0.11.0.zip) (or clone this repository).
+1. Download and extract the [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1.zip) (or clone this repository).
 2. Double-click **`index.html`** and click **`English`** in the top-right corner.
 3. Try any offline synthetic walkthrough immediately:
    - **Local PDF bylines**: Click **Try sample** under *Read local PDF first page*, click the three author names in order, then click **Check byline →** ([READER.md](READER.md#english)).
@@ -31,7 +31,7 @@ Audit author order against first-page PDF footnotes and LaTeX declarations, comp
 
 ### 2. Full Local Server Mode (Live Metadata & Poppler Table Arithmetic)
 
-- **Windows x64 Portable**: Extract [BylineScope-v0.11.0-windows-x64.zip](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.0/BylineScope-v0.11.0-windows-x64.zip) to an ASCII path and run **`start.cmd`** (CPython runtime included; run [`install-pdf.cmd`](PDF-TOOLS.md) to optionally add pinned Poppler tools; details in [WINDOWS.md](WINDOWS.md)).
+- **Windows x64 Portable**: Extract [BylineScope-v0.11.1-windows-x64.zip](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1-windows-x64.zip) to an ASCII path and run **`start.cmd`** (CPython runtime included; run [`install-pdf.cmd`](PDF-TOOLS.md) to optionally add pinned Poppler tools; details in [WINDOWS.md](WINDOWS.md)).
 - **macOS / Linux / Source**: Requires Python 3.11+ (standard library only, no `pip` dependencies) and optional [Poppler](https://poppler.freedesktop.org/) (`pdftotext`, `pdftoppm`) for server-side PDF arithmetic:
 
 ```sh

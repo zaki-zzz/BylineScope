@@ -207,5 +207,5 @@ function mountAtlas57(host,lookup){
  region.onchange=kind.onchange=()=>search();
  document.addEventListener("guidechange",fill);
  fill();
- return {activate}
+ return {activate,countryLabel,typeLabel}
 }
