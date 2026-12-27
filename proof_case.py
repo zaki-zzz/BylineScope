@@ -3,12 +3,14 @@ from decimal import Decimal, ROUND_HALF_EVEN
 import json
 from pathlib import Path
 from tabcheck import measure
+from skills.bylinescope.scripts import byline
 
 
 def replay():
     data = json.loads(Path("evidence/means.json").read_bytes())
     flags = outside = misses = injected = 0
-    for item in data:
+    count = 0
+    for index,item in enumerate(data,1):
         raw = [Decimal(x) for x in item["hidden"]]
         # All numbers are finite, positive and short. Hidden means terminate.
         mean = sum(raw)/len(raw)
@@ -18,6 +20,13 @@ def replay():
         for shift in (0, 3):
             expected = target + shift*unit
             result = measure("mean", shown, str(expected))
+            request = dict(locator=f"Synthetic row {index} offset {shift}", op="mean",
+                           inputs=shown, expected=str(expected))
+            receipt = byline.check(request)
+            if (receipt["calculation"] != result or
+                    byline.replay(byline.parse(byline.encode(receipt))) != receipt):
+                raise ValueError("skill receipt mismatch")
+            count += 1
             naive = sum(map(Decimal, shown)) != len(raw)*expected
             flag = result["status"] == "outside"
             if shift:
@@ -29,7 +38,7 @@ def replay():
     if misses or injected == 0 or len({tuple(i["hidden"]) for i in data}) != len(data):
         raise ValueError("missed injection or invalid cohort")
     return dict(baseline=flags, observed=outside, clean=len(data),
-                injected=injected, missed_injections=misses)
+                injected=injected, missed_injections=misses, skill_replays=count)
 
 
 if __name__ == "__main__":
