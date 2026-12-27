@@ -4,6 +4,22 @@
 
 完整解压程序，打开 `index.html`，点「证据包 → 收到证据包？打开并独立复核」。地址末尾也可以加上 `#receive`。收件人使用自己取得的程序打开原始证据包，无须安装 Python，无须把材料传给项目维护者。
 
+## 从差异走到原文 · Evidence map
+
+打开本机 `index.html#receive`，点「试用证据关系图」。选择「确定性差异」，点「材料 #4」再展开「图中定位」。在 `/rows/0` 看到 Orbit 的 P、R、F1 分别为 0.80、0.60、0.75。二分类同一组计数下，前两项按两位小数计算的 F1 约为 0.69。即使计入显示舍入区间，仍无法与 0.75 相容。切到材料 #6，输入相同，平均口径未知，只能列为待核线索。
+
+用自己的 ZIP 时，先核对独立取得的 SHA-256，再点「展开证据关系图」。原包和个人回执保持分离。关系图 JSON 含档案名、标识、标题、指标输入片段和来源摘要，分享前请核对内容。页面显示的 SHA-256 对应实际导出的字节。图中编号从 1 开始，JSON 的 `item` 从 0 开始。每个 `pointer` 指向附件中的原始字段。超出 2 MiB 的 JSON 不索引，每份材料最多索引 256 行、256 条关系，超过限制或格式无法识别时仍可查看原件。
+
+Open the local `index.html#receive` and select **Try evidence map**. Pick **Discrepancies → Item #4 → Map location**. In row `/rows/0`, precision 0.80 and recall 0.60 give about 0.69 under the stated binary convention. The rounding interval cannot accommodate 0.75. Item #6 has the same numbers with unspecified averaging. It remains a review lead. Both are synthetic.
+
+For a received ZIP use an independently obtained digest if available. Select **Show evidence map** when ready to see replay results. The JSON includes names, identifiers, titles, input snippets and source hashes. Check these before sharing. Reviewer notes and decisions stay separate. Compare the displayed SHA-256 to the exact download. Each edge points to a zero-based `item` and a `pointer` within the source JSON. Labels in the interface start at 1. The index skips JSON over 2 MiB and caps each item at 256 rows and 256 edges. The original files remain available.
+
+[Download synthetic ZIP / 虚构示例包](evidence/map-example.zip) · [Rules / 规则](SPEC.md) · [Synthetic profiles / 合成档案](evidence/identities.json)
+
+On 24 synthetic profiles, exact spelling produced 9 false links and missed 6 of 7 intended links. Using consistent DBLP PID or checksum-valid ORCID found all 7 with no extra links. All profiles in a conflicting component stay separate. No live identity validation is implied. Run `python reproduce.py` for the independent calculation and `node --test evidence_identity_checks.cjs evidence_map_checks.cjs` for the actual browser logic.
+
+24 条合成档案中，按姓名相等关联会误合并 9 对、漏掉 6 对。按 DBLP PID 或通过校验的 ORCID 关联，遇冲突整组拆开，找回预期的 7 对，误合并 0 对。仅验证这组样例，无法推断真实人群准确率。
+
 ## 先看原表，再查附录
 
 1. 点「试用虚构示例」。第一项里两次试验分别是 2 和 6，报告值是 4.8。按等权均值计算只能得到 4.0。先留在待复核。

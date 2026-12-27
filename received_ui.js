@@ -38,10 +38,11 @@
  const title=el("div","","rvTitle"),intro=el("div","Start"),body=el("div","Body");
  root.append(title,intro,notice,body);
  let bag=null,entries=[],summary="",index=0,peer=null,compare=false,changed=false,busy=false,sheetCache=null;
+ let mapOpen=false,mapModel=null;
  const key=()=>bag.sha256.slice(0,12);
  function drop(){
   if((changed||entries.some(r=>r.work?.text||r.work?.raw))&&!confirm(t("关闭当前记录？请先下载需要保留的回执和任务。","Close this review? Download any notes and tasks you want to keep first.")))return;
-  bag=null;entries=[];index=0;summary="";peer=null;compare=false;changed=false;sheetCache=null;
+  mapOpen=false;mapModel=null;bag=null;entries=[];index=0;summary="";peer=null;compare=false;changed=false;sheetCache=null;
   collection.replaceChildren();detail.replaceChildren();comparison.replaceChildren();say();draw()
  }
  async function demo(){
@@ -62,14 +63,15 @@
   try{busy=true;root.inert=true;say();await fn()}catch(e){error(e)}
   finally{root.inert=false;busy=false}
  }
- async function open(file,digest){
+ async function open(file,digest,showMap=false){
   await lock(async()=>{
    say(t("正在本机检查 ZIP、报告和逐项清单…","Checking the ZIP, reports and item manifests locally…"));
    if(file&&(!file.size||file.size>67*1024*1024))throw {code:"limit"};
    if(digest&&!/^([a-f0-9]{64})(?:[ \t]+\*?[^\r\n]+)?$/i.test(digest))throw {code:"receipt"};
-   const data=file?new Uint8Array(await file.arrayBuffer()):(await demo()).archive;
+   const data=file?new Uint8Array(await file.arrayBuffer()):(showMap?await EvidenceMap.sample(fflate.zipSync):await demo()).archive;
    const received=await ReceivedBag.open(data,digest.slice(0,64));
    bag={...received,sample:!file,archive:file?null:data};
+   mapOpen=showMap;mapModel=null;
    entries=bag.review.items.map(()=>({status:"pending",note:""}));say();draw()
   })
  }
@@ -82,7 +84,8 @@
   file.onchange=digest.oninput=()=>say();
   const run=()=>file.files.length?open(file.files[0],digest.value.trim()):say(t("请先选择证据包。","Choose an evidence bundle first."),true);
   controls.append(button("CheckZip",t("校验并打开","Check and open"),run,"go"),
-   button("Demo",t("试用虚构示例","Try example"),()=>open(null,"")));
+   button("Demo",t("试用虚构示例","Try example"),()=>open(null,"")),
+   button("MapDemo",t("试用证据关系图","Try evidence map"),()=>open(null,"",true)));
   card.append(field(t("原始证据包　·　ZIP，最大 67 MiB","Original evidence ZIP　·　up to 67 MiB"),file),
    field(t("独立取得的 SHA-256　·　选填","Independent SHA-256　·　optional"),digest));
   intro.append(card,controls,node("p",t(
@@ -203,6 +206,45 @@
    }
   })
  }
+ function mapView(){
+  const toggle=button("",mapOpen?t("收起证据关系图","Hide evidence map"):t("展开证据关系图","Show evidence map"),()=>{
+   mapOpen=!mapOpen;draw();$("evToggle").focus()
+  });
+  toggle.id="evToggle";toggle.setAttribute("aria-expanded",String(mapOpen));
+  const row=el("div","","rvRow");
+  row.append(toggle);
+  body.append(row);
+  if(!mapOpen){
+   row.append(node("small",t("展开后会看到附件中的复算结果。","Opening reveals replay results from the files.")));
+   return
+  }
+  const host=el("div");host.id="evHost";
+  const receipt=el("code");receipt.id="evChecksum";receipt.setAttribute("role","status");
+  mapModel??=EvidenceMap.build(bag);
+  const download=button("",t("保存关系图 JSON","Save map JSON"),()=>lock(async()=>{
+   const bytes=BylineBag.bytes(JSON.stringify(mapModel,null,2)+"\n");
+   receipt.textContent="SHA-256　"+await BylineBag.hash(bytes);
+   save46("evidence-map-"+key()+".json",new Blob([bytes],{type:"application/json"}))
+  }));
+  download.id="evDownload";row.append(download);
+  body.append(receipt,host);
+  EvidenceView.render(host,mapModel,language(),(i,pointer)=>{
+   index=i;mapOpen=false;draw();
+   if(pointer){
+    const path=el("code","Pointer");
+    path.textContent=pointer;
+    const fragment=ReceivedBag.parseJSON(new TextDecoder("utf-8",{fatal:true}).decode(bag.files.get(bag.review.items[i].path)));
+    const value=pointer.slice(1).split("/").reduce((obj,part)=>obj[part],fragment);
+    const excerpt=el("pre","Excerpt");
+    const fragmentText=JSON.stringify(value,null,2);
+    excerpt.textContent=fragmentText.length>2048?fragmentText.slice(0,2048)+"…":fragmentText;
+    const focus=el("details","Location");
+    focus.append(node("summary",t("图中定位 · 查看片段","Map location · View excerpt")),path,excerpt);
+    detail.insertBefore(focus,$("rvPreview"))
+   }
+   detail.focus();detail.scrollIntoView({block:"nearest"})
+  })
+ }
  function working(){
   const doc=bag.review,live=el("div","","rvChecked"),top=el("div","","rvBetween");
   top.append(node("strong",bag.matched?t("外部摘要和包内清单均匹配","Receipt and internal checks matched"):
@@ -231,6 +273,7 @@
   done.append(field(t("我的小结　·　选填","My summary　·　optional"),notes),actions,node("p",t(
    "回执只保留材料编号、摘要、状态和你写的内容。保管好原 ZIP。刷新会清空当前页，助手任务另存。",
    "Keep the original ZIP. The sheet includes IDs, digests, decisions and your notes. Save assistant tasks separately. Refreshing clears this page."),"caption"));
+  mapView();
   body.append(grid,done,comparison);comparison.replaceChildren();
   if(compare)checked(sheet=>showComparison(sheet))
  }

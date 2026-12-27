@@ -11,6 +11,58 @@ from tabcheck import measure
 from skills.bylinescope.scripts import byline
 
 
+def identity_control():
+    """Independent pair closure over labelled, synthetic profiles in separate namespaces."""
+    from itertools import combinations
+    import re
+    from verify_bundle import verify
+
+    def anchors(row):
+        pid = row["pid"].strip()
+        url = re.fullmatch(r"https?://(?:www\.)?dblp\.org/pid/([^/]+/[^/]+?)(?:\.html)?", pid)
+        if url:
+            pid = url[1]
+        ids = set()
+        if re.fullmatch(r"[a-zA-Z0-9-]{1,12}/[a-zA-Z0-9_-]{1,100}", pid):
+            ids.add(("pid", pid))
+        code = re.sub(r"^https?://orcid\.org/", "", row["orcid"].strip().upper(), flags=re.I)
+        if re.fullmatch(r"(?:[0-9]{4}-){3}[0-9]{3}[0-9X]", code):
+            digits = code.replace("-", "")
+            check = sum(int(d) * 2**(15-i) for i, d in enumerate(digits[:-1]))
+            if (check + "0123456789X".index(digits[-1])) % 11 == 1:
+                ids.add(("orcid", code))
+        return ids
+
+    data = json.loads(Path("evidence/identities.json").read_bytes())
+    rows = data["profiles"]
+    truth = {tuple(pair) for pair in data["pairs"]}
+    ids = [anchors(row) for row in rows]
+    pairs = [(i, j) for i, j in combinations(range(len(rows)), 2)
+             if rows[i]["sample"] == rows[j]["sample"]]
+    literal = {(i, j) for i, j in pairs if rows[i]["name"] == rows[j]["name"]}
+    closure = [{i} for i in range(len(rows))]
+    for i, j in pairs:
+        if ids[i] & ids[j]:
+            closure[i].add(j)
+            closure[j].add(i)
+    for k in range(len(rows)):
+        for reachable in closure:
+            if k in reachable:
+                reachable.update(closure[k])
+    conflicts = set()
+    for i, group in enumerate(closure):
+        values = set().union(*(ids[j] for j in group))
+        if len({kind for kind, _ in values}) < len(values):
+            conflicts.add(i)
+    actual = {(i, j) for i, j in pairs if j in closure[i] and i not in conflicts}
+    _, items = verify(Path("evidence/map-example.zip"))
+    if actual != truth or len(truth) != 7 or len(rows) != 24 or items != 6:
+        raise ValueError("synthetic profile or map fixture changed")
+    return dict(profiles=len(rows), intended=len(truth), name_false_joins=len(literal-truth),
+                name_misses=len(truth-literal), false_joins=len(actual-truth), misses=len(truth-actual),
+                conflicting_profiles=len(conflicts), unlinked=sum(not s for s in ids), sample_items=items)
+
+
 def sources():
     # Reference counts from a second CSV implementation. Node checks the actual importer.
     with Path("evidence/updates.csv").open("r", encoding="utf-8-sig", newline="") as stream:
@@ -141,7 +193,7 @@ def replay():
     return dict(baseline=flags, observed=outside, clean=len(data),
                 injected=injected, missed_injections=misses, skill_replays=count, sources=sources(),
                 parameters=parameters(), audit100=benchmark.replay(),
-                practice=practice_control())
+                practice=practice_control(), identity=identity_control())
 
 
 if __name__ == "__main__":

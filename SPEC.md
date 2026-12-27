@@ -84,3 +84,51 @@ Use only synthetic public fixtures and simulated responses for CI. Compare label
 离线打开 reviewer/index.html，按原顺序显示匿名任务。表头在第 2 行，正文第 3 至 5 行，Method 为第 1 列。所有 9 个数值位置均可选，包含缺失格。判断 C 相容或 D 差异时须同时选定原表坐标，U 证据不足与跳题时清空坐标。界面不预填答案或自动定位。判对结论但定位错误不能算证据命中。
 
 仅导出固定五列 UTF-8 CSV，提供下载字节的 SHA-256。恢复时整份校验后再替换。包编号不可跨任务重用，摘要不证明身份或题目来源。无账号、自动提交、跟踪或浏览器持久存储。仅以公开合成样例做模拟错位对照，私有题组、答案和真实反馈不得发布。
+
+## Evidence map v1 · 本地证据关系图
+
+Use the existing received bundle page. Start only from ReceivedBag.open's verified,
+private byte snapshot. Keep independent review entries, notes, labels, decisions
+and summary out of the graph. Never publish a rating or identify people by name.
+The graph is a local index of statements, not a new source or a verdict. No
+external requests, link traversal, code execution or persistent storage. A search
+or language switch must not change the review. Keep original ZIP format and
+blind review behavior. Export a JSON receipt with the original ZIP digest,
+source item digests and locations plus SHA-256 over the exact download bytes.
+
+Each edge has one layer (fact, difference, lead), two node IDs, a relation,
+an optional detail, an item index (zero-based) and a pointer inside that item.
+Display metadata separately from deterministic discrepancies and review leads,
+with bilingual text plus non-color cues, counts, filters and a path back to the
+source. A correction links from original to notice, never a personal allegation.
+When two documents share DOI or explicit content hash they can share that node.
+Do not infer DOI from titles or free text. Keep missing identifiers local. Keep
+sample and non-sample namespaces separate. Show conflicts and omitted records.
+
+For works/1 use a DBLP PID or checksum-valid ORCID in the profile. Within each
+namespace join equal strong identifiers only if the entire connected component
+contains at most one distinct value of each kind. Keep conflicting components
+split and flagged. Never use a name alone. Compare pair decisions to spelling
+alone on the same synthetic corpus. Count both false joins and missed intended
+joins. Verify the actual JS resolver and independent Python calculation against
+frozen expected pairs. No general identity accuracy estimate.
+
+Browser inputs include works/1, authorship/1, publication update rows, metric
+receipts and candidate figure comparisons. Bound JSON using the existing strict
+parser, skip opaque attachments explicitly, surface truncation and retain access
+to every original item. Provide a standalone synthetic ZIP, test in an offline
+browser, and keep all assigned or personal material out of source control.
+
+Review on 2026-12-27: [RO-Crate](https://www.researchobject.org/ro-crate/specification/1.3/introduction.html)
+and [NovaCrate](https://github.com/kit-data-manager/NovaCrate) already link
+research entities. [DBLP](https://blog.dblp.org/2020/08/18/new-dblp-url-scheme-and-api-changes/)
+provides persistent profile IDs. Our comparison covers duplicate names and
+contradictory identifiers inside a checked BylineScope bag.
+
+在收到的证据包页生成本地关系图。仅索引已通过清单校验的材料，不带入原复核者或第二人的
+结论、理由和小结，不对人打分。书目记录、确定性差异、待核线索分别显示和筛选，每条边
+保留附件编号、摘要和定位。通知方向统一为原文指向通告。相同标题、姓名、自由文本不能
+用于合并。档案只按明确 PID 或通过校验的 ORCID 关联。共享标识形成的整组内同类标识
+只要发生冲突，即分开并提示。合成和普通材料相互独立。搜索、切换语言与跳转不改变复核。
+原包格式不变，导出 JSON 时核对准确下载字节的摘要。对照使用同一组合成档案，分别计算
+误合并和漏合并，浏览器与独立程序都必须和冻结的配对结果一致。
