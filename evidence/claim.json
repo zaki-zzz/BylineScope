@@ -21,7 +21,9 @@
     "https://cspaper.org/openprint/20261130.0001v1",
     "https://arxiv.org/abs/2603.19712",
     "https://arxiv.org/abs/2611.38957",
-    "https://gitlab.com/crossref/retraction-watch-data"
+    "https://gitlab.com/crossref/retraction-watch-data",
+    "https://www.jspsych.org/v8/overview/running-experiments/",
+    "https://github.com/Fanglei-Liu/paperdelta/blob/main/docs/zh-CN/studio.md"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -36,7 +38,12 @@
     "audit100/sha256.txt": "6f3d83903df3758642c65e79f9bd655b571d5ac9973a1a8329973a78b7e8ee14",
     "audit100/node_runner.cjs": "4f57dc52c2ea15cba487a59b515327bba37a7475203fe03d00389a44f982e544",
     "audit_table.py": "c133b806b4190db715f6e49c885910b3a5e17eb25e92e1aa3a044b0674832ade",
-    "benchmark.py": "e31a4289cd097637c9deb85f3b04e12a893dc1c7d00dc7c806d8db8fe4e49492"
+    "benchmark.py": "e31a4289cd097637c9deb85f3b04e12a893dc1c7d00dc7c806d8db8fe4e49492",
+    "reviewer/index.html": "0ef7127eb0ecf38d00fcf271364141864c57effecdbe69778e57cd9720271bde",
+    "reviewer/style.css": "fbc54331b46f754817ec3ab617789a7e0efa5c234ccbcf77a7ad519733d1cadd",
+    "reviewer/records.js": "ffb483ba1048592ac40b885372fa97ebdddd83a3ddfffa772c9941f0ad293c03",
+    "reviewer/app.js": "81d33bdc33586594e8be2e057d2bce8f85f9a905e102dd3383b5c859be56fd88",
+    "reviewer/check.py": "74ec82288bdbef3758b7b801648e7aae1be9472d200ce01b1b9ce87eaea869b5"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -74,6 +81,14 @@
       },
       "executed": 60,
       "failed": []
+    },
+    "practice": {
+      "simulated": true,
+      "tables": 6,
+      "displaced": 4,
+      "label_only_misses": 4,
+      "grounded_misses": 0,
+      "forced_detected": 2
     }
   }
 }

@@ -2,6 +2,8 @@
 
 **本地优先的学术署名、表格算术与公开证据复核工具。**
 
+[离线试做六张表](reviewer/README.md) · 点选原表证据、保存答卷并自测。[下载练习 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/reviewer-v1/BylineScope-reviewer-v1.zip)
+
 [用一条命令复核表格，或接入 Skills 与 MCP](AGENT-TOOLS.md)
 
 [离线核对出版通告与配置数据源](SOURCES.md)

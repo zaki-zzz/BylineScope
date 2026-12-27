@@ -68,3 +68,19 @@ Report discrepancies as positive. Use TP/(TP+FP), TP/all known positives includi
 Report decision-and-location agreement per synthetic case first. A matching decision on the wrong cell fails. Grounded precision divides correctly located true positives by all positive calls, including forced answers on unknowns. Grounded recall divides them by all known positives. Count errors among decided cases separately. For tasks without coordinate annotations only the decision is graded. Keep label-only metrics available.
 
 主报告按案例计算标签和指定坐标同时正确的比例。标对差异但位置错误不能计作带证据的命中。带证据的精确率以所有判差异为分母，包含对未知案例的强判。召回率以所有正例为分母。另报非弃答错误率。无坐标标注的任务只评判标签，同时保留仅看标签的指标。
+
+## Offline table review v1 · 离线表格复核
+
+A participant opens `reviewer/index.html` locally. Render an ordered set of anonymous tasks from the non-executable JSON element `packet-data` in that file. The root is exactly {packet,tasks}. The public example uses DEMO. Other IDs use P01 through P99. Each task is exactly {id,target,headers,rows,hint}, with sequential IDs T01 through T99. Each table has four headers (Method followed by a permutation of Left, Right and Result) and three rows of four strings. Line 2 is the header, 3–5 are data. Column 1 is Method. Cells contain method tokens or signed decimal integers or NA. Method tokens match [A-Za-z][A-Za-z0-9_-]{0,31}. A hint is an optional reading represented by a string, empty when absent. Display supplied data as text. Do not execute input or compute a verdict for the participant.
+
+Render the same choices and locations for assisted and unassisted cases. Permit selection of ANY of the nine numeric positions, including missing cells. Select C for compatible closed intervals, D for disjoint intervals and U for missing or ambiguous evidence. Blank means skipped. For C or D require a line in 3–5 and a column in 2–4, with Method counted as column 1. For U and skip require both positions to be blank. Never preselect a response or silently infer the correct location. A correct label on a different cell fails grounded assessment.
+
+The optional Python checker only accepts DEMO responses. Recompute the displayed mean using integer quarter-units with closed endpoints. Never provide the self-checker in an assigned packet.
+
+Return only a UTF-8 CSV with header packet,case,decision,row_line,result_column, preserving every ID exactly once. Allow an optional UTF-8 BOM, LF or CRLF and at most one trailing line terminator. Use bare cells only. Validate a full file before restoring it. A malformed, repeated, incomplete or mixed packet must not replace the current answers. Expose a SHA-256 over the exact downloaded bytes. A checksum does not prove authorship or that a particular packet was used. Organizers must keep packet IDs unique. No account, persistent browser storage, telemetry or automatic submission.
+
+Use only synthetic public fixtures and simulated responses for CI. Compare label-only agreement with location-aware agreement on deliberately displaced answers to the same items. Report source bytes and accepted or rejected records. Test a downloaded workbook offline with a real browser. Do not include private assignments, answers or reviewer data in the repository or public artifacts.
+
+离线打开 reviewer/index.html，按原顺序显示匿名任务。表头在第 2 行，正文第 3 至 5 行，Method 为第 1 列。所有 9 个数值位置均可选，包含缺失格。判断 C 相容或 D 差异时须同时选定原表坐标，U 证据不足与跳题时清空坐标。界面不预填答案或自动定位。判对结论但定位错误不能算证据命中。
+
+仅导出固定五列 UTF-8 CSV，提供下载字节的 SHA-256。恢复时整份校验后再替换。包编号不可跨任务重用，摘要不证明身份或题目来源。无账号、自动提交、跟踪或浏览器持久存储。仅以公开合成样例做模拟错位对照，私有题组、答案和真实反馈不得发布。
