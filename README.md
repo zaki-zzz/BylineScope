@@ -10,7 +10,9 @@
 
 [Run Audit 100 locally](audit100/README.md) · 90 synthetic checks and 10 public correction links.
 
-[简体中文](README.zh-CN.md) · [Download Windows x64 Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1-windows-x64.zip) · [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1.zip) · [SHA-256 checksums](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.11.1) · [Review Criteria](INTEGRITY.md)
+For a quick local check run `python reproduce.py`. The full 100-case evaluation uses `python benchmark.py` with Node.js 20+ and Poppler on PATH. In the Windows portable folder you can replace `python` with `.\runtime\python.exe`. The ZIP includes Python, while Node and Poppler are separate.
+
+[简体中文](README.zh-CN.md) · [Download Windows x64 Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0-windows-x64.zip) · [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0.zip) · [SHA-256 checksums](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.12.0) · [Review Criteria](INTEGRITY.md)
 
 [Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`
 
@@ -32,7 +34,7 @@ Audit author order against first-page PDF footnotes and LaTeX declarations, comp
 
 ### 1. Instant Browser Mode (No Python or Installation Required)
 
-1. Download and extract the [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1.zip) (or clone this repository).
+1. Download and extract the [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0.zip) (or clone this repository).
 2. Double-click **`index.html`** and click **`English`** in the top-right corner.
 3. Try any offline synthetic walkthrough immediately:
    - **Local PDF bylines**: Click **Try sample** under *Read local PDF first page*, click the three author names in order, then click **Check byline →** ([READER.md](READER.md#english)).
@@ -41,7 +43,7 @@ Audit author order against first-page PDF footnotes and LaTeX declarations, comp
 
 ### 2. Full Local Server Mode (Live Metadata & Poppler Table Arithmetic)
 
-- **Windows x64 Portable**: Extract [BylineScope-v0.11.1-windows-x64.zip](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1-windows-x64.zip) to an ASCII path and run **`start.cmd`** (CPython runtime included; run [`install-pdf.cmd`](PDF-TOOLS.md) to optionally add pinned Poppler tools; details in [WINDOWS.md](WINDOWS.md)).
+- **Windows x64 Portable**: Extract [BylineScope-v0.12.0-windows-x64.zip](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0-windows-x64.zip) to an ASCII path and run **`start.cmd`** (CPython runtime included; run [`install-pdf.cmd`](PDF-TOOLS.md) to optionally add pinned Poppler tools; details in [WINDOWS.md](WINDOWS.md)).
 - **macOS / Linux / Source**: Requires Python 3.11+ (standard library only, no `pip` dependencies) and optional [Poppler](https://poppler.freedesktop.org/) (`pdftotext`, `pdftoppm`) for server-side PDF arithmetic:
 
 ```sh
