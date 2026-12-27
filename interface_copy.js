@@ -3,6 +3,51 @@
 // values, imported documents and exported evidence never enter this catalog.
 const BylineCopy = (() => {
  const english = Object.freeze({
+  "查看首页与脚注": "View first page and footnotes",
+  "盲选公式（对助手隐藏表格数值）": "Blind formula selection (hide values from the assistant)",
+  "先选一个报告值。助手仅根据表格行列结构提出公式与坐标，实际数值只在本机从 PDF 读取。": "Choose a reported value. The assistant proposes a formula and cell locations from the table layout. Only the local service reads values from the PDF.",
+  "筛选数字或同行文字": "Filter values or text on the same line",
+  "预览任务": "Preview task",
+  "本页没有可用数字。": "No usable numbers on this page.",
+  "等权均值": "Arithmetic mean",
+  "总和": "Sum",
+  "让 Codex 选算式": "Ask Codex to select the formula",
+  "原文报告值": "Reported value",
+  "同行关键词": "Keyword on the same line",
+  "要核算的公式": "Formula",
+  "可不填，如 LoRA": "Optional, e.g. LoRA",
+  "保存示例 PDF": "Save sample PDF",
+  "本机复算": "Recalculate locally",
+  "用 Codex 选取输入并复算": "Select inputs with Codex and recalculate",
+  "核对一个报告值 · 定位原文并下载复核包": "Check a reported value and download a replay kit",
+  "按 PDF 页序从 1 开始。输入原文数字，保留小数位、符号与 %。本机模式把同一行最后一个数字作为报告值，其余数字全部作为输入。": "Page numbers start at 1. Copy every decimal place, sign and percent symbol. Local mode treats the last number on the line as the reported result and all previous numbers as inputs.",
+  "仅点 Codex 按钮才会向模型发送公开原文中最多 20 行的数字、行号、预设表头词、目标坐标和公式。不会发送笔记。模型选坐标，本机取数。": "Choosing Codex sends numbers and line indices from up to 20 public lines, selected header terms, target coordinates and the formula. Notes stay local. Codex selects coordinates and the local service reads the cells.",
+  "虚构示例　·　点「本机复算」对照 Glider 行。两个输入是 2.0 和 6.0，表格报告 4.8。可下载同一份示例 PDF 和复核包，在另一台电脑重跑。": "Synthetic example. Choose Recalculate locally for the Glider row. Its two inputs are 2.0 and 6.0. The table reports 4.8. Save the PDF and replay kit to check it on another computer. ",
+  "本机可直接点选数字复算。上方盲选功能仅在点击发送后才会向助手提供表格结构。": "Select values to recalculate locally. Blind selection shares the table layout with an assistant only when you choose Send.",
+  "「Codex 找可复算项」会发送本页至多 20 行候选数字、行号和少量表头词。如希望隐藏数值，请用上方盲选公式。": "Asking Codex for suggestions sends candidate numbers, line indices and header terms from up to 20 lines. Use blind selection above to keep the values private.",
+  "先保存上方完整标注。": "Save the complete note above first.",
+  "下载离线复核包": "Download offline replay kit",
+  "在原文中看输入": "View inputs in the paper",
+  "正在核对原文数字…": "Checking the source values…",
+  "正在准备虚构示例…": "Preparing the synthetic example…",
+  "定位公开原文，再请求 Codex。最长约 3 分钟…": "Locating the public text before asking Codex. Allow up to three minutes…",
+  "该页没有精确匹配。请核对版本、页码、关键词、小数位和百分号。": "No exact match on this page. Check the version, page, keyword, decimal places and percent signs.",
+  "Codex 没有给出唯一且符合目标的算式。请在原表中手选输入。": "Codex could not identify a unique formula for the target. Select inputs in the original table.",
+  "不满足所选模式的取数条件。请在「论文复算」页手选输入。": "This mode cannot select the inputs. Select them manually in Table check.",
+  "有任务正在运行，请稍后重试。": "Another task is running. Try again later.",
+  "本机文件只支持本机复算。": "Local files can only be checked locally.",
+  "本机未找到 Codex CLI。": "Codex CLI was not found on this device.",
+  "请输入 PDF 页码和原文数字，保留正负号、小数位与 %。": "Enter the PDF page and original number with signs, decimal places and any percent symbol.",
+  "请检查 PDF 页号。": "Check the PDF page number.",
+  "原文会话已释放，请重新读取。": "The paper session expired. Open the paper again.",
+  "请先安装 pdftotext。": "Install pdftotext first.",
+  "没有找到可直接读取的公开版本。可转到「论文复算」打开本机副本。": "No public PDF was available. Open a local copy in Table check.",
+  "无法提取文字，请选有文字层的版本。": "Choose a PDF with a text layer.",
+  "未能完成核查，请检查论文访问权限、网络或模型状态。": "Check paper access, the connection and model availability.",
+  "正在复算虚构 PDF 并测试换件… Testing the example and a changed copy…": "Testing the example and a changed copy…",
+  "自测通过。解压后打开 index.html 查看结果。 Passed. Extract the ZIP and open index.html.": "Passed. Extract the ZIP and open index.html.",
+  "自测未完成，请检查 Poppler 或稍后重试。 Check Poppler or retry when the server is idle.": "Check Poppler or retry when the server is idle.",
+
   "学校或机构": "School or institution",
   "筛选地区目录": "Filter the regional directory",
   "中国地区快捷筛选": "Region shortcuts for China",
@@ -411,10 +456,22 @@ const BylineCopy = (() => {
  }
 // Results add controls lazily. Restrict late bindings to UI labels and
  // attributes. Keep the actual option value, input, note and source text.
- const control = "button,summary,option,label,legend,th,[role=status],.cvStats span,.cvActions b,.cvCheck b,.rule46 a,.rule46 h2,.rule46 p,.rule46 b,#cvReport .caption,#versionsResult :is(small,h2,.caption,.metrics div),#versionsResult>p,#versionsResult article>p:not([data-source]),#figurePanel h2,#referencePanel h2,#metricResult :is(.caption,.metricState,h3,p),#citeMapResult h3";
+ const control = "#pHeading,#selections,#jumpPage a,#digest,#blindPanel>p:not(.blindLine),#target47>p,#walkStatus54,#aiHint44,.check47>p,.output47>:is(small,b,a,h3,p:not(.line47)),button,summary,option,label,legend,th,[role=status],.cvStats span,.cvActions b,.cvCheck b,.rule46 a,.rule46 h2,.rule46 p,.rule46 b,#cvReport .caption,#versionsResult :is(small,h2,.caption,.metrics div),#versionsResult>p,#versionsResult article>p:not([data-source]),#figurePanel h2,#referencePanel h2,#metricResult :is(.caption,.metricState,h3,p),#citeMapResult h3";
  const attrs = ["placeholder","aria-label","title"];
  const reverse = new WeakMap();
  const patterns = [
+  [/^第 (\d+) 行，第 (\d+) 个数字$/, "Line $1, value $2"],
+  [/^第 (\d+) 页　·　提取的文字$/, "Page $1 · Extracted text"],
+  [/^原文第 (\d+) 页 ↗$/, "Source page $1 ↗"],
+  [/^已选 (\d+) 项(?:　([−+\d.% ·-]+))?$/, "Selected $1　$2"],
+  [/^输入　([−+\d.% ·-]+)　→　报告值 ([−+\d.%-]+)$/, "Inputs　$1　→　Reported $2"],
+  [/^第 (\d+) 页 · 第 (\d+) 行 · 数字 (\d+)( ↗)?$/, "Page $1 · line $2 · value $3$4"],
+  [/^找到 (\d+) 处，显示前 (\d+) 处。点选一处继续。未调用模型。$/, "Showing the first $2 of $1 matches. Select one to continue. No model called."],
+  [/^第 (\d+) 行 \/ 数字 (\d+)　(.*)$/s, "Line $1 / value $2　$3"],
+  [/^输入　([−+\d.% ·-]+)$/, "Inputs　$1"],
+  [/^输入和报告值均按末位半个单位放宽。计算范围 \[([−+\d., -]+)\]，报告范围 \[([−+\d., -]+)\]。此处仅核对表内算术。请核准表头、权重、单位和实验条件。$/, "Allow half a unit in the last displayed place. Computed range [$1], reported range [$2]. This checks arithmetic only. Confirm headers, weights, units and experimental conditions."],
+  [/^复核包含坐标、记录与 Python 脚本，需自备同一 PDF 和 pdftotext。SHA-256　([0-9a-f]{64})$/, "The kit contains coordinates, a receipt and Python scripts. Supply the same PDF and pdftotext. SHA-256　$1"],
+  [/^一种可能的未舍入均值或总和为 ([−+\d.-]+)。这是构造的舍入示例，实际原始数值未知。$/, "An illustrative unrounded mean or sum is $1. The original values are unknown."],
   [/^原始署名顺序 · (\d+) 条$/, "Original byline · $1 names"],
   [/^题名一致 · 两边均唯一的共有署名 (\d+) 条$/, "Same title · $1 shared unique names"],
   [/^题名有差异 · 两边均唯一的共有署名 (\d+) 条$/, "Different titles · $1 shared unique names"],
@@ -447,6 +504,17 @@ const BylineCopy = (() => {
  ];
  function translate(key){
   if(Object.hasOwn(english,key))return english[key];
+  const page=key.match(/^(\d+) 页( · 表题线索)?(?: · (\d+) 数字行)?$/);
+  if(page)return "Page "+page[1]+(page[2]?" · Possible table":"")+(page[3]?" · Numeric rows "+page[3]:"");
+  const doc=key.match(/^(本机文件|公开原文)　·　(\d+) 页(（已截取前 160 页）)?　·　SHA-256 ([0-9a-f]{14}…)$/);
+  if(doc)return (doc[1]==="本机文件"?"Local file":"Public paper")+" · Pages "+doc[2]+(doc[3]?" (first 160 pages)":"")+" · SHA-256 "+doc[4];
+  const method=key.match(/^(同行取数|Codex 选点) · 本机复算 \/ (.+)$/);
+  if(method && Object.hasOwn(english,method[2]))return (method[1]==="同行取数"?"Same line":"Codex selection")+" · Local calculation / "+english[method[2]];
+  const comparison=key.match(/^([−+\d.-]+)　对照　([−+\d.%-]+) · (.+)$/);
+  if(comparison){
+   const statuses={"展示值一致":"Exact match","舍入后一致":"Matches after rounding","恰在舍入边界":"Rounding boundary","输入舍入可能解释差异":"Input rounding could explain the difference","所选假设下范围不相交":"Disjoint ranges under the selected assumptions"};
+   if(Object.hasOwn(statuses,comparison[3]))return comparison[1]+" vs "+comparison[2]+" · "+statuses[comparison[3]];
+  }
   const metric=key.match(/^(含虚构示例　·　)?(.+)　·　(\d+) 行　·　(\d+) 行范围不相交$/);
   if(metric&&Object.hasOwn(english,metric[2]))return (metric[1]?"Sample · ":"")+english[metric[2]]+" · Rows: "+metric[3]+" · Disjoint: "+metric[4];
   const counted=key.match(/^([^\s]+)\s+(?:· )?(\d+)$/);
