@@ -57,6 +57,33 @@ class DownloadTests(unittest.TestCase):
         self.assertEqual(code,200,raw[:180])
         return json.loads(raw)
 
+    def test_completed_response_allows_immediate_next_post(self):
+        # Hold the first handler just after the client receives the full body.
+        sent, resume, done = (threading.Event() for _ in range(3))
+        send = serve.Site.send
+
+        def paused(site, *args, **kwargs):
+            send(site,*args,**kwargs)
+            if site.path=="/api/providers" and not sent.is_set():
+                sent.set()
+                resume.wait(5)
+                done.set()
+
+        with patch.object(serve.Site, "send", paused):
+            try:
+                self.ok("/api/providers",{"action":"status"})
+                self.assertTrue(sent.wait(3))
+                self.ok("/api/providers",{"action":"status"})
+            finally:
+                resume.set()
+                self.assertTrue(done.wait(3))
+
+    def test_busy_post_still_refused_and_errors_release_slot(self):
+        with serve.work:
+            self.assertEqual(self.call("/api/providers",{"action":"status"})[0],429)
+        self.assertEqual(self.call("/api/providers",{"action":"invalid"})[0],422)
+        self.ok("/api/providers",{"action":"status"})
+
     def test_volatile_providers(self):
         import provider_settings
         with patch.object(provider_settings,"_current",("","")):
