@@ -1,6 +1,7 @@
-#language53{background:#1f423d;color:#fff;border:1px solid #4e7068;padding:5px 11px;font-size:13px;border-radius:var(--radius-sm);min-height:0}
-#language53:hover{background:#29524c}
-#language53[aria-pressed=true]{color:#142f2d;background:var(--accent);border-color:var(--accent-edge)}
+.headTools{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+#language53,#soundToggle{background:#1f423d;color:#fff;border:1px solid #4e7068;padding:5px 11px;font-size:13px;border-radius:var(--radius-sm);min-height:0}
+#language53:hover,#soundToggle:hover{background:#29524c}
+#language53[aria-pressed=true],#soundToggle[aria-pressed=true]{color:#142f2d;background:var(--accent);border-color:var(--accent-edge)}
 main>nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:0 0 10px;margin:0 0 18px;border-bottom:1px solid var(--edge)}
 main>nav button{padding:6px 10px;font-size:13.5px;line-height:1.25;min-height:32px;border-radius:var(--radius-sm);font-weight:550;white-space:nowrap}
 main>nav button:hover{background:var(--surface-subtle);color:var(--ink)}
@@ -13,7 +14,7 @@ main>nav button.on:hover{background:var(--brand);color:#fff}
 @media(max-width:545px){
  header div{padding:8px 0}
  header b{font-size:14px}
- #language53{font-size:12.5px;padding:4px 9px}
+ #language53,#soundToggle{font-size:12.5px;padding:4px 8px}
  main>nav{gap:3px;padding-bottom:8px;margin-bottom:14px}
  main>nav button{font-size:12.5px;min-height:29px;padding:4px 7px}
 }

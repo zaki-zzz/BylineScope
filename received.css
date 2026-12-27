@@ -26,7 +26,7 @@
 #rvCollection .rvItem[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
 #rvCollection .rvItem span{display:block;font-weight:450;font-size:13px;margin-top:4px}
 #rvDetail,.rvDone,#rvComparison{min-width:0;background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius-lg);padding:16px 18px}
-#rvDetail:focus{outline:none}
+#rvDetail:focus{outline:none;border-color:var(--focus)}
 #rvDetail h2{margin:4px 0}
 #rvDetail p,.rvDone p,#rvComparison p{margin:6px 0}
 #rvDetail #rvPreview{background:var(--bg);color:var(--ink);font:13.5px/1.55 Consolas,ui-monospace,monospace;max-height:300px;margin:8px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}

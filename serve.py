@@ -15,7 +15,7 @@ review_gate=threading.BoundedSemaphore(1)
 order_gate=threading.BoundedSemaphore(2)
 lookup_gate=threading.BoundedSemaphore(1)
 ROOT=Path(__file__).resolve().parent
-ASSETS={"index.html":"text/html","INTEGRITY.md":"text/plain","README.md":"text/plain","README.zh-CN.md":"text/plain"}
+ASSETS={"index.html":"text/html","INTEGRITY.md":"text/plain","README.md":"text/plain","README.zh-CN.md":"text/plain","DESIGN.md":"text/plain","llms.txt":"text/plain"}
 ASSETS.update({k+".js":"application/javascript" for k in "synthetic signals profile app audit byline directory target identity roles desk atlas_meta atlas_query atlas_engine atlas_list atlas labs atlas_data.min atlas_labels.min tools versions_ui batch_ui cv_diff cv_ui reference_ui artifact_ui".split()})
 ASSETS.update({k+".css":"text/css" for k in "style audit desk roles tools batch_ui cv_ui reference_ui artifact_ui".split()})
 ASSETS.update({k+".md":"text/plain" for k in "CV REFERENCES ARTIFACTS BUNDLE WINDOWS PDF-TOOLS fflate-LICENSE".split()})

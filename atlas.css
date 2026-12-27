@@ -27,7 +27,7 @@
 .atlasActions{font-size:13px;margin-top:8px;gap:8px 12px}
 .atlasActions [aria-pressed=true]{background:var(--accent);border-color:var(--accent-edge)}
 #atlasDetail{background:var(--surface);border:1px solid var(--edge-strong);padding:16px 18px;border-radius:var(--radius-lg);margin:12px 0;scroll-margin-top:10px}
-#atlasDetail:focus{outline:none}
+#atlasDetail:focus{outline:none;border-color:var(--focus)}
 #atlasDetail h2{font-size:20px;line-height:1.3;margin:6px 0}
 #atlasDetail p{margin:6px 0}
 .atlasTree{grid-template-columns:1fr 1fr;margin-top:10px;border-top:1px solid var(--edge);padding-top:10px}

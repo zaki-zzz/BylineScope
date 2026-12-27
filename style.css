@@ -1,7 +1,7 @@
-:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--bg:#f6f7f5;--surface:#ffffff;--surface-subtle:#edf2ee;--edge:#cdd7d0;--edge-strong:#9fb2a7;--ink:#142825;--muted:#495d57;--brand:#153833;--accent:#d6eb83;--accent-edge:#99b743;--accent-hover:#cbe36d;--link:#155e4b;--focus:#0052a6;--radius-sm:6px;--radius-md:8px;--radius-lg:12px;--card-radius:12px}
+:root{--zz-bg-stone:#f6f7f4;--zz-surface:#ffffff;--zz-surface-muted:#edf1ed;--zz-pine:#142f2d;--zz-obsidian:#0f1716;--zz-ink:#142825;--zz-ink-muted:#4b5e58;--zz-lime:#d6eb83;--zz-lime-edge:#99b743;--zz-lime-hover:#cbe36d;--zz-accent-ink:#155e4b;--zz-forest-ink:#2d6a4f;--zz-warn-ink:#7d4d0b;--zz-fault-ink:#932d09;--zz-border:#cdd7d0;--zz-border-strong:#9db0a5;--zz-focus:#0052a6;--zz-mono:"JetBrains Mono","IBM Plex Mono",Consolas,ui-monospace,monospace;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--bg:var(--zz-bg-stone);--surface:var(--zz-surface);--surface-subtle:var(--zz-surface-muted);--edge:var(--zz-border);--edge-strong:var(--zz-border-strong);--ink:var(--zz-ink);--muted:var(--zz-ink-muted);--brand:#153833;--accent:var(--zz-lime);--accent-edge:var(--zz-lime-edge);--accent-hover:var(--zz-lime-hover);--link:var(--zz-accent-ink);--focus:var(--zz-focus);--radius-sm:6px;--radius-md:8px;--radius-lg:12px;--card-radius:12px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-header{background:#142f2d;color:#fff;border-bottom:1px solid #0e2422}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;text-autospace:normal;text-spacing-trim:space-first}
+header{background:var(--zz-pine);color:#fff;border-bottom:1px solid var(--zz-obsidian)}
 header div,main,footer{margin:auto;width:min(95%,1160px)}
 header div,nav,.line,#try,form,.row{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
 header div{justify-content:space-between;padding:10px 0}
@@ -12,8 +12,9 @@ main{min-height:76vh;padding:14px 0 0}
 nav{border-bottom:1px solid var(--edge);padding-bottom:10px;margin-bottom:20px}
 nav button,#pick button{background:transparent;border-color:transparent;color:var(--muted)}
 nav button.on,#pick button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-h1{font-size:clamp(21px,2.2vw,25px);font-weight:650;margin:0 0 6px;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
-h2{margin:0;font-size:18px;font-weight:650;line-height:1.35}
+h1{font-size:clamp(21px,2.2vw,25px);font-weight:650;margin:0 0 6px;line-height:1.35;letter-spacing:0;color:var(--ink)}
+html[data-guide="en"] h1{letter-spacing:-.018em;line-height:1.28}
+h2{margin:0;font-size:18px;font-weight:650;line-height:1.38}
 h3{margin:0;font-size:16px;font-weight:600;line-height:1.35}
 p{color:var(--muted);margin:6px 0 14px}
 .caption,footer{color:#51665f}
@@ -45,7 +46,7 @@ a+a{margin-left:14px}
 summary{cursor:pointer}
 summary b{font-size:16px}
 summary span{float:right;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
-code{font-family:Consolas,ui-monospace,monospace;background:var(--surface-subtle);padding:2px 6px;border-radius:4px}
+code{font-family:var(--zz-mono);background:var(--surface-subtle);padding:2px 6px;border-radius:4px}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
 .metrics div{padding:14px 16px;color:var(--ink);background:var(--surface-subtle);border:1px solid var(--edge);border-radius:var(--radius-md);font-size:13px}
 .metrics b{display:block;color:var(--brand);font-size:24px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.25;margin-bottom:2px}
@@ -73,7 +74,7 @@ figcaption a+a{margin:0}
 .aid{margin-top:12px;padding-top:12px;border-top:1px solid var(--edge)}
 .aid button{font-size:13.5px;padding:6px 11px}
 .answer:not(:empty){margin-top:12px;padding:14px;background:var(--surface-subtle);border-radius:var(--radius-md);font-size:14px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Consolas,ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--zz-mono)}
 #examples{justify-content:start;margin:12px 0 4px;gap:8px}
 #methodFocus details{background:transparent;font-size:14px;padding:10px 14px}
 .methods42{padding:14px 0 8px;border-top:1px solid var(--edge);margin-top:14px}

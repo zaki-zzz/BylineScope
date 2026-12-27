@@ -1,0 +1,17 @@
+# BylineScope (zaki-zzz Independent Research Workbench)
+
+> Local-first academic paper, bibliography, and evidentiary verification workbench. Zero mandatory cloud backend; browser-native PDF/figure/bundle inspection plus Python standard-library loopback proxy.
+
+## Core Design & Engineering Contracts
+- [DESIGN.md](DESIGN.md): 5-layer instrument aesthetic contract (`--zz-*` WCAG 2.1 + APCA tokens, ISA-101 visual silence, Swiss 1px hairline zero-blur-shadow hierarchy, W3C CLREQ native CJK typography, zero-asset Web Audio etiquette).
+- [INTEGRITY.md](INTEGRITY.md): Strict evidentiary boundaries separating technical discrepancy checks from misconduct conclusions.
+- [README.md](README.md): English architecture, verification workflows, and CLI usage.
+- [README.zh-CN.md](README.zh-CN.md): Chinese documentation and quickstart.
+
+## Key Modules & Verification Entrypoints
+- `index.html`, `style.css`, `navigation.css`, `navigation.js`: 13-tool workbench shell, `--zz-*` design tokens, bilingual toggle, and opt-in procedural Web Audio tactile synth.
+- `proof_model.js`, `proof_ui.js`, `pdf_roles.js`, `tex_roles.js`: Co-first / corresponding footnote extraction linked to exact PDF/LaTeX lines.
+- `atlas_engine.js`, `atlas_query.js`, `atlas.js`: Offline 149,903-institution ROR directory search.
+- `bundle.js`, `received_bag.js`, `second_review.js`: SHA-256 manifest-checked ZIP evidence bundles.
+- `serve.py`: Hardened `127.0.0.1` loopback gateway with strict CSP, `ASSETS` allowlist, and bounded semaphores.
+- `design_gate.py` & `test_design_gate.py`: Deterministic CI gate enforcing `DESIGN.md` structure, zero blurred cast shadows, zero light-surface lime foregrounds, CJK progressive enhancement, and `:focus-visible` accessibility.

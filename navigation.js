@@ -1,6 +1,53 @@
 "use strict";
 (()=>{
- const toggle=$("language53"),guide=$("languageGuide53");
+ const toggle=$("language53"),soundBtn=$("soundToggle"),guide=$("languageGuide53");
+ let audioCtx=null,noiseBuf=null,soundOn=false,lastTick=0;
+ const reduceMotion=()=>Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
+ function ensureAudio(){
+  if(audioCtx)return audioCtx;
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return null;
+  audioCtx=new Ctx();
+  const len=Math.max(1,Math.floor(audioCtx.sampleRate*0.014));
+  noiseBuf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+  const ch=noiseBuf.getChannelData(0);
+  for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);
+  return audioCtx
+ }
+ function playTone(kind){
+  if(!soundOn||reduceMotion())return;
+  const nowPerf=performance.now();
+  if(kind==="tick"&&nowPerf-lastTick<60)return;
+  lastTick=nowPerf;
+  const ctx=ensureAudio();
+  if(!ctx)return;
+  if(ctx.state==="suspended")ctx.resume().catch(()=>{});
+  const t=ctx.currentTime;
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type="triangle";
+  if(kind==="toggle"){
+   osc.frequency.setValueAtTime(440,t);
+   osc.frequency.setValueAtTime(587.33,t+0.026);
+   gain.gain.setValueAtTime(0.001,t);
+   gain.gain.exponentialRampToValueAtTime(0.16,t+0.006);
+   gain.gain.exponentialRampToValueAtTime(0.001,t+0.062);
+   osc.connect(gain);gain.connect(ctx.destination);
+   osc.start(t);osc.stop(t+0.065);
+   return
+  }
+  osc.frequency.setValueAtTime(680,t);
+  osc.frequency.exponentialRampToValueAtTime(320,t+0.013);
+  gain.gain.setValueAtTime(0.14,t);
+  gain.gain.exponentialRampToValueAtTime(0.001,t+0.015);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(t);osc.stop(t+0.016);
+  if(noiseBuf){
+   const src=ctx.createBufferSource(),flt=ctx.createBiquadFilter(),ng=ctx.createGain();
+   src.buffer=noiseBuf;flt.type="bandpass";flt.frequency.value=1800;flt.Q.value=1.8;
+   ng.gain.setValueAtTime(0.06,t);ng.gain.exponentialRampToValueAtTime(0.001,t+0.012);
+   src.connect(flt);flt.connect(ng);ng.connect(ctx.destination);src.start(t)
+  }
+ }
  const navNames={
   people:"Authors",proof:"Byline evidence",paper:"Table check",versions:"Versions",
   batch:"Batch lookup",cv:"CV check",references:"References",artifact:"Repositories",
@@ -70,6 +117,11 @@
   const en=document.documentElement.dataset.guide==="en";
   toggle.textContent=en?"中文":"English";toggle.setAttribute("aria-pressed",String(en));
   toggle.title=en?"切换回中文界面":"Switch interface to English";
+  if(soundBtn){
+   soundBtn.textContent=en?(soundOn?"Sound: On":"Sound: Off"):(soundOn?"音效: 开":"音效: 关");
+   soundBtn.setAttribute("aria-pressed",String(soundOn));
+   soundBtn.title=en?"Toggle procedural tactile UI audio (zero external assets)":"切换零素材程序化触感微声效"
+  }
   document.querySelector("header b").textContent=en?"BylineScope · Publication review":"BylineScope · 学者与论文核查";
   const foot=document.querySelector("footer");
   foot.querySelector("a").textContent=en?"Review criteria":"核查标准";
@@ -91,8 +143,19 @@
  }
  toggle.onclick=()=>{
   document.documentElement.dataset.guide=document.documentElement.dataset.guide==="en"?"zh":"en";
-  draw();document.dispatchEvent(new Event("guidechange"))
+  draw();playTone("toggle");document.dispatchEvent(new Event("guidechange"))
  };
+ if(soundBtn){
+  soundBtn.onclick=()=>{
+   soundOn=!soundOn&&!reduceMotion();
+   draw();if(soundOn)playTone("toggle")
+  }
+ }
+ document.addEventListener("click",e=>{
+  if(!soundOn)return;
+  const hit=e.target?.closest?.("button,summary");
+  if(hit&&hit!==soundBtn&&hit!==toggle&&!hit.disabled)playTone("tick")
+ });
  guide.lang="en";window.addEventListener("hashchange",draw);
  window.addEventListener("DOMContentLoaded",draw);draw()
 })();
