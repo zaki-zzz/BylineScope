@@ -9,10 +9,14 @@
   "sources": [
     "https://github.com/phoughton/grim_test",
     "https://github.com/Biajin-PKU/paper-fact-check",
-    "https://github.com/LagouSage/NoFake"
+    "https://github.com/LagouSage/NoFake",
+    "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+    "https://github.com/vercel-labs/skills"
   ],
   "inputs": {
-    "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59"
+    "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
+    "skills/bylinescope/scripts/byline.py": "4d7b19b9464fadf7b82788aeb3b0e5f331f78cfdc8780ae1fa163cd6763c68de",
+    "skills/bylinescope/scripts/tabcheck.py": "338173ec18d65ba42c289f4f18578c405eb1cd1c05e783a7f89b27749956c204"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -20,6 +24,7 @@
     "clean": 32,
     "injected": 32,
     "missed_injections": 0,
-    "observed": 0
+    "observed": 0,
+    "skill_replays": 64
   }
 }
