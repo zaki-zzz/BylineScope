@@ -39,3 +39,13 @@ Parse a user-selected Crossref Retraction Watch CSV locally in the browser. Iden
 A five-row synthetic example uses the identical CSV parser. Label it clearly and never overwrite a loaded index with the sample. Its four notices share a fictional DOI. The fifth lacks an original DOI and must not match by notice DOI.
 
 五行虚构示例走相同解析路径。显式标识示例并禁止用它覆盖已有索引。四条通知归于同一虚构 DOI，第五条缺失原文 DOI，不允许用通知 DOI 反查为原文。
+
+## Declared parameter alignment v1 · 指定参数静态核对
+
+Read only three explicitly chosen local UTF-8 files. Map one unique row label and column of a transcribed CSV table to one exact JSON Pointer in an exported configuration. Require a table locator and a shared unit per mapping. Compare numeric settings as exact decimal literals, including scientific notation. This tool is for settings with exact values. For rounded measurements use the interval tool. Unknown paths, strings, expressions and missing values abstain. Ambiguous rows or headers, duplicate object keys and malformed mappings invalidate the input. Never search for a convenient value in another field, resolve imports, execute a repository or infer which configuration ran.
+
+只读用户明确提供的三份本地 UTF-8 文件。用转录表的唯一行标签和列名锁定论文单元格，按 JSON Pointer 定位导出配置。每条映射注明原表和统一单位。精确比较十进制参数，允许科学计数法。舍入后的观测值另用区间工具。路径缺失、字符串、表达式和空值弃答。重复行、表头、对象键或不合法映射拒绝处理。不跨列找同数，不解析引用或执行仓库，不推断实际运行配置。
+
+The read-only reproduce_spec.json binds the three original byte digests, selected coordinates, numeric lexemes and match, difference or unverified outcomes. Replay regenerates it from all sources and compares the complete canonical bytes. Measure wrong-field acceptance on a frozen synthetic control against a numeric presence check. Count abstentions separately. The mapping is a reviewer's assertion.
+
+只读复现规格绑定三份原始输入字节摘要、位置、数值原文和三态结论。复核时重新读取三份输入并比对完整规范字节。用冻结的合成对照测量跨字段同数误放和弃答。映射语义由复核者负责。

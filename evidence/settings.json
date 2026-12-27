@@ -1,0 +1,6 @@
+{
+  "train":{"batch":16,"rate":5e-4,"seed":43,"epochs":3},
+  "tune":{"batch":16,"rate":0.00050,"seed":43,"epochs":3},
+  "holdout":{"batch":"16","rate":null,"seed":false},
+  "other":{"batch":32,"rate":0.0002,"seed":41,"epochs":8}
+}

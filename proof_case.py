@@ -34,6 +34,35 @@ def sources():
                 events=dict(Counter(r["RetractionNature"] for r in events)))
 
 
+def parameters():
+    from skills.bylinescope.scripts import align
+    paper, config, mapping = [Path("evidence", x).read_bytes()
+                              for x in ("settings.csv","settings.json","mapping.json")]
+    checks = align.align(paper, config, mapping)["checks"]
+    # Independent numeric-presence baseline. Ignore textual numbers and booleans.
+    parsed = json.loads(config, parse_int=Decimal, parse_float=Decimal)
+    numbers = {v for group in parsed.values() for v in group.values()
+               if type(v) is Decimal}
+    with Path("evidence/settings.csv").open(encoding="utf8",newline="") as f:
+        rows = {row["run"]:row for row in csv.DictReader(f)}
+    outcomes = {"train":"difference", "tune":"match", "holdout":"unverified"}
+    coordinates = {(r,c) for r in outcomes for c in ("batch","rate","seed","epochs")}
+    if len(checks) != len(coordinates) or {(x["row"],x["column"]) for x in checks} != coordinates:
+        raise ValueError("missing parameter control")
+    baseline = observed = 0
+    for item in checks:
+        row, col = item["row"], item["column"]
+        expected = outcomes[row]
+        if (item["pointer"] != f"/{row}/{col}" or item["reported"] != rows[row][col]
+                or item["status"] != expected):
+            raise ValueError("misaligned control")
+        if expected == "difference":
+            baseline += int(Decimal(rows[row][col]) in numbers)
+            observed += int(item["status"] == "match")
+    return dict(presence_misses=baseline, mapped_misses=observed,
+                decisions=dict(Counter(x["status"] for x in checks)))
+
+
 def replay():
     data = json.loads(Path("evidence/means.json").read_bytes())
     flags = outside = misses = injected = 0
@@ -66,7 +95,8 @@ def replay():
     if misses or injected == 0 or len({tuple(i["hidden"]) for i in data}) != len(data):
         raise ValueError("missed injection or invalid cohort")
     return dict(baseline=flags, observed=outside, clean=len(data),
-                injected=injected, missed_injections=misses, skill_replays=count, sources=sources())
+                injected=injected, missed_injections=misses, skill_replays=count, sources=sources(),
+                parameters=parameters())
 
 
 if __name__ == "__main__":

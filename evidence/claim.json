@@ -14,14 +14,21 @@
     "https://github.com/vercel-labs/skills",
     "https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/",
     "https://developers.openalex.org/how-to-use-the-api/rate-limits-and-authentication",
-    "https://github.com/HelenoPaiva/Retraction-Radar"
+    "https://github.com/HelenoPaiva/Retraction-Radar",
+    "https://github.com/majiayu000/paperdiff",
+    "https://github.com/razor-ai/reprorepo/blob/main/docs/pipeline.md",
+    "https://aclanthology.org/2026.acl-long.1795/"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
     "skills/bylinescope/scripts/byline.py": "4d7b19b9464fadf7b82788aeb3b0e5f331f78cfdc8780ae1fa163cd6763c68de",
     "skills/bylinescope/scripts/tabcheck.py": "338173ec18d65ba42c289f4f18578c405eb1cd1c05e783a7f89b27749956c204",
     "evidence/updates.csv": "21f7db0d6ccc255f3a8618bc1cf665c47682ea0df7c553e292bba30b985ae4b7",
-    "notices.js": "6fd9718385d0c5926baac258f5601cc9bf2f1112536f20f88cdc3b54c6ca2d12"
+    "notices.js": "6fd9718385d0c5926baac258f5601cc9bf2f1112536f20f88cdc3b54c6ca2d12",
+    "evidence/settings.csv": "24cc207899dab7a6fa896438b2ddd35c5af740b985336b5128e7a78994284ca2",
+    "evidence/settings.json": "139b1e318b96bb239d19f35cc60cb49a944a335292fa508947c8b648abb37845",
+    "evidence/mapping.json": "83fd15a7eb2a2fbaab6adbd2d95641f0305d5a726f49d9ecfb8f626d7395cf72",
+    "skills/bylinescope/scripts/align.py": "eab7fc1f343be83e7d284d4e5c6f5bb931c8d4ae6969b1ebde8d760a111145ce"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -40,6 +47,15 @@
       },
       "host_checks": 3,
       "unmatched_rows": 1
+    },
+    "parameters": {
+      "decisions": {
+        "difference": 4,
+        "match": 4,
+        "unverified": 4
+      },
+      "mapped_misses": 0,
+      "presence_misses": 4
     }
   }
 }

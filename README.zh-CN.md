@@ -6,6 +6,8 @@
 
 [离线核对出版通告与配置数据源](SOURCES.md)
 
+[按行列和配置路径核对论文参数](ALIGNMENT.md)
+
 [English](README.md) · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1-windows-x64.zip) · [通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1.zip) · [SHA-256 校验文件](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.11.1) · [学术诚信核查标准](INTEGRITY.md)
 
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`
