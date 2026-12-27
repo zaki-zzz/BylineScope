@@ -5,7 +5,7 @@ header{background:var(--zz-pine);color:#fff;border-bottom:1px solid var(--zz-obs
 header div,main,footer{margin:auto;width:min(95%,1160px)}
 header div,nav,.line,#try,form,.row{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
 header div{justify-content:space-between;padding:10px 0}
-header b{font-size:15px;font-weight:650;letter-spacing:-.01em}
+header b{font-size:15px;font-weight:650;letter-spacing:0}
 small,code,.caption,footer{font-size:13px;line-height:1.5}
 small{color:#235b4d;font-weight:600;letter-spacing:0}
 main{min-height:76vh;padding:14px 0 0}
@@ -13,7 +13,7 @@ nav{border-bottom:1px solid var(--edge);padding-bottom:10px;margin-bottom:20px}
 nav button,#pick button{background:transparent;border-color:transparent;color:var(--muted)}
 nav button.on,#pick button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 h1{font-size:clamp(21px,2.2vw,25px);font-weight:650;margin:0 0 6px;line-height:1.35;letter-spacing:0;color:var(--ink)}
-html[data-guide="en"] h1{letter-spacing:-.018em;line-height:1.28}
+html[lang="en"] h1{letter-spacing:-.018em;line-height:1.28}
 h2{margin:0;font-size:18px;font-weight:650;line-height:1.38}
 h3{margin:0;font-size:16px;font-weight:600;line-height:1.35}
 p{color:var(--muted);margin:6px 0 14px}
@@ -46,7 +46,7 @@ a+a{margin-left:14px}
 summary{cursor:pointer}
 summary b{font-size:16px}
 summary span{float:right;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
-code{font-family:var(--zz-mono);background:var(--surface-subtle);padding:2px 6px;border-radius:4px}
+code{font-family:var(--zz-mono);background:var(--surface-subtle);padding:2px 6px;border-radius:6px}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
 .metrics div{padding:14px 16px;color:var(--ink);background:var(--surface-subtle);border:1px solid var(--edge);border-radius:var(--radius-md);font-size:13px}
 .metrics b{display:block;color:var(--brand);font-size:24px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.25;margin-bottom:2px}

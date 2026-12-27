@@ -42,6 +42,7 @@ jobs:
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: brew install poppler
+      - run: python -B design_gate.py
       - run: python -B -X utf8 check_setup.py --require-pdf
       - run: python -B -X utf8 -m unittest discover -v
       - run: python -B -X utf8 walkthrough.py --out sample-results
@@ -56,3 +57,5 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node reader_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node atlas_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node received_smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" BYLINE_BROWSER=chrome node design_smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node language_smoke.cjs

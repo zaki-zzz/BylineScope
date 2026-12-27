@@ -40,7 +40,7 @@
 
 ## English
 
-Extract the entire release and open `index.html` in a current desktop browser. Switch to **English navigation** and select **Try sample**. Click the names Ada Demo, Bo Example and Cy Fixture in printed order, then select **Check byline**. Each selected line adds one row. Select it again to undo it. Split shared lines manually and remove affiliation numbers before comparing. Inspect both the name and the original footnote. The first two fictional authors share a contribution note. Joint first authorship remains unknown.
+Extract the entire release and open `index.html` in a current desktop browser. Switch to **English** and select **Try sample**. Click the names Ada Demo, Bo Example and Cy Fixture in printed order, then select **Check byline**. Each selected line adds one row. Select it again to undo it. Split shared lines manually and remove affiliation numbers before comparing. Inspect both the name and the original footnote. The first two fictional authors share a contribution note. Joint first authorship remains unknown.
 
 **Open PDF** loads the first page of a local document. On your own files you can send the same file to citation mapping, reference extraction, the first image group, the first passage pane or CV matching. Confirming replaces the destination input using the browser reader. Save earlier work first. The built-in sample only demonstrates the byline path. The reader loads the bundled code, standard fonts and character maps locally. Lookup requests and calls to external assistants are separate operations.
 

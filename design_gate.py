@@ -31,6 +31,56 @@ FORBIDDEN_GRADIENT_RE = re.compile(
 RULE_RE = re.compile(r"([^{}]+)\{([^{}]*)\}")
 
 
+# Check author declarations, including token aliases. The browser test also
+# checks inherited values and the computed background through ancestors.
+VARIABLE = re.compile(r"var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*))?\)")
+LIME = re.compile(r"#d6eb83(?![\da-f])|rgb\(\s*214[,\s]+235[,\s]+131\s*\)", re.I)
+DARK = re.compile(r"#(?:142f2d|0f1716|153833)(?![\da-f])", re.I)
+
+
+def declarations(body):
+    for entry in body.split(";"):
+        name, sep, val = entry.partition(":")
+        if sep:
+            yield name.strip(), re.sub(r"\s*!important\s*$", "", val.strip(), flags=re.I)
+
+
+def resolve_tokens(value, tokens):
+    for _ in range(8):
+        result = VARIABLE.sub(lambda m: tokens.get(m[1], m[2] or m[0]), value)
+        if result == value or len(result) > 4096:
+            break
+        value = result
+    return value
+
+
+def check_contract(selector, body, palette):
+    rules = list(declarations(body))
+    local = {**palette, **{k: v for k, v in rules if k.startswith("--")}}
+    props = [(k.lower(), resolve_tokens(v, local)) for k, v in rules if not k.startswith("--")]
+    background = next((v for k, v in reversed(props) if k in ("background", "background-color")), "")
+    for name, value in props:
+        ink = name in ("color", "stroke", "fill", "outline", "outline-color") or name.startswith("border")
+        if ink and LIME.search(value) and not DARK.search(background):
+            yield f"light-surface lime text or edge forbidden ({name})"
+        if name == "letter-spacing" and re.search(r"-\s*(?:\d|\.\d)", value):
+            english_only = all(re.search(r"""(?:\[lang=["']en["']\]|:lang\(en\))""", s) for s in selector.split(","))
+            if not english_only:
+                yield "negative letter-spacing outside English-only selector"
+        if name.startswith("border-") and name.endswith("radius"):
+            for part in value.replace("/", " ").split():
+                if part not in ("0", "0px", "6px", "8px", "12px"):
+                    yield f"unsupported corner radius {part}"
+
+
+def root_tokens(css):
+    tokens = {}
+    for match in RULE_RE.finditer(css):
+        if match[1].strip() == ":root":
+            tokens.update((k, v) for k, v in declarations(match[2]) if k.startswith("--"))
+    return tokens
+
+
 def _shadow_has_blur(expr: str) -> bool:
     value = expr.strip().lower()
     if value in ("none", "inherit", "initial", "unset"):
@@ -82,6 +132,7 @@ def check_stylesheets(root: Path = ROOT) -> list[str]:
     if ":focus-visible" not in style_css:
         errors.append("style.css missing global :focus-visible accessibility outline")
 
+    base = root_tokens(style_css)
     for path in css_files:
         raw = path.read_text(encoding="utf-8")
         clean = re.sub(r"/\*.*?\*/", "", raw, flags=re.DOTALL)
@@ -98,19 +149,12 @@ def check_stylesheets(root: Path = ROOT) -> list[str]:
         if FORBIDDEN_GRADIENT_RE.search(clean):
             errors.append(f"{path.name}: forbidden SaaS purple/neon gradient detected")
 
+        sheet = root_tokens(clean)
         for rule in RULE_RE.finditer(clean):
             selector = rule.group(1).strip()
             body = rule.group(2)
-            if re.search(r"(?:^|;)\s*color\s*:\s*(?:#d6eb83|var\(--zz-lime\)|var\(--accent\))\b", body, re.I):
-                has_dark_bg = bool(
-                    re.search(
-                        r"background(?:-color)?\s*:\s*(?:#142f2d|#0f1716|#153833|var\(--zz-pine\)|var\(--zz-obsidian\)|var\(--brand\))",
-                        body,
-                        re.I,
-                    )
-                )
-                if not has_dark_bg and "header" not in selector:
-                    errors.append(f"{path.name}: light-surface lime text forbidden in '{selector}'")
+            for error in check_contract(selector, body, {**base, **sheet}):
+                errors.append(f"{path.name}: {error} in '{selector}'")
             if re.search(r"outline\s*:\s*(?:none|0)\b", body, re.I):
                 if "focus" in selector and "box-shadow" not in body and "border-color" not in body:
                     errors.append(f"{path.name}: bare outline:none on focus selector '{selector}'")

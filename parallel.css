@@ -30,7 +30,7 @@
 .paraScore{font-variant-numeric:tabular-nums;font-weight:650}
 .paraHits strong{min-width:5em}
 #parallelPanel :is(.paraDelta span,mark){background:#ffe6ac;color:#603d08;font-weight:650}
-#parallelPanel mark{border-radius:3px;box-shadow:0 0 0 2px #ffe6ac}
+#parallelPanel mark{border-radius:6px;box-shadow:0 0 0 2px #ffe6ac}
 #parallelPanel .paraWarning{color:#745117;background:#fbf1d7;border:1px solid #e4cb90;padding:9px 12px;border-radius:var(--radius-md)}
 #paraResults{scroll-margin-top:16px}
 @media(max-width:785px){

@@ -16,7 +16,7 @@
 .readColumns{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);align-items:start}
 .readPage{position:relative;margin:14px;background:#fff;outline:1px solid var(--edge)}
 .readPage img{display:block;width:100%;height:auto}
-.readPage button{position:absolute;display:block;padding:0;margin:0;min-height:0;min-width:0;cursor:pointer;border:0;background:#448e6b12;border-radius:1px}
+.readPage button{position:absolute;display:block;padding:0;margin:0;min-height:0;min-width:0;cursor:pointer;border:0;background:#448e6b12;border-radius:0}
 .readPage button:focus-visible,.readPage button:hover{outline:2px solid #116851;background:#97d56247;filter:none}
 .readPage button[aria-pressed=true]{background:#55ca9260;outline:1px solid #008357}
 .readNotes{padding:14px 18px 14px 4px;min-width:0}

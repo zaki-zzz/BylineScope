@@ -35,8 +35,9 @@
  function busy(on){edit.inert=out.inert=on;panel.setAttribute("aria-busy",String(on))}
  function hint(){
   remove.hidden=!snapshot;
-  info.textContent=[kindNames[kind],engine,layoutPartial?"请核对文字框":"",sample&&kind!=="example"?"含示例":"",truncated?"仅前 160 页":"",fileHash?"源文件 SHA-256 "+fileHash:"",
-   snapshot?(snapshot.demo?"虚构快照":"已加载参考文献快照")+" · "+snapshot.rows.length+" 条":"未加载参考文献 JSON"].filter(Boolean).join(" · ")
+  const kindEn={paste:"Pasted text",pdf:"PDF text layer",text:"TXT",edited:"Edited text",example:"Sample"};
+  info.textContent=[t(kindNames[kind],kindEn[kind]),engine,layoutPartial?"请核对文字框":"",sample&&kind!=="example"?"含示例":"",truncated?"仅前 160 页":"",fileHash?"源文件 SHA-256 "+fileHash:"",
+   snapshot?(snapshot.demo?"虚构快照":"已加载参考文献快照")+" · "+snapshot.rows.length+" 条":t("未加载参考文献 JSON","No references JSON attached")].filter(Boolean).join(" · ")
  }
  function forget(){
   report=null;lines=[];out.replaceChildren();message.textContent="";if(reader.open)reader.close();reader.replaceChildren()
@@ -112,6 +113,7 @@
  edit.append(bodyLabel,locLabel,alt,info,bar(run,demo,clear,guide));
  panel.append(pageTitle,pageLead,edit,message,out,reader);
  document.addEventListener("guidechange",()=>{
+  hint();
   pageTitle.textContent=t("正文引文定位","Citation map");
   pageLead.textContent=t("识别 [1, 3–5] 等数字引文并匹配文末条目，可离线读取带文字层的 PDF 或附加参考文献核对快照。","Match numbered in-text citations to bibliography entries offline, with optional reference check JSON.");
   openBtn.textContent=t("打开 PDF / TXT","Open PDF / TXT");

@@ -32,7 +32,7 @@ JSON 格式为 `authorship/1`。保留署名、角色、原文片段、可用的
 
 ## English
 
-Open `index.html` and select **English navigation → Byline evidence → Demo**. All three fictional names have evidence from both a PDF and LaTeX. Six entries describe three people. Choose Bo Example's PDF label to see the shared asterisk and its note. Switch to LaTeX to see the declaration and the referenced note. The two authors share an equal-contribution statement. Joint first authorship remains unspecified. Cy Fixture has a separate correspondence note.
+Open `index.html` and select **English → Byline evidence → Try sample**. All three fictional names have evidence from both a PDF and LaTeX. Six entries describe three people. Choose Bo Example's PDF label to see the shared asterisk and its note. Switch to LaTeX to see the declaration and the referenced note. The two authors share an equal-contribution statement. Joint first authorship remains unspecified. Cy Fixture has a separate correspondence note.
 
 **Bring your own sources.** Start with a work in Authors and choose 对照署名证据, or enter names in printed order, one per line. Compare the same edition throughout. Pasted or uploaded UTF-8 TeX can supply the roster if left blank. Parsing stays in the browser without compiling or following includes. Read local PDFs up to 24 MiB in the [browser reader](READER.md#english) or start the local server with [Poppler](PDF-TOOLS.md). A scanned page may need manual inspection. Public lookups and public PDF retrieval contact the source services. The bundled demo works offline.
 

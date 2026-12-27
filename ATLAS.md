@@ -28,7 +28,7 @@
 
 ## English
 
-Extract the complete ZIP and open `index.html`. Choose **English navigation → Authors → Global institutions**. Append `#institutions` to the local URL to open it directly. You can use the directory without Python or a network connection.
+Extract the complete ZIP and open `index.html`. Choose **English → Authors → Global institutions**. Append `#institutions` to the local URL to open it directly. You can use the directory without Python or a network connection.
 
 - Search by original name, Chinese label, acronym, city, ROR identifier or registry URL. Try **MSR Asia**, open the name and follow the parent link. **FAIR** leads to Meta. The organization snapshot covers all disciplines and may omit individual labs.
 - Add up to 50 organizations by identifier. Try **Inria** and page through its direct children. Changing the language or unloading the directory preserves the selection. Download CSV or JSON before refreshing.

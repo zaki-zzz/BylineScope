@@ -60,7 +60,7 @@ const bundleButton=(()=>{
  function update(){
   const n=items.length,example=items.some(r=>r.origin==="example"||r.example);
   $("bundleTab").textContent=(document.documentElement.dataset.guide==="en"?"Bundle":"证据包")+(n?" · "+n:"");
-  count.textContent=n+" / 24 项　·　"+human(items.reduce((a,x)=>a+x.data.length,0))+(example?"　·　含虚构示例":"");
+  count.textContent=n+BylineCopy.text(" / 24 项　·　"," / 24 items · ")+human(items.reduce((a,x)=>a+x.data.length,0))+(example?BylineCopy.text("　·　含虚构示例"," · Includes sample"):"");
   action.disabled=!n;clear.disabled=!n&&!summary.value&&!title.value;list.hidden=!n
  }
  function draw(){changed();list.replaceChildren();items.forEach(card);update()}
@@ -136,6 +136,7 @@ const bundleButton=(()=>{
  editor.append(bar,node("p","最多 24 项、共 64 MiB，文件按原字节打包。请先移除无关个人信息与无权分享的原文。","caption"),
   labelled("记录标题",title),list,labelled("人工小结",summary),action,guide);
  panel.append(head,intro,compare(),editor,status,results);
+ document.addEventListener("guidechange",update);
  draw();
  return function button(label,get,demo){
   const control=do46("加入证据包",()=>{

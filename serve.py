@@ -22,7 +22,7 @@ ASSETS.update({k+".md":"text/plain" for k in "CV REFERENCES ARTIFACTS BUNDLE WIN
 ASSETS.update({k+".js":"application/javascript" for k in "figure_match figure_input figure_ui metric metric_ui baseline baseline_ui".split()})
 ASSETS.update({k+".css":"text/css" for k in "figure metric baseline".split()})
 ASSETS.update({k+".md":"text/plain" for k in "FIGURES FIGURE-METHOD METRICS BASELINES".split()})
-ASSETS.update({k+".js":"application/javascript" for k in "parallel_match parallel_docs parallel_ui cite_map cite_map_ui navigation".split()})
+ASSETS.update({k+".js":"application/javascript" for k in "parallel_match parallel_docs parallel_ui cite_map cite_map_ui navigation interface_copy".split()})
 ASSETS.update({k+".css":"text/css" for k in "parallel cite_map navigation".split()})
 ASSETS.update({k+".js":"application/javascript" for k in "role_demo role_clips tex_roles pdf_roles proof_model proof_ui".split()})
 ASSETS["proof.css"]="text/css"

@@ -17,10 +17,10 @@
 .fig44{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
 .fig44>div{background:var(--surface-subtle);border:1px solid var(--edge);border-radius:var(--radius-md);padding:12px 14px}
 .fig44 span{color:var(--muted);display:block;font-size:13px}
-.fig44 b{font:650 clamp(17px,2.2vw,22px)/1.35 system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.fig44 b{font:650 clamp(17px,2.2vw,22px)/1.35 system-ui,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--ink)}
 .fig44 div:last-child{background:var(--brand);border-color:var(--brand)}
 .fig44 div:last-child span{color:#c9dfd7}
-.fig44 div:last-child b{color:var(--accent)}
+.fig44 div:last-child b{background:var(--brand);color:var(--accent)}
 .math44 summary{font-size:13.5px;cursor:pointer;color:#1c6856}
 #guesses{display:flex;flex-wrap:wrap}
 #selections{font-size:13.5px;color:#194b42;min-height:28px;overflow-wrap:anywhere;margin-top:6px}
@@ -28,7 +28,7 @@
 .raw44{white-space:pre;min-width:100%;width:max-content;padding:2px 12px 2px 0;font:13.5px/1.65 Consolas,ui-monospace,monospace}
 .raw44.target{background:#f1f6d8}
 .num44{font-size:12px;position:sticky;left:0;display:inline-block;width:44px;text-align:center;color:#506e60;background:#f8faf4;margin-right:8px;font-variant-numeric:tabular-nums}
-.cell44{padding:2px 4px;border-radius:4px;color:#075449;background:#e4f2eb;border:0;font:inherit}
+.cell44{padding:2px 4px;border-radius:6px;color:#075449;background:#e4f2eb;border:0;font:inherit}
 .cell44[aria-pressed=true]{color:#fff;background:#19604f}
 .cell44.output44{color:#153833;background:#d3e977;outline:1px solid #84a042}
 .formula44{font:600 14px/1.6 Consolas,ui-monospace,monospace;color:#134d43}

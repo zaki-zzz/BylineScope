@@ -31,7 +31,7 @@
 
 ## English
 
-Extract the application ZIP, open `index.html`, choose **English navigation → Bundle → Open a received bundle**, or append `#receive` to the local URL. Use a trusted copy of the application. The incoming ZIP is data. The reader never runs enclosed scripts or opens nested archives.
+Extract the application ZIP, open `index.html`, choose **English → Bundle → Open received bundle**, or append `#receive` to the local URL. Use a trusted copy of the application. The incoming ZIP is data. The reader never runs enclosed scripts or opens nested archives.
 
 **Try example.** Table 2 has two inputs, 2 and 6, and reports 4.8. Their arithmetic mean is 4.0. Open Appendix A before deciding. It shows the 30% and 70% weights that give `2 × 0.30 + 6 × 0.70 = 4.8`. Record the calculation and revisit the table. Expand **Ask your own AI to cite lines → Try sample** for a simulated response. Replace `0.30` in a quote with `0.95` and match again. The modified quote fails locally.
 

@@ -25,7 +25,7 @@
 
 ## English
 
-Open `index.html` and click **English navigation → Chinese ↔ English → Try examples**. The fictional RiverLens-7 pair expresses the same delay as 28 ms and 0.028 seconds. MistGraph ends at 91.4% in one text and 91.1% in the other. Amber highlights point to quantities found on only one side when their original position can be recovered. Check whether the two passages describe the same evaluation. Familiar boilerplate alone is skipped in the example.
+Open `index.html` and click **English → Parallel text → Try examples**. The fictional RiverLens-7 pair expresses the same delay as 28 ms and 0.028 seconds. MistGraph ends at 91.4% in one text and 91.1% in the other. Amber highlights point to quantities found on only one side when their original position can be recovered. Check whether the two passages describe the same evaluation. Familiar boilerplate alone is skipped in the example.
 
 - Paste text, choose UTF-8 TXT or open a PDF with selectable text. The bundled PDF.js reader works offline from `index.html`. The local app also supports [Poppler](PDF-TOOLS.md#english). Reuse the same reader when replaying model results because line breaks can change across engines. Files are limited to 24 MiB each and extraction to the first 160 PDF pages. The browser accepts 480,000 UTF-16 code units per document and 240 segments of up to 2,000 units. Page boundaries, blank lines, reference headings and long lines affect splitting.
 - Record the source and relationship, compare passages and expand the surrounding text. Check negation, conditions, citations, attribution and version dates. Common methods, shared datasets and disclosed translations can all produce strong matches.

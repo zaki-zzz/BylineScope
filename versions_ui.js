@@ -42,7 +42,7 @@
   }
   box.append(head);
   if(r.id) box.append(node("b",r.id));
-  if(r.title) box.append(node("p",r.title));
+  if(r.title){const title=node("p",r.title);title.dataset.source="";box.append(title)}
   if(r.listed_dois?.length) box.append(node("p","页面出版 DOI · "+r.listed_dois.join(" / "),"caption"));
   if(r.state!=="ok") box.append(node("p",reason[r.reason]||"署名不可用。","changed"));
   else {

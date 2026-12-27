@@ -20,7 +20,7 @@
 #citeMapPanel .cmEntry{border-top:1px solid var(--edge);margin:8px 0;padding:8px 0}
 #citeMapPanel .cmEntry p:not(.caption),#citeMapPanel .cmExcerpt{white-space:pre-wrap}
 #citeMapPanel .cmEntry button{padding:3px 0;color:#17644f;border:0;background:transparent}
-#citeMapPanel mark{background:#def393;color:#142f2d;font-weight:650;padding:1px 3px;border-radius:3px}
+#citeMapPanel mark{background:#def393;color:#142f2d;font-weight:650;padding:1px 3px;border-radius:6px}
 #citeMapContext{width:min(780px,94vw);max-height:80vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--edge-strong);border-radius:var(--radius-lg);padding:16px}
 #citeMapContext::backdrop{background:rgba(6,27,25,.5)}
 #citeMapContext .cmBar{justify-content:space-between}

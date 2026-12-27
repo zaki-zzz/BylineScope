@@ -5,7 +5,7 @@
 #referencePanel label {display:block;font-size:14px;font-weight:650;min-width:0;margin:8px 0}
 #referencePanel input:not([type=checkbox]), #referencePanel textarea {
   display:block;width:100%;margin-top:6px;min-width:0;padding:9px 10px;border:1px solid #b6c8bd;
-  border-radius:9px;background:#fff;font:400 15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:inherit
+  border-radius:8px;background:#fff;font:400 15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:inherit
 }
 #referencePanel textarea {resize:vertical}
 #referencePanel .refConsent {display:flex;gap:8px;align-items:center}

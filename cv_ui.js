@@ -14,10 +14,18 @@
  function invalidate(){out.replaceChildren();status.textContent=""}
  function selected(doc){
   catalog=CvDiff.prepare(doc);
+  renderSource();
+  invalidate()
+ }
+ function renderSource(){
+  if(!catalog)return;
   const w=catalog.works;
+  if(BylineCopy.en()){
+   source.textContent=[catalog.profile,catalog.pid,w.length+" papers","Positions: "+w.filter(x=>x.position).length,"Updates checked: "+w.filter(x=>["none","found"].includes(x.noticeState)).length,catalog.partial?"Partial catalog":"",catalog.synthetic?"Synthetic catalog":""].filter(Boolean).join(" · ");
+   return
+  }
   source.textContent=[catalog.profile,catalog.pid,w.length+" 篇","有序位 "+w.filter(x=>x.position).length+" 篇",
     "已查出版更新 "+w.filter(x=>["none","found"].includes(x.noticeState)).length+" 篇",catalog.partial?"档案不完整":"",catalog.synthetic?"虚构书目":""].filter(Boolean).join(" · ");
-  invalidate()
  }
  function replaceSource(){
   catalog=null;source.textContent="还未选择书目";invalidate();return ++catalogTicket
@@ -43,6 +51,7 @@
  $("cvClear").onclick=reset;
  $("cvChoose").textContent="选择 PDF 或 TXT";
  document.addEventListener("guidechange",()=>{
+  renderSource();
   $("cvChoose").textContent=document.documentElement.dataset.guide==="en"?"Open PDF or TXT":"选择 PDF 或 TXT";
  });
  $("cvChoose").onclick=()=>file.click();

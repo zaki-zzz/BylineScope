@@ -115,6 +115,8 @@
  const labels=views50.map(([,,b])=>$(b).textContent.split(" · ")[0]);
  function draw(){
   const en=document.documentElement.dataset.guide==="en";
+  document.documentElement.lang=en?"en":"zh-CN";
+  document.title=en?"BylineScope · Publication review":"BylineScope · 学者与论文核查";
   toggle.textContent=en?"中文":"English";toggle.setAttribute("aria-pressed",String(en));
   toggle.title=en?"切换回中文界面":"Switch interface to English";
   if(soundBtn){
@@ -138,7 +140,7 @@
    const button=$(id),label=navNames[route];
    const number=id==="bundleTab"?(button.textContent.match(/ · [0-9]+$/)?.[0]||""):"";
    button.textContent=(en?label:labels[i])+number;
-   button.title=en?labels[i]:label
+   button.title=en?label:labels[i]
   }
  }
  toggle.onclick=()=>{
@@ -157,5 +159,5 @@
   if(hit&&hit!==soundBtn&&hit!==toggle&&!hit.disabled)playTone("tick")
  });
  guide.lang="en";window.addEventListener("hashchange",draw);
- window.addEventListener("DOMContentLoaded",draw);draw()
+ window.addEventListener("DOMContentLoaded",()=>{draw();BylineCopy.install()},{once:true});draw()
 })();
