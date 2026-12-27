@@ -2,6 +2,8 @@
 
 **Local-first academic paper and bibliography verification workbench.**
 
+[Try six tables offline](reviewer/README.md) · Select an evidence cell, save a CSV and check your decisions. [Practice ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/reviewer-v1/BylineScope-reviewer-v1.zip)
+
 [Try the local CLI, agent skill and MCP server](AGENT-TOOLS.md) with a synthetic table in one command.
 
 [Check publication updates offline or configure metadata access](SOURCES.md)

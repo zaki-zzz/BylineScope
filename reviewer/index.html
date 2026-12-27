@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Table review · BylineScope</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="records.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap topline">
+ <div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="6" fill="#142f2d"/>
+  <path d="M8 9h16M8 16h7M8 23h7" fill="none" stroke="white" stroke-width="2"/>
+  <path d="M18 14h7v10h-7z" fill="#d6eb83"/>
+ </svg>BylineScope</div>
+ <span class="descriptor" data-zh="表格复核">Table review</span>
+ <span class="offline" data-zh="离线 · 无上传">Offline · No uploads</span>
+ <button id="language" lang="zh">中文</button>
+</div></header>
+<main class="wrap">
+ <noscript>This offline form needs JavaScript. 离线复核需要启用 JavaScript。</noscript>
+ <p id="error" role="alert" hidden></p>
+ <div id="work" hidden>
+  <div class="overview">
+   <div><span class="kicker" id="packet"></span>
+    <h1 id="challenge" tabindex="-1"></h1>
+    <p data-zh="只核对指定方法。考虑舍入后，Result 能否等于 Left 和 Right 的算术平均值？">For this method, could Result equal the mean of Left and Right after rounding?</p>
+   </div>
+   <div class="actions">
+    <input type="file" id="upload" accept=".csv,text/csv" hidden>
+    <button id="restore" data-zh="载入答卷">Open CSV</button>
+    <button id="save" class="primary"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 10v4h12v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-zh="保存 CSV">Save CSV</span></button>
+   </div>
+  </div>
+  <output id="notice" aria-live="polite"></output>
+  <div class="bench">
+   <section class="sheet" aria-labelledby="source-title">
+    <div class="bar"><h2 id="source-title" data-zh="原表">Source table</h2><span class="serial" id="case"></span></div>
+    <div class="source">
+     <p class="guide" data-zh="点击目标方法的 Result 单元格，记录它在原表中的位置。">Select the Result cell for the target method to record its location.</p>
+     <table aria-labelledby="source-title"><thead id="columns"></thead><tbody id="rows"></tbody></table>
+     <div class="location"><span data-zh="已选位置">Selected cell</span><strong id="location"></strong></div>
+     <p class="rule" data-zh="每个整数代表 ±0.5 的闭区间。两区间在端点相接也算相容。">Each integer represents a closed interval of ±0.5. Intervals touching at one endpoint are compatible.</p>
+     <aside id="hint" hidden><b data-zh="辅助读数 · 请独立判断">Tool reading · Check independently</b><pre id="reading"></pre></aside>
+    </div>
+   </section>
+   <section class="sheet" aria-labelledby="decision-title">
+    <div class="bar"><h2 id="decision-title" data-zh="你的判断">Your decision</h2><button id="clear" data-zh="清空本题">Clear item</button></div>
+    <div class="options">
+     <button data-choice="C"><kbd>C</kbd><span><b data-zh="相容">Compatible</b><small data-zh="区间相交或相接">Intervals overlap or touch</small></span></button>
+     <button data-choice="D"><kbd>D</kbd><span><b data-zh="有差异">Discrepancy</b><small data-zh="两区间不相交">Intervals are disjoint</small></span></button>
+     <button data-choice="U"><kbd>U</kbd><span><b data-zh="证据不足">Unverified</b><small data-zh="输入缺失或目标行不唯一，清空坐标">Missing input or ambiguous row. Clears the cell.</small></span></button>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="move">
+     <button id="prev" data-zh="← 上一题">← Previous</button>
+     <button id="next" class="primary"></button>
+    </div>
+   </section>
+  </div>
+  <section class="sheet tray" aria-labelledby="overview-title">
+   <div class="bar"><h2 id="overview-title" data-zh="答题进度">Review progress</h2><span class="serial" id="count"></span></div>
+   <nav id="list" aria-labelledby="overview-title"></nav>
+   <p class="legend" data-zh="✓ 已作答　· 空白　! 待补全　　点击题号可回看。空白按跳过记录。">✓ Answered　· Blank　! Incomplete　 Select any item to revisit. Blank items count as skipped.</p>
+  </section>
+  <details>
+   <summary data-zh="操作与隐私说明">Instructions and privacy</summary>
+   <p data-zh="资料为合成表格。参与自愿，可随时退出。若受邀试测，只做分配给你的一个包。请独立判断，不用 AI，可以使用计算器。">All tables are synthetic. Participation is voluntary. Stop at any time. For an assigned review, complete only your packet. Work independently without AI. A calculator is fine.</p>
+   <p data-zh="表头为第 2 行，Method 为第 1 列。按表中实际顺序选位置。C 和 D 必须选位置，U 和跳过须留空。部分题显示工具读数，可以不同意。">The header is line 2. Method is column 1. Use the original column order. C and D require a cell. U and skipped items use no cell. Some items show readings you can disagree with.</p>
+   <p data-zh="只导出包编号、题号、判断和行列号。若愿意交回，只需分享 CSV。恢复时使用同一题包的 CSV。不要填写个人信息。">Exports contain only packet ID, item ID, decision, line and column. Return only the CSV if you choose. Reopen it with the same packet to continue. Do not enter personal details.</p>
+  </details>
+  <footer data-zh="关闭页面会清空未保存的选择。暂停前请保存 CSV。">Closing this page clears unsaved choices. Save a CSV before taking a break.</footer>
+ </div>
+</main>
+<dialog id="confirm" aria-labelledby="replace-title">
+ <h2 id="replace-title" data-zh="用文件里的答案替换当前选择？">Replace current choices with the file?</h2>
+ <p data-zh="未保存的改动将丢失。">Unsaved changes will be lost.</p>
+ <div class="actions"><button id="cancel" data-zh="取消">Cancel</button><button id="replace" class="primary" data-zh="替换">Replace</button></div>
+</dialog>
+<script type="application/json" id="packet-data">
+{
+ "packet": "DEMO",
+ "tasks": [
+  {
+   "id": "T01",
+   "target": "Aster",
+   "headers": [
+    "Method",
+    "Left",
+    "Right",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Fjord",
+     "22",
+     "32",
+     "27"
+    ],
+    [
+     "Aster",
+     "18",
+     "36",
+     "28"
+    ],
+    [
+     "Mica",
+     "18",
+     "38",
+     "28"
+    ]
+   ],
+   "hint": ""
+  },
+  {
+   "id": "T02",
+   "target": "Slate",
+   "headers": [
+    "Method",
+    "Result",
+    "Left",
+    "Right"
+   ],
+   "rows": [
+    [
+     "Slate",
+     "42",
+     "30",
+     "46"
+    ],
+    [
+     "Opal",
+     "38",
+     "30",
+     "46"
+    ],
+    [
+     "Tarn",
+     "42",
+     "34",
+     "50"
+    ]
+   ],
+   "hint": "BylineScope   line 3   Result #2   mean ['37.5', '38.5']   reported ['41.5', '42.5']"
+  },
+  {
+   "id": "T03",
+   "target": "Brook",
+   "headers": [
+    "Method",
+    "Right",
+    "Result",
+    "Left"
+   ],
+   "rows": [
+    [
+     "Quartz",
+     "30",
+     "32",
+     "34"
+    ],
+    [
+     "Delta",
+     "20",
+     "25",
+     "30"
+    ],
+    [
+     "Brook",
+     "24",
+     "29",
+     "NA"
+    ]
+   ],
+   "hint": ""
+  },
+  {
+   "id": "T04",
+   "target": "Peak",
+   "headers": [
+    "Method",
+    "Right",
+    "Result",
+    "Left"
+   ],
+   "rows": [
+    [
+     "Dune",
+     "46",
+     "41",
+     "36"
+    ],
+    [
+     "Glen",
+     "50",
+     "44",
+     "38"
+    ],
+    [
+     "Peak",
+     "38",
+     "40",
+     "46"
+    ]
+   ],
+   "hint": ""
+  },
+  {
+   "id": "T05",
+   "target": "Ripple",
+   "headers": [
+    "Method",
+    "Result",
+    "Right",
+    "Left"
+   ],
+   "rows": [
+    [
+     "Ripple",
+     "32",
+     "44",
+     "20"
+    ],
+    [
+     "Vale",
+     "41",
+     "52",
+     "30"
+    ],
+    [
+     "Ripple",
+     "35",
+     "44",
+     "20"
+    ]
+   ],
+   "hint": "BylineScope   row_not_unique"
+  },
+  {
+   "id": "T06",
+   "target": "Reed",
+   "headers": [
+    "Method",
+    "Left",
+    "Result",
+    "Right"
+   ],
+   "rows": [
+    [
+     "Clay",
+     "58",
+     "45",
+     "32"
+    ],
+    [
+     "Reed",
+     "50",
+     "44",
+     "38"
+    ],
+    [
+     "Ridge",
+     "54",
+     "44",
+     "34"
+    ]
+   ],
+   "hint": "BylineScope   line 4   Result #3   mean ['43.5', '44.5']   reported ['43.5', '44.5']"
+  }
+ ]
+}
+</script>
+</body>
+</html>

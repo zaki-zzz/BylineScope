@@ -64,6 +64,49 @@ def parameters():
                 decisions=dict(Counter(x["status"] for x in checks)))
 
 
+def practice_control():
+    """Compare decisions with exact locations on fixed artificial responses."""
+    import audit_table
+    from reviewer import check
+    tasks = check.practice()
+    controls = {k: [check.HEADER] for k in ("aligned", "displaced", "forced")}
+    labels = {"compatible": "C", "difference": "D", "unverified": "U"}
+    moved = set()
+    for task in tasks:
+        table = [task["headers"], *task["rows"]]
+        raw = ("\\begin{tabular}{lrrr}\n" +
+               "".join(" & ".join(row)+" \\\\\n" for row in table) + "\\end{tabular}\n")
+        audit = audit_table.check(raw.encode(), "tex", task["target"],
+                                  ["Left", "Right", "Result"], "mean", page=1, stub="Method")
+        answer = labels[audit["state"]]
+        if answer == "U":
+            reading = "BylineScope   " + audit["reason"]
+            line = col = ""
+        else:
+            line, col = str(audit["line"]), str(audit["positions"][-1])
+            calc = audit["calculation"]
+            reading = (f"BylineScope   line {line}   Result #{col}   "
+                       f"mean {calc['range']}   reported {calc['reported_range']}")
+        if task["hint"] and task["hint"] != reading:
+            raise ValueError("unexpected practice hint")
+        aligned = [answer, line, col]
+        displaced = [answer, str(3 + (int(line)-2) % 3), col] if line else aligned
+        if displaced != aligned:
+            moved.add(task["id"])
+        forced = aligned if line else ["D", "3", "2"]
+        for key, values in (("aligned", aligned), ("displaced", displaced), ("forced", forced)):
+            controls[key].append(",".join(["DEMO", task["id"], *values]))
+    reports = {key: check.score(("\n".join(rows)+"\n").encode())
+               for key, rows in controls.items()}
+    if reports["aligned"]["counts"]["grounded"] != len(tasks):
+        raise ValueError("table and reference differ")
+    displaced = [item for item in reports["displaced"]["items"] if item["id"] in moved]
+    return dict(simulated=True, tables=len(tasks), displaced=len(moved),
+                label_only_misses=sum(x["expected"][0] == x["observed"][0] for x in displaced),
+                grounded_misses=sum(x["grounded"] for x in displaced),
+                forced_detected=reports["forced"]["counts"]["forced"])
+
+
 def replay():
     data = json.loads(Path("evidence/means.json").read_bytes())
     flags = outside = misses = injected = 0
@@ -97,7 +140,8 @@ def replay():
         raise ValueError("missed injection or invalid cohort")
     return dict(baseline=flags, observed=outside, clean=len(data),
                 injected=injected, missed_injections=misses, skill_replays=count, sources=sources(),
-                parameters=parameters(), audit100=benchmark.replay())
+                parameters=parameters(), audit100=benchmark.replay(),
+                practice=practice_control())
 
 
 if __name__ == "__main__":

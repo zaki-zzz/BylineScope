@@ -163,7 +163,10 @@ def check_stylesheets(root: Path = ROOT) -> list[str]:
 
 
 def run_all(root: Path = ROOT) -> list[str]:
-    return check_design_md(root) + check_stylesheets(root)
+    errors = check_design_md(root) + check_stylesheets(root)
+    if (root / "reviewer").is_dir():
+        errors += check_stylesheets(root / "reviewer")
+    return errors
 
 
 def main() -> int:

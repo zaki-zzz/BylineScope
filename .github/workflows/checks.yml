@@ -50,11 +50,12 @@ jobs:
       - run: python -B -X utf8 screen.py --demo --out demo-run
       - run: python -B -X utf8 context_notes.py --demo
       - run: python -B -X utf8 reference_check.py --demo
-      - run: node --test role_checks.cjs cv_checks.cjs bundle_checks.cjs figure_checks.cjs figure_input_checks.cjs metric_checks.cjs baseline_checks.cjs parallel_checks.cjs parallel_docs_checks.cjs cite_map_checks.cjs tex_role_checks.cjs pdf_role_checks.cjs role_clip_checks.cjs proof_checks.cjs browser_line_checks.cjs atlas_query_checks.cjs atlas_list_checks.cjs atlas_snapshot_checks.cjs notice_checks.cjs received_bag_checks.cjs second_review_checks.cjs reader_task_checks.cjs
+      - run: node --test reviewer/records_checks.cjs role_checks.cjs cv_checks.cjs bundle_checks.cjs figure_checks.cjs figure_input_checks.cjs metric_checks.cjs baseline_checks.cjs parallel_checks.cjs parallel_docs_checks.cjs cite_map_checks.cjs tex_role_checks.cjs pdf_role_checks.cjs role_clip_checks.cjs proof_checks.cjs browser_line_checks.cjs atlas_query_checks.cjs atlas_list_checks.cjs atlas_snapshot_checks.cjs notice_checks.cjs received_bag_checks.cjs second_review_checks.cjs reader_task_checks.cjs
       - name: Exercise local PDFs, institutions and incoming evidence offline
         if: runner.os == 'Linux'
         run: |
           npm install --prefix "$RUNNER_TEMP/byline-browser" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node reviewer/reviewer_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node reader_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node atlas_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node received_smoke.cjs
