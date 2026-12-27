@@ -105,6 +105,14 @@ class Site(BaseHTTPRequestHandler):
         '/api/references':reference_gate,'/api/artifact':lookup_gate}.get(self.path,work)
   if not gate.acquire(False):return self.reject_post(429)
   try:
+   response=self.post_result(n,upload,page if self.path=='/api/figure-page' else None)
+  finally:gate.release()
+  # Completion must be visible to a client only after its processing slot is free.
+  self.send(*response)
+ def post_result(self,n,upload,page):
+  def reply(data,kind='application/json',code=200):
+   return data,kind,code
+  try:
    self.connection.settimeout(10)
    raw=self.rfile.read(int(n))
    if len(raw)!=int(n):raise ValueError()
@@ -112,8 +120,8 @@ class Site(BaseHTTPRequestHandler):
     if self.path=='/api/figure-page':
      import figure_page
      try:result=figure_page.render(raw,int(page))
-     except RuntimeError:return self.send(b'{"error":"renderer"}',code=503)
-     except ValueError:return self.send(b'{"error":"pdf"}',code=422)
+     except RuntimeError:return reply(b'{"error":"renderer"}',code=503)
+     except ValueError:return reply(b'{"error":"pdf"}',code=422)
     elif self.path=='/api/extract':
      # One-shot text only. Do not retain CV bytes or create a reusable paper session.
      pages,truncated=recheck.text_pages(raw)
@@ -124,7 +132,7 @@ class Site(BaseHTTPRequestHandler):
      else:result=frontpage.inspect(raw)
     else:result=evidence_pdf.parse(raw)
     self.server.touched=time.monotonic()
-    return self.send(json.dumps(result,ensure_ascii=False).encode())
+    return reply(json.dumps(result,ensure_ascii=False).encode())
    if self.path in ('/api/blind','/api/providers'):
     import review_gateway
     obj=json.loads(raw,object_pairs_hook=review_gateway.unique)
@@ -133,30 +141,30 @@ class Site(BaseHTTPRequestHandler):
    self.server.touched=time.monotonic()
    if self.path=='/api/providers':
     import provider_settings
-    return self.send(json.dumps(provider_settings.settings(obj)).encode())
+    return reply(json.dumps(provider_settings.settings(obj)).encode())
    if self.path=='/api/walkthrough':
     if obj:raise ValueError()
     import walkthrough
-    try:return self.send(walkthrough.sample_archive(),kind="application/zip")
-    except walkthrough.SelfTestError:return self.send(b'{"error":"walkthrough"}',code=422)
+    try:return reply(walkthrough.sample_archive(),kind="application/zip")
+    except walkthrough.SelfTestError:return reply(b'{"error":"walkthrough"}',code=422)
    if self.path=='/api/exportpdf':
     data,_=evidence_pdf.fetch_pdf(obj.get('id'))
-    return self.send(data,kind="application/pdf")
+    return reply(data,kind="application/pdf")
    if self.path=='/api/blind':
     result=review_gateway.process(obj)
    elif self.path=='/api/semantic':
     directory=getattr(self.server,"semantic_dir",None)
-    if not directory:return self.send(b'{"error":"not_configured"}',code=503)
+    if not directory:return reply(b'{"error":"not_configured"}',code=503)
     import semantic_pairs
     try:result=semantic_pairs.score(obj,directory)
-    except (RuntimeError,OSError,ImportError):return self.send(b'{"error":"model_unavailable"}',code=503)
+    except (RuntimeError,OSError,ImportError):return reply(b'{"error":"model_unavailable"}',code=503)
    elif self.path=='/api/orders':
     try:result=credits.orders(obj)
-    except ValueError:return self.send(b'{"error":"invalid"}',code=422)
+    except ValueError:return reply(b'{"error":"invalid"}',code=422)
    elif self.path=='/api/target':result=target_check.check(obj)
    elif self.path=='/api/citations':
     try:result=citations.export(obj)
-    except ValueError:return self.send(b'{"error":"invalid"}',code=422)
+    except ValueError:return reply(b'{"error":"invalid"}',code=422)
    elif self.path=='/api/audit':result=evidence_pdf.action(obj)
    elif self.path=='/api/front':
     data,url=evidence_pdf.fetch_pdf(obj.get("id"))
@@ -167,16 +175,15 @@ class Site(BaseHTTPRequestHandler):
    elif self.path=='/api/references':
     import reference_check
     try:result=reference_check.web(obj)
-    except ValueError as exc:return self.send(json.dumps({'error':str(exc)[:160]}).encode(),code=422)
+    except ValueError as exc:return reply(json.dumps({'error':str(exc)[:160]}).encode(),code=422)
    elif self.path=='/api/artifact':
     import artifact_check
     result=artifact_check.web(obj)
    else:raise ValueError()
-   self.send(json.dumps(result,ensure_ascii=False).encode())
-  except evidence_pdf.Problem as exc:return self.send(json.dumps({'error':str(exc)}).encode(),code=422)
-  except ValueError:self.send(b'{"error":"invalid"}',code=422)
-  except Exception:self.send(b'{"error":"no review"}',code=502)
-  finally:gate.release()
+   return reply(json.dumps(result,ensure_ascii=False).encode())
+  except evidence_pdf.Problem as exc:return reply(json.dumps({'error':str(exc)}).encode(),code=422)
+  except ValueError:return reply(b'{"error":"invalid"}',code=422)
+  except Exception:return reply(b'{"error":"no review"}',code=502)
  def do_GET(self):
   if self.headers.get('Host')!=f'127.0.0.1:{self.server.server_port}' or len(self.path)>1700:
    return self.send(b'{}',code=403)
