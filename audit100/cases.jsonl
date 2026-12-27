@@ -1,0 +1,100 @@
+{"id": "01138f4b52", "input": {"notice": "10.1007/s00500-020-05570-8", "original": "10.1007/s00500-020-05287-8"}, "task": "notice"}
+{"id": "01652a0036", "input": {"left": ["Lin Demo", "Rui Fixture"], "right": ["Lin Demo", "Rui Fixture", "Ada Sample"]}, "task": "byline"}
+{"id": "03539b4af5", "input": {"claim": {"doi": "10.0000/bylinescope-1", "title": "Signal and Silence"}, "work": {"DOI": "10.0000/bylinescope-1", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "0700a4e6ad", "input": {"left": ["Lin Demo", "Rui Fixture", "Ada Sample"], "right": ["Ada Sample", "Lin Demo", "Rui Fixture"]}, "task": "byline"}
+{"id": "07a722dc9c", "input": {"notice": "10.1038/s41598-024-68140-0", "original": "10.1038/s41598-023-38091-z"}, "task": "notice"}
+{"id": "07d789caef", "input": {"config": {"evaluate": {"seed": 7.0}, "train": {"seed": 8}}, "csv": "run,seed\ntrain,7\n", "selection": {"column": "seed", "pointer": "/train/seed", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "08ab77510c", "input": {"config": {"evaluate": {"batch": 16.0}, "train": {"batch": 32}}, "csv": "run,batch\ntrain,16\n", "selection": {"column": "batch", "pointer": "/train/batch", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "0a5663628d", "input": {"config": {"evaluate": {"epochs": 25.0}, "train": {"epochs": 25}}, "csv": "run,epochs\ntrain,25\n", "selection": {"column": "epochs", "pointer": "/train/epochs", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "0deb14c9e9", "input": {"average": "binary", "line": ".33 1.00 .50"}, "task": "metric"}
+{"id": "107e555fde", "input": {"columns": ["Left", "Right", "Result"], "file": "c27ff51a92de.pdf", "op": "sum", "row": "Lark"}, "task": "pdf"}
+{"id": "10fb4e2c5b", "input": {"claim": {"author": "Test, Ren", "doi": "10.0000/bylinescope-10"}, "work": {"DOI": "10.0000/bylinescope-10", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "122197d4cd", "input": {"columns": ["Left", "Right", "Result"], "file": "a041020a991f.pdf", "op": "mean", "row": "Comet"}, "task": "pdf"}
+{"id": "144fad9ee5", "input": {"average": "binary", "line": ".80 .60 .75"}, "task": "metric"}
+{"id": "16631776f7", "input": {"claim": {"doi": "10.0000/bylinescope-8", "year": "2023"}, "work": {"DOI": "10.0000/bylinescope-8", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "17a734b557", "input": {"average": "binary", "line": ".90 .90 .90 9 1 1"}, "task": "metric"}
+{"id": "17cca032ff", "input": {"columns": ["Left", "Right", "Result"], "file": "c65a975d5921.pdf", "op": "sum", "row": "Lark"}, "task": "pdf"}
+{"id": "1a3e6246be", "input": {"columns": ["Left", "Right", "Result"], "file": "7f373eac8e08.tex", "op": "mean", "row": "Falcon"}, "task": "tex"}
+{"id": "21c4886e05", "input": {"config": {"evaluate": {"batch": 3.0}, "train": {"batch": "3"}}, "csv": "run,batch\ntrain,3\n", "selection": {"column": "batch", "pointer": "/train/batch", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "25b0e4673d", "input": {"columns": ["Left", "Right", "Result"], "file": "fbb3d233c655.pdf", "op": "mean", "row": "Falcon"}, "task": "pdf"}
+{"id": "25bb3b5235", "input": {"average": "binary", "line": "0.00 0.00 0.90"}, "task": "metric"}
+{"id": "2745f42b63", "input": {"config": {"evaluate": {"width": 8.0}, "train": {"width": 8}}, "csv": "run,width\ntrain,8\n", "selection": {"column": "width", "pointer": "/train/width", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "2b8368f848", "input": {"average": "macro", "line": ".90 .80 .10"}, "task": "metric"}
+{"id": "2df32b3508", "input": {"average": "micro", "line": ".95 .95 .90 19 1 1"}, "task": "metric"}
+{"id": "2e0b9f44fe", "input": {"average": "binary", "line": ".8000 .6000 .6857"}, "task": "metric"}
+{"id": "336cc257e8", "input": {"columns": ["Left", "Right", "Result"], "file": "86e40b805831.tex", "op": "mean", "row": "Falcon"}, "task": "tex"}
+{"id": "337f81d1d5", "input": {"columns": ["Left", "Right", "Result"], "file": "8a3d2bbe5f8d.pdf", "op": "sum", "row": "Orbit"}, "task": "pdf"}
+{"id": "3645cf25d7", "input": {"columns": ["Left", "Right", "Result"], "file": "52e63322e5a0.pdf", "op": "difference", "row": "Kite"}, "task": "pdf"}
+{"id": "381d360124", "input": {"config": {"evaluate": {"epochs": 2.0}, "train": {"epochs": false}}, "csv": "run,epochs\ntrain,2\n", "selection": {"column": "epochs", "pointer": "/train/epochs", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "3b3c37c0ca", "input": {"claim": {"doi": "10.0000/bylinescope-9", "year": "2024"}, "work": {"DOI": "10.0000/bylinescope-9", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "3d3d1568a4", "input": {"config": {"evaluate": {"dropout": 3.5}, "train": {"dropout": 3.5}}, "csv": "run,dropout\ntrain,3.50\n", "selection": {"column": "dropout", "pointer": "/train/dropout", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "3f4268d023", "input": {"columns": ["Left", "Right", "Result"], "file": "56652f210049.pdf", "op": "mean", "row": "Falcon"}, "task": "pdf"}
+{"id": "446314311f", "input": {"claim": {"doi": "10.0000/bylinescope-2", "year": "2022"}, "work": {"DOI": "10.0000/bylinescope-2", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "456cc7846a", "input": {"average": "unknown", "line": ".85 .65 .70"}, "task": "metric"}
+{"id": "48d278686d", "input": {"left": ["Teo Mock", "Rui Fixture", "Ada Sample"], "right": ["Teo Mock", "Rui Fixture", "Ada Sample"]}, "task": "byline"}
+{"id": "49479cf85a", "input": {"left": ["Lin Demo", "Rui Fixture", "Ada Sample"], "right": ["Teo Mock", "Lin Demo", "Ada Sample"]}, "task": "byline"}
+{"id": "4b790ad370", "input": {"config": {"evaluate": {"dropout": 0.0001}, "train": {"dropout": 0.001}}, "csv": "run,dropout\ntrain,0.0001\n", "selection": {"column": "dropout", "pointer": "/train/dropout", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "4de7015238", "input": {"claim": {"doi": "10.0000/bylinescope-13", "title": "Signal & Sound"}, "work": {"DOI": "10.0000/bylinescope-13", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}}}, "task": "reference"}
+{"id": "593c8e10d9", "input": {"columns": ["Left", "Right", "Result"], "file": "4202c4ad21c5.pdf", "op": "mean", "row": "Orbit"}, "task": "pdf"}
+{"id": "59ecf187c2", "input": {"left": ["Lin Demo", "Ada Sample"], "right": ["L. Demo", "Ada Sample"]}, "task": "byline"}
+{"id": "5a0ccc7de2", "input": {"notice": "10.1007/s10479-021-04466-6", "original": "10.1007/s10479-021-04384-7"}, "task": "notice"}
+{"id": "5b0e4fe1b5", "input": {"config": {"evaluate": {"seed": -0.0}, "train": {"seed": 0}}, "csv": "run,seed\ntrain,-0\n", "selection": {"column": "seed", "pointer": "/train/seed", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "5b9a06d7f3", "input": {"notice": "10.1007/s10479-023-05637-3", "original": "10.1007/s10479-023-05603-z"}, "task": "notice"}
+{"id": "60cc20dc84", "input": {"columns": ["Left", "Right", "Result"], "file": "15478c039520.tex", "op": "difference", "row": "Kite"}, "task": "tex"}
+{"id": "63af251b5e", "input": {"config": {"evaluate": {"batch": 1e-05}, "train": {"batch": 1e-05}}, "csv": "run,batch\ntrain,1e-5\n", "selection": {"column": "batch", "pointer": "/train/batch", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "6757d6c370", "input": {"left": ["Lin Demo", "Teo Mock"], "right": ["Ｌin Demo", "Teo Mock"]}, "task": "byline"}
+{"id": "6881fa5a86", "input": {"columns": ["Left", "Right", "Result"], "file": "3e81082bed42.tex", "op": "sum", "row": "Lark"}, "task": "tex"}
+{"id": "6ad42bd8fa", "input": {"columns": ["Left", "Right", "Result"], "file": "196f1ebdcc8a.tex", "op": "difference", "row": "Falcon"}, "task": "tex"}
+{"id": "6c91946fe8", "input": {"left": ["Lin Demo", "Rui Fixture"], "right": ["Teo Mock", "Lin Demo", "Rui Fixture"]}, "task": "byline"}
+{"id": "774fd82ad9", "input": {"notice": "10.1371/journal.pone.0315518", "original": "10.1371/journal.pone.0243105"}, "task": "notice"}
+{"id": "777b5fe5ea", "input": {"left": ["Ada Sample", "Rui Fixture"], "right": ["Sample, Ada", "Fixture, Rui"]}, "task": "byline"}
+{"id": "7932732203", "input": {"columns": ["Left", "Right", "Result"], "file": "45daf3da9489.pdf", "op": "difference", "row": "Lark"}, "task": "pdf"}
+{"id": "7996a7c26c", "input": {"claim": {"doi": "10.0000/bylinescope-7", "title": "SIGNAL & Sound."}, "work": {"DOI": "10.0000/bylinescope-7", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "7aa39fa986", "input": {"columns": ["Left", "Right", "Result"], "file": "109d05e4e240.tex", "op": "sum", "row": "Lark"}, "task": "tex"}
+{"id": "7ce880089c", "input": {"config": {"evaluate": {"epochs": 100.0}, "train": {"epochs": 10}}, "csv": "run,epochs\ntrain,100\n", "selection": {"column": "epochs", "pointer": "/train/epochs", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "7e91eea222", "input": {"claim": {"author": "Wrong", "doi": "10.0000/bylinescope-3"}, "work": {"DOI": "10.0000/bylinescope-3", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "829debe905", "input": {"columns": ["Left", "Right", "Result"], "file": "f0693a5c9a60.pdf", "op": "sum", "row": "Orbit"}, "task": "pdf"}
+{"id": "82b212e5bd", "input": {"columns": ["Left", "Right", "Result"], "file": "cbeb0170acac.pdf", "op": "sum", "row": "Comet"}, "task": "pdf"}
+{"id": "846e531e65", "input": {"left": ["Lin Demo", "Rui Fixture"], "right": ["Rui Fixture", "Lin Demo"]}, "task": "byline"}
+{"id": "8495aa5acf", "input": {"average": "micro", "line": ".50 .50 .52"}, "task": "metric"}
+{"id": "8500415d50", "input": {"columns": ["Left", "Right", "Result"], "file": "0549a1225498.tex", "op": "sum", "row": "Orbit"}, "task": "tex"}
+{"id": "852a63a292", "input": {"columns": ["Left", "Right", "Result"], "file": "c6e9218739a9.pdf", "op": "mean", "row": "Kite"}, "task": "pdf"}
+{"id": "92c151ac89", "input": {"average": "micro", "line": "90% 90% 88%"}, "task": "metric"}
+{"id": "988afcaf1b", "input": {"left": ["Lin Demo", "Lin Demo"], "right": ["Lin Demo", "Lin Demo"]}, "task": "byline"}
+{"id": "9b6b6145e6", "input": {"left": ["Lin Demo", "Rui Fixture"], "right": ["Demo, Lin", "Rui Fixture"]}, "task": "byline"}
+{"id": "9f8858b52b", "input": {"left": ["Lin Demo", "Rui Fixture", "Ada Sample"], "right": ["Rui Fixture", "Ada Sample"]}, "task": "byline"}
+{"id": "a379600ac4", "input": {"columns": ["Left", "Right", "Result"], "file": "49a0bcde7226.tex", "op": "mean", "row": "Kite"}, "task": "tex"}
+{"id": "a5fdf2ea6a", "input": {"claim": {"doi": "10.0000/bylinescope-4", "title": "Signal"}, "work": {"DOI": "10.0000/bylinescope-4", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "a9999f0f7a", "input": {"columns": ["Left", "Right", "Result"], "file": "d1ef6e13d013.pdf", "op": "difference", "row": "Falcon"}, "task": "pdf"}
+{"id": "aaaea6de2e", "input": {"claim": {"doi": "10.0000/bylinescope-12", "title": "Signal & Sound", "year": "2023"}, "work": {"DOI": "10.0000/bylinescope-12", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "abc27e1a52", "input": {"notice": "10.1007/s11042-024-19908-z", "original": "10.1007/s11042-024-19737-0"}, "task": "notice"}
+{"id": "abfc356144", "input": {"config": {"evaluate": {"rate": 0.05}, "train": {"rate": 0.5}}, "csv": "run,rate\ntrain,0.05\n", "selection": {"column": "rate", "pointer": "/train/rate", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "ae59a69d22", "input": {"left": ["Lin Demo", "Ada Sample"], "right": ["Lin Demo", "ADA SAMPLE"]}, "task": "byline"}
+{"id": "aecb681a75", "input": {"columns": ["Left", "Right", "Result"], "file": "83775240e551.tex", "op": "mean", "row": "Comet"}, "task": "tex"}
+{"id": "aee4a47c52", "input": {"notice": "10.1007/s13369-021-06261-8", "original": "10.1007/s13369-021-05986-w"}, "task": "notice"}
+{"id": "af44a26735", "input": {"average": "binary", "line": ".80 .80 .81"}, "task": "metric"}
+{"id": "b29e604854", "input": {"columns": ["Left", "Right", "Result"], "file": "e56e9e6378f0.pdf", "op": "mean", "row": "Kite"}, "task": "pdf"}
+{"id": "b3fb2e47f9", "input": {"claim": {"author": "Ren Test", "doi": "10.0000/bylinescope-11"}, "work": {"DOI": "10.0000/bylinescope-11", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "b54fb38be2", "input": {"columns": ["Left", "Right", "Result"], "file": "2b051e970712.tex", "op": "sum", "row": "Comet"}, "task": "tex"}
+{"id": "b63772a86e", "input": {"average": "micro", "line": ".12 .12 .12 1 7 7"}, "task": "metric"}
+{"id": "b7faf2e61d", "input": {"columns": ["Left", "Right", "Result"], "file": "0b3a3d22f905.tex", "op": "difference", "row": "Lark"}, "task": "tex"}
+{"id": "bd65b0fed3", "input": {"columns": ["Left", "Right", "Result"], "file": "13840f8d5145.tex", "op": "mean", "row": "Comet"}, "task": "tex"}
+{"id": "bf5e2626bb", "input": {"columns": ["Left", "Right", "Result"], "file": "7ca54e80b240.tex", "op": "sum", "row": "Orbit"}, "task": "tex"}
+{"id": "c4a526ad99", "input": {"notice": "10.1371/journal.pone.0293064", "original": "10.1371/journal.pone.0250959"}, "task": "notice"}
+{"id": "c9cc9204bb", "input": {"columns": ["Left", "Right", "Result"], "file": "3b62ab2997b3.tex", "op": "mean", "row": "Kite"}, "task": "tex"}
+{"id": "ccd2514594", "input": {"config": {"evaluate": {"rate": 4.0}, "train": {}}, "csv": "run,rate\ntrain,4\n", "selection": {"column": "rate", "pointer": "/train/rate", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "d34f00c9be", "input": {"notice": "10.1371/journal.pone.0297737", "original": "10.1371/journal.pone.0292601"}, "task": "notice"}
+{"id": "d3dc6064ef", "input": {"average": "binary", "line": ".8000 .6000 .6900"}, "task": "metric"}
+{"id": "d6e8ee079f", "input": {"average": "binary", "line": ".90 .70 .50"}, "task": "metric"}
+{"id": "d958b6b330", "input": {"claim": {"doi": "10.0000/bylinescope-14", "year": "2023"}, "work": {"DOI": "10.0000/bylinescope-14", "author": [{"family": "Test", "given": "Ren"}], "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "da8a1a7ec6", "input": {"claim": {"author": "Wei Fake", "doi": "10.0000/bylinescope-6", "year": "2023"}, "work": {"DOI": "10.0000/bylinescope-6", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "dbe327e0b7", "input": {"left": ["Rui Fixture", "Ada Sample"], "right": ["Rui Fíxture", "Ada Sample"]}, "task": "byline"}
+{"id": "dcb6fa6f59", "input": {"claim": {"author": "Test", "doi": "10.0000/bylinescope-15"}, "work": {"DOI": "10.0000/bylinescope-15", "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "ddee4df0a4", "input": {"left": ["Lin Demo", "Ada Sample"], "right": ["Lin   Demo", "Ada Sample"]}, "task": "byline"}
+{"id": "e05e3f65be", "input": {"average": "micro", "line": "80% 60% 69%"}, "task": "metric"}
+{"id": "e6f7a62607", "input": {"notice": "10.3390/su15107791", "original": "10.3390/su14126988"}, "task": "notice"}
+{"id": "eac1741965", "input": {"columns": ["Left", "Right", "Result"], "file": "aaec1315fc6f.pdf", "op": "mean", "row": "Comet"}, "task": "pdf"}
+{"id": "f01825aed2", "input": {"columns": ["Left", "Right", "Result"], "file": "990415559bda.tex", "op": "mean", "row": "Orbit"}, "task": "tex"}
+{"id": "f21a23713d", "input": {"claim": {"author": "Test", "doi": "10.0000/bylinescope-5", "year": "2025"}, "work": {"DOI": "10.0000/bylinescope-5", "author": [{"family": "Test", "given": "Ren"}], "published-online": {"date-parts": [[2023]]}, "published-print": {"date-parts": [[2024]]}, "title": ["Signal &amp; Sound"]}}, "task": "reference"}
+{"id": "f299f89546", "input": {"config": {"evaluate": {"width": 128.0}, "train": {"width": 64}}, "csv": "run,width\ntrain,128\n", "selection": {"column": "width", "pointer": "/train/width", "row": "train", "unit": "native"}}, "task": "config"}
+{"id": "f332aef90f", "input": {"config": {"evaluate": {"rate": 2.0}, "train": {"rate": 2}}, "csv": "run,rate\ntrain,2.00\n", "selection": {"column": "rate", "pointer": "/train/rate", "row": "train", "unit": "native"}}, "task": "config"}

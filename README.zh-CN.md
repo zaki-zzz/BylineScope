@@ -8,6 +8,8 @@
 
 [按行列和配置路径核对论文参数](ALIGNMENT.md)
 
+[运行百例复核](audit100/README.md) · 90 项合成检查与 10 对公开勘误链接。
+
 [English](README.md) · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1-windows-x64.zip) · [通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1.zip) · [SHA-256 校验文件](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.11.1) · [学术诚信核查标准](INTEGRITY.md)
 
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`

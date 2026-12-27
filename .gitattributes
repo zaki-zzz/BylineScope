@@ -4,3 +4,4 @@
 pdfjs-browser.min.js binary linguist-vendored
 atlas_data.min.js binary linguist-generated
 atlas_labels.min.js binary linguist-generated
+audit100/tables/*.pdf binary
