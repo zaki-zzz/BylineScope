@@ -1,9 +1,37 @@
 """Recheck synthetic displayed means against independently rounded hidden numbers."""
 from decimal import Decimal, ROUND_HALF_EVEN
+import csv
 import json
+from collections import Counter
+from urllib.request import Request
+import provider_settings
 from pathlib import Path
 from tabcheck import measure
 from skills.bylinescope.scripts import byline
+
+
+def sources():
+    # Reference counts from a second CSV implementation. Node checks the actual importer.
+    with Path("evidence/updates.csv").open("r", encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream,strict=True))
+    events = [r for r in rows if r["OriginalPaperDOI"].casefold()=="10.1234/example"]
+    if len(events)!=4 or len(rows)!=5 or any(r["OriginalPaperDOI"]=="10.1234/notice" for r in rows):
+        raise ValueError("unexpected synthetic updates")
+    previous = provider_settings._current
+    key,mail = "test_only_123", "lab@example.invalid"
+    try:
+        provider_settings.settings(dict(action="apply",openalex=key,crossref=mail))
+        for host in ("api.openalex.org","api.crossref.org","api.dblp.org"):
+            req = provider_settings.prepare(Request("https://"+host+"/works"))
+            headers = repr(req.header_items())
+            if ((key in headers)!=(host=="api.openalex.org") or
+                    (mail in headers)!=(host=="api.crossref.org") or
+                    any(v in req.full_url for v in (key,mail))):
+                raise ValueError("provider mismatch")
+    finally:
+        provider_settings._current = previous
+    return dict(host_checks=3,unmatched_rows=len(rows)-len(events),
+                events=dict(Counter(r["RetractionNature"] for r in events)))
 
 
 def replay():
@@ -38,7 +66,7 @@ def replay():
     if misses or injected == 0 or len({tuple(i["hidden"]) for i in data}) != len(data):
         raise ValueError("missed injection or invalid cohort")
     return dict(baseline=flags, observed=outside, clean=len(data),
-                injected=injected, missed_injections=misses, skill_replays=count)
+                injected=injected, missed_injections=misses, skill_replays=count, sources=sources())
 
 
 if __name__ == "__main__":

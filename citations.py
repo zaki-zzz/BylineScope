@@ -93,8 +93,8 @@ def _dblp(row, data):
 
 
 def _crossref(row, timeout):
-    with records._opener.open(Request(
-            row["source"], headers={"User-Agent": "BylineScope/0.1"}), timeout=timeout) as stream:
+    with records._opener.open(records.provider_settings.prepare(Request(
+            row["source"], headers={"User-Agent": "BylineScope/0.1"})), timeout=timeout) as stream:
         raw = stream.read((2 << 20)+1)
     if len(raw) > 2 << 20:
         raise Problem("Crossref 元数据超出大小限制。")

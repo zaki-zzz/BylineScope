@@ -4,6 +4,8 @@
 
 [Try the local CLI, agent skill and MCP server](AGENT-TOOLS.md) with a synthetic table in one command.
 
+[Check publication updates offline or configure metadata access](SOURCES.md)
+
 [简体中文](README.zh-CN.md) · [Download Windows x64 Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1-windows-x64.zip) · [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1.zip) · [SHA-256 checksums](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.11.1) · [Review Criteria](INTEGRITY.md)
 
 [Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`

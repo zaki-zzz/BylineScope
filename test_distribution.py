@@ -57,6 +57,21 @@ class DownloadTests(unittest.TestCase):
         self.assertEqual(code,200,raw[:180])
         return json.loads(raw)
 
+    def test_volatile_providers(self):
+        import provider_settings
+        with patch.object(provider_settings,"_current",("","")):
+            data = dict(action="apply",openalex="syntheticTestKey-123",crossref="lab@example.invalid")
+            self.assertEqual(self.call("/api/providers",data,origin="https://example.invalid")[0],403)
+            self.assertEqual(self.call("/api/providers")[0],404)
+            code,raw = self.call("/api/providers",data)
+            self.assertEqual(code,200)
+            self.assertEqual(json.loads(raw),dict(openalex=True,crossref=True))
+            code,raw = self.call("/api/providers",dict(data,crossref="invalid"))
+            self.assertEqual(code,422)
+            self.assertNotIn(data["openalex"].encode(),raw)
+            self.assertEqual(json.loads(self.call("/api/providers",{"action":"clear"})[1]),
+                             dict(openalex=False,crossref=False))
+
     def test_entry_page(self):
         status,page=self.call("/")
         self.assertEqual(status,200)

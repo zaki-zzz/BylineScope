@@ -81,7 +81,7 @@ def _read(url, *, arxiv=False):
     headers = {"User-Agent":"BylineScope/0.1",
                "Accept":"text/html" if arxiv else "application/json"}
     limit = 2 << 20
-    with records._opener.open(Request(url, headers=headers), timeout=8) as response:
+    with records._opener.open(records.provider_settings.prepare(Request(url, headers=headers)), timeout=8) as response:
         data = response.read(limit+1)
     if len(data) > limit:
         raise ValueError("Oversized metadata")

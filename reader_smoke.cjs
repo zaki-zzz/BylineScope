@@ -32,6 +32,17 @@ async function smoke(){
   };
   await page.goto(base+"#people");
   assert.equal(await page.evaluate(()=>typeof globalThis.BylinePdfAssets),"undefined");
+  const updates=page.locator("#localSources");
+  await updates.locator("summary").click();
+  await updates.locator("input[type=file]").setInputFiles(path.join(__dirname,"evidence","updates.csv"));
+  await updates.getByText(/SHA-256 [a-f0-9]{64}/).waitFor();
+  await updates.getByLabel("原论文 DOI").fill("10.1234/example");
+  await updates.getByText("查本地索引",{exact:true}).click();
+  await updates.getByText(/恢复 · #4/).waitFor();
+  assert.equal(await updates.locator("a[href^='https://doi.org/']").count(),3);
+  await updates.getByText("清除索引",{exact:true}).click();
+  assert.equal(await updates.locator("a[href^='https://doi.org/']").count(),0);
+  await updates.locator("summary").click();
   await click("#readDemo");await page.waitForSelector(".readPage button");
   for(const n of [5,6,7])await click('.readPage button[title^="L'+n+' · "]');
   assert.equal(await page.inputValue("#readNames"),"Ada Demo\nBo Example\nCy Fixture");

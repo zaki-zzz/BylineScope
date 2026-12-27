@@ -1,6 +1,7 @@
 """Read public author records and publication notices, without ranking people."""
 
 import html.entities
+import provider_settings
 import http.client
 import json
 import re
@@ -30,7 +31,7 @@ _opener = urllib.request.build_opener(_NoRedirect())
 
 def _read(url, limit=4 << 20):
     req = urllib.request.Request(url, headers={"User-Agent": "BylineScope/0.1"})
-    with _opener.open(req, timeout=12) as response:
+    with _opener.open(provider_settings.prepare(req), timeout=12) as response:
         data = response.read(limit + 1)
     if len(data) > limit:
         raise RuntimeError("Metadata exceeds the size limit")
