@@ -7,11 +7,17 @@ from pathlib import Path
 import sys
 import unicodedata
 
-# Resolve only this skill's bundled, byte-checked engine, including under python -I.
-_spec = importlib.util.spec_from_file_location("_byline_table", Path(__file__).with_name("tabcheck.py"))
-_engine = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_engine)
+def _bundled(name):
+    """Load a sibling of this script even in an isolated Python process."""
+    spec = importlib.util.spec_from_file_location("_byline_" + name,
+                                                  Path(__file__).with_name(name + ".py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
+
+_engine = _bundled("tabcheck")
+_counts = _bundled("count_bound")
 LIMIT = 65536
 PROTOCOL = "2025-11-25"
 NAME = "byline_check"
@@ -31,6 +37,25 @@ TOOL = {
                    "required":["locator","op","inputs","expected"]},
     "annotations":{"readOnlyHint":True,"destructiveHint":False,
                    "idempotentHint":True,"openWorldHint":False}
+}
+
+
+COUNT_NAME = "byline_counts"
+PERCENT = {"type":"string", "pattern":r"^(?:0\.(?:0[1-9]|[1-9][0-9])|[1-9][0-9]?\.[0-9]{2}|100\.00)$"}
+COUNT_TOOL = {
+    "name":COUNT_NAME,
+    "description":"Check pooled P, R and F1 against a known gold entity count. "
+                  "Give separate locations for the scores and the gold total. Use percentages "
+                  "with two decimal places. Set pooled false unless a single set of counts "
+                  "applies. Witness is [true positives, predictions]. A discrepancy is conditional.",
+    "inputSchema":{"type":"object", "additionalProperties":False,
+                   "properties":{"locator":{"type":"string","minLength":1,"maxLength":200},
+                                 "gold_locator":{"type":"string","minLength":1,"maxLength":200},
+                                 "gold":{"type":"integer","minimum":1,"maximum":1_000_000},
+                                 "precision":PERCENT, "recall":PERCENT, "f1":PERCENT,
+                                 "pooled":{"type":"boolean"}},
+                   "required":["locator","gold_locator","gold","precision","recall","f1","pooled"]},
+    "annotations":dict(TOOL["annotations"])
 }
 
 
@@ -59,14 +84,31 @@ def parse(raw):
                       parse_constant=invalid_number)
 
 
-def check(obj):
-    if type(obj) is not dict or set(obj) != set(TOOL["inputSchema"]["required"]):
-        raise ValueError("expected locator, op, inputs and expected")
-    loc = obj["locator"]
+def _locator(loc):
     if (type(loc) is not str or not 1 <= len(loc) <= 200 or
             loc.strip().casefold() in {"","unknown","n/a","?","未查到","未知"} or
             any(unicodedata.category(c).startswith("C") for c in loc)):
         raise ValueError("provide a short printable source locator")
+
+
+def counts(obj):
+    if type(obj) is not dict or set(obj) != set(COUNT_TOOL["inputSchema"]["required"]):
+        raise ValueError("expected score and gold locators, gold, precision, recall, f1 and pooled")
+    _locator(obj["locator"])
+    _locator(obj["gold_locator"])
+    if type(obj["pooled"]) is not bool:
+        raise ValueError("pooled must be a boolean")
+    result = _counts.check(obj["gold"], obj["precision"], obj["recall"], obj["f1"],
+                           pooled=obj["pooled"])
+    body = dict(schema="bylinescope.counts.v1", request=dict(obj), calculation=result)
+    return dict(body, sha256=hashlib.sha256(encode(body)).hexdigest())
+
+
+def check(obj):
+    if type(obj) is not dict or set(obj) != set(TOOL["inputSchema"]["required"]):
+        raise ValueError("expected locator, op, inputs and expected")
+    loc = obj["locator"]
+    _locator(loc)
     result = _engine.measure(obj["op"],obj["inputs"],obj["expected"])
     body = {"schema":"bylinescope.table.v1","locator":loc,"calculation":result}
     return dict(body, sha256=hashlib.sha256(encode(body)).hexdigest())
@@ -75,8 +117,11 @@ def check(obj):
 def replay(obj):
     if type(obj) is not dict or type(obj.get("calculation")) is not dict:
         raise ValueError("expected a table receipt")
-    data = {k:obj["calculation"].get(k) for k in ("op","inputs","expected")}
-    rebuilt = check(dict(data,locator=obj.get("locator")))
+    if obj.get("schema") == "bylinescope.counts.v1":
+        rebuilt = counts(obj.get("request"))
+    else:
+        data = {k:obj["calculation"].get(k) for k in ("op","inputs","expected")}
+        rebuilt = check(dict(data,locator=obj.get("locator")))
     if encode(rebuilt) != encode(obj):
         raise ValueError("receipt differs from recomputation")
     return rebuilt
@@ -109,17 +154,18 @@ def rpc(request, state):
                 type(params.get("capabilities")) is not dict):
             return error(-32602,"Invalid initialization")
         state["phase"] = "negotiated"
-        result = {"protocolVersion":PROTOCOL,"serverInfo":{"name":"byline-mcp","version":"1.0.0"},
+        result = {"protocolVersion":PROTOCOL,"serverInfo":{"name":"byline-mcp","version":"1.1.0"},
                   "capabilities":{"tools":{"listChanged":False}}}
     elif state.get("phase")!="ready":
         return error(-32002,"Initialize first")
     elif method=="tools/list":
-        result = {"tools":[TOOL]}
+        result = {"tools":[TOOL, COUNT_TOOL]}
     elif method=="tools/call":
-        if params.get("name")!=NAME:
+        if params.get("name") not in (NAME, COUNT_NAME):
             return error(-32602,"Unknown tool")
         try:
-            receipt = check(params.get("arguments"))
+            handler = counts if params["name"] == COUNT_NAME else check
+            receipt = handler(params.get("arguments"))
         except ValueError as exc:
             result = {"isError":True,"content":[{"type":"text","text":str(exc)}]}
         else:
@@ -154,13 +200,13 @@ def serve(source, sink):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("check","replay","mcp","demo"))
+    parser.add_argument("mode", choices=("check","counts","replay","mcp","demo"))
     mode = parser.parse_args().mode
     if mode=="mcp":
         return serve(sys.stdin.buffer,sys.stdout.buffer)
     try:
         obj = DEMO if mode=="demo" else parse(sys.stdin.buffer.read(LIMIT+1))
-        result = (replay if mode=="replay" else check)(obj)
+        result = {"check":check, "counts":counts, "replay":replay, "demo":check}[mode](obj)
         sys.stdout.buffer.write(encode(result)+b"\n")
     except (ValueError,RecursionError) as exc:
         print("Invalid table request",str(exc),file=sys.stderr)

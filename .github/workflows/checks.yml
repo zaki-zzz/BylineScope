@@ -1,5 +1,13 @@
 name: BylineScope checks
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      original_pdf:
+        description: Verify the pinned CoNLL-2003 PDF from ACL on each OS
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -37,11 +45,24 @@ jobs:
           $binary = Get-ChildItem -LiteralPath $tools -Recurse -Filter pdftotext.exe -File | Select-Object -First 1
           if (!$binary) { throw 'No pdftotext in Poppler archive' }
           Add-Content -LiteralPath $env:GITHUB_PATH -Value $binary.DirectoryName
+          Add-Content -LiteralPath $env:GITHUB_ENV -Value "POPPLER_BIN=$($binary.DirectoryName)"
       - name: Enable PDF tests on macOS
         if: runner.os == 'macOS'
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: brew install poppler
+      - name: Read the original CoNLL tables with Poppler
+        if: github.event_name == 'workflow_dispatch' && inputs.original_pdf
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Git Bash puts a different pdftotext (Xpdf) ahead of GITHUB_PATH.
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            export PATH="$(cygpath -u "$POPPLER_BIN"):$PATH"
+          fi
+          pdftotext -v
+          curl -q -fsS --max-time 60 --max-filesize 1048576 --retry 2 -o "$RUNNER_TEMP/W03-0419.pdf" https://aclanthology.org/W03-0419.pdf
+          python -B linked_counts.py --pdf "$RUNNER_TEMP/W03-0419.pdf"
       - run: python -B benchmark.py
       - run: python -B design_gate.py
       - run: python -B -X utf8 check_setup.py --require-pdf
