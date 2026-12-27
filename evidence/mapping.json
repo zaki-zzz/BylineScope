@@ -1,0 +1,17 @@
+{
+  "locator":"Synthetic Table 2, exact run settings",
+  "checks":[
+    {"row":"train","column":"batch","unit":"examples","pointer":"/train/batch"},
+    {"row":"train","column":"rate","unit":"per step","pointer":"/train/rate"},
+    {"row":"train","column":"seed","unit":"integer","pointer":"/train/seed"},
+    {"row":"train","column":"epochs","unit":"passes","pointer":"/train/epochs"},
+    {"row":"tune","column":"batch","unit":"examples","pointer":"/tune/batch"},
+    {"row":"tune","column":"rate","unit":"per step","pointer":"/tune/rate"},
+    {"row":"tune","column":"seed","unit":"integer","pointer":"/tune/seed"},
+    {"row":"tune","column":"epochs","unit":"passes","pointer":"/tune/epochs"},
+    {"row":"holdout","column":"batch","unit":"examples","pointer":"/holdout/batch"},
+    {"row":"holdout","column":"rate","unit":"per step","pointer":"/holdout/rate"},
+    {"row":"holdout","column":"seed","unit":"integer","pointer":"/holdout/seed"},
+    {"row":"holdout","column":"epochs","unit":"passes","pointer":"/holdout/epochs"}
+  ]
+}

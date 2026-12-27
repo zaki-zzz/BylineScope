@@ -1,0 +1,5 @@
+run,batch,rate,seed,epochs
+train,32,0.0002,41,8
+tune,16,0.0005,43,3
+holdout,16,0.0005,43,3
+unset,-,0.0005,43,3
