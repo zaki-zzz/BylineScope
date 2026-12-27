@@ -4,6 +4,8 @@
 
 [用一条命令复核表格，或接入 Skills 与 MCP](AGENT-TOOLS.md)
 
+[离线核对出版通告与配置数据源](SOURCES.md)
+
 [English](README.md) · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1-windows-x64.zip) · [通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.11.1/BylineScope-v0.11.1.zip) · [SHA-256 校验文件](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.11.1) · [学术诚信核查标准](INTEGRITY.md)
 
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`

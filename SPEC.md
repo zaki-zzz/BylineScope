@@ -25,3 +25,17 @@ One input object contains exactly locator (a short page, table, row and column r
 CLI check, the installable skill and MCP tool byline_check use identical arithmetic. Output {schema, locator, calculation, sha256}. Hash the first three fields in UTF-8 JSON, sorted keys, no ASCII escaping or whitespace. Replay requires complete structural and numerical agreement. A digest cannot establish authorship or that a value came from the stated cell. The server provides stdio only, accepts a single read-only tool and returns no file or network capability. Include the 64-case parity check in the evidence replay.
 
 命令行、技能和 MCP 工具统一输出版本、位置、计算过程和摘要。前三项按键排序后紧凑编码为 UTF-8 JSON 计算 SHA-256。回放同时核对结构与复算值。摘要不能证明作者身份或单元格来源。服务只接收标准输入输出的一项只读工具调用，不提供文件或网络访问。证据门禁比较 64 个样本的结果。
+
+## Optional metadata access and local notices · 数据源与离线通告
+
+The first screen accepts an optional OpenAlex key and Crossref contact email through the loopback service. Keep them only in process memory for the current session. For reuse across sessions users can configure BYLINESCOPE_OPENALEX_KEY and BYLINESCOPE_CROSSREF_MAILTO outside the repository. Reject duplicate fields, nonlocal submission and invalid values. Never expose values through status, URLs, logs or export. Attach an unredirected Authorization bearer header only for https://api.openalex.org and a contact User-Agent only for https://api.crossref.org. Basic unconfigured access remains available.
+
+首页提供可选的 OpenAlex 密钥和 Crossref 联系邮箱。会话配置只保存在本机服务内存。跨会话使用由用户在仓库外设置专用环境变量。拒绝重复字段、非本机提交和非法值。状态、链接、日志和导出不包含凭据。只给指定 HTTPS 主机加不随重定向转发的请求头。保留无密钥基础查询。
+
+Parse a user-selected Crossref Retraction Watch CSV locally in the browser. Identify original and notice DOI fields separately. Keep only record ID, date, nature and notice DOI by original DOI. Preserve corrections, expressions of concern, retractions and reinstatements separately. Never use a title or name as fallback. Report unknown DOI explicitly. Preserve prior index on malformed input, cancelled updates or loss of more than 5% of previously indexed original DOIs. Count absent identifiers separately from malformed ones. Show the input SHA-256, coverage and per-event evidence. Never upload the CSV. The index lasts until cleared or the page closes.
+
+浏览器在本地解析所选 CSV，按原文 DOI 索引记录号、日期、类型、通知 DOI。更正、关注声明、撤稿和恢复分列。不得改用姓名或标题匹配。未知 DOI 显式标注。文件格式错误、操作取消或丢失超过 5% 已索引的原文 DOI 时保留旧版本。分列缺失和格式错误，展示输入摘要、覆盖统计和逐条证据。关闭页面或清除后不留存索引。
+
+A five-row synthetic example uses the identical CSV parser. Label it clearly and never overwrite a loaded index with the sample. Its four notices share a fictional DOI. The fifth lacks an original DOI and must not match by notice DOI.
+
+五行虚构示例走相同解析路径。显式标识示例并禁止用它覆盖已有索引。四条通知归于同一虚构 DOI，第五条缺失原文 DOI，不允许用通知 DOI 反查为原文。

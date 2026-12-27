@@ -42,6 +42,8 @@ API={'/api/region':regions.lookup,'/api/places':lambda _:regions.options(),'/api
 lock=threading.BoundedSemaphore(2)
 details=threading.BoundedSemaphore(4)
 navigation=threading.BoundedSemaphore(3)
+ASSETS.update({'notices.js':'application/javascript','sources_ui.js':'application/javascript'})
+
 class Site(BaseHTTPRequestHandler):
  def log_message(self,*args):pass
  def send(self,data,kind='application/json',code=200):
@@ -81,7 +83,7 @@ class Site(BaseHTTPRequestHandler):
   host=f'127.0.0.1:{self.server.server_port}'
   upload=self.path in ('/api/pdf','/api/front-local','/api/extract','/api/figure-page')
   mime='application/pdf' if upload else 'application/json'
-  if self.path not in ('/api/extract','/api/references','/api/artifact','/api/front','/api/front-local','/api/versions','/api/screen','/api/pdf','/api/audit','/api/exportpdf','/api/target','/api/citations','/api/orders','/api/figure-page','/api/semantic','/api/blind','/api/walkthrough') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('X-Study')!='1' or self.headers.get_content_type()!=mime:
+  if self.path not in ('/api/providers','/api/extract','/api/references','/api/artifact','/api/front','/api/front-local','/api/versions','/api/screen','/api/pdf','/api/audit','/api/exportpdf','/api/target','/api/citations','/api/orders','/api/figure-page','/api/semantic','/api/blind','/api/walkthrough') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('X-Study')!='1' or self.headers.get_content_type()!=mime:
    return self.reject_post(403)
   if self.path=='/api/figure-page':
    page=self.headers.get('X-Page','')
@@ -123,12 +125,15 @@ class Site(BaseHTTPRequestHandler):
     else:result=evidence_pdf.parse(raw)
     self.server.touched=time.monotonic()
     return self.send(json.dumps(result,ensure_ascii=False).encode())
-   if self.path=='/api/blind':
+   if self.path in ('/api/blind','/api/providers'):
     import review_gateway
     obj=json.loads(raw,object_pairs_hook=review_gateway.unique)
    else:obj=json.loads(raw)
    if not isinstance(obj,dict):raise ValueError()
    self.server.touched=time.monotonic()
+   if self.path=='/api/providers':
+    import provider_settings
+    return self.send(json.dumps(provider_settings.settings(obj)).encode())
    if self.path=='/api/walkthrough':
     if obj:raise ValueError()
     import walkthrough

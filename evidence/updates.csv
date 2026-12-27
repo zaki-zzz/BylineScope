@@ -1,0 +1,7 @@
+Record ID,Title,RetractionDate,OriginalPaperDOI,RetractionDOI,RetractionNature,
+1,"Synthetic, A",1/2/2026,10.1234/EXAMPLE,10.1234/notice,Correction,
+2,"Synthetic
+B",2/2/2026,10.1234/example,10.1234/n2,Expression of concern,
+3,"Synthetic ""C""",3/2/2026,10.1234/example,10.1234/n3,Retraction,
+4,Synthetic D,4/2/2026,10.1234/example,unavailable,Reinstatement,
+5,Original identifier absent,4/2/2026,Unavailable,10.1234/orphan,Retraction,
