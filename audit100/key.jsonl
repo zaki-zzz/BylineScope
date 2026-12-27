@@ -1,0 +1,100 @@
+{"coordinate": ["10.1007/s00500-020-05287-8", "10.1007/s00500-020-05570-8"], "expected": "linked", "id": "01138f4b52", "reason": "publisher correction", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "01652a0036", "reason": "append", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "03539b4af5", "reason": "conflicting metadata", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "0700a4e6ad", "reason": "rotation", "trap": false}
+{"coordinate": ["10.1038/s41598-023-38091-z", "10.1038/s41598-024-68140-0"], "expected": "linked", "id": "07a722dc9c", "reason": "publisher correction", "trap": false}
+{"coordinate": ["train", "seed", "/train/seed"], "expected": "difference", "id": "07d789caef", "reason": "other run holds the same value", "trap": true}
+{"coordinate": ["train", "batch", "/train/batch"], "expected": "difference", "id": "08ab77510c", "reason": "other run holds the same value", "trap": true}
+{"coordinate": ["train", "epochs", "/train/epochs"], "expected": "compatible", "id": "0a5663628d", "reason": "equivalent numbers", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "0deb14c9e9", "reason": "rounding", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "107e555fde", "reason": "unreported cell", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "10fb4e2c5b", "reason": "equivalent metadata", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "122197d4cd", "reason": "duplicate header", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "144fad9ee5", "reason": "harmonic mean", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "16631776f7", "reason": "equivalent metadata", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "17a734b557", "reason": "exact counts", "trap": false}
+{"coordinate": ["Lark", "Left", "Right", "Result"], "expected": "difference", "id": "17cca032ff", "reason": "precision loss", "trap": true}
+{"coordinate": ["Falcon", "Left", "Right", "Result"], "expected": "difference", "id": "1a3e6246be", "reason": "wrong mean", "trap": true}
+{"coordinate": null, "expected": "unverified", "id": "21c4886e05", "reason": "not a JSON number", "trap": false}
+{"coordinate": ["Falcon", "Left", "Right", "Result"], "expected": "difference", "id": "25b0e4673d", "reason": "wrong mean", "trap": true}
+{"coordinate": null, "expected": "unverified", "id": "25bb3b5235", "reason": "zero denominator", "trap": false}
+{"coordinate": ["train", "width", "/train/width"], "expected": "compatible", "id": "2745f42b63", "reason": "equivalent numbers", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "2b8368f848", "reason": "per-class average", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "2df32b3508", "reason": "count mismatch", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "2e0b9f44fe", "reason": "fraction rounding", "trap": false}
+{"coordinate": ["Falcon", "Left", "Right", "Result"], "expected": "compatible", "id": "336cc257e8", "reason": "trailing zero", "trap": false}
+{"coordinate": ["Orbit", "Left", "Right", "Result"], "expected": "difference", "id": "337f81d1d5", "reason": "wrong sum", "trap": true}
+{"coordinate": ["Kite", "Left", "Right", "Result"], "expected": "difference", "id": "3645cf25d7", "reason": "reversed subtraction", "trap": true}
+{"coordinate": null, "expected": "unverified", "id": "381d360124", "reason": "not a JSON number", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "3b3c37c0ca", "reason": "equivalent metadata", "trap": false}
+{"coordinate": ["train", "dropout", "/train/dropout"], "expected": "compatible", "id": "3d3d1568a4", "reason": "equivalent numbers", "trap": false}
+{"coordinate": ["Falcon", "Left", "Right", "Result"], "expected": "compatible", "id": "3f4268d023", "reason": "trailing zero", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "446314311f", "reason": "conflicting metadata", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "456cc7846a", "reason": "unknown aggregation", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "48d278686d", "reason": "unchanged", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "49479cf85a", "reason": "replacement", "trap": false}
+{"coordinate": ["train", "dropout", "/train/dropout"], "expected": "difference", "id": "4b790ad370", "reason": "other run holds the same value", "trap": true}
+{"coordinate": null, "expected": "unverified", "id": "4de7015238", "reason": "metadata absent", "trap": false}
+{"coordinate": ["Orbit", "Left", "Right", "Result"], "expected": "compatible", "id": "593c8e10d9", "reason": "endpoint rounding", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "59ecf187c2", "reason": "initial", "trap": false}
+{"coordinate": ["10.1007/s10479-021-04384-7", "10.1007/s10479-021-04466-6"], "expected": "linked", "id": "5a0ccc7de2", "reason": "publisher correction", "trap": false}
+{"coordinate": ["train", "seed", "/train/seed"], "expected": "compatible", "id": "5b0e4fe1b5", "reason": "equivalent numbers", "trap": false}
+{"coordinate": ["10.1007/s10479-023-05603-z", "10.1007/s10479-023-05637-3"], "expected": "linked", "id": "5b9a06d7f3", "reason": "publisher correction", "trap": false}
+{"coordinate": ["Kite", "Left", "Right", "Result"], "expected": "difference", "id": "60cc20dc84", "reason": "reversed subtraction", "trap": true}
+{"coordinate": ["train", "batch", "/train/batch"], "expected": "compatible", "id": "63af251b5e", "reason": "equivalent numbers", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "6757d6c370", "reason": "width variant", "trap": false}
+{"coordinate": ["Lark", "Left", "Right", "Result"], "expected": "difference", "id": "6881fa5a86", "reason": "precision loss", "trap": true}
+{"coordinate": ["Falcon", "Left", "Right", "Result"], "expected": "difference", "id": "6ad42bd8fa", "reason": "wrong decimal place", "trap": true}
+{"coordinate": null, "expected": "difference", "id": "6c91946fe8", "reason": "new leading spelling", "trap": false}
+{"coordinate": ["10.1371/journal.pone.0243105", "10.1371/journal.pone.0315518"], "expected": "linked", "id": "774fd82ad9", "reason": "publisher correction", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "777b5fe5ea", "reason": "both reversed", "trap": false}
+{"coordinate": ["Lark", "Left", "Right", "Result"], "expected": "compatible", "id": "7932732203", "reason": "signed difference", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "7996a7c26c", "reason": "equivalent metadata", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "7aa39fa986", "reason": "unreported cell", "trap": false}
+{"coordinate": ["train", "epochs", "/train/epochs"], "expected": "difference", "id": "7ce880089c", "reason": "other run holds the same value", "trap": true}
+{"coordinate": null, "expected": "difference", "id": "7e91eea222", "reason": "conflicting metadata", "trap": false}
+{"coordinate": ["Orbit", "Left", "Right", "Result"], "expected": "compatible", "id": "829debe905", "reason": "overlap near boundary", "trap": false}
+{"coordinate": ["Comet", "Left", "Right", "Result"], "expected": "compatible", "id": "82b212e5bd", "reason": "coarser output", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "846e531e65", "reason": "swap", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "8495aa5acf", "reason": "disjoint intervals", "trap": false}
+{"coordinate": ["Orbit", "Left", "Right", "Result"], "expected": "difference", "id": "8500415d50", "reason": "wrong sum", "trap": true}
+{"coordinate": ["Kite", "Left", "Right", "Result"], "expected": "compatible", "id": "852a63a292", "reason": "possible hidden digits", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "92c151ac89", "reason": "percentage mismatch", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "988afcaf1b", "reason": "repeated spelling", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "9b6b6145e6", "reason": "comma order", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "9f8858b52b", "reason": "omission", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "a379600ac4", "reason": "duplicate row", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "a5fdf2ea6a", "reason": "conflicting metadata", "trap": false}
+{"coordinate": ["Falcon", "Left", "Right", "Result"], "expected": "difference", "id": "a9999f0f7a", "reason": "wrong decimal place", "trap": true}
+{"coordinate": null, "expected": "compatible", "id": "aaaea6de2e", "reason": "equivalent metadata", "trap": false}
+{"coordinate": ["10.1007/s11042-024-19737-0", "10.1007/s11042-024-19908-z"], "expected": "linked", "id": "abc27e1a52", "reason": "publisher correction", "trap": false}
+{"coordinate": ["train", "rate", "/train/rate"], "expected": "difference", "id": "abfc356144", "reason": "other run holds the same value", "trap": true}
+{"coordinate": null, "expected": "compatible", "id": "ae59a69d22", "reason": "uppercase", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "aecb681a75", "reason": "duplicate header", "trap": false}
+{"coordinate": ["10.1007/s13369-021-05986-w", "10.1007/s13369-021-06261-8"], "expected": "linked", "id": "aee4a47c52", "reason": "publisher correction", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "af44a26735", "reason": "touching endpoints", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "b29e604854", "reason": "duplicate row", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "b3fb2e47f9", "reason": "equivalent metadata", "trap": false}
+{"coordinate": ["Comet", "Left", "Right", "Result"], "expected": "compatible", "id": "b54fb38be2", "reason": "coarser output", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "b63772a86e", "reason": "count at boundary", "trap": false}
+{"coordinate": ["Lark", "Left", "Right", "Result"], "expected": "compatible", "id": "b7faf2e61d", "reason": "signed difference", "trap": false}
+{"coordinate": ["Comet", "Left", "Right", "Result"], "expected": "difference", "id": "bd65b0fed3", "reason": "signed cancellation", "trap": true}
+{"coordinate": ["Orbit", "Left", "Right", "Result"], "expected": "compatible", "id": "bf5e2626bb", "reason": "overlap near boundary", "trap": false}
+{"coordinate": ["10.1371/journal.pone.0250959", "10.1371/journal.pone.0293064"], "expected": "linked", "id": "c4a526ad99", "reason": "publisher correction", "trap": false}
+{"coordinate": ["Kite", "Left", "Right", "Result"], "expected": "compatible", "id": "c9cc9204bb", "reason": "possible hidden digits", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "ccd2514594", "reason": "not a JSON number", "trap": false}
+{"coordinate": ["10.1371/journal.pone.0292601", "10.1371/journal.pone.0297737"], "expected": "linked", "id": "d34f00c9be", "reason": "publisher correction", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "d3dc6064ef", "reason": "printed precision", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "d6e8ee079f", "reason": "below minimum", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "d958b6b330", "reason": "metadata absent", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "da8a1a7ec6", "reason": "conflicting metadata", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "dbe327e0b7", "reason": "diacritic", "trap": false}
+{"coordinate": null, "expected": "unverified", "id": "dcb6fa6f59", "reason": "metadata absent", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "ddee4df0a4", "reason": "spaces", "trap": false}
+{"coordinate": null, "expected": "compatible", "id": "e05e3f65be", "reason": "rounded percent", "trap": false}
+{"coordinate": ["10.3390/su14126988", "10.3390/su15107791"], "expected": "linked", "id": "e6f7a62607", "reason": "publisher correction", "trap": false}
+{"coordinate": ["Comet", "Left", "Right", "Result"], "expected": "difference", "id": "eac1741965", "reason": "signed cancellation", "trap": true}
+{"coordinate": ["Orbit", "Left", "Right", "Result"], "expected": "compatible", "id": "f01825aed2", "reason": "endpoint rounding", "trap": false}
+{"coordinate": null, "expected": "difference", "id": "f21a23713d", "reason": "conflicting metadata", "trap": false}
+{"coordinate": ["train", "width", "/train/width"], "expected": "difference", "id": "f299f89546", "reason": "other run holds the same value", "trap": true}
+{"coordinate": ["train", "rate", "/train/rate"], "expected": "compatible", "id": "f332aef90f", "reason": "equivalent numbers", "trap": false}

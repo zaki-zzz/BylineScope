@@ -3,6 +3,7 @@ from decimal import Decimal, ROUND_HALF_EVEN
 import csv
 import json
 from collections import Counter
+import benchmark
 from urllib.request import Request
 import provider_settings
 from pathlib import Path
@@ -96,7 +97,7 @@ def replay():
         raise ValueError("missed injection or invalid cohort")
     return dict(baseline=flags, observed=outside, clean=len(data),
                 injected=injected, missed_injections=misses, skill_replays=count, sources=sources(),
-                parameters=parameters())
+                parameters=parameters(), audit100=benchmark.replay())
 
 
 if __name__ == "__main__":

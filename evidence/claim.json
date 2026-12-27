@@ -17,7 +17,11 @@
     "https://github.com/HelenoPaiva/Retraction-Radar",
     "https://github.com/majiayu000/paperdiff",
     "https://github.com/razor-ai/reprorepo/blob/main/docs/pipeline.md",
-    "https://aclanthology.org/2026.acl-long.1795/"
+    "https://aclanthology.org/2026.acl-long.1795/",
+    "https://cspaper.org/openprint/20261130.0001v1",
+    "https://arxiv.org/abs/2603.19712",
+    "https://arxiv.org/abs/2611.38957",
+    "https://gitlab.com/crossref/retraction-watch-data"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -28,7 +32,11 @@
     "evidence/settings.csv": "24cc207899dab7a6fa896438b2ddd35c5af740b985336b5128e7a78994284ca2",
     "evidence/settings.json": "139b1e318b96bb239d19f35cc60cb49a944a335292fa508947c8b648abb37845",
     "evidence/mapping.json": "83fd15a7eb2a2fbaab6adbd2d95641f0305d5a726f49d9ecfb8f626d7395cf72",
-    "skills/bylinescope/scripts/align.py": "eab7fc1f343be83e7d284d4e5c6f5bb931c8d4ae6969b1ebde8d760a111145ce"
+    "skills/bylinescope/scripts/align.py": "eab7fc1f343be83e7d284d4e5c6f5bb931c8d4ae6969b1ebde8d760a111145ce",
+    "audit100/sha256.txt": "6f3d83903df3758642c65e79f9bd655b571d5ac9973a1a8329973a78b7e8ee14",
+    "audit100/node_runner.cjs": "4f57dc52c2ea15cba487a59b515327bba37a7475203fe03d00389a44f982e544",
+    "audit_table.py": "c133b806b4190db715f6e49c885910b3a5e17eb25e92e1aa3a044b0674832ade",
+    "benchmark.py": "e31a4289cd097637c9deb85f3b04e12a893dc1c7d00dc7c806d8db8fe4e49492"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -56,6 +64,16 @@
       },
       "mapped_misses": 0,
       "presence_misses": 4
+    },
+    "audit100": {
+      "abstentions": 12,
+      "control": {
+        "any_row_accepted": 12,
+        "cases": 12,
+        "selected_accepted": 0
+      },
+      "executed": 60,
+      "failed": []
     }
   }
 }

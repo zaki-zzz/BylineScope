@@ -42,6 +42,7 @@ jobs:
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: brew install poppler
+      - run: python -B benchmark.py
       - run: python -B design_gate.py
       - run: python -B -X utf8 check_setup.py --require-pdf
       - run: python -B -X utf8 -m unittest discover -v

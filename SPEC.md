@@ -49,3 +49,22 @@ Read only three explicitly chosen local UTF-8 files. Map one unique row label an
 The read-only reproduce_spec.json binds the three original byte digests, selected coordinates, numeric lexemes and match, difference or unverified outcomes. Replay regenerates it from all sources and compares the complete canonical bytes. Measure wrong-field acceptance on a frozen synthetic control against a numeric presence check. Count abstentions separately. The mapping is a reviewer's assertion.
 
 只读复现规格绑定三份原始输入字节摘要、位置、数值原文和三态结论。复核时重新读取三份输入并比对完整规范字节。用冻结的合成对照测量跨字段同数误放和弃答。映射语义由复核者负责。
+
+## Audit 100 v1 · 百例复核
+
+Use 90 synthetic discrepancies, hard negatives and deliberately unresolved cases across six strata, 15 cases apiece. Compare PDF rows, literal LaTeX tabular rows, P/R/F1, versioned bylines, bibliographic fields and exact configuration paths. A separate stratum holds ten public bibliographic correction links. Publish only their identifiers, dates and event type, no personal data or allegations. Test the original-to-notice direction and the reverse control as one case. Never count a correction as an arithmetic error or a judgment about a person.
+
+六类各 15 例合成对照，覆盖 PDF 表格、简单 LaTeX 表格、P/R/F1、署名版本、参考文献字段和配置路径。另列 10 对公开勘误书目链接，只保留标识、日期和事件。正向检索和反向对照合算一例。勘误不计入算术差异，不涉及个人定性。
+
+Bind one row label and ordered, distinct header names in one unambiguous table to an explicit operation. Resolve only literal cell values. Unsupported structure, duplicate labels, unavailable inputs, uncertain aggregation and ambiguous bylines abstain. Treat PDF and TeX as data and never run TeX. Keep the frozen cases and separate answer key independent of predictions. Match by unique IDs, reject duplicate or missing predictions, and require an explicit coordinate trace for an accepted table or setting. Hash the source files and report per-case decisions.
+
+单表核对按唯一行标签和互异的列名定位，运算由调用者指明。结构不支持、标签歧义、缺少依据、平均口径不明或同名待分辨时弃答。只解析文件，不执行 TeX。冻结输入和答案分开保存。用唯一编号对账，拒绝漏项和重复预测。表格或配置的相符结论必须附坐标。保存来源摘要和逐例结果。
+
+Report discrepancies as positive. Use TP/(TP+FP), TP/all known positives including abstentions, FP/all known negatives, and abstentions/all synthetic cases. Report unresolved cases decided, wrong-coordinate acceptances and correction link retrieval separately. Undefined rates are null. Evaluate the full set with Node and Poppler in the cross-platform workflow. The standard-library evidence replay measures the Python-only subset and verifies frozen asset digests. Never present subset replay as a full run.
+
+以差异为正类。精确率分母为全部判差异，召回率分母为全部已知正例，误报率分母为全部已知负例，弃答率按全部合成例计算。另列未知例强判、错位误放和勘误链接召回。未定义比率记为空。全量测试需要 Node 和 Poppler，标准库复算单列可执行子集及所有输入完整性。
+
+
+Report decision-and-location agreement per synthetic case first. A matching decision on the wrong cell fails. Grounded precision divides correctly located true positives by all positive calls, including forced answers on unknowns. Grounded recall divides them by all known positives. Count errors among decided cases separately. For tasks without coordinate annotations only the decision is graded. Keep label-only metrics available.
+
+主报告按案例计算标签和指定坐标同时正确的比例。标对差异但位置错误不能计作带证据的命中。带证据的精确率以所有判差异为分母，包含对未知案例的强判。召回率以所有正例为分母。另报非弃答错误率。无坐标标注的任务只评判标签，同时保留仅看标签的指标。
