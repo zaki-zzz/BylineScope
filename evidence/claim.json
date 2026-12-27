@@ -27,11 +27,14 @@
     "https://www.researchobject.org/ro-crate/specification/1.3/introduction.html",
     "https://github.com/kit-data-manager/NovaCrate",
     "https://blog.dblp.org/2020/08/18/new-dblp-url-scheme-and-api-changes/",
-    "https://support.orcid.org/hc/en-us/articles/360006897674-Structure-of-the-ORCID-Identifier"
+    "https://support.orcid.org/hc/en-us/articles/360006897674-Structure-of-the-ORCID-Identifier",
+    "https://aclanthology.org/W03-0419.pdf",
+    "https://github.com/FalseNegativeLab/mlscorecheck",
+    "https://github.com/fgiobergia/RECLAIM"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
-    "skills/bylinescope/scripts/byline.py": "4d7b19b9464fadf7b82788aeb3b0e5f331f78cfdc8780ae1fa163cd6763c68de",
+    "skills/bylinescope/scripts/byline.py": "ac2216ab3336d523e98eb7c774edb199f1b38dd12315c6003f5a45aaac89d085",
     "skills/bylinescope/scripts/tabcheck.py": "338173ec18d65ba42c289f4f18578c405eb1cd1c05e783a7f89b27749956c204",
     "evidence/updates.csv": "21f7db0d6ccc255f3a8618bc1cf665c47682ea0df7c553e292bba30b985ae4b7",
     "notices.js": "6fd9718385d0c5926baac258f5601cc9bf2f1112536f20f88cdc3b54c6ca2d12",
@@ -57,7 +60,12 @@
     "received_ui.js": "ffa82b11cf1e1ee206df95b3db0ef793fecdfc5d9c71e4fd82e602a6e37f0e2d",
     "received_bag.js": "49e56a4c18ff995a3f6c0d5db3d01687527ee52cef6f2a1ec9c5c561973a9aab",
     "metric.js": "d611790162a498065097b6b60d3e45da72defa084ae47b1a9e15eb62f25aeabf",
-    "bundle.js": "ca89a8373876633ce253a82029b7821a94565ebbf71909858fcd4cb37c1a9aa1"
+    "bundle.js": "ca89a8373876633ce253a82029b7821a94565ebbf71909858fcd4cb37c1a9aa1",
+    "skills/bylinescope/scripts/count_bound.py": "ec9ed0a8a8dcac780a1f7a5f125e73ee4062bbfebbdb8c9ad7a6ad7388a1f7e7",
+    "evidence/conll03.json": "4e1e328910831b96cbe35c5bcd13c768d5d71a2176aa5b888ec30ad2841c9653",
+    "linked_counts.py": "750c367451cecb095f159b968b5a7d661ae7300e2bc71c0ff1ce2f5453d1ffe2",
+    "count_inverse.py": "21ad477822b59853bc648f41575f2cdc1b806507ea105db54fb229b2cc31d6f6",
+    "count_pdf.py": "8db58081b7b590aa4dfc0832550d0064be0e0e54c3f280c50fcb2013d7d7f61d"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -124,7 +132,111 @@
         "compatible",
         "difference"
       ]
+    },
+    "linked_counts": {
+      "languages": {
+        "English": {
+          "token_cap": 46435,
+          "after_each_row": [
+            37906,
+            35839,
+            35643,
+            35534,
+            33615,
+            33595,
+            33274,
+            33268,
+            24385,
+            24375,
+            23988,
+            23984,
+            23847,
+            23847,
+            23847,
+            23847,
+            23846
+          ],
+          "stated": 5648,
+          "minimum": 5648,
+          "includes_stated": true,
+          "multiples": [
+            5648,
+            11296,
+            16944,
+            22592,
+            28240,
+            33888,
+            39536,
+            45184
+          ],
+          "other_solutions": 23838,
+          "totals_sha256": "6b92ef9cb0330555b5d847e518f38bec0e3dc6148ce0a599ccdac327aa9ea54d"
+        },
+        "German": {
+          "token_cap": 51943,
+          "after_each_row": [
+            43938,
+            42962,
+            41079,
+            36920,
+            28778,
+            28777,
+            28775,
+            28771,
+            28769,
+            28768,
+            28766,
+            28766,
+            28711,
+            28698,
+            28697,
+            28696,
+            28696
+          ],
+          "stated": 3673,
+          "minimum": 3673,
+          "includes_stated": true,
+          "multiples": [
+            3673,
+            7346,
+            11019,
+            14692,
+            18365,
+            22038,
+            25711,
+            29384,
+            33057,
+            36730,
+            40403,
+            44076,
+            47749,
+            51422
+          ],
+          "other_solutions": 28682,
+          "totals_sha256": "6e716b8a7124c800b91f1a745e4476ebd5557a3a6a7d94eda5f7b2b1577e5dda"
+        }
+      },
+      "original": {
+        "cases": 34,
+        "feasible": 34,
+        "infeasible": 0,
+        "interval_misses": 0,
+        "count_misses": 0,
+        "interval_flags": 0,
+        "count_flags": 0
+      },
+      "edits": {
+        "cases": 204,
+        "feasible": 4,
+        "infeasible": 200,
+        "interval_misses": 151,
+        "count_misses": 0,
+        "interval_flags": 0,
+        "count_flags": 0
+      },
+      "tool_checks": 238
     }
   },
-  "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only."
+  "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
+  "counts_scope": "One public NER table. Jointly feasible integer counts under pooled scoring vs continuous harmonic overlap. Check 34 original rows separately from six one-cell edits per row. Direct enumeration labels the edits. The minimum across all rows need not be unique or true."
 }

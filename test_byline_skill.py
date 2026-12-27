@@ -79,7 +79,7 @@ class Skill(unittest.TestCase):
         self.assertIn("error",early)
         self.assertEqual(init["result"]["protocolVersion"],app.PROTOCOL)
         self.assertEqual(ping["result"],{})
-        self.assertEqual(listed["result"]["tools"],[app.TOOL])
+        self.assertEqual(listed["result"]["tools"],[app.TOOL, app.COUNT_TOOL])
         self.assertEqual(answer["result"]["structuredContent"],app.check(app.DEMO))
         self.assertEqual(unknown["error"]["code"],-32602)
         self.assertTrue(invalid["result"]["isError"])

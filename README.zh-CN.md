@@ -2,6 +2,8 @@
 
 **本地优先的学术署名、表格算术与公开证据复核工具。**
 
+[两张表的实体总数能对上吗？](COUNTS.md) · 运行 `python linked_counts.py`，离线复算 34 行公开数据和 204 次人工改动。
+
 [从数值差异跳回原文](REVIEW.md) · 本机打开 `index.html#receive`，点「试用证据关系图」，比较两组相同数字在不同平均口径下的判定。[虚构证据包](evidence/map-example.zip)
 
 [离线试做六张表](reviewer/README.md) · 点选原表证据、保存答卷并自测。[下载练习 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/reviewer-v1/BylineScope-reviewer-v1.zip)

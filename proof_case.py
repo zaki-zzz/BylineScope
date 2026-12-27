@@ -182,6 +182,35 @@ def pdf_sections():
                 page_wide_decisions=page_wide, clean=clean)
 
 
+def linked_counts_control():
+    """Check the skill handler and MCP dispatch on every real row and edit."""
+    import linked_counts
+
+    source = linked_counts.load()
+    gold = {g["language"]: sum(g["counts"]) for g in source["groups"]}
+    report = linked_counts.replay(source, details=True)
+    del report["assumption"]
+    for group in report["languages"].values():
+        del group["totals"]
+    rows = report.pop("original_rows") + report.pop("edited_rows")
+    for i, row in enumerate(rows):
+        lang = row["language"]
+        origin = f"CoNLL-2003 p6 Table 5 {lang} row {row['row']}"
+        if "field" in row:
+            origin += f" synthetic edit {row['field']} {row['step']:+d}"
+        precision, recall, f1 = row["scores"]
+        request = dict(locator=origin, gold_locator=f"CoNLL-2003 p2 Table 2 {lang} test",
+                       gold=gold[lang], precision=precision, recall=recall, f1=f1, pooled=True)
+        message = dict(jsonrpc="2.0", id=i, method="tools/call",
+                       params=dict(name="byline_counts", arguments=request))
+        actual = byline.rpc(message, {"phase": "ready"})["result"]["structuredContent"]
+        if (byline.replay(actual) != byline.counts(request) or actual["calculation"] !=
+                {k:row[k] for k in ("state", "continuous", "witness")}):
+            raise ValueError("count replay or tool parity failure")
+    report["tool_checks"] = len(rows)
+    return report
+
+
 def replay():
     data = json.loads(Path("evidence/means.json").read_bytes())
     flags = outside = misses = injected = 0
@@ -216,7 +245,8 @@ def replay():
     return dict(baseline=flags, observed=outside, clean=len(data),
                 injected=injected, missed_injections=misses, skill_replays=count, sources=sources(),
                 parameters=parameters(), audit100=benchmark.replay(),
-                practice=practice_control(), identity=identity_control(), pdf_sections=pdf_sections())
+                practice=practice_control(), identity=identity_control(), pdf_sections=pdf_sections(),
+                linked_counts=linked_counts_control())
 
 
 if __name__ == "__main__":

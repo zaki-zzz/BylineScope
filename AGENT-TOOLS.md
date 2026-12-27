@@ -47,9 +47,9 @@ Use an absolute path to the source checkout or installed skill script. On Window
 {"mcpServers":{"bylinescope":{"command":"python","args":["-I","-B","/absolute/path/to/BylineScope/byline.py","mcp"]}}}
 ```
 
-The [stdio server](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) offers one [read-only tool](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), `byline_check`. It accepts the same object as `python -I -B byline.py check` over stdin. Save this example in UTF-8 as row.json.
+The [stdio server](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) offers two [read-only tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), `byline_check` and [`byline_counts`](COUNTS.md). The former accepts the same object as `python -I -B byline.py check` over stdin. Save this example in UTF-8 as row.json.
 
-服务仅提供一项只读工具。将下列 JSON 保存为 UTF-8 编码的 row.json，或直接作为工具的参数。
+服务提供表格算术和[跨表计数](COUNTS.md)两项只读工具。下面演示表格算术。将下列 JSON 保存为 UTF-8 编码的 row.json，或直接作为工具的参数。
 
 ```json
 {"locator":"p. 3, Table 2, row X, columns A/B vs average","op":"mean","inputs":["1.25","1.27"],"expected":"1.26"}

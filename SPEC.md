@@ -22,9 +22,9 @@ One input object contains exactly locator (a short page, table, row and column r
 
 每次输入严格限定为位置、操作、输入值、报告值四个字段。位置应指出页、表、行列。按来源顺序使用同单位小数字符串。拒绝重复键、缺少位置、运算参数个数错误、跨零分母和超长报文。位置按文本保存，不读取对应资源。
 
-CLI check, the installable skill and MCP tool byline_check use identical arithmetic. Output {schema, locator, calculation, sha256}. Hash the first three fields in UTF-8 JSON, sorted keys, no ASCII escaping or whitespace. Replay requires complete structural and numerical agreement. A digest cannot establish authorship or that a value came from the stated cell. The server provides stdio only, accepts a single read-only tool and returns no file or network capability. Include the 64-case parity check in the evidence replay.
+CLI check, the installable skill and MCP tool byline_check use identical arithmetic. Output {schema, locator, calculation, sha256}. Hash the first three fields in UTF-8 JSON, sorted keys, no ASCII escaping or whitespace. Replay requires complete structural and numerical agreement. A digest cannot establish authorship or that a value came from the stated cell. The server provides stdio only, accepts read-only tool calls and returns no file or network capability. Include the 64-case parity check in the evidence replay.
 
-命令行、技能和 MCP 工具统一输出版本、位置、计算过程和摘要。前三项按键排序后紧凑编码为 UTF-8 JSON 计算 SHA-256。回放同时核对结构与复算值。摘要不能证明作者身份或单元格来源。服务只接收标准输入输出的一项只读工具调用，不提供文件或网络访问。证据门禁比较 64 个样本的结果。
+命令行、技能和 MCP 工具统一输出版本、位置、计算过程和摘要。前三项按键排序后紧凑编码为 UTF-8 JSON 计算 SHA-256。回放同时核对结构与复算值。摘要不能证明作者身份或单元格来源。服务只接收标准输入输出的只读工具调用，不提供文件或网络访问。证据门禁比较 64 个样本的结果。
 
 ## Optional metadata access and local notices · 数据源与离线通告
 
@@ -145,3 +145,74 @@ contradictory identifiers inside a checked BylineScope bag.
 只要发生冲突，即分开并提示。合成和普通材料相互独立。搜索、切换语言与跳转不改变复核。
 原包格式不变，导出 JSON 时核对准确下载字节的摘要。对照使用同一组合成档案，分别计算
 误合并和漏合并，浏览器与独立程序都必须和冻结的配对结果一致。
+
+## Cross-table entity counts v1 · 跨表计数复核
+
+Reviewed 2026-12-27. [RECLAIM](https://github.com/fgiobergia/RECLAIM) and
+[mlscorecheck](https://github.com/FalseNegativeLab/mlscorecheck) already
+reason from rounded scores to count constraints. Test a specific evidence
+link in [CoNLL-2003](https://aclanthology.org/W03-0419.pdf). Bind both test
+rows of Table 2 (sum the four mutually exclusive entity types) to all 17
+rows per corresponding language in Table 5, including baselines, in source
+order. Keep language, page, table, ordinal, point scores and PDF digest.
+Exclude the bootstrap spread. No names, PDF copies or person evaluations.
+Use a checked numeric projection for offline replay. Verify against the
+explicit local original using Poppler separately. Refuse changed sources.
+
+For positive precision, recall and F1 percentages printed with two decimal
+places, take closed half-unit rounding intervals clipped to [0,100].
+Require a single pooled entity count interpretation, gold G in [1,1000000],
+true positives t in [1,G] and integer predictions n >= t. Require all three
+ratios 100t/n, 100t/G, 200t/(G+n) simultaneously. Return a witness (smallest
+t then n) or an empty set under these assumptions. Unsupported aggregation
+abstains. A real-valued harmonic interval check uses the same three cells.
+Keep original outcomes separate from synthetic perturbations and negative
+controls. Do not infer a wrong publication from an empty conditional set.
+Report every tested row, including source conflicts and unresolved cases.
+
+以论文表 2 测试集四类实体之和为标注总数，按语言和行序核对表 5 两组共 34 行。
+只检查合并计数假设下的精确率、召回率及 F1 点估计，末位半单位闭区间。
+保留实际可行的整数见证，平均口径不明时弃答。原表、人工扰动和正常对照分别统计。
+本地原件核对与随库数值摘录复算分开，不涉及个人评价。
+
+**Denominator recovery.** Withhold Table 2 and bound G by the number of test
+tokens in Table 1 (46,435 and 51,943), assuming disjoint nonempty entities.
+For each language intersect feasible G sets in Table 5 order. Report counts
+after each row, the entire final set and inclusion of the Table 2 total.
+Report exact multiples as well as other solutions. A smaller feasible
+total need not be the true one. Compare the first row to all rows and
+rerun independently by traversing possible true positives instead of G.
+
+**Controls.** Shift each of the three printed scores separately by +0.01
+and -0.01 percentage points for rows with a witness at the stated total.
+Keep all six edits including those still feasible. Establish control labels
+by independent enumeration of count pairs. Report misses on infeasible
+edits and flags on feasible edits separately for harmonic and integer
+checks. These are paired sensitivity tests, never independent papers.
+Do not change Audit 100, infer misconduct or reconstruct individual samples.
+
+暂时隐藏表 2，在表 1 测试集词数上限内求使同一语言各行成立的全部标注总数。
+逐行取交集，报告原总数是否在内、倍数歧义及独立复算。仅对有见证的行逐一把三个
+显示值分别上下移动 0.01 个百分点，保留仍可行的扰动，按真实可行性分开计数。
+
+**Tool interface.** Keep `byline_check` unchanged. Add read-only MCP
+`byline_counts` and isolated `byline.py counts` with exactly two printable
+locators (locator and gold_locator), gold as an integer, precision, recall
+and f1 as positive two-place percentage strings and a required boolean
+pooled. False gives unverified. A `bylinescope.counts.v1` receipt contains
+request, calculation and sha256 over the same canonical encoding as v1
+table receipts. Replay recomputes all fields. Do not open either locator.
+Compare both entry points to the offline count engine on every source
+row and control. Local CLI `linked_counts.py` offers projection replay,
+optional `--pdf PATH`, `--json` for the full candidate sets and an explicit
+`--pooled G P R F1` mode for a quick single-row check without a receipt.
+
+新增两处定位的只读计数复核接口，分别绑定成绩和标注总数。必须明确回答是否
+汇总计数。否时弃答。回执绑定请求和运算结果，复算时重新计算全部字段。
+
+Only the optional original_pdf input of a manual Checks run retrieves the
+pinned paper from ACL for each OS. Verify bytes before extraction. No PDF
+is saved in the repository or published as an artifact. Default checks
+remain independent of the publisher's network availability.
+
+手动勾选原件检查时，三系统分别临时下载原文，先核对摘要再提取。常规复算离线。

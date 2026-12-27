@@ -1,5 +1,13 @@
 name: BylineScope checks
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      original_pdf:
+        description: Verify the pinned CoNLL-2003 PDF from ACL on each OS
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -42,6 +50,14 @@ jobs:
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: brew install poppler
+      - name: Read the original CoNLL tables with Poppler
+        if: github.event_name == 'workflow_dispatch' && inputs.original_pdf
+        shell: bash
+        run: |
+          set -euo pipefail
+          pdftotext -v
+          curl -q -fsS --max-time 60 --max-filesize 1048576 --retry 2 -o "$RUNNER_TEMP/W03-0419.pdf" https://aclanthology.org/W03-0419.pdf
+          python -B linked_counts.py --pdf "$RUNNER_TEMP/W03-0419.pdf"
       - run: python -B benchmark.py
       - run: python -B design_gate.py
       - run: python -B -X utf8 check_setup.py --require-pdf

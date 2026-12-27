@@ -31,3 +31,4 @@ review-*.md
 *.sha256
 !/evidence/claim.json
 !/evidence/means.json
+!/evidence/conll03.json
