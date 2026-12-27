@@ -52,6 +52,19 @@ The read-only reproduce_spec.json binds the three original byte digests, selecte
 
 ## Audit 100 v1 · 百例复核
 
+2026-12-27. [Barua](https://cspaper.org/openprint/20261130.0001v1) checks claim-to-cell
+links. This regression tests one specific ambiguity after PDF text extraction.
+Select cells only inside the contiguous numeric rows just below the header.
+Check uniqueness across all nonempty lines below that header on the selected
+page. A second line starting with the requested label can veto a binding even
+after a section break. It can never supply cells. This also abstains on prose
+that starts with the same token. Compare both row orders across three kinds
+of break, plus two clean controls. Count these separately from Audit 100.
+
+同页表头后，若多行以目标标签开头，即使分组标题隔开也不判定。只有表头下连续的
+数值行能提供证据。后文首词恰好与行名相同也会弃答。跨页只核对选定页。
+六例歧义与两例单行对照单独复算，不改变原百例基准。
+
 Use 90 synthetic discrepancies, hard negatives and deliberately unresolved cases across six strata, 15 cases apiece. Compare PDF rows, literal LaTeX tabular rows, P/R/F1, versioned bylines, bibliographic fields and exact configuration paths. A separate stratum holds ten public bibliographic correction links. Publish only their identifiers, dates and event type, no personal data or allegations. Test the original-to-notice direction and the reverse control as one case. Never count a correction as an arithmetic error or a judgment about a person.
 
 六类各 15 例合成对照，覆盖 PDF 表格、简单 LaTeX 表格、P/R/F1、署名版本、参考文献字段和配置路径。另列 10 对公开勘误书目链接，只保留标识、日期和事件。正向检索和反向对照合算一例。勘误不计入算术差异，不涉及个人定性。

@@ -159,6 +159,29 @@ def practice_control():
                 forced_detected=reports["forced"]["counts"]["forced"])
 
 
+def pdf_sections():
+    """Compare first-block and page-wide binding on synthetic extracted lines."""
+    from unittest.mock import patch
+    import audit_table
+
+    def decide(lines):
+        with patch.object(audit_table.recheck, "text_pages", return_value=([lines], False)):
+            return audit_table.check(b"synthetic", "pdf", "Falcon",
+                                     ["A", "B", "Mean"], "mean")["state"]
+
+    header = "Method A B Mean"
+    pair = ["Falcon 1 3 2", "Falcon 1 3 6"]
+    clean = [decide([header, row]) for row in pair]
+    first_block = page_wide = 0
+    for first, second in (pair, pair[::-1]):
+        for gap in ("Group B", "Other - - -", "Other 1 3"):
+            lines = [header, first, gap, second]
+            first_block += decide(lines[:2]) != "unverified"
+            page_wide += decide(lines) != "unverified"
+    return dict(extracted_text=True, ambiguous=6, first_block_decisions=first_block,
+                page_wide_decisions=page_wide, clean=clean)
+
+
 def replay():
     data = json.loads(Path("evidence/means.json").read_bytes())
     flags = outside = misses = injected = 0
@@ -193,7 +216,7 @@ def replay():
     return dict(baseline=flags, observed=outside, clean=len(data),
                 injected=injected, missed_injections=misses, skill_replays=count, sources=sources(),
                 parameters=parameters(), audit100=benchmark.replay(),
-                practice=practice_control(), identity=identity_control())
+                practice=practice_control(), identity=identity_control(), pdf_sections=pdf_sections())
 
 
 if __name__ == "__main__":

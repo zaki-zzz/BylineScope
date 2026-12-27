@@ -53,16 +53,19 @@ def check(raw, kind, row, columns, op, *, page=1, stub="Method"):
         start, names = headers[0]
         if len(set(names)) != len(names) or not set(columns).issubset(names):
             raise ValueError("unknown_or_repeated_column")
-        # Stop at the first non-table line. A later paragraph or table cannot
-        # supply an unrelated row with the same spelling.
+        # Only the first block can supply a row. A second occurrence after
+        # a section break still makes the requested label ambiguous.
         matches = []
+        in_block = True
         for i,fields in entries:
             if i <= start:
                 continue
-            if kind == "pdf" and (len(fields) != len(names) or
-                                  not any(tabcheck.NUMBER.fullmatch(v) for v in fields[1:])):
-                break
+            if kind == "pdf" and in_block:
+                in_block = len(fields) == len(names) and any(
+                    tabcheck.NUMBER.fullmatch(v) for v in fields[1:])
             if fields[0] == row:
+                if not in_block:
+                    raise ValueError("row_not_unique")
                 matches.append((i,fields))
         if len(matches) != 1:
             raise ValueError("row_not_unique")

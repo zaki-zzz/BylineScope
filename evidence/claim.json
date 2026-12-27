@@ -41,7 +41,7 @@
     "skills/bylinescope/scripts/align.py": "eab7fc1f343be83e7d284d4e5c6f5bb931c8d4ae6969b1ebde8d760a111145ce",
     "audit100/sha256.txt": "6f3d83903df3758642c65e79f9bd655b571d5ac9973a1a8329973a78b7e8ee14",
     "audit100/node_runner.cjs": "4f57dc52c2ea15cba487a59b515327bba37a7475203fe03d00389a44f982e544",
-    "audit_table.py": "c133b806b4190db715f6e49c885910b3a5e17eb25e92e1aa3a044b0674832ade",
+    "audit_table.py": "afa2b4b436085429b89ac050ea18316644966027a72665138372b9202adf8972",
     "benchmark.py": "e31a4289cd097637c9deb85f3b04e12a893dc1c7d00dc7c806d8db8fe4e49492",
     "reviewer/index.html": "0ef7127eb0ecf38d00fcf271364141864c57effecdbe69778e57cd9720271bde",
     "reviewer/style.css": "fbc54331b46f754817ec3ab617789a7e0efa5c234ccbcf77a7ad519733d1cadd",
@@ -114,6 +114,16 @@
       "conflicting_profiles": 7,
       "unlinked": 3,
       "sample_items": 6
+    },
+    "pdf_sections": {
+      "extracted_text": true,
+      "ambiguous": 6,
+      "first_block_decisions": 6,
+      "page_wide_decisions": 0,
+      "clean": [
+        "compatible",
+        "difference"
+      ]
     }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only."

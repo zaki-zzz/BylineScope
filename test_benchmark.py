@@ -146,6 +146,27 @@ class BindingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit_table.check(tex("Row & 1 & 3 & 2"),"tex","Row",["A","A","Mean"],"mean")
 
+    def test_section_boundaries_do_not_hide_duplicate_labels(self):
+        header = "Method A B Mean"
+        good, bad = "Falcon 1 3 2", "Falcon 1 3 6"
+
+        def check(pages, page=1):
+            with patch.object(audit_table.recheck, "text_pages", return_value=(pages, False)):
+                return audit_table.check(b"fixture", "pdf", "Falcon", ["A", "B", "Mean"],
+                                         "mean", page=page)
+
+        for gap in ("Group B", "Other - - -", "Other 1 3"):
+            for first, last in ((good, bad), (bad, good)):
+                with self.subTest(gap=gap, first=first):
+                    result = check([[header, first, gap, last]])
+                    self.assertEqual(result["state"], "unverified")
+                    self.assertIsNone(result["coordinate"])
+                    self.assertNotIn("calculation", result)
+        pages = [[header, good, "Summary text"], [header, bad]]
+        self.assertEqual(check(pages)["state"], "compatible")
+        self.assertEqual(check(pages, 2)["state"], "difference")
+        self.assertEqual(check([[header, good, "Falcon was selected"]])["state"], "unverified")
+
     def test_duplicate_or_unrelated_pdf_sections(self):
         rows = [["Method A B Mean","Row 1 3 2","Method A B Mean","Row 2 2 2"]]
         with patch.object(audit_table.recheck,"text_pages",return_value=(rows,False)):
