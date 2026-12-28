@@ -1,6 +1,21 @@
 # BylineScope
 
-**Local-first academic paper and bibliography verification workbench.**
+**Check author footnotes and table arithmetic in a paper, right on your computer.** Trace a finding to the source line and see whether rounding could explain the difference.
+
+**[Download current source](https://github.com/zaki-zzz/BylineScope/archive/refs/heads/main.zip)** · [Download Windows x64 Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0-windows-x64.zip) · [Read a sample PDF](READER.md#english) · [简体中文](README.zh-CN.md)
+
+Extract the source ZIP. Open `index.html`, switch to **English** and go to **Bundle → Open received bundle → Try evidence map**. Choose **Discrepancies** and follow the link to the source row. A mismatch is a reason to review the calculation.
+
+[![Synthetic evidence map linking a table discrepancy to the original row and attachment](map-en.png)](REVIEW.md#english)
+
+[Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0.zip) · [SHA-256 checksums](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.12.0) · [Review Criteria](INTEGRITY.md)
+
+[Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`
+
+<a id="english"></a>
+
+<details>
+<summary>More checks, datasets and command-line tools</summary>
 
 [Can two tables agree on the number of entities?](COUNTS.md) · Replay 34 published rows and 204 edits offline with `python linked_counts.py`.
 
@@ -18,15 +33,7 @@
 
 For a quick local check run `python reproduce.py`. The full 100-case evaluation uses `python benchmark.py` with Node.js 20+ and Poppler on PATH. In the Windows portable folder you can replace `python` with `.\runtime\python.exe`. The ZIP includes Python, while Node and Poppler are separate.
 
-[简体中文](README.zh-CN.md) · [Download Windows x64 Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0-windows-x64.zip) · [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0.zip) · [SHA-256 checksums](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.12.0) · [Review Criteria](INTEGRITY.md)
-
-[Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`
-
-<a id="english"></a>
-
-Audit author order against first-page PDF footnotes and LaTeX declarations, compare arXiv submission versions, check table arithmetic and P/R/F1 rounding intervals, inspect figure panel similarity, and package findings into a manifest-checked SHA-256 evidence ZIP — all on your own machine.
-
-![BylineScope local PDF first-page byline and footnote reader](byline-reader.png)
+</details>
 
 ## Why BylineScope
 
