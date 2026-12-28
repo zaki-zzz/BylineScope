@@ -1,6 +1,19 @@
-# BylineScope · 学者与论文核查工作台
+# BylineScope
 
-**本地优先的学术署名、表格算术与公开证据复核工具。**
+**在本机核对论文署名脚注，复算表格里的数字。** 点开一处差异，回到原文，看看舍入能否解释它。
+
+**[下载当前源码](https://github.com/zaki-zzz/BylineScope/archive/refs/heads/main.zip)** · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0-windows-x64.zip) · [试读示例 PDF](READER.md) · [English](README.md)
+
+解压当前源码，打开 `index.html`，依次点「证据包 → 打开收到的证据包 → 试用证据关系图」。从虚构示例的差异项跳回原表，检查计算口径。单凭差异不能判断学术不端。
+
+[![虚构证据关系图，从表格差异追溯到原始行和附件](map-zh.png)](REVIEW.md)
+
+[通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0.zip) · [SHA-256 校验文件](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.12.0) · [学术诚信核查标准](INTEGRITY.md)
+
+[一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`
+
+<details>
+<summary>更多复核案例、数据与命令行工具</summary>
 
 [两张表的实体总数能对上吗？](COUNTS.md) · 运行 `python linked_counts.py`，离线复算 34 行公开数据和 204 次人工改动。
 
@@ -18,13 +31,7 @@
 
 用 `python reproduce.py` 快速复算。全量百例用 `python benchmark.py`，需要能直接执行 Node.js 20 以上版本和 Poppler 的 pdftotext。Windows 便携版可把 `python` 换成 `.\runtime\python.exe`，包内自带 Python，Node 和 Poppler 需另外安装。
 
-[English](README.md) · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0-windows-x64.zip) · [通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0.zip) · [SHA-256 校验文件](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.12.0) · [学术诚信核查标准](INTEGRITY.md)
-
-[一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`
-
-从一篇本机 PDF 或公开书目出发：核对署名顺序与原文脚注/LaTeX 声明、比较 arXiv 各版本署名变化、按显示精度复算表内数字与 P/R/F1 区间、框选对照跨论文图表，并将核对快照打包为他人可离线独立复验的 SHA-256 证据包。
-
-![浏览器离线读取虚构 PDF 首页并点选署名追查脚注](byline-reader.png)
+</details>
 
 ## 核心特点
 
