@@ -10,6 +10,8 @@
 
 [通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0.zip) · [SHA-256 校验文件](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.12.0) · [学术诚信核查标准](INTEGRITY.md)
 
+[三行数据，两两相容，为什么合起来无解？](SHARED.md) 在当前源码目录执行 `python shared_counts.py`，查看三种并列解释。
+
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`
 
 <details>

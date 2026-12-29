@@ -1,4 +1,4 @@
-"""Recheck synthetic displayed means against independently rounded hidden numbers."""
+"""Recheck frozen local comparisons, including rounded means and shared entity totals."""
 from decimal import Decimal, ROUND_HALF_EVEN
 import csv
 import json
@@ -242,7 +242,17 @@ def replay():
                 outside += int(flag)
     if misses or injected == 0 or len({tuple(i["hidden"]) for i in data}) != len(data):
         raise ValueError("missed injection or invalid cohort")
-    return dict(baseline=flags, observed=outside, clean=len(data),
+    import linked_counts
+    import shared_study
+    from shared_counts import demo, receipt, replay as verify_receipt
+
+    shared = shared_study.study(linked_counts.load())
+    one = next(x for x in shared["overall"]["windows"] if x["radius"] == 1)
+    triangle = verify_receipt(receipt(demo()))["calculation"]
+    shared["triangle"] = dict(conflict=triangle["conflict"]["rows"],
+                              omitted=[x["omitted"] for x in triangle["explanations"]])
+    return dict(baseline=one["restored_individually"], observed=one["restored_together"],
+                shared_counts=shared, mean_flags=dict(equality=flags, intervals=outside), clean=len(data),
                 injected=injected, missed_injections=misses, skill_replays=count, sources=sources(),
                 parameters=parameters(), audit100=benchmark.replay(),
                 practice=practice_control(), identity=identity_control(), pdf_sections=pdf_sections(),

@@ -10,6 +10,8 @@ Extract the source ZIP. Open `index.html`, switch to **English** and go to **Bun
 
 [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0.zip) · [SHA-256 checksums](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.12.0) · [Review Criteria](INTEGRITY.md)
 
+[Every pair of rows agrees. Why do the three disagree?](SHARED.md) Run `python shared_counts.py` in the current source checkout to see all three explanations.
+
 [Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`
 
 <a id="english"></a>
