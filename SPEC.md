@@ -326,3 +326,35 @@ only. No changes to the table skill, MCP, scoring of individuals or Audit 100.
 使各类命中数和预测数分别相加也恰好等于汇总值。两种语言独立计数。
 保留每个候选及支持它的行号，单列五组额外方法和所有无解情况。
 这些上限和门槛是探索后的选择。复算只能证明给定模型下的相容性。
+
+## CoNLL-2002 archive check · 历史语料版本核验
+
+Follow-up to the frozen numerical analysis at 7119913984ec38e2fc9cef67696f45142aee3d4b.
+Do not change its score cells, search bounds or thresholds. Re-evaluate its
+12 participant panels per language at four specific count vectors. Compare
+Dutch OldFiles vs revised and Spanish orphan-I recovery vs explicit B only.
+For each, list the panel ordinals admitting an additive witness and compare
+the entire class vector with the at-least-ten candidate set. Keep all exceptions.
+
+Default replay uses fixed count summaries. With an explicit local --archive
+path, validate the pinned SHA-256 first. Read only named members in memory,
+count IOB2 starts and ends independently, reset on sentence boundaries, and
+keep counts by type. With --nltk also check the pinned mirror, comparing Dutch
+after Latin-1 to UTF-8 conversion and Spanish token and final-tag sequences
+after excluding the extra POS field and final blank line. Do not export
+text, execute archive scripts, fetch data, assume matching sentence order
+between Dutch versions, or infer the actual submission of any participant.
+
+固定前次成绩摘录与搜索规则，另检验比赛归档中的版本和西语边界处理。
+主实验保留 12 张表各自的相容性，参赛者原始预测和评分环境仍未知。
+常规复算只用计数摘要。传入原件时先核对摘要，仅在内存读取指定成员。
+
+For Dutch, remove leading O document markers and match sentence token
+multisets within each document ordinal. Reject any mismatch or a changed
+label multiset on a repeated key. Count changed labels on unique keys.
+Compare spans by key, start, exclusive end and type. Count a change of
+type on the same boundaries once on each side of the span difference.
+The number of label differences, changed sentences and span differences
+have different units. These are post hoc alignment diagnostics.
+按文档内的句子词序列对齐。重复句的标签多重集发生变化时停止比较。
+分别报告变化的词标记数、句数和实体跨度数，跨度相同但类型改变时两侧各计一次。

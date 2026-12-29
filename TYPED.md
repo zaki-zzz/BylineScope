@@ -80,16 +80,59 @@ Requiring all 12 panels to agree yields no solution within either cap.
 | Spanish | 1,084 | 340 | 1,400 | 735 | 3,559 | 7,118 |
 | Dutch | 771 | 1,187 | 877 | 1,104 | 3,939 | 7,878 |
 
-## Why a corpus count still matters
+## Checking the archived labels
 
-The [corpus README](https://github.com/teropa/nlp/blob/master/resources/corpora/conll2002/README#L30-L33)
-documents replacement of the Dutch files on 22 August 2002 and refers to
-an OldFiles directory. The [NLTK copy](https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/conll2002.zip)
-we checked contains no such directory. Its Dutch test file has 3,941 spans
-under an IOB2 scan. It provides no direct verification of the original
-participant input. The difference of two in the totals hides changes in
-several classes. A different version is one possible explanation.
-No original submission or historical scorer is assumed available.
+[The score-only calculation](https://github.com/zaki-zzz/BylineScope/tree/7119913984ec38e2fc9cef67696f45142aee3d4b)
+preceded this inspection of the old Dutch tags. Earlier work had already
+identified 3,939 as a possible total and checked the modern copy.
+We kept the cells, caps, thresholds and span order fixed. This is an
+exploratory follow-up. It tests **all four counts** against the archive.
+
+The [organizer's notes](https://github.com/teropa/nlp/blob/master/resources/corpora/conll2002/README#L30-L33)
+identify OldFiles as the participant version and date the Dutch replacement
+to 22 August 2002. The [2022 capture](https://web.archive.org/web/20220120120650id_/https://www.clips.uantwerpen.be/conll2002/ner.tgz)
+and [2024 capture](https://web.archive.org/web/20240119091630id_/https://www.cnts.ua.ac.be/conll2002/ner.tgz)
+returned the same 2,743,073 bytes on 2026-12-29. They are two copies of
+one archive. The [NLTK distribution](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/conll2002.zip)
+matches the revised Dutch text after decoding. Its Spanish file adds
+a middle column and one trailing blank line.
+
+| Input or rule | LOC | MISC | ORG | PER | Sum | Compatible panels | Organizer rows that fit |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Dutch OldFiles | 771 | 1,187 | 877 | 1,104 | 3,939 | 10/12 | 1, 2, 4–11 |
+| Dutch revised | 774 | 1,187 | 882 | 1,098 | 3,941 | 0/12 | none |
+| Spanish with span recovery | 1,084 | 340 | 1,400 | 735 | 3,559 | 10/12 | 1–6, 8–10, 12 |
+| Spanish explicit starts only | 1,084 | 339 | 1,400 | 735 | 3,558 | 1/12 | 7 |
+
+Each row uses all 15 percentages of each of the same 12 panels for its
+language. A compatible panel admits at least one additive integer witness.
+For Spanish, exactly one sentence starts with `I-MISC`. Treating an I tag
+without an active span of the same class as a new span recovers it. Row 7
+fits only the explicit rule among these two choices. Neither fits row 11.
+Original predictions and the settings used for any one submission remain
+unknown. The archived scorer file carries a 2003 date. We read its rules
+without running it.
+
+Dutch sentences changed order. Match by document ordinal and token
+sequence after removing the leading document marker. In 119 documents,
+5,195 sentences gave 5,170 distinct keys. All 25 repeated keys had the
+same multiset of label sequences in both versions. Among unique keys,
+52 token labels changed in 39 sentences. Exactly 3,908 typed spans match.
+The 31 old-only and 33 revised-only spans include 18 retypings at the
+same boundaries, counted on both sides. This leaves 13 old and 15 new
+spans with unmatched boundaries. A net increase of two hides these changes.
+
+~~~sh
+python archive_counts.py
+python archive_counts.py --archive path/to/ner.tgz --nltk path/to/conll2002.zip
+~~~
+
+The first command checks the [numeric projection](evidence/archive02.json)
+against the panel scores. It prints which original inputs were read.
+The second uses separately obtained local files, checks SHA-256 before
+opening either container, recounts the tags and verifies the optional
+mirror. Omit `--nltk` to check the archive alone. The [reader](archive_counts.py)
+stays offline. Use the data only within its stated research terms.
 
 ## The single-panel check
 
@@ -164,9 +207,23 @@ same 24 panels. It makes no speed or accuracy comparison with those tools.
 全部相容，两种上限下都无解。上限与门槛在探索中选定，全部敏感性结果见上表。
 每种语言都能找到翻倍解，因此不能据此唯一还原原始数据。
 
-荷语现有语料的 3,941 个实体与较小候选 3,939 相差两个。语料说明记录了荷语文件
-在 2002 年 8 月 22 日被替换。我们核对的 NLTK 包缺少旧版目录，仍不能据此确定
-比赛实际使用的标注。不同汇总方式、舍入规则、版本和转录都可能影响结果。
+### 归档核验
+
+完成分数计算并固定代码后，我们找到了主办方归档中的荷语旧版。此前已知 3,939 是可能的总数，
+这次额外验证了四个类别。依据[数据说明](https://github.com/teropa/nlp/blob/master/resources/corpora/conll2002/README#L30-L33)，
+OldFiles 保存了参赛时的版本，荷语文件在 2002 年 8 月 22 日更新。
+上方归档对照表列出各类数量和全部相容行号。两次存档的压缩包字节完全相同。
+
+- 荷语旧版 3,939 个实体，四类数量逐一命中较小候选，在相同的计分假设下与 12 张表中的 10 张相容。新版 3,941 个，零张相容。
+- 两版句序不同。按文档序号与句中词序列对齐 5,195 句，重复句按多重集比较。
+  39 句中有 52 个词的标签变化。3,908 个实体保持不变，18 个实体在相同边界上换类。
+  另有 13 个仅旧版出现的边界和 15 个仅新版出现的边界。
+- 西语有一句以 I-MISC 开头。按新实体处理时共 3,559 个，与 10 张相容。
+  只数显式 B 开头则是 3,558 个，仅与第 7 行相容。第 11 行在两种规则下都没有解。
+
+运行 `python archive_counts.py` 用计数摘要复核分数。按上方命令传入原始归档才会重新计数，
+可另传 NLTK 文件做版本比对。脚本不联网，不执行归档内的程序。原始预测和各队实际评分设置仍未知。
+这些数字衡量特定假设与印刷分数能否同时成立，不能用来评价个人。
 
 `--json` 导出逐表的全部整数解和跨表候选的相容行号。两部分上限不同。
 可选的 `--pdf-dir` 仅验证 13 份本地原件的摘要。摘录使用了 AI 辅助和页面目检。

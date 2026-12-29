@@ -12,6 +12,8 @@ Extract the source ZIP. Open `index.html`, switch to **English** and go to **Bun
 
 [Eleven tables agree row by row. Why does none add up?](TYPED.md) Check a proposed count vector against 12 CoNLL-2002 papers with `python typed_counts.py`.
 
+[Why two extra Dutch entities change the comparison](TYPED.md#checking-the-archived-labels) · Compare both archived versions with the same 12 tables using `python archive_counts.py`.
+
 [Every pair of rows agrees. Why do the three disagree?](SHARED.md) Run `python shared_counts.py` in the current source checkout to see all three explanations.
 
 [Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`

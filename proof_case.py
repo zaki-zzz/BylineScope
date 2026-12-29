@@ -244,6 +244,7 @@ def replay():
         raise ValueError("missed injection or invalid cohort")
     import linked_counts
     import shared_study
+    import archive_counts
     import typed_counts
     from shared_counts import demo, receipt, replay as verify_receipt
 
@@ -254,7 +255,7 @@ def replay():
                               omitted=[x["omitted"] for x in triangle["explanations"]])
     typed = typed_counts.study(typed_counts.load())["summary"]
     baseline, observed = typed_counts.comparison(typed)
-    return dict(baseline=baseline, observed=observed, typed_counts=typed,
+    return dict(baseline=baseline, observed=observed, typed_counts=typed, archive_counts=archive_counts.replay(),
                 shared_window=[one["restored_individually"], one["restored_together"]],
                 shared_counts=shared, mean_flags=dict(equality=flags, intervals=outside), clean=len(data),
                 injected=injected, missed_injections=misses, skill_replays=count, sources=sources(),

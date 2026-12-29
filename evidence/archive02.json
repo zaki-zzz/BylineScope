@@ -1,0 +1,81 @@
+{
+  "old": {
+    "sha256": "536d060c0e046a62d42d0d0661b3ac7c9e17e77f20fe080472421a79babbcd25",
+    "explicit": [
+      771,
+      1187,
+      877,
+      1104
+    ],
+    "orphan": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "entities": [
+      771,
+      1187,
+      877,
+      1104
+    ]
+  },
+  "revised": {
+    "sha256": "e5f6a3d3618a57c6e3f8bfcfafd5157fc26630c096c96839d8dd91d68e62b567",
+    "explicit": [
+      774,
+      1187,
+      882,
+      1098
+    ],
+    "orphan": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "entities": [
+      774,
+      1187,
+      882,
+      1098
+    ]
+  },
+  "spanish": {
+    "sha256": "69104c67d994bacf0bbeca76f11cf563093e736f1a30c99ed4f0b348437dfc0d",
+    "explicit": [
+      1084,
+      339,
+      1400,
+      735
+    ],
+    "orphan": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "entities": [
+      1084,
+      340,
+      1400,
+      735
+    ]
+  },
+  "ner/data/000README": "dad94e4cfac29a8cb2c73eccdc8c43d676b6b51c69266935846f5a397243c793",
+  "ner/bin/conlleval.txt": "244dba81f3513c3d5f483f8a0fd64281819b57feb0c1f52d603fd510eda7d9cf",
+  "alignment": {
+    "documents": 119,
+    "sentences": 5195,
+    "distinct_keys": 5170,
+    "duplicate_keys": 25,
+    "changed_sentences": 39,
+    "changed_labels": 52,
+    "kept": 3908,
+    "old_only": 31,
+    "revised_only": 33,
+    "retyped": 18,
+    "old_only_boundaries": 13,
+    "revised_only_boundaries": 15
+  }
+}

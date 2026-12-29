@@ -5,7 +5,7 @@
   "baseline": "Check all five rows separately at the proposed class counts and their sum",
   "method": "Also require both hits and predictions to add up",
   "unit": "Surviving (language, four-count vector) pairs",
-  "limits": "Exploratory assumptions and thresholds. At a cap of 5000 both rules retain two candidates. Doubled solutions fit at 10000. No historical identification or error-rate claim.",
+  "limits": "Exploratory thresholds. At a cap of 5000 both rules retain two candidates. Doubles fit at 10000. Follow-up counts match archived files under stated span rules. No original system predictions or error-rate claim.",
   "sources": [
     "https://github.com/phoughton/grim_test",
     "https://github.com/Biajin-PKU/paper-fact-check",
@@ -46,7 +46,10 @@
     "https://aclanthology.org/W02-2025.pdf",
     "https://aclanthology.org/W02-2031.pdf",
     "https://aclanthology.org/W02-2035.pdf",
-    "https://aclanthology.org/W02-2024.pdf"
+    "https://aclanthology.org/W02-2024.pdf",
+    "https://web.archive.org/web/20220120120650id_/https://www.clips.uantwerpen.be/conll2002/ner.tgz",
+    "https://web.archive.org/web/20240119091630id_/https://www.cnts.ua.ac.be/conll2002/ner.tgz",
+    "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/conll2002.zip"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -85,7 +88,9 @@
     "shared_counts.py": "78d6254b99f1044ee030471b050b8940b7bb30bb53fd13ccccb921845601dd99",
     "shared_study.py": "5d01d1a57de3cc177877b337073ec6e392d10c60d6049706313d5e122444d1d8",
     "typed_counts.py": "49d55c1758933c337a59ab8ce465ac2722ef973435d8aa902284ca3638741b22",
-    "evidence/typed02.json": "fb0a4c8257a79d870a40c7474d2155f770926f1e3d166973e2d4251167809443"
+    "evidence/typed02.json": "fb0a4c8257a79d870a40c7474d2155f770926f1e3d166973e2d4251167809443",
+    "archive_counts.py": "e1b5a2eef42c957e809358c3263f99467e4bb90ed1933f9f15a02ca55a89f3c4",
+    "evidence/archive02.json": "fc6218bd55c3ce451c1a5cd0e33ff26bfcdad052b0d771662cd1558b27d38454"
   },
   "checked": "2026-12-29",
   "expected": {
@@ -787,6 +792,92 @@
         "unique": 7
       },
       "solutions_including_variants": 60
+    },
+    "archive_counts": {
+      "cases": {
+        "old": {
+          "gold": [
+            771,
+            1187,
+            877,
+            1104
+          ],
+          "total": 3939,
+          "support": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "at_least_ten": true
+        },
+        "revised": {
+          "gold": [
+            774,
+            1187,
+            882,
+            1098
+          ],
+          "total": 3941,
+          "support": [],
+          "at_least_ten": false
+        },
+        "spanish": {
+          "gold": [
+            1084,
+            340,
+            1400,
+            735
+          ],
+          "total": 3559,
+          "support": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            12
+          ],
+          "at_least_ten": true
+        },
+        "explicit": {
+          "gold": [
+            1084,
+            339,
+            1400,
+            735
+          ],
+          "total": 3558,
+          "support": [
+            7
+          ],
+          "at_least_ten": false
+        }
+      },
+      "alignment": {
+        "documents": 119,
+        "sentences": 5195,
+        "distinct_keys": 5170,
+        "duplicate_keys": 25,
+        "changed_sentences": 39,
+        "changed_labels": 52,
+        "kept": 3908,
+        "old_only": 31,
+        "revised_only": 33,
+        "retyped": 18,
+        "old_only_boundaries": 13,
+        "revised_only_boundaries": 15
+      }
     }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
