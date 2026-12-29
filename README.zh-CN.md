@@ -14,6 +14,8 @@
 
 [荷语新版只多两个实体，为何结果相差这么大？](TYPED.md#归档核验) 运行 `python archive_counts.py`，用同一批 12 张表核对两个版本的计数。
 
+[八组比较可能反转，最多几组能同时反转？](REVISIONS.md#中文说明) 运行 `python revision_bounds.py`，复核荷语成绩表的 60 种可行排序。
+
 [三行数据，两两相容，为什么合起来无解？](SHARED.md) 在当前源码目录执行 `python shared_counts.py`，查看三种并列解释。
 
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`

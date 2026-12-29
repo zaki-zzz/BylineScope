@@ -1,11 +1,11 @@
 {
-  "scope": "CoNLL-2002. How many typed gold-count vectors can explain at least 10 of 12 test panels per language with total gold at most 10000?",
-  "overlap": "RECLAIM reconstructs classification metrics. mlscorecheck tests reported scores. The previous replay intersects entity totals across systems.",
-  "difference": "Hold the same class and overall cells fixed. Check whether class hits and predictions can sum to one overall witness per panel.",
-  "baseline": "Check all five rows separately at the proposed class counts and their sum",
-  "method": "Also require both hits and predictions to add up",
-  "unit": "Surviving (language, four-count vector) pairs",
-  "limits": "Exploratory thresholds. At a cap of 5000 both rules retain two candidates. Doubles fit at 10000. Follow-up counts match archived files under stated span rules. No original system predictions or error-rate claim.",
+  "scope": "CoNLL-2002 Dutch. Which exact F1 comparisons survive the revised labels under fixed hypothetical predictions?",
+  "overlap": "CoNLL# and CleanCoNLL study NER corrections. Reiss et al. rescore systems. RECLAIM uses integer constraints on rounded metrics.",
+  "difference": "Compute attainable orders with unobserved predictions. Check disjoint span witnesses on the pinned Dutch test archive separately.",
+  "baseline": "Two affected spans per changed token on each side, adjusted for the same net change",
+  "method": "Use the removed and added typed spans on the same aligned test split",
+  "unit": "Unresolved strict comparisons among 45 eligible pairs",
+  "limits": "A joint three-span bound leaves 18 unresolved. Two incompatible panels exclude 21 other pairs. No original predictions or realized rank changes are inferred.",
   "sources": [
     "https://github.com/phoughton/grim_test",
     "https://github.com/Biajin-PKU/paper-fact-check",
@@ -49,7 +49,11 @@
     "https://aclanthology.org/W02-2024.pdf",
     "https://web.archive.org/web/20220120120650id_/https://www.clips.uantwerpen.be/conll2002/ner.tgz",
     "https://web.archive.org/web/20240119091630id_/https://www.cnts.ua.ac.be/conll2002/ner.tgz",
-    "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/conll2002.zip"
+    "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/conll2002.zip",
+    "https://aclanthology.org/2020.conll-1.16/",
+    "https://aclanthology.org/2023.emnlp-main.533/",
+    "https://aclanthology.org/2024.lrec-main.330/",
+    "https://aclanthology.org/W02-2024/"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -90,15 +94,17 @@
     "typed_counts.py": "49d55c1758933c337a59ab8ce465ac2722ef973435d8aa902284ca3638741b22",
     "evidence/typed02.json": "fb0a4c8257a79d870a40c7474d2155f770926f1e3d166973e2d4251167809443",
     "archive_counts.py": "e1b5a2eef42c957e809358c3263f99467e4bb90ed1933f9f15a02ca55a89f3c4",
-    "evidence/archive02.json": "fc6218bd55c3ce451c1a5cd0e33ff26bfcdad052b0d771662cd1558b27d38454"
+    "evidence/archive02.json": "fc6218bd55c3ce451c1a5cd0e33ff26bfcdad052b0d771662cd1558b27d38454",
+    "revision_bounds.py": "9121f72cbc52439be2cecdb8dcc248d31b7e7780a51fd8cf004b6e1aeb38c430",
+    "revision_spans.py": "b05470bf71d4b30748a7fd4ae82c222d1fd9474912f62f2de42c6ae21003ae95"
   },
   "checked": "2026-12-29",
   "expected": {
-    "baseline": 66,
+    "baseline": 23,
     "clean": 32,
     "injected": 32,
     "missed_injections": 0,
-    "observed": 4,
+    "observed": 8,
     "skill_replays": 64,
     "sources": {
       "events": {
@@ -878,8 +884,584 @@
         "old_only_boundaries": 13,
         "revised_only_boundaries": 15
       }
+    },
+    "revision_bounds": {
+      "feasible": [
+        {
+          "row": 1,
+          "witnesses": [
+            [
+              [
+                622,
+                837,
+                638,
+                908
+              ],
+              [
+                792,
+                1033,
+                911,
+                1125
+              ]
+            ]
+          ],
+          "values": 65,
+          "low": "297400/3901",
+          "high": "303800/3901"
+        },
+        {
+          "row": 2,
+          "witnesses": [
+            [
+              [
+                610,
+                814,
+                551,
+                933
+              ],
+              [
+                745,
+                1042,
+                746,
+                1246
+              ]
+            ]
+          ],
+          "values": 65,
+          "low": "14385/193",
+          "high": "14705/193"
+        },
+        {
+          "row": 4,
+          "witnesses": [
+            [
+              [
+                587,
+                752,
+                581,
+                934
+              ],
+              [
+                724,
+                1108,
+                793,
+                1301
+              ]
+            ]
+          ],
+          "values": 65,
+          "low": "564600/7867",
+          "high": "577400/7867"
+        },
+        {
+          "row": 5,
+          "witnesses": [
+            [
+              [
+                621,
+                740,
+                569,
+                891
+              ],
+              [
+                799,
+                991,
+                789,
+                1284
+              ]
+            ]
+          ],
+          "values": 65,
+          "low": "139500/1951",
+          "high": "142700/1951"
+        },
+        {
+          "row": 6,
+          "witnesses": [
+            [
+              [
+                596,
+                714,
+                538,
+                866
+              ],
+              [
+                783,
+                1005,
+                764,
+                1115
+              ]
+            ]
+          ],
+          "values": 65,
+          "low": "67075/951",
+          "high": "68675/951"
+        },
+        {
+          "row": 7,
+          "witnesses": [
+            [
+              [
+                565,
+                765,
+                478,
+                905
+              ],
+              [
+                679,
+                1051,
+                632,
+                1377
+              ]
+            ]
+          ],
+          "values": 65,
+          "low": "2235/32",
+          "high": "6865/96"
+        },
+        {
+          "row": 8,
+          "witnesses": [
+            [
+              [
+                592,
+                712,
+                554,
+                870
+              ],
+              [
+                749,
+                1023,
+                862,
+                1257
+              ]
+            ]
+          ],
+          "values": 65,
+          "low": "67425/979",
+          "high": "6275/89"
+        },
+        {
+          "row": 9,
+          "witnesses": [
+            [
+              [
+                526,
+                712,
+                418,
+                924
+              ],
+              [
+                613,
+                983,
+                530,
+                1514
+              ]
+            ]
+          ],
+          "values": 65,
+          "low": "509800/7581",
+          "high": "174200/2527"
+        },
+        {
+          "row": 10,
+          "witnesses": [
+            [
+              [
+                569,
+                702,
+                465,
+                825
+              ],
+              [
+                892,
+                1234,
+                773,
+                1568
+              ]
+            ]
+          ],
+          "values": 65,
+          "low": "63250/1051",
+          "high": "64850/1051"
+        },
+        {
+          "row": 11,
+          "witnesses": [
+            [
+              [
+                514,
+                751,
+                388,
+                838
+              ],
+              [
+                772,
+                1280,
+                709,
+                1670
+              ]
+            ]
+          ],
+          "values": 65,
+          "low": "123000/2093",
+          "high": "126200/2093"
+        }
+      ],
+      "abstain": [
+        3,
+        12
+      ],
+      "assessed": 45,
+      "abstained_pairs": 21,
+      "token": {
+        "limits": [
+          102,
+          104
+        ],
+        "unresolved": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      "joint": {
+        "limits": [
+          77,
+          79
+        ],
+        "unresolved": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      "span": {
+        "limits": [
+          31,
+          33
+        ],
+        "unresolved": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "reversals": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "ties": []
+      },
+      "orders": {
+        "count": 60,
+        "inversions": {
+          "0": 1,
+          "1": 6,
+          "2": 15,
+          "3": 20,
+          "4": 14,
+          "5": 4
+        },
+        "maximum": 5,
+        "example": [
+          1,
+          2,
+          4,
+          7,
+          6,
+          5,
+          9,
+          8,
+          11,
+          10
+        ],
+        "scores": [
+          "303800/3901",
+          "14705/193",
+          "577400/7867",
+          "6865/96",
+          "68000/951",
+          "139500/1951",
+          "174200/2527",
+          "67475/979",
+          "126200/2093",
+          "63350/1051"
+        ],
+        "positions": {
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "4": [
+            3,
+            4,
+            5
+          ],
+          "5": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "6": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "7": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "8": [
+            6,
+            7,
+            8
+          ],
+          "9": [
+            7,
+            8
+          ],
+          "10": [
+            9,
+            10
+          ],
+          "11": [
+            9,
+            10
+          ]
+        }
+      }
     }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
-  "counts_scope": "One public NER table. Jointly feasible integer counts under pooled scoring vs continuous harmonic overlap. Check 34 original rows separately from six one-cell edits per row. Direct enumeration labels the edits. The minimum across all rows need not be unique or true."
+  "counts_scope": "One public NER table. Jointly feasible integer counts under pooled scoring vs continuous harmonic overlap. Check 34 original rows separately from six one-cell edits per row. Direct enumeration labels the edits. The minimum across all rows need not be unique or true.",
+  "typed_scope": {
+    "scope": "CoNLL-2002. How many typed gold-count vectors can explain at least 10 of 12 test panels per language with total gold at most 10000?",
+    "baseline": "Check all five rows separately at the proposed class counts and their sum",
+    "method": "Also require both hits and predictions to add up",
+    "unit": "Surviving (language, four-count vector) pairs",
+    "limits": "Exploratory thresholds. At a cap of 5000 both rules retain two candidates. Doubles fit at 10000. Follow-up counts match archived files under stated span rules. No original system predictions or error-rate claim."
+  }
 }
