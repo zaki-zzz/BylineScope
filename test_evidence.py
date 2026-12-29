@@ -39,6 +39,14 @@ class EvidenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_changes(files - {path})
 
+    def test_git_subject_is_utf8_even_on_legacy_windows_locales(self):
+        from unittest.mock import patch
+        import reproduce
+        title = "fix: 复核多行共用总数与并列解释"
+        with patch("reproduce.subprocess.check_output", return_value=(title + "\n").encode()) as command:
+            self.assertEqual(reproduce.git("log", "-1", "--format=%s"), title)
+            self.assertIn("i18n.logOutputEncoding=UTF-8", command.call_args.args[0])
+
     def test_unmeasured_commit_is_blocked(self):
         import subprocess
         import tempfile
