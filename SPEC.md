@@ -410,3 +410,36 @@ Neither token-only relaxation asserts attainability on this corpus.
 
 追加对照保留原来的单侧 2E 界，并用合计 3E 界检验结论。
 两种标签数界都只是放宽条件，未声称能在这份语料上达到。
+
+## Whole-sentence sensitivity · 整句标注替换
+
+Frozen before computing the intermediate budgets, 2026-12-29. Keep the
+Dutch archive, old panel constraints, abstentions and fixed hypothetical
+predictions of the revision study. Allow any subset of the changed
+sentences to use revised annotations. Count one unit per whole sentence.
+Report the least budget admitting each strict reversal, ties separately,
+and the maximum jointly attainable inversions of a strict order at each
+budget. Use exact integers. All rows face the same subset in a joint
+witness. Predictions can differ between hypothetical witnesses.
+
+Compare an unconstrained use of the full removed/added counts with
+sentence-aware bounds for the same intermediate budgets. Check both
+endpoints against revision_bounds.py. Export only anonymous numerical
+summaries and a bilingual local page under docs/. Recompute from the
+pinned archive optionally. No text, identities, submissions, per-sentence
+identifiers, probability or historical rank claims.
+
+延用荷语研究的旧版计分约束和弃答范围。每次整句替换标注，计算每对严格
+反转的最低句数、精确平局和同一组替换下严格排名最多同时反转几对。
+不同反例可选择不同假设预测。与忽略句数限制的全量变更界比较。
+仅发布匿名数值。网页本地计算，原始归档由读者选择在本地复核。
+
+Exploratory additions after the first threshold calculation. Retain
+exact costs separately to detect disappearing ties. Give both controls
+the attainable gold totals at each cost and add a stronger control
+using per-sentence maxima. Count unresolved pair-budget cells at upper
+limits 1 through 38. The browser searches from the lowest rank up.
+Compare its 40 exact and 40 cumulative outputs with the Python replay.
+
+首次计算后追加精确句数的平局检查与单句上界对照。各对照共享可达的标注总数，
+按 1 到 38 句上限累计未决格。浏览器从末位逆推，和 Python 逐档交叉核对。

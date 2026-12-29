@@ -246,6 +246,7 @@ def replay():
     import shared_study
     import archive_counts
     import revision_bounds
+    import sentence_budget
     import typed_counts
     from shared_counts import demo, receipt, replay as verify_receipt
 
@@ -256,8 +257,10 @@ def replay():
                               omitted=[x["omitted"] for x in triangle["explanations"]])
     typed = typed_counts.study(typed_counts.load())["summary"]
     revisions = revision_bounds.replay()
-    baseline, observed = revision_bounds.comparison(revisions)
+    sentences = sentence_budget.replay(prior=revisions)
+    baseline, observed = sentence_budget.comparison(sentences)
     return dict(baseline=baseline, observed=observed, revision_bounds=revisions,
+                sentence_budget=sentences,
                 typed_counts=typed, archive_counts=archive_counts.replay(),
                 shared_window=[one["restored_individually"], one["restored_together"]],
                 shared_counts=shared, mean_flags=dict(equality=flags, intervals=outside), clean=len(data),

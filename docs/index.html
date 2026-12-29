@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>BylineScope · Ranking sensitivity</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="compute.js"></script>
+  <script defer src="view.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="https://github.com/zaki-zzz/BylineScope">
+    <svg viewBox="0 0 34 30" width="32" height="30" aria-hidden="true">
+      <path d="M1 5h8l16 20h8M1 25h8L25 5h8" stroke="#d6eb83" stroke-width="3" fill="none"/>
+      <path d="M1 15h7m18 0h7" stroke="white" stroke-width="3"/>
+    </svg>BylineScope</a>
+  <span class="navtag" data-t="lab"></span>
+  <a href="https://github.com/zaki-zzz/BylineScope/blob/main/SENTENCES.md" data-t="method"></a>
+  <button id="language" lang="zh">中文</button>
+</div></header>
+<main class="wrap">
+  <div class="eyebrow">CoNLL–2002 &nbsp; / &nbsp; NED &nbsp; / &nbsp; <span data-t="task"></span></div>
+  <h1 data-t="title"></h1>
+  <p class="lede" data-t="intro"></p>
+  <noscript>Enable JavaScript to compute the study. 请启用 JavaScript 在本机复算。</noscript>
+  <section class="instrument">
+    <div class="panel">
+      <div class="kicker"><span>01</span> <label for="k" data-t="choose"></label></div>
+      <div class="modes">
+        <button id="upto" aria-pressed="true" data-t="upto"></button>
+        <button id="exact" aria-pressed="false" data-t="exact"></button>
+      </div>
+      <div class="reading"><output for="k" id="value">35</output> / 39 <span data-t="sentences"></span></div>
+      <input type="range" min="0" max="39" value="35" step="1" id="k">
+      <div id="presets"></div>
+      <div class="metrics" aria-live="polite">
+        <div><span data-t="separate"></span><b id="pairs"></b></div>
+        <div><span data-t="joint"></span><b id="maximum"></b></div>
+        <div><span data-t="ties"></span><b id="ties"></b></div>
+      </div>
+      <p class="hint" data-t="limit"></p>
+    </div>
+    <div class="figure">
+      <div class="kicker"><span>02</span> <h2 data-t="witness"></h2></div>
+      <div class="cols"><span data-t="original"></span><span data-t="revised"></span></div>
+      <div id="plot"></div>
+      <p id="details"></p>
+    </div>
+  </section>
+  <section class="inspect">
+    <div class="kicker"><span>03</span> <h2 data-t="first"></h2></div>
+    <p data-t="select"></p>
+    <div class="evidence">
+      <div id="bars"></div>
+      <div class="proof">
+        <h3 id="which"></h3>
+        <p id="case"></p>
+        <div id="math"></div>
+        <p id="tie"></p>
+        <button id="show" data-t="jump"></button>
+      </div>
+    </div>
+  </section>
+  <details>
+    <summary data-t="replay"></summary>
+    <p data-t="constraints"></p>
+    <p data-t="how"></p>
+    <p data-t="command"></p><code>python sentence_budget.py</code>
+    <p><a href="https://aclanthology.org/W02-2024.pdf#page=4" data-t="table"></a> ·
+       <a href="https://github.com/zaki-zzz/BylineScope/blob/main/SENTENCES.md" data-t="method"></a> ·
+       <a href="https://github.com/zaki-zzz/BylineScope/blob/main/sentence_budget.py">Python</a></p>
+  </details>
+  <footer><span data-t="local"></span><a href="https://github.com/zaki-zzz/BylineScope">GitHub ↗</a></footer>
+</main>
+</body>
+</html>

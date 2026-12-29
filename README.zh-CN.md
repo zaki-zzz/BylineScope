@@ -2,6 +2,8 @@
 
 **在本机核对论文署名脚注，复算表格里的数字。** 点开一处差异，回到原文，看看舍入能否解释它。
 
+**[直接试算排名变化](https://zaki-zzz.github.io/BylineScope/#zh)** · 在荷语算例中，换 5 句标注就可能反转一对排名，同时反转 5 对至少要换 35 句。[查看条件与复算方法](SENTENCES.md#中文)。
+
 **[下载当前源码](https://github.com/zaki-zzz/BylineScope/archive/refs/heads/main.zip)** · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0-windows-x64.zip) · [试读示例 PDF](READER.md) · [English](README.md)
 
 解压当前源码，打开 `index.html`，依次点「证据包 → 打开收到的证据包 → 试用证据关系图」。从虚构示例的差异项跳回原表，检查计算口径。单凭差异不能判断学术不端。
