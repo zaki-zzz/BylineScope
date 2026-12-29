@@ -10,6 +10,10 @@
 
 [通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0.zip) · [SHA-256 校验文件](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.12.0) · [学术诚信核查标准](INTEGRITY.md)
 
+[逐行看有 11 张表相容，加起来为什么一张都不行？](TYPED.md#中文说明) 在当前源码目录运行 `python typed_counts.py`，用 12 篇参赛论文核对候选计数。
+
+[荷语新版只多两个实体，为何结果相差这么大？](TYPED.md#归档核验) 运行 `python archive_counts.py`，用同一批 12 张表核对两个版本的计数。
+
 [三行数据，两两相容，为什么合起来无解？](SHARED.md) 在当前源码目录执行 `python shared_counts.py`，查看三种并列解释。
 
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`

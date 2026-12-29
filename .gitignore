@@ -32,3 +32,5 @@ review-*.md
 !/evidence/claim.json
 !/evidence/means.json
 !/evidence/conll03.json
+!/evidence/typed02.json
+!/evidence/archive02.json
