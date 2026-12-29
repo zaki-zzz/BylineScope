@@ -294,3 +294,35 @@ through the cap. The four feasible edits are outside this partition.
 在原本不相容的 200 例中，逐例求首次出现并列单行解释的半径和总数。仅记录先于
 全表恢复相容的并列，区分直接恢复相容、始终唯一和先出现并列三种情形。
 这是对构造对照的事后分析，不推广至真实错误或其他语料。
+
+## Typed entity counts v1 · 分项计数与汇总相加
+
+Exploratory CoNLL-2002 numerical replay. Match 12 test panels per language
+by exact overall triple against the organizer's Table 1. Do not use the
+baseline as a participant. Keep the other five test panels separate.
+One observation is a panel, not an independent corpus. Only display scores,
+paper identifiers and table locators. Keep PDF and corpus text out of Git.
+
+For each of LOC, MISC, ORG and PER, enumerate gold G, true positives t and
+predictions n, all positive integers with t ≤ min(G,n). Check 100t/n, 100t/G
+and 200t/(G+n) against closed rounding bins of ±0.005 percentage points.
+Require the same four gold counts across supporting panels. Allow t,n to
+vary by panel. Both methods require a feasible overall row at the sum of G.
+The separate check permits its own overall t,n. The additive check also
+requires those to equal the sums of the four class values for some witnesses.
+
+At sum G ≤ 10,000, count (language, ordered four-count vector) pairs supported
+by at least 10 of 12 panels under each rule. Retain all alternatives and
+supporting row numbers for thresholds 9 through 12, also at 5,000. These
+bounds and thresholds were chosen after exploratory inspection. Separately
+enumerate every full panel solution up to 5,000 and compare the number of
+distinct feasible totals per panel against using only overall scores.
+Report empty sets and ties. Hash the canonical output. Never infer historical
+truth, prevalence or intent. Optional local source checks verify file identity
+only. No changes to the table skill, MCP, scoring of individuals or Audit 100.
+
+使用同一组分项和汇总成绩。两种检查都要求四类标注数之和等于总数。
+分别可行允许汇总行独立选命中数和预测数。联合检查要求存在一组整数见证，
+使各类命中数和预测数分别相加也恰好等于汇总值。两种语言独立计数。
+保留每个候选及支持它的行号，单列五组额外方法和所有无解情况。
+这些上限和门槛是探索后的选择。复算只能证明给定模型下的相容性。
