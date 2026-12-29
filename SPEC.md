@@ -358,3 +358,55 @@ The number of label differences, changed sentences and span differences
 have different units. These are post hoc alignment diagnostics.
 按文档内的句子词序列对齐。重复句的标签多重集发生变化时停止比较。
 分别报告变化的词标记数、句数和实体跨度数，跨度相同但类型改变时两侧各计一次。
+
+## Fixed predictions under revised labels · 固定预测的重评分边界
+
+Exploratory follow-up, 2026-12-29. [CoNLL#](https://aclanthology.org/2024.lrec-main.330/)
+and [CleanCoNLL](https://aclanthology.org/2023.emnlp-main.533/) already study
+NER label changes. For the [2002 Dutch test](https://aclanthology.org/W02-2024/)
+ask which exact pooled F1 comparisons could change **without access to
+submitted predictions**. Use the same archived panel ordinals, scores,
+alignment and closed rounding assumptions as [the typed study](TYPED.md).
+Keep all additive old-count witnesses. Abstain on empty panels and count
+their pairs separately. Do not infer actual changes, rankings of people,
+test validity or causes.
+
+Fix a flat nonoverlapping typed prediction set for each panel across the two
+aligned versions, independently across panels. Unit of overlap is a typed
+span with identical boundaries. First bound the possible change of hits
+using only the number E of changed token tags (each can affect at most
+two old and two revised spans for valid IOB2), and the old and new totals.
+Apply the net change of span count to both sides of this bound. Compare
+this relaxation to using actual removed and added span counts. Count pairs
+whose original strict order is no longer guaranteed by each bound, using
+exact ratios and the same old scoring inputs. Treat a tie separately from
+a reversal. Report all achievable new hit counts or justify endpoints,
+explicitly verifying sufficient class counts, disjointness and available
+outside tokens. Stop on a failed construction. Keep any reconstructed
+predictions hypothetical and in memory only.
+
+For feasible panels, compute jointly achievable strict orders, rank ranges
+and maximum simultaneous inversions relative to their old ordering. Report
+whether any exact ties are possible. Use independent tests including
+noncontiguous score sets, overlapping but disjoint discrete values, and
+pairs whose potential reversals cannot all occur together. The default
+offline replay reads only published numerical summaries. With an optional
+local pinned archive verify the summaries and prediction constructions
+directly. Do not run archived programs, distribute text or predictions,
+edit earlier measurements, or change the public table tool and MCP.
+
+固定原有四类和汇总行的计分约束，枚举荷语旧版标注下的全部整数解。
+同一张表的假设预测在两版中保持不变，每个系统可以有不同预测。
+先按标签改动数给出保守界，再用实体跨度差集收紧。无解表、无法保证顺序、
+严格可反转和精确并列分开报告。列出联合可达的严格排序数、各行名次范围及
+同时可反转的最多对数。只在内存中构造假设例。默认读取数值摘要，另可指定
+本地原始归档复核。结论限定为这些表格和评分假设下的可能性。
+
+Additional sensitivity control after inspecting span counts, before the
+production ranking replay. Retain the planned 2E-per-side control. Also
+use removed + added ≤ 3E for aligned valid IOB2, with a separate proof and
+small exhaustive checks. Apply the net difference to this bound too.
+Neither token-only relaxation asserts attainability on this corpus.
+
+追加对照保留原来的单侧 2E 界，并用合计 3E 界检验结论。
+两种标签数界都只是放宽条件，未声称能在这份语料上达到。
