@@ -26,6 +26,10 @@ python linked_counts.py --pooled 5648 88.99 88.54 88.76
 python linked_counts.py --pooled 5648 88.99 88.54 88.77
 ```
 
+[What if the total could change?](SHARED.md) Check all tied minimum omissions with `python shared_counts.py`.
+
+[标注总数可能有偏差时，哪些行需要复核？](SHARED.md) 运行 `python shared_counts.py` 查看并列解释。
+
 ## Evidence · 证据
 
 Source checked 2026-12-27. Tjong Kim Sang & De Meulder (2003),

@@ -21,7 +21,9 @@ def require(ok, reason):
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+    # Commit subjects are UTF-8 even when the Windows console defaults to GBK.
+    raw = subprocess.check_output(["git", "-c", "i18n.logOutputEncoding=UTF-8", *args], cwd=ROOT)
+    return raw.decode("utf-8", errors="surrogateescape").strip()
 
 
 def verify_record(record, today, promote=False):

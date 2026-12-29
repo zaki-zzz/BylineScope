@@ -216,3 +216,81 @@ is saved in the repository or published as an artifact. Default checks
 remain independent of the publisher's network availability.
 
 手动勾选原件检查时，三系统分别临时下载原文，先核对摘要再提取。常规复算离线。
+
+## Shared counts v1 · 多行共用标注总数
+
+Reviewed 2026-12-29. [RECLAIM](https://github.com/fgiobergia/RECLAIM),
+[mlscorecheck](https://github.com/FalseNegativeLab/mlscorecheck) and
+[correction subsets](https://ijcai.org/proceedings/2013/98) precede this work.
+The existing [CoNLL-2003 replay](COUNTS.md) intersects unedited rows. Here
+test bounded uncertainty in a shared total. Explain an empty intersection
+even when every row individually has a witness. Report all tied smallest
+sets of rows to set aside, without claiming the rows are wrong.
+
+A local UTF-8 object has exactly locator (printable nonblank text up to
+200 characters), pooled (boolean confirming shared pooled counts),
+gold (inclusive pair of integers in 1..1000000 spanning at most 4096
+values), rows (1..32 objects with distinct positive row numbers up to
+1000000 and precision, recall, f1 using the v1 counts bins). Reject
+duplicate keys, malformed values, extra fields and requests over 64 KiB.
+Never open locators. False pooled abstains. Keep existing count CLI,
+skill, MCP, receipts, PDF and Audit 100 semantics unchanged.
+
+For each G collect every row without a witness. Minimize the size of
+that set and group all optimal G values by the exact omitted row tuple.
+Include integer witnesses for all retained rows at the smallest G in
+each group. Return all rows feasible in isolation, every optimal group,
+and, if infeasible, one inclusion-minimal conflicting subset. Removing
+any one member of this subset must leave a feasible subset. This subset
+need not be shortest or unique. Empty retained sets are allowed. Bind
+the request and computed result to schema bylinescope.shared-counts.v1
+by SHA-256 of sorted compact UTF-8 JSON. Recompute the complete receipt
+for replay. A matching digest establishes no source or authorship.
+
+**Exploratory controls.** Reuse the fixed 34 rows and all 204 one-cell
+edits. Keep languages separate. Compare allowing each row its own total
+to requiring one for all 17, with identical inclusive radii 0, 1, 10,
+100 and 1000 around Table 2. Radius 1 was previously inspected. Count
+edits infeasible at the stated total that become compatible under each
+rule, retaining the four originally feasible edits. For inconsistent
+tables report unique versus tied one-row omissions, the number of edits
+where the changed row is absent from the explanations, and results for
+both unmodified tables. Recheck narrow windows independently and include
+wide-window counterexamples. These are sensitivity counts, not estimates
+of a paper error rate or independent samples.
+
+给多行同口径汇总分数指定标注总数的整数范围。列出所有最少暂时移开的行集合、
+对应总数和保留行的整数见证。无解时另列一个删除任意一行便可行的冲突子集。
+两种集合含义不同，均不判定哪个值有误。口径未确认则弃答。沿用同一表格的
+204 次单格变动，比较逐行任选总数与全表共用总数。分别报告可解释、唯一与
+并列情形，保留扩大范围时失去区分能力的案例。半径 1 已经看过，属于探索性复核。
+
+**Post hoc extension.** After inspecting the five bounded windows, scan
+the full 1..Table 1 token cap separately for each language. For each edit
+return the minimum absolute distance from Table 2 to a compatible total,
+including every tied closest total, once for the changed row alone and once
+for the table. The other unchanged rows all work at their original total.
+Use null and an empty list for no solution. Cross-check forward and inverse
+sets for every source row and every edit. Do not extrapolate beyond the cap.
+The study's fixed-paper sweep is separate from the interactive window limit.
+
+五个窗口算完后追加探索。对每次改动求最近的可行总数，保留并列与无解，
+上限为表 1 的测试词数。每个可行集合均通过正向和逆向两套算法核对。
+仅限测试实体互不重叠、每个实体至少占一个词的假设。
+
+**Post hoc localization boundary.** The English row 9 precision control
+revealed tied omissions before the entire table became compatible. For
+each of the 200 edits incompatible at the stated total, determine the
+first radius at which the changed row ceases to be the unique minimum
+omission. At every radius before joint compatibility the changed row is
+an optimal singleton, since the original total is still in range. A tie
+starts when some other singleton suffices. Count an alternative only
+strictly before full compatibility. If the events coincide, compatibility
+takes priority. Report the earliest tied (omission, G) witnesses, cases
+that become compatible directly, and edits that stay uniquely localized
+through the cap. The four feasible edits are outside this partition.
+
+英文第 9 行的人工改动出现了先失去唯一定位、再恢复全表相容的情况。追加检验：
+在原本不相容的 200 例中，逐例求首次出现并列单行解释的半径和总数。仅记录先于
+全表恢复相容的并列，区分直接恢复相容、始终唯一和先出现并列三种情形。
+这是对构造对照的事后分析，不推广至真实错误或其他语料。

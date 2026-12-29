@@ -1,11 +1,11 @@
 {
-  "scope": "32 synthetic rounded means with known hidden values and 32 injected discrepancies.",
-  "overlap": "GRIM checks granularity constraints. Paper fact-checking tools already test internal consistency.",
-  "difference": "Quantify false flags from strict printed equality using known pre-rounding values and a three-unit perturbation control.",
-  "baseline": "Exact equality on the printed decimal mean",
-  "method": "Closed half-unit intervals for inputs and output",
-  "unit": "False flags on 32 clean displayed means",
-  "limits": "Synthetic arithmetic only. No head-to-head result against another product, OCR, identity or misconduct inference.",
+  "scope": "CoNLL-2003, 204 artificial edits. Of 200 incompatible at the printed total, how many become feasible if it may move by one?",
+  "overlap": "RECLAIM and mlscorecheck use metric constraints. Minimal correction sets are established. The previous replay intersects unchanged rows.",
+  "difference": "Keep the same 17 rows and three candidate totals per language. Compare separate vs shared totals, explain ties and widen the window to the token cap.",
+  "baseline": "Each row may choose its own total within one",
+  "method": "All rows of one language must share a total within one",
+  "unit": "Edits that recover compatibility in this window",
+  "limits": "Exploratory sensitivity to a common-count assumption. Wider windows restore 151 of the 200 edits. No software ranking, prevalence estimate or author judgment.",
   "sources": [
     "https://github.com/phoughton/grim_test",
     "https://github.com/Biajin-PKU/paper-fact-check",
@@ -30,7 +30,8 @@
     "https://support.orcid.org/hc/en-us/articles/360006897674-Structure-of-the-ORCID-Identifier",
     "https://aclanthology.org/W03-0419.pdf",
     "https://github.com/FalseNegativeLab/mlscorecheck",
-    "https://github.com/fgiobergia/RECLAIM"
+    "https://github.com/fgiobergia/RECLAIM",
+    "https://ijcai.org/proceedings/2013/98"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -65,11 +66,13 @@
     "evidence/conll03.json": "4e1e328910831b96cbe35c5bcd13c768d5d71a2176aa5b888ec30ad2841c9653",
     "linked_counts.py": "750c367451cecb095f159b968b5a7d661ae7300e2bc71c0ff1ce2f5453d1ffe2",
     "count_inverse.py": "21ad477822b59853bc648f41575f2cdc1b806507ea105db54fb229b2cc31d6f6",
-    "count_pdf.py": "8db58081b7b590aa4dfc0832550d0064be0e0e54c3f280c50fcb2013d7d7f61d"
+    "count_pdf.py": "8db58081b7b590aa4dfc0832550d0064be0e0e54c3f280c50fcb2013d7d7f61d",
+    "shared_counts.py": "78d6254b99f1044ee030471b050b8940b7bb30bb53fd13ccccb921845601dd99",
+    "shared_study.py": "5d01d1a57de3cc177877b337073ec6e392d10c60d6049706313d5e122444d1d8"
   },
-  "checked": "2026-12-27",
+  "checked": "2026-12-29",
   "expected": {
-    "baseline": 19,
+    "baseline": 39,
     "clean": 32,
     "injected": 32,
     "missed_injections": 0,
@@ -235,6 +238,239 @@
         "count_flags": 0
       },
       "tool_checks": 238
+    },
+    "mean_flags": {
+      "equality": 19,
+      "intervals": 0
+    },
+    "shared_counts": {
+      "languages": {
+        "English": {
+          "cap": 46435,
+          "edits": 102,
+          "gold": 5648,
+          "incompatible_at_stated": 99,
+          "individual_to_cap": {
+            "first": 1,
+            "never": 25,
+            "restored": 74
+          },
+          "localization": {
+            "always_unique": 25,
+            "compatible_first": 11,
+            "tied_first": 63
+          },
+          "original_shared": true,
+          "rows": 17,
+          "shared_to_cap": {
+            "first": 3407,
+            "never": 25,
+            "restored": 74
+          },
+          "windows": [
+            {
+              "changed_row_absent": 0,
+              "compatible_at_stated": 3,
+              "radius": 0,
+              "restored_individually": 0,
+              "restored_together": 0,
+              "tied": 0,
+              "unique": 99
+            },
+            {
+              "changed_row_absent": 0,
+              "compatible_at_stated": 3,
+              "radius": 1,
+              "restored_individually": 35,
+              "restored_together": 0,
+              "tied": 0,
+              "unique": 99
+            },
+            {
+              "changed_row_absent": 0,
+              "compatible_at_stated": 3,
+              "radius": 10,
+              "restored_individually": 57,
+              "restored_together": 0,
+              "tied": 0,
+              "unique": 99
+            },
+            {
+              "changed_row_absent": 0,
+              "compatible_at_stated": 3,
+              "radius": 100,
+              "restored_individually": 66,
+              "restored_together": 0,
+              "tied": 0,
+              "unique": 99
+            },
+            {
+              "changed_row_absent": 0,
+              "compatible_at_stated": 3,
+              "radius": 1000,
+              "restored_individually": 72,
+              "restored_together": 0,
+              "tied": 0,
+              "unique": 99
+            }
+          ]
+        },
+        "German": {
+          "cap": 51943,
+          "edits": 102,
+          "gold": 3673,
+          "incompatible_at_stated": 101,
+          "individual_to_cap": {
+            "first": 1,
+            "never": 24,
+            "restored": 77
+          },
+          "localization": {
+            "always_unique": 24,
+            "compatible_first": 21,
+            "tied_first": 56
+          },
+          "original_shared": true,
+          "rows": 17,
+          "shared_to_cap": {
+            "first": 3673,
+            "never": 24,
+            "restored": 77
+          },
+          "windows": [
+            {
+              "changed_row_absent": 0,
+              "compatible_at_stated": 1,
+              "radius": 0,
+              "restored_individually": 0,
+              "restored_together": 0,
+              "tied": 0,
+              "unique": 101
+            },
+            {
+              "changed_row_absent": 0,
+              "compatible_at_stated": 1,
+              "radius": 1,
+              "restored_individually": 4,
+              "restored_together": 0,
+              "tied": 0,
+              "unique": 101
+            },
+            {
+              "changed_row_absent": 0,
+              "compatible_at_stated": 1,
+              "radius": 10,
+              "restored_individually": 50,
+              "restored_together": 0,
+              "tied": 0,
+              "unique": 101
+            },
+            {
+              "changed_row_absent": 0,
+              "compatible_at_stated": 1,
+              "radius": 100,
+              "restored_individually": 74,
+              "restored_together": 0,
+              "tied": 0,
+              "unique": 101
+            },
+            {
+              "changed_row_absent": 0,
+              "compatible_at_stated": 1,
+              "radius": 1000,
+              "restored_individually": 77,
+              "restored_together": 0,
+              "tied": 0,
+              "unique": 101
+            }
+          ]
+        }
+      },
+      "overall": {
+        "edits": 204,
+        "incompatible_at_stated": 200,
+        "individual_to_cap": {
+          "first": 1,
+          "never": 49,
+          "restored": 151
+        },
+        "localization": {
+          "always_unique": 49,
+          "compatible_first": 32,
+          "tied_first": 119
+        },
+        "shared_to_cap": {
+          "first": 3407,
+          "never": 49,
+          "restored": 151
+        },
+        "windows": [
+          {
+            "changed_row_absent": 0,
+            "compatible_at_stated": 4,
+            "radius": 0,
+            "restored_individually": 0,
+            "restored_together": 0,
+            "tied": 0,
+            "unique": 200
+          },
+          {
+            "changed_row_absent": 0,
+            "compatible_at_stated": 4,
+            "radius": 1,
+            "restored_individually": 39,
+            "restored_together": 0,
+            "tied": 0,
+            "unique": 200
+          },
+          {
+            "changed_row_absent": 0,
+            "compatible_at_stated": 4,
+            "radius": 10,
+            "restored_individually": 107,
+            "restored_together": 0,
+            "tied": 0,
+            "unique": 200
+          },
+          {
+            "changed_row_absent": 0,
+            "compatible_at_stated": 4,
+            "radius": 100,
+            "restored_individually": 140,
+            "restored_together": 0,
+            "tied": 0,
+            "unique": 200
+          },
+          {
+            "changed_row_absent": 0,
+            "compatible_at_stated": 4,
+            "radius": 1000,
+            "restored_individually": 149,
+            "restored_together": 0,
+            "tied": 0,
+            "unique": 200
+          }
+        ]
+      },
+      "detail_sha256": "f54e6f1aaeecb9286560d0ebdd8b810d633ef2727e3e494582618c6b9c7c1d14",
+      "triangle": {
+        "conflict": [
+          1,
+          2,
+          3
+        ],
+        "omitted": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      }
     }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
