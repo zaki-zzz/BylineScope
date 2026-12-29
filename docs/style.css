@@ -1,0 +1,118 @@
+:root {
+  --zz-bg-stone:#f6f7f4; --zz-surface:#fff; --zz-surface-muted:#edf1ed;
+  --zz-pine:#142f2d; --zz-ink:#142825; --zz-ink-muted:#4b5e58;
+  --zz-accent-ink:#155e4b; --zz-lime:#d6eb83; --zz-border:#cdd7d0;
+  --zz-border-strong:#9db0a5; --zz-focus:#0052a6;
+  font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+  text-autospace:normal;
+  text-spacing-trim:space-first;
+  color:var(--zz-ink);
+  background:var(--zz-bg-stone);
+}
+* {box-sizing:border-box}
+:lang(zh) {letter-spacing:0}
+:focus-visible {outline:3px solid var(--zz-focus); outline-offset:3px}
+body, h1, h2, h3, p {margin:0}
+.wrap {width:min(1080px,92%); margin:auto}
+a {color:var(--zz-accent-ink); text-underline-offset:3px; font-weight:600}
+header {background:var(--zz-pine); color:white}
+header a {color:inherit; text-decoration:none}
+header a:hover {text-decoration:underline}
+header :focus-visible {outline-color:var(--zz-lime)}
+.nav, .brand, .cols, footer, .kicker, .metrics div, .bar {display:flex; align-items:center}
+.nav {gap:24px; height:62px; font-size:14px}
+.brand {gap:10px; font-size:19px; font-weight:730; margin-right:auto}
+.navtag {font-size:13px; color:var(--zz-border)}
+button {font:inherit; font-weight:600; color:inherit; cursor:pointer; background:white;
+  border:1px solid var(--zz-border-strong); border-radius:6px; min-height:36px; padding:5px 11px}
+button:hover {border-color:var(--zz-accent-ink); background:var(--zz-surface-muted)}
+#language {background:transparent; border-color:var(--zz-border-strong); min-width:66px}
+#language:hover {color:var(--zz-lime)}
+.eyebrow, .kicker span, .reading, .metrics b, #presets, .cols, .bar, #math, code {
+  font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+.eyebrow {margin:32px 0 9px; font-size:13px; font-weight:700; color:var(--zz-accent-ink)}
+h1 {font-size:clamp(25px,3vw,38px); line-height:1.2; text-wrap:balance}
+p {color:var(--zz-ink-muted); font-size:15px}
+.lede {margin:12px 0 24px; max-width:900px; font-size:16px}
+.instrument, .inspect, details {border:1px solid var(--zz-border); background:var(--zz-surface); border-radius:12px}
+.instrument, .evidence {display:grid; grid-template-columns:36% 1fr}
+.panel, .figure, .inspect {padding:24px; min-width:0}
+.panel {background:var(--zz-surface-muted); border-right:1px solid var(--zz-border); border-radius:12px 0 0 12px}
+.kicker {gap:10px; font-weight:700}
+.kicker span {color:var(--zz-accent-ink); font-size:14px; border-right:1px solid var(--zz-border-strong); padding-right:10px}
+h2, h3 {font-size:17px; line-height:1.3}
+.modes, #presets {display:flex; gap:6px; font-size:14px}
+.modes {margin-top:20px}
+.modes button, #presets button {flex:1; padding:4px}
+button[aria-pressed=true] {background:var(--zz-pine); border-color:var(--zz-pine); color:var(--zz-lime)}
+.reading {margin-top:14px; font-size:18px; color:var(--zz-ink-muted)}
+#value {color:var(--zz-ink); font-size:42px; font-weight:700}
+input {display:block; width:100%; height:24px; margin:0 0 10px; cursor:pointer; accent-color:var(--zz-accent-ink)}
+.metrics {margin:20px 0 12px; font-size:15px}
+.metrics div {justify-content:space-between; border-top:1px solid var(--zz-border); min-height:41px; gap:8px}
+.metrics b {font-size:22px}
+.hint, #details {font-size:14px}
+.cols, footer {justify-content:space-between; color:var(--zz-ink-muted); font-size:13px}
+.cols {margin:18px 0 8px}
+#plot {position:relative; display:grid; grid-template-columns:1fr 1fr; gap:0 28%}
+#plot svg {position:absolute; left:36%; width:28%; height:100%; overflow:visible}
+#plot path {fill:none; stroke:var(--zz-border-strong); stroke-width:1.5; vector-effect:non-scaling-stroke}
+#plot path.changed {stroke:var(--zz-accent-ink); stroke-width:2.5}
+.cell {height:33px; display:flex; align-items:center; justify-content:space-between; font-size:15px; border-bottom:1px solid var(--zz-surface-muted)}
+.cell b {font-weight:600; font-size:14px}
+.cell:nth-of-type(odd) {padding-right:12px}
+.cell:nth-of-type(even) {padding-left:12px}
+.changed b {color:var(--zz-accent-ink); font-weight:750}
+#details {margin-top:16px}
+.inspect, details {margin-top:18px}
+.inspect p, details p {margin:10px 0}
+.evidence {margin-top:18px; grid-template-columns:1.2fr 1fr; gap:36px; align-items:start}
+#bars {display:grid; gap:3px}
+.bar {width:100%; gap:12px; justify-content:space-between; border:1px solid transparent; font-size:14px}
+.bar i {height:6px; flex:1; background:var(--zz-surface-muted)}
+.bar em {display:block; height:100%; background:var(--zz-accent-ink)}
+.bar[aria-pressed=true] i {background:var(--zz-ink-muted)}
+.bar[aria-pressed=true] em {background:var(--zz-lime)}
+.bar span:first-child {width:48px; text-align:left}
+.bar span:last-child {width:26px; text-align:right}
+.proof {padding:20px; background:var(--zz-surface-muted); border-radius:8px}
+#math {font-size:14px; line-height:1.9; color:var(--zz-accent-ink); font-weight:700}
+#show {font-size:14px}
+details {padding:16px 24px}
+summary {cursor:pointer; font-weight:650}
+footer {padding:20px 0 36px; gap:20px}
+@media(max-width:850px) {
+  .instrument {grid-template-columns:40% 1fr}
+  .panel, .figure, .inspect {padding:16px}
+  .evidence {gap:16px; grid-template-columns:1fr 1fr}
+  #plot {gap:0 24%}
+  #plot svg {left:38%; width:24%}
+  .navtag {display:none}
+}
+@media(max-width:720px) {
+  .instrument, .evidence {grid-template-columns:1fr}
+  .panel {border-radius:12px 12px 0 0; border-right:none; border-bottom:1px solid var(--zz-border)}
+  .nav {gap:14px; height:54px; font-size:13px}
+  .brand {font-size:16px; gap:6px}
+  .brand svg {width:24px}
+  .eyebrow {margin-top:20px}
+  .lede {font-size:15px; margin-bottom:16px}
+  .modes, .reading {margin-top:8px}
+  #value {font-size:32px}
+  .metrics {margin:12px 0 8px; font-size:14px}
+  .metrics div {min-height:34px}
+  .metrics b {font-size:18px}
+  .cell, .cell b, .cols {font-size:12px}
+  .cell:nth-of-type(odd) {padding-right:5px}
+  .cell:nth-of-type(even) {padding-left:5px}
+  .proof {padding:14px}
+  #math {font-size:13px}
+}
+@media(max-width:380px) {
+  .nav {gap:9px}
+  .nav a:not(.brand) {display:none}
+  .cell, .cell b {font-size:11px}
+  #plot {gap:0 18%}
+  #plot svg {left:41%; width:18%}
+}
