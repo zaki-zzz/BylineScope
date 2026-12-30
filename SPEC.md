@@ -502,7 +502,9 @@ reversals. Export no row-level text.
 
 2026-12-31 local, written after studying BylineScope #18 and its post-hoc example 02/09. Before computing the joint distribution here. No external registration. AI-assisted internal extension.
 
-Closest comparisons checked 2026-12-31. [CoNLL#](https://aclanthology.org/2024.lrec-main.330/) analyzes corrected test data. [CrossWeigh](https://aclanthology.org/D19-1519/) provides CoNLL++ revisions. [BylineScope #18](https://github.com/zaki-zzz/BylineScope/pull/18) measures pairs of observed output files separately. Earlier Dutch analyses studied hypothetical predictions. This control asks how many pair reversals co-occur when one and the same set of sentences is changed for the entire table of fixed English predictions. No priority claim.
+Closest comparisons checked 2026-12-31. [CoNLL#](https://aclanthology.org/2024.lrec-main.330/) analyzes corrected test data. [CrossWeigh](https://aclanthology.org/D19-1519/) provides CoNLL++ revisions. [BylineScope #18](https://github.com/zaki-zzz/BylineScope/pull/18) measures pairs of observed output files separately. Earlier Dutch analyses studied hypothetical predictions. The [earlier ten-file release](https://github.com/zaki-zzz/BylineScope/releases/tag/fixed-outputs-v1) already counted one- and two-sentence changes from the original labels on flat outputs. All four corresponding histograms and pair counts match that supplement. This extension includes all twelve files, both directions and three-sentence changes.
+
+This control asks how many pair reversals co-occur when one and the same set of sentences is changed for the entire table of fixed English predictions. No priority claim.
 
 Input evidence/outputs03.json from BylineScope ff75fb5, SHA-256 6f835875c0a745bc4a161e44e3cfca85003cfccea00e453df1f1d99d78dea130. Sole data source, no text or identifying data needed. 186 changed sentences compressed as (gold delta, 12 hit deltas in file order, multiplicity). Each distinct choice of sentence indices has weight one.
 

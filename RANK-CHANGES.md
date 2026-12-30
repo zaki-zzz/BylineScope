@@ -4,6 +4,8 @@
 
 How many two-sentence revisions change the ordering of twelve fixed prediction files? Adding up the 66 pairwise counts gives 3,674 reversal events. **3,388 distinct revisions** produce those events. One revision can change several comparisons.
 
+The [earlier ten-file release](https://github.com/zaki-zzz/BylineScope/releases/tag/fixed-outputs-v1) already counted one- and two-sentence changes from the original labels on flat outputs. All four corresponding histograms and pair counts match that supplement. This extension includes all twelve files, both directions and three-sentence changes.
+
 Take the [12 English test outputs](https://github.com/neulab/SpanNER/tree/dc9af161f54a9f866fddbba3f24bd54b3808b99a/combination/results/conll03) in source order and keep each prediction fixed. Starting with the original labels, substitute the revised labels on exactly two of the 186 differing sentences. Apply that choice to every file. Compare exact micro F1 by entity type and span. The first ten files have flat predictions. Including 11 and 12 also admits overlapping predictions. [Input checks and caveats](FIXED.md) apply to both panels.
 
 |Strictly reversed pairs per choice|0|1|2|3|Any change|Pair events|
@@ -47,6 +49,8 @@ The tests expand all 17,205 choices directly with rational arithmetic. An option
     python -IB checks/rank_changes/verify.py
 
 ## 中文
+
+[早先的十文件复算包](https://github.com/zaki-zzz/BylineScope/releases/tag/fixed-outputs-v1)已统计前十份预测从旧版换一到两句的结果，这四组分布与逐对计数都对上了。本次扩至十二份文件、两个方向和三句改动。
 
 12 份预测保持原样。选两句，把这两句的参考标注换成新版，所有文件共用同一份改动。共有 17,205 种选法。逐对加总得到 3,674 次反转，按改法去重后有 **3,388 种**使排名变化。同一次改动可能影响多对。只看前十份无重叠预测的文件，两个数字分别为 1,564 和 1,525。
 
