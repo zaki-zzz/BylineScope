@@ -497,3 +497,19 @@ reversals. Export no row-level text.
 完整计算后选取 02、09 作为演示，补充逐项核对全部单句和双句组合。浏览器
 同时给出实体数不变的子集。可分别检查所有 66 对。端点取自完整标注；中间
 情形在各自的限制下选出最不利于原赢家的一组，不能代表平均结果。
+
+## One revision for the entire table · 同一批改动下的整张排名
+
+2026-12-31 local, written after studying BylineScope #18 and its post-hoc example 02/09. Before computing the joint distribution here. No external registration. AI-assisted internal extension.
+
+Closest comparisons checked 2026-12-31. [CoNLL#](https://aclanthology.org/2024.lrec-main.330/) analyzes corrected test data. [CrossWeigh](https://aclanthology.org/D19-1519/) provides CoNLL++ revisions. [BylineScope #18](https://github.com/zaki-zzz/BylineScope/pull/18) measures pairs of observed output files separately. Earlier Dutch analyses studied hypothetical predictions. The [earlier ten-file release](https://github.com/zaki-zzz/BylineScope/releases/tag/fixed-outputs-v1) already counted one- and two-sentence changes from the original labels on flat outputs. All four corresponding histograms and pair counts match that supplement. This extension includes all twelve files, both directions and three-sentence changes.
+
+This control asks how many pair reversals co-occur when one and the same set of sentences is changed for the entire table of fixed English predictions. No priority claim.
+
+Input evidence/outputs03.json from BylineScope ff75fb5, SHA-256 6f835875c0a745bc4a161e44e3cfca85003cfccea00e453df1f1d99d78dea130. Sole data source, no text or identifying data needed. 186 changed sentences compressed as (gold delta, 12 hit deltas in file order, multiplicity). Each distinct choice of sentence indices has weight one.
+
+Fix two panels before analysis, 01–10 and 01–12 in source list order. For each, use the original baseline and after that the revised baseline separately. For each baseline enumerate changing exactly k = 0, 1, 2, 3 sentences toward the other version. Filter separately for unchanged number of gold entities. For each eligible subset compute micro-F1 on each prediction with a common gold count. Count strict inversions of all file pairs relative to that baseline, ties separately. Use exact integer comparisons. Report the full histogram and number changing any pair, number affecting a top-scoring file, distinct pairs individually reversible, total pair events, maximum simultaneous count, and the original endpoint 02/09 counts for comparison. Compare the sum of pair counts to the union. Do not assume independence. Counts describe a finite space, not a label noise model. This is a structured sensitivity check and no significance testing or re-selection of systems.
+
+Acceptance. Validate both endpoints and all set sizes, test repeated identical effects and ties, and confirm in a separate implementation by enumeration of the individual sentences. One-command clean replay under 180 s. Publish only the numerical replay and tests after matching both methods.
+
+在原版和新版两个起点，分别枚举恰好换零到三句的全部选择。同时比较前十份和全部十二份文件，并单列参考实体数不变的结果。所有文件始终共享同一批改动。分别统计反转事件的次数、至少造成一对反转的改法数、第一名被超过的次数及精确平局。先用整数计算每一种共同变化的组合数，再用展开的句子独立枚举，逐项对比分布与各对计数。

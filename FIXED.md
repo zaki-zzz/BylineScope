@@ -1,7 +1,7 @@
 # Both test versions favor 02. Changing two sentences can favor 09.
 
 [Try it in the browser](https://zaki-zzz.github.io/BylineScope/fixed.html#en) ·
-[中文](#中文) · [Inputs and file list](evidence/outputs03.json) ·
+[中文](#中文) · [Whole table / 整张排名](RANK-CHANGES.md) · [Inputs and file list](evidence/outputs03.json) ·
 [Design](SPEC.md#fixed-output-files-under-partial-relabelling--固定公开输出与部分重标)
 
 Take two published English named entity prediction files. Keep their

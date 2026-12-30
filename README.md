@@ -2,7 +2,7 @@
 
 **Check author footnotes and table arithmetic in a paper, right on your computer.** Trace a finding to the source line and see whether rounding could explain the difference.
 
-**[Can two sentences change the winner?](https://zaki-zzz.github.io/BylineScope/fixed.html#en)** · On two published English outputs the same file leads under both complete references. Of 17,205 two-sentence substitutions, 105 flip the order. [Recheck all 66 comparisons](FIXED.md) with `python fixed_outputs.py`.
+**[Can two sentences change the winner?](https://zaki-zzz.github.io/BylineScope/fixed.html#en)** · On two published English outputs the same file leads under both complete references. Of 17,205 two-sentence substitutions, 105 flip the order. [Recheck all 66 comparisons](FIXED.md) or [count the 3,388 revisions that change the table](RANK-CHANGES.md).
 
 **[Dutch ranking study](https://zaki-zzz.github.io/BylineScope/#en)** · Five sentence changes can reverse a pair. Five simultaneous reversals take 35. [Check the assumptions and replay](SENTENCES.md).
 
