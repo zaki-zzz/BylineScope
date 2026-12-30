@@ -443,3 +443,57 @@ Compare its 40 exact and 40 cumulative outputs with the Python replay.
 
 首次计算后追加精确句数的平局检查与单句上界对照。各对照共享可达的标注总数，
 按 1 到 38 句上限累计未决格。浏览器从末位逆推，和 Python 逐档交叉核对。
+
+## Fixed output files under partial relabelling · 固定公开输出与部分重标
+
+Local design dated 2026-12-31 before comparative scoring. Source filenames
+and formats, including score-like suffixes, were visible. This is an
+exploratory analysis. [CrossWeigh](https://aclanthology.org/D19-1519/) and
+[Reiss et al.](https://aclanthology.org/2020.conll-1.16/) rescore systems on
+revised data. [CoNLL#](https://aclanthology.org/2024.lrec-main.330/) also
+studies annotation corrections. The preceding Dutch experiment asks which
+orders could be compatible with score tables when predictions are missing.
+Here the predictions are observed. Do the two endpoints decide the order
+for **every** intermediate subset of revised sentences?
+
+Use every plain text output in the
+[SpanNER combination directory](https://github.com/neulab/SpanNER/tree/dc9af161f54a9f866fddbba3f24bd54b3808b99a/combination/results/conll03)
+in filename order. No pickles or programs. Use the same repository's
+data/conll03_bio/test.txt as the common reference and
+[CoNLL++ test](https://github.com/ZihanWangKi/CrossWeigh/blob/77d0c2dbf1a039211426f0fecb11daabba8e7bd1/data/conllpp_test.txt)
+for revisions. Require exact tokens and sentence boundaries after dropping
+standalone document markers. Record discrepancies with embedded gold.
+Parse typed half-open spans. I after a gap or a different class starts
+a new span. Use each supplied prediction column unchanged. Evaluate exact
+span sets, report nonflat or inconsistent data separately and abstain on
+ambiguous alignment. No estimate of the probability of any revision.
+
+For each pair use exact micro F1, one shared choice per changed sentence.
+Report strict endpoint crossings, intermediate strict reversals relative
+to the old order, ties separately, and the minimum sentence cost of each.
+Compare with checking both endpoints and with independently choosing the
+most favorable sentences for each system. Count all reversing subsets
+exactly, including multiplicity of identical sentence effects. Use small
+exhaustive examples and an independent implementation to test minimum
+costs and all counts. Keep non-reversals. No joint order claim. Publish
+only grouped numbers, checksums, source pointers, code and tests. Keep
+tokens, raw labels, prediction sequences and sentence identifiers local.
+
+对齐全部 12 份公开输出。对每一对系统使用同一批标注替换，保留原始预测，
+用整数交叉相乘计算微平均 F1 的严格反转、平局和最少改动句数。两份完整
+标注是观测到的端点，部分替换是反事实。只输出匿名汇总，不能将子集数
+解释成实际概率，也不能把不同系统对各自的见证拼成一个真实排名。
+
+Follow-up after the paired run. Use files 02 and 09 as an illustration
+because both have flat predictions, no discontinuous I tags and matching
+embedded references. Check every one- and two-sentence update directly.
+Also filter by unchanged total gold count. This follow-up and selection
+of the example are exploratory. The viewer enumerates all such small
+subsets from the pooled effects. Test its counts on all 66 pairs against
+the independent integer score calculation. Show the strongest example
+against the old winner and both full endpoints. Keep ties out of strict
+reversals. Export no row-level text.
+
+完整计算后选取 02、09 作为演示，补充逐项核对全部单句和双句组合。浏览器
+同时给出实体数不变的子集。可分别检查所有 66 对。端点取自完整标注；中间
+情形在各自的限制下选出最不利于原赢家的一组，不能代表平均结果。

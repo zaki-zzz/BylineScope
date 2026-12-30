@@ -55,7 +55,11 @@
     "https://aclanthology.org/2024.lrec-main.330/",
     "https://aclanthology.org/W02-2024/",
     "https://www.mdpi.com/1999-4893/19/8/676",
-    "https://github.com/ZihanWangKi/CrossWeigh"
+    "https://github.com/ZihanWangKi/CrossWeigh",
+    "https://aclanthology.org/D19-1519/",
+    "https://aclanthology.org/2021.acl-long.558/",
+    "https://github.com/neulab/SpanNER/tree/dc9af161f54a9f866fddbba3f24bd54b3808b99a/combination/results/conll03",
+    "https://github.com/ZihanWangKi/CrossWeigh/blob/77d0c2dbf1a039211426f0fecb11daabba8e7bd1/data/conllpp_test.txt"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -102,9 +106,19 @@
     "sentence_edits.py": "ab8f68c2d3ed7d02df7aed2dabe3315fc3f2b388af4096aeca67f15c1c062523",
     "sentence_budget.py": "4d51e6af880ee6c80d5c86fb69a9f8b6e9da361b4dd5b88ef8e5fd78eb3c56a1",
     "docs/compute.js": "03ed3272efc524dd79c2e5facddbef4eaf48f3d690bdbfa22a5caecc8f785806",
-    "docs/view.js": "8363737fd2bff7c73d00d380375a4593e3ce6f25e6b7e12c6bdafe8e18b8c558",
-    "docs/index.html": "67a2a1ef9d41eb4d77b038c6dadd4bc5d6c51a90ce9c1eb1cd459cf76efbb0f5",
-    "docs/style.css": "f896a2fbee15ca257c7dd098572d83bed746c279541e0a4da50236dcfe90746b"
+    "docs/view.js": "d7c3087cf0a84dca9715e75b11aa559ffe30fb45951b20a2717bdaf3a0e9f4f4",
+    "docs/index.html": "c00ce5651c64157eb759dd0025195e70336f46e42cbb35ee2b91d65c9102bf64",
+    "docs/style.css": "f896a2fbee15ca257c7dd098572d83bed746c279541e0a4da50236dcfe90746b",
+    "docs/fixed.html": "db71cadb1b0910fc77201f32a444c7a4d6b76b20cd624ba2a8dfa834006a022c",
+    "docs/fixed.css": "4c29215bb3988c94c78464053e056d2d778e8f495b2e972f01c9ffc0c2ae7d98",
+    "docs/fixed_data.js": "dd1219bba8c85856418bbbf6ebaeca7fae1f510f77b30e2ee8386ab33b7378a2",
+    "docs/fixed_compute.js": "a1eb2d6fdd5923865d9a6741c4faa962824d869c2f4e0d761ea30463a37da589",
+    "docs/fixed_view.js": "ae8c2dd9e0d082f588f846ff9c10a00d90d79654aedd5cc472d4774cb9007e3f",
+    "fixed_outputs.py": "966c691bcddbc2f176ecf6c784b4a2ea6d6bd581f4cf1b2dcd0ebfd30ff0969e",
+    "fixed_inputs.py": "6677c7afadaf7c603b5fc768d1136617b8ac82dcb59f6ed2984e078640f1d990",
+    "test_fixed_outputs.py": "4ecd09c0ba0f472c8d9628049a0af4a71a61ae488a65d6123a6fd98ea413d5c9",
+    "fixed_check.cjs": "9bcd5aac6ce729afedbd673e43e8559439f35b7e9d1fa14ed82a69a106694101",
+    "evidence/outputs03.json": "6f835875c0a745bc4a161e44e3cfca85003cfccea00e453df1f1d99d78dea130"
   },
   "checked": "2026-12-29",
   "expected": {
@@ -2241,6 +2255,27 @@
         7,
         8
       ]
+    },
+    "fixed_outputs": {
+      "sha256": "02915e944c3d903f41e44f796360402321e2293f8e66b082d618a160eca779c5",
+      "all": {
+        "pairs": 66,
+        "endpoints": 2,
+        "shared": 13,
+        "separate": 41,
+        "ties": 3,
+        "slices": 4005,
+        "refined": 4
+      },
+      "flat": {
+        "pairs": 45,
+        "endpoints": 0,
+        "shared": 5,
+        "separate": 25,
+        "ties": 0,
+        "slices": 2522,
+        "refined": 1
+      }
     }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
