@@ -109,7 +109,7 @@
     "docs/compute.js": "03ed3272efc524dd79c2e5facddbef4eaf48f3d690bdbfa22a5caecc8f785806",
     "docs/view.js": "d7c3087cf0a84dca9715e75b11aa559ffe30fb45951b20a2717bdaf3a0e9f4f4",
     "docs/index.html": "c00ce5651c64157eb759dd0025195e70336f46e42cbb35ee2b91d65c9102bf64",
-    "docs/style.css": "f896a2fbee15ca257c7dd098572d83bed746c279541e0a4da50236dcfe90746b",
+    "docs/style.css": "0c1cd24d7fefb6429b36131b9ad82731c3ef6b5079df4d235af2d7455e5749ae",
     "docs/fixed.html": "db71cadb1b0910fc77201f32a444c7a4d6b76b20cd624ba2a8dfa834006a022c",
     "docs/fixed.css": "4c29215bb3988c94c78464053e056d2d778e8f495b2e972f01c9ffc0c2ae7d98",
     "docs/fixed_data.js": "dd1219bba8c85856418bbbf6ebaeca7fae1f510f77b30e2ee8386ab33b7378a2",
@@ -130,7 +130,14 @@
     "checks/rank_orders/generate.py": "90b27d74e9daeeebb1fb367b4389a061c4452da7e0c276a85bea34079dde5031",
     "test_order_proof.py": "12133b51589d1bf3cba092348848ad36bce8241fff3db393bfaeebbddfb77111",
     "subrankings.py": "38652b986923d71f444a3fb38f300858296f2fbc97e0ed87bd29118f31c6c39d",
-    "test_subrankings.py": "10d84c9fbddfdfce4d98a64d577dd66f6c57e90f68980ed2cb20c5d7b1b7220e"
+    "test_subrankings.py": "10d84c9fbddfdfce4d98a64d577dd66f6c57e90f68980ed2cb20c5d7b1b7220e",
+    "panel_page.py": "a5897786d505a9059b0830501137c5a828122479fcce40424dd9e0b595e90a7b",
+    "docs/panels.css": "e860c4fdf7ba0b31236c1d12f9f0f37bf1b0ffe71101b24dc6e7af5a98c87f77",
+    "docs/panels.html": "c7160887c81336274f899da623eb44884a2e4f8dcb731bc5214347a152bc08c0",
+    "docs/panels_data.js": "766a7b9bcdb5869eddbe0448942fb4245aca4ed1a393f6fbd3fa7b48875eea9e",
+    "docs/panels_lookup.js": "ae34cad2e08ae8c4e8e7c40215be3b6289b975fc783de661efa04325f2d7d008",
+    "docs/panels_view.js": "0d43ddbbeb900a24e6ed6d4a0429d205560350a8f564ac18751c144b7b8389f1",
+    "test_panel_page.py": "2f4df1eda214f81ca43f9822df727206c15c3bcf3f011ddbd1419cbecea39a89"
   },
   "checked": "2026-12-29",
   "expected": {
@@ -2801,7 +2808,16 @@
           0
         ]
       }
-    ]
+    ],
+    "panel_page": {
+      "rows": [
+        219,
+        228,
+        228,
+        228
+      ],
+      "sha256": "766a7b9bcdb5869eddbe0448942fb4245aca4ed1a393f6fbd3fa7b48875eea9e"
+    }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
   "counts_scope": "One public NER table. Jointly feasible integer counts under pooled scoring vs continuous harmonic overlap. Check 34 original rows separately from six one-cell edits per row. Direct enumeration labels the edits. The minimum across all rows need not be unique or true.",
