@@ -6,6 +6,8 @@
 
 [How many pairs can reverse at once?](ORDERS.md) Of 13 pairs that can each reverse, at most 10 reverse together. A common revision needs at least 26 sentences to do it. Run `python rank_orders.py` to check all 246 candidate orders for the 12 files.
 
+[Can all 924 six-file rankings agree and still be wrong together?](SUBRANKINGS.md) Four revisions pass every local check, yet no single revision can give the target order at a fixed reference size. Run `python subrankings.py --example`. [Open the interactive ranking](https://zaki-zzz.github.io/BylineScope/panels.html#en)
+
 **[Dutch ranking study](https://zaki-zzz.github.io/BylineScope/#en)** · Five sentence changes can reverse a pair. Five simultaneous reversals take 35. [Check the assumptions and replay](SENTENCES.md).
 
 **[Download current source](https://github.com/zaki-zzz/BylineScope/archive/refs/heads/main.zip)** · [Download Windows x64 Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0-windows-x64.zip) · [Read a sample PDF](READER.md#english) · [简体中文](README.zh-CN.md)
