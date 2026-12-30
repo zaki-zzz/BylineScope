@@ -525,3 +525,13 @@ Keep evidence/outputs03.json at SHA-256 6f835875c0a745bc4a161e44e3cfca85003cfcce
 Validate evidence/orders03.json with exact arithmetic. Verify a witness and a lower bound for each reachable order, a contradiction for each remaining candidate, and full enumeration of all orders allowed by locked comparisons. Verify that every unlocked pair can actually reverse in that case. Reject omitted candidates and invalid certificates. See ORDERS.md for the inequalities and data format. The standard-library replay must finish within the existing 180-second gate. Numerical optimization is optional and separate.
 
 每句从两个版本中选一个，所有预测共用同一份参考标注。平局保留起点顺序，只计严格反转。起点、文件范围和参考实体总数限制共八种设置。逐种核对哪些排名可以出现、每种最少改几句、哪些组合虽满足逐对约束却不可能同时出现。以同一输入比较两种方法仍未排除的不可达顺序数。仅处理公开数值，不评价个人。
+
+## How many files must be checked together? · 一次需核对多少份预测
+
+2026-12-31 UTC+8. Exploratory follow-up to the [published order certificates](https://github.com/zaki-zzz/BylineScope/blob/bd6ead1b506c393122ef593b218ca2a3bf4cfe02/ORDERS.md). The candidate orders, costs and a four-file conflict are already known. [Gottlob](https://www.cs.ox.ac.uk/files/4439/GottlobMinimalCP11.pdf) studies representation by projections in constraint networks. Here the coordinates are pair orientations, the permitted subsets are induced by files, and each projection carries the minimum shared sentence cost. This experiment measures how much information those projections retain. It assumes the full certificates as input and makes no claim about speeding up their construction.
+
+Use the eight settings of evidence/orders03.json at SHA-256 4aac3f7c316803d3693829fb73a6ba11f85188678ac8f99b2168a58151408a2c. Check all proofs first. For every candidate q and each k from 2 through n, take every k-file subset. Find the minimum edit cost over all attainable orders agreeing with q on those files, infinity for no such order. Maximize over subsets. Different subsets may use different witnesses. Keep the established tie rule. At k=n the bound must equal the exact cost. For smaller k record attainable orders underpriced, impossible orders admitted, largest finite shortfall, and the smallest k resolving all budgets. Projected budgets are upper limits on the number of edits. Each candidate counts once per k. Report controls and settings separately. Output JSON represents infinity as null.
+
+Check against literal ordered subsequences, include small constructed instances, test all integer budget cuts with the full data and replay offline with the existing gate. No probabilities or claims about the quality of annotations.
+
+同一份候选排名，每次只取其中 k 份文件，保留相对顺序。算出实现各个局部顺序所需的最少改句数，再取最大值。允许不同小组采用不同改法。比较这个下界与全表共用同一改法的实际最低成本，分开列出代价低估与不可达排名漏检。起点、是否固定参考实体数、文件范围按原研究分列。使用已核验的全表证书，测量局部信息损失。

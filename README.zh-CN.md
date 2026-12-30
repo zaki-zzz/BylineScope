@@ -6,6 +6,8 @@
 
 [13 对排名都能分别反转，一起最多反转几对？](ORDERS.md#中文) 从原版标注出发，所有文件共用一份改法时最多反转 10 对，至少改 26 句。运行 `python -X utf8 rank_orders.py --zh` 核对 12 份预测的 246 种候选顺序。
 
+[把 12 份预测每次拿出 6 份，924 组全通过，整张排名就可行吗？](SUBRANKINGS.md#中文) 固定参考实体数后，四份改法能覆盖所有小组，却没有一份能实现整张目标排名。运行 `python -X utf8 subrankings.py --example --zh` 复算。
+
 **[荷语排名研究](https://zaki-zzz.github.io/BylineScope/#zh)** · 在荷语算例中，换 5 句标注就可能反转一对排名，同时反转 5 对至少要换 35 句。[查看条件与复算方法](SENTENCES.md#中文)。
 
 **[下载当前源码](https://github.com/zaki-zzz/BylineScope/archive/refs/heads/main.zip)** · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0-windows-x64.zip) · [试读示例 PDF](READER.md) · [English](README.md)

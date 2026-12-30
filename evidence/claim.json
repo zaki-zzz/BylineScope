@@ -59,7 +59,8 @@
     "https://aclanthology.org/D19-1519/",
     "https://aclanthology.org/2021.acl-long.558/",
     "https://github.com/neulab/SpanNER/tree/dc9af161f54a9f866fddbba3f24bd54b3808b99a/combination/results/conll03",
-    "https://github.com/ZihanWangKi/CrossWeigh/blob/77d0c2dbf1a039211426f0fecb11daabba8e7bd1/data/conllpp_test.txt"
+    "https://github.com/ZihanWangKi/CrossWeigh/blob/77d0c2dbf1a039211426f0fecb11daabba8e7bd1/data/conllpp_test.txt",
+    "https://www.cs.ox.ac.uk/files/4439/GottlobMinimalCP11.pdf"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -127,7 +128,9 @@
     "rank_orders.py": "772a7f25337c6b121603f8cc2090796cbacaed7f16e00a8e7f0d3730ce2d87f9",
     "evidence/orders03.json": "4aac3f7c316803d3693829fb73a6ba11f85188678ac8f99b2168a58151408a2c",
     "checks/rank_orders/generate.py": "90b27d74e9daeeebb1fb367b4389a061c4452da7e0c276a85bea34079dde5031",
-    "test_order_proof.py": "12133b51589d1bf3cba092348848ad36bce8241fff3db393bfaeebbddfb77111"
+    "test_order_proof.py": "12133b51589d1bf3cba092348848ad36bce8241fff3db393bfaeebbddfb77111",
+    "subrankings.py": "38652b986923d71f444a3fb38f300858296f2fbc97e0ed87bd29118f31c6c39d",
+    "test_subrankings.py": "10d84c9fbddfdfce4d98a64d577dd66f6c57e90f68980ed2cb20c5d7b1b7220e"
   },
   "checked": "2026-12-29",
   "expected": {
@@ -2460,7 +2463,345 @@
         ],
         "available": 30
       }
-    }
+    },
+    "subrankings": [
+      {
+        "start": 0,
+        "files": 10,
+        "fixed": false,
+        "exact": 5,
+        "underestimated": [
+          6,
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "missed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_shortfall": [
+          5,
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "start": 0,
+        "files": 10,
+        "fixed": true,
+        "exact": 5,
+        "underestimated": [
+          5,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "missed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_shortfall": [
+          10,
+          10,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "start": 0,
+        "files": 12,
+        "fixed": false,
+        "exact": 7,
+        "underestimated": [
+          187,
+          150,
+          95,
+          43,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "missed": [
+          18,
+          18,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_shortfall": [
+          21,
+          21,
+          14,
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "start": 0,
+        "files": 12,
+        "fixed": true,
+        "exact": 7,
+        "underestimated": [
+          189,
+          160,
+          95,
+          57,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "missed": [
+          27,
+          27,
+          11,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_shortfall": [
+          31,
+          28,
+          15,
+          6,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "start": 1,
+        "files": 10,
+        "fixed": false,
+        "exact": 5,
+        "underestimated": [
+          6,
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "missed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_shortfall": [
+          4,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "start": 1,
+        "files": 10,
+        "fixed": true,
+        "exact": 5,
+        "underestimated": [
+          5,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "missed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_shortfall": [
+          5,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "start": 1,
+        "files": 12,
+        "fixed": false,
+        "exact": 7,
+        "underestimated": [
+          196,
+          163,
+          107,
+          61,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "missed": [
+          18,
+          18,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_shortfall": [
+          30,
+          30,
+          20,
+          14,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "start": 1,
+        "files": 12,
+        "fixed": true,
+        "exact": 7,
+        "underestimated": [
+          199,
+          166,
+          103,
+          62,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "missed": [
+          18,
+          18,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_shortfall": [
+          31,
+          31,
+          20,
+          14,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
   "counts_scope": "One public NER table. Jointly feasible integer counts under pooled scoring vs continuous harmonic overlap. Check 34 original rows separately from six one-cell edits per row. Direct enumeration labels the edits. The minimum across all rows need not be unique or true.",
@@ -2505,5 +2846,16 @@
       0
     ],
     "limits": "Exhaustive over this projection only. Ties preserve starting order. Last two files include overlapping spans."
+  },
+  "panel_scope": {
+    "scope": "Original English annotations, 12 files, fixed reference size of 5648, 246 candidate orders. Checked 2026-12-31 local.",
+    "baseline": "Lower bound from all 924 six-file relative orders, a different reference allowed for each subset.",
+    "method": "Include every seven-file comparison on the same certified costs.",
+    "unit": "Candidate orders with any budget error against the certified full ranking",
+    "values": [
+      12,
+      0
+    ],
+    "limits": "Eleven finite underestimates and one impossible order admitted. Each order counts once regardless of the size of the gap. These are projections of an already verified table."
   }
 }
