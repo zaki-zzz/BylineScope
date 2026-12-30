@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>BylineScope · Fixed predictions</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fixed.css">
+  <script defer src="fixed_data.js"></script>
+  <script defer src="fixed_compute.js"></script>
+  <script defer src="fixed_view.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="https://github.com/zaki-zzz/BylineScope">
+    <svg viewBox="0 0 34 30" width="32" height="30" aria-hidden="true">
+      <path d="M1 5h8l16 20h8M1 25h8L25 5h8" stroke="#d6eb83" stroke-width="3" fill="none"/>
+      <path d="M1 15h7m18 0h7" stroke="white" stroke-width="3"/>
+    </svg>BylineScope</a>
+  <span class="navtag" data-t="lab"></span>
+  <a id="previous" href="./" data-t="previous"></a>
+  <button id="language">中文</button>
+</div></header>
+<main class="wrap">
+  <div class="eyebrow">CoNLL–2003　 /　 EN　 /　 SpanNER × CoNLL++</div>
+  <h1 data-t="title"></h1>
+  <p class="lede" data-t="intro"></p>
+  <noscript>Enable JavaScript for local replay. 请启用 JavaScript 进行本地复算。</noscript>
+  <section class="instrument">
+    <div class="panel">
+      <div class="kicker"><span>01</span><label for="pair" data-t="choose"></label></div>
+      <select id="pair"></select>
+      <div class="modes"><button id="one" data-t="one"></button><button id="two" data-t="two"></button></div>
+      <button id="witness" data-t="witness"></button>
+      <label class="same"><input id="keep" type="checkbox"><span data-t="keep"></span></label>
+      <div role="status" aria-atomic="true">
+        <p id="cases" data-t="flips"></p>
+        <div class="readout"><b id="count"></b> / <span id="combinations"></span></div>
+        <p id="sentence"></p>
+      </div>
+      <button id="default" data-t="reset"></button>
+    </div>
+    <div class="figure">
+      <div class="kicker"><span>02</span><h2 data-t="rank"></h2></div>
+      <div id="paths"></div>
+      <div class="proof">
+        <b id="finding"></b>
+        <div id="fraction"></div>
+        <p id="why"></p>
+      </div>
+    </div>
+  </section>
+  <section class="inspect">
+    <div class="kicker"><span>03</span><h2 data-t="population"></h2></div>
+    <p data-t="point"></p>
+    <div class="totals">
+      <div><b>0 / 45</b><span data-t="full"></span></div>
+      <div><b>5 / 45</b><span data-t="shared"></span></div>
+      <div><b>25 / 45</b><span data-t="unpaired"></span></div>
+    </div>
+    <p data-t="methods"></p>
+    <div id="picks"></div>
+  </section>
+  <details>
+    <summary data-t="more"></summary>
+    <p data-t="limits"></p>
+    <p data-t="file"></p>
+    <code>python fixed_outputs.py</code>
+    <p><a href="https://github.com/zaki-zzz/BylineScope/blob/main/FIXED.md" data-t="doc"></a> ·
+       <a href="https://aclanthology.org/2021.acl-long.558/">SpanNER</a> ·
+       <a href="https://aclanthology.org/D19-1519/">CrossWeigh</a></p>
+  </details>
+  <footer><span data-t="offline"></span><a href="https://github.com/zaki-zzz/BylineScope">GitHub ↗</a></footer>
+</main>
+</body>
+</html>

@@ -1,6 +1,7 @@
 "use strict";
 
 const words = {
+  fixed:["Try fixed English predictions on two versions of the test labels →","用已公开的英语预测比较两版参考标注 →"],
   lab:["Paper checks · Interactive study","论文复算 · 交互研究"],
   method:["Method","研究方法"], task:["Named entities","命名实体识别"],
   title:["How many label edits can change a ranking?","换几句标注，排名就可能反转？"],
@@ -130,6 +131,7 @@ function inspect() {
 }
 
 function render() {
+  $("fixed").href = "fixed.html" + t("#en","#zh");
   document.documentElement.lang = t("en","zh-CN");
   document.title = "BylineScope · " + t(...words.title);
   for (const item of document.querySelectorAll("[data-t]")) item.textContent = t(...words[item.dataset.t]);

@@ -1,0 +1,43 @@
+button,select{min-height:44px}
+select{width:100%;margin-top:15px;padding:7px 10px;border:1px solid var(--zz-border-strong);
+  border-radius:6px;background:white;color:inherit;font:600 16px/1.35 system-ui,sans-serif}
+#witness{margin-top:8px;width:100%;font-size:14px}
+#witness:disabled{background:transparent;color:var(--zz-ink-muted);cursor:default}
+.same{display:flex;align-items:center;gap:10px;min-height:54px;font-size:15px;cursor:pointer}
+.same input{width:20px;height:20px;flex-shrink:0;margin:0}
+.readout{font:600 23px/1.4 Consolas,monospace}
+#count{color:var(--zz-accent-ink);font-size:40px}
+#default{margin-top:14px;font-size:14px}
+#paths{margin:20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stage{text-align:center;min-width:0}
+.stage h3{font-size:14px;color:var(--zz-ink-muted)}
+.stage p{font-size:13px;margin:4px 0 9px}
+.slot{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:12px 8px;
+  border:1px solid var(--zz-border);border-radius:6px;margin:5px 0;
+  font:600 clamp(14px,1.55vw,18px)/1.4 Consolas,monospace}
+.slot:first-of-type{background:var(--zz-surface-muted)}
+.slot.switched{background:var(--zz-pine);color:var(--zz-lime);border-color:var(--zz-pine)}
+.stage small{font:600 13px/1.4 Consolas,monospace;color:var(--zz-ink-muted)}
+#fraction{margin:7px 0;color:var(--zz-accent-ink);font:600 15px/1.55 Consolas,monospace;display:flex;gap:4px 18px;flex-wrap:wrap}
+#picks,.totals{display:flex;flex-wrap:wrap;gap:10px}
+#picks button{font-size:14px;padding-inline:12px}
+.totals{border-block:1px solid var(--zz-border);padding:12px 0}
+.totals div{flex:1;display:grid;gap:4px;align-content:start}
+.totals b{font:700 24px/1.3 Consolas,monospace;color:var(--zz-accent-ink)}
+.totals span{font-size:14px}
+#sentence,#why{font-size:14px}
+header :focus-visible{outline-color:white}
+@media(min-width:721px) and (max-width:940px){
+.slot{display:grid;justify-content:center}
+}
+@media(max-width:560px){
+#paths{gap:6px}
+.slot{display:grid;justify-content:center;font-size:15px;padding:7px 2px}
+.stage h3{font-size:13px}
+.stage small{font-size:12px}
+.stage p{font-size:12px}
+.totals b{font-size:18px}
+.totals span{font-size:13px}
+#picks{gap:6px}
+.proof{padding:12px}
+}

@@ -4,6 +4,7 @@ import csv
 import json
 from collections import Counter
 import benchmark
+import fixed_outputs
 from urllib.request import Request
 import provider_settings
 from pathlib import Path
@@ -267,7 +268,7 @@ def replay():
                 injected=injected, missed_injections=misses, skill_replays=count, sources=sources(),
                 parameters=parameters(), audit100=benchmark.replay(),
                 practice=practice_control(), identity=identity_control(), pdf_sections=pdf_sections(),
-                linked_counts=linked_counts_control())
+                linked_counts=linked_counts_control(), fixed_outputs=fixed_outputs.proof())
 
 
 if __name__ == "__main__":
