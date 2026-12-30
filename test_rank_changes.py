@@ -16,6 +16,19 @@ class JointTableTests(unittest.TestCase):
         cls.data = load()["projection"]
         cls.rows = rank.replay(cls.data)
 
+    def test_order_certificates_match_every_small_budget(self):
+        import rank_orders
+
+        settings = rank_orders.proof()["settings"]
+        self.assertEqual(len(self.rows), 32)
+        for case in settings:
+            rows = [r for r in self.rows if r["n"] == case["files"]
+                    and (r["baseline"] == "revised") == case["start"]
+                    and r["fixed"] == case["fixed"]]
+            for budget in range(4):
+                best = max(r["max_simultaneous"] for r in rows if r["k"] <= budget)
+                self.assertEqual(sum(cost <= budget for cost in case["edits"]), best)
+
     def test_repeated_and_zero_effects(self):
         # The labels may change while the measured gold count and hits do not.
         rows = [[0, 1, 0, 2], [0, 0, 0, 2]]

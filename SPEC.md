@@ -513,3 +513,15 @@ Fix two panels before analysis, 01–10 and 01–12 in source list order. For ea
 Acceptance. Validate both endpoints and all set sizes, test repeated identical effects and ties, and confirm in a separate implementation by enumeration of the individual sentences. One-command clean replay under 180 s. Publish only the numerical replay and tests after matching both methods.
 
 在原版和新版两个起点，分别枚举恰好换零到三句的全部选择。同时比较前十份和全部十二份文件，并单列参考实体数不变的结果。所有文件始终共享同一批改动。分别统计反转事件的次数、至少造成一对反转的改法数、第一名被超过的次数及精确平局。先用整数计算每一种共同变化的组合数，再用展开的句子独立枚举，逐项对比分布与各对计数。
+
+## Shared orders under any number of revisions · 任意句数下可共同达到的排名
+
+2026-12-31 UTC+8. The optimization plan preceded the new measurements. The full order extension followed preliminary examples. This exploratory analysis has no external registration.
+
+[Reiss et al.](https://aclanthology.org/2020.conll-1.16/) compare scores before and after correction. [Alzhrani](https://www.mdpi.com/1999-4893/19/8/676) studies case removal for additive metrics. [The pair study](https://github.com/zaki-zzz/BylineScope/blob/ff75fb532401d09571cc3e47751b29b6a65ee9c5/FIXED.md) allows arbitrary subsets for a single comparison. [The joint study](https://github.com/zaki-zzz/BylineScope/blob/c6ab7b3370d5ca0a8d06ffa7e7a6ad6c6827f4bc/RANK-CHANGES.md) counts choices up to size three. Here each choice applies to all files, any number of sentences may change, and we ask which full rankings are possible.
+
+Keep evidence/outputs03.json at SHA-256 6f835875c0a745bc4a161e44e3cfca85003cfccea00e453df1f1d99d78dea130. Use the typed exact-match micro F1 projection. Cases use 10 flat or all 12 prediction files, the original or revised labels as start, and unrestricted or unchanged reference size. A tie retains the starting order. Count strict pair reversals. For each required number r, minimize edits causing at least r reversals. Report unreachable orders still admitted by all pairwise constraints and transitivity, on the same files and choices. All effect counts are integers, each in [0,multiplicity]. The eight cases overlap. No sampling or inference about annotation quality.
+
+Validate evidence/orders03.json with exact arithmetic. Verify a witness and a lower bound for each reachable order, a contradiction for each remaining candidate, and full enumeration of all orders allowed by locked comparisons. Verify that every unlocked pair can actually reverse in that case. Reject omitted candidates and invalid certificates. See ORDERS.md for the inequalities and data format. The standard-library replay must finish within the existing 180-second gate. Numerical optimization is optional and separate.
+
+每句从两个版本中选一个，所有预测共用同一份参考标注。平局保留起点顺序，只计严格反转。起点、文件范围和参考实体总数限制共八种设置。逐种核对哪些排名可以出现、每种最少改几句、哪些组合虽满足逐对约束却不可能同时出现。以同一输入比较两种方法仍未排除的不可达顺序数。仅处理公开数值，不评价个人。

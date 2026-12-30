@@ -6,6 +6,7 @@ from collections import Counter
 import benchmark
 import fixed_outputs
 import rank_changes
+import rank_orders
 from urllib.request import Request
 import provider_settings
 from pathlib import Path
@@ -270,7 +271,7 @@ def replay():
                 parameters=parameters(), audit100=benchmark.replay(),
                 practice=practice_control(), identity=identity_control(), pdf_sections=pdf_sections(),
                 linked_counts=linked_counts_control(), fixed_outputs=fixed_outputs.proof(),
-                rank_changes=rank_changes.proof())
+                rank_changes=rank_changes.proof(), rank_orders=rank_orders.proof())
 
 
 if __name__ == "__main__":

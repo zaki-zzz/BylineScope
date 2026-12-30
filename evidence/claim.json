@@ -120,9 +120,14 @@
     "fixed_check.cjs": "9bcd5aac6ce729afedbd673e43e8559439f35b7e9d1fa14ed82a69a106694101",
     "evidence/outputs03.json": "6f835875c0a745bc4a161e44e3cfca85003cfccea00e453df1f1d99d78dea130",
     "rank_changes.py": "74914ddd1d3347cd1ed80d23f73e2a00d9ebb062e31307d2b81b699272f18811",
-    "test_rank_changes.py": "acac74ab59bf6d6bfc370737ec2c51c9b1af4158b7b8d3aba84e607b2b34330e",
+    "test_rank_changes.py": "69b97ca3d3b28074b664e0efdbcb6bba69474ee5c76e7c029231976fb5455beb",
     "checks/rank_changes/literal.cpp": "d3b83be48e8761e896ac6aa5d4e83a43fbf2efd9d320cab0995e0e65f37cf24b",
-    "checks/rank_changes/verify.py": "b5e41b116d49d14b5631a170cf1d95ce0d2d7a22ef6b4c9079e9b7d92f71a8b0"
+    "checks/rank_changes/verify.py": "b5e41b116d49d14b5631a170cf1d95ce0d2d7a22ef6b4c9079e9b7d92f71a8b0",
+    "order_proof.py": "6485460b56aeb71618b4005583a25451f22169276ddd95cc50993deeb203006d",
+    "rank_orders.py": "772a7f25337c6b121603f8cc2090796cbacaed7f16e00a8e7f0d3730ce2d87f9",
+    "evidence/orders03.json": "4aac3f7c316803d3693829fb73a6ba11f85188678ac8f99b2168a58151408a2c",
+    "checks/rank_orders/generate.py": "90b27d74e9daeeebb1fb367b4389a061c4452da7e0c276a85bea34079dde5031",
+    "test_order_proof.py": "12133b51589d1bf3cba092348848ad36bce8241fff3db393bfaeebbddfb77111"
   },
   "checked": "2026-12-29",
   "expected": {
@@ -2310,6 +2315,151 @@
         "possible_pairs": 4,
         "ties": 0
       }
+    },
+    "rank_orders": {
+      "settings": [
+        {
+          "start": 0,
+          "files": 10,
+          "fixed": false,
+          "reversible": 5,
+          "candidates": 14,
+          "reachable": 14,
+          "edits": [
+            1,
+            2,
+            5,
+            8
+          ]
+        },
+        {
+          "start": 0,
+          "files": 10,
+          "fixed": true,
+          "reversible": 5,
+          "candidates": 14,
+          "reachable": 14,
+          "edits": [
+            1,
+            2,
+            5,
+            8
+          ]
+        },
+        {
+          "start": 0,
+          "files": 12,
+          "fixed": false,
+          "reversible": 13,
+          "candidates": 246,
+          "reachable": 228,
+          "edits": [
+            1,
+            1,
+            2,
+            5,
+            7,
+            8,
+            12,
+            23,
+            25,
+            26
+          ]
+        },
+        {
+          "start": 0,
+          "files": 12,
+          "fixed": true,
+          "reversible": 13,
+          "candidates": 246,
+          "reachable": 219,
+          "edits": [
+            1,
+            1,
+            2,
+            5,
+            8,
+            9,
+            13,
+            25,
+            27,
+            29
+          ]
+        },
+        {
+          "start": 1,
+          "files": 10,
+          "fixed": false,
+          "reversible": 5,
+          "candidates": 14,
+          "reachable": 14,
+          "edits": [
+            1,
+            3,
+            12,
+            15
+          ]
+        },
+        {
+          "start": 1,
+          "files": 10,
+          "fixed": true,
+          "reversible": 5,
+          "candidates": 14,
+          "reachable": 14,
+          "edits": [
+            2,
+            3,
+            12,
+            22
+          ]
+        },
+        {
+          "start": 1,
+          "files": 12,
+          "fixed": false,
+          "reversible": 13,
+          "candidates": 246,
+          "reachable": 228,
+          "edits": [
+            1,
+            1,
+            2,
+            3,
+            8,
+            9,
+            18,
+            24,
+            27
+          ]
+        },
+        {
+          "start": 1,
+          "files": 12,
+          "fixed": true,
+          "reversible": 13,
+          "candidates": 246,
+          "reachable": 228,
+          "edits": [
+            1,
+            2,
+            2,
+            3,
+            8,
+            9,
+            19,
+            28,
+            37
+          ]
+        }
+      ],
+      "conflict": {
+        "required": [
+          33,
+          4
+        ],
+        "available": 30
+      }
     }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
@@ -2344,5 +2494,16 @@
       0
     ],
     "limits": "Hypothetical choices. No probability model. Includes overlapping outputs. The first ten files separately yield 39 excess counts. The top file never changes here."
+  },
+  "orders_scope": {
+    "scope": "Original reference, 12 fixed English outputs, unlimited shared partial revisions.",
+    "baseline": "Enforce all individually invariant comparisons and transitivity.",
+    "method": "Require one common revision for the entire order. Check integer witnesses and exclusions.",
+    "unit": "Unattainable orders retained on the same effect table",
+    "values": [
+      18,
+      0
+    ],
+    "limits": "Exhaustive over this projection only. Ties preserve starting order. Last two files include overlapping spans."
   }
 }
