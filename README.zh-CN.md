@@ -4,6 +4,8 @@
 
 **[只换两句标注，排名会反转吗？](https://zaki-zzz.github.io/BylineScope/fixed.html#zh)** · 两份公开英语预测在两版完整标注上先后顺序相同。替换两句时，17,205 种组合中有 105 种使排名反转。运行 `python fixed_outputs.py --zh` [核对全部 66 对](FIXED.md#中文)。[同样改两句，整张表有 3,388 种改法改变排名](RANK-CHANGES.md#中文)。
 
+[13 对排名都能分别反转，一起最多反转几对？](ORDERS.md#中文) 从原版标注出发，所有文件共用一份改法时最多反转 10 对，至少改 26 句。运行 `python -X utf8 rank_orders.py --zh` 核对 12 份预测的 246 种候选顺序。
+
 **[荷语排名研究](https://zaki-zzz.github.io/BylineScope/#zh)** · 在荷语算例中，换 5 句标注就可能反转一对排名，同时反转 5 对至少要换 35 句。[查看条件与复算方法](SENTENCES.md#中文)。
 
 **[下载当前源码](https://github.com/zaki-zzz/BylineScope/archive/refs/heads/main.zip)** · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0-windows-x64.zip) · [试读示例 PDF](READER.md) · [English](README.md)

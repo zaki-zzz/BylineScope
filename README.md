@@ -4,6 +4,8 @@
 
 **[Can two sentences change the winner?](https://zaki-zzz.github.io/BylineScope/fixed.html#en)** · On two published English outputs the same file leads under both complete references. Of 17,205 two-sentence substitutions, 105 flip the order. [Recheck all 66 comparisons](FIXED.md) or [count the 3,388 revisions that change the table](RANK-CHANGES.md).
 
+[How many pairs can reverse at once?](ORDERS.md) Of 13 pairs that can each reverse, at most 10 reverse together. A common revision needs at least 26 sentences to do it. Run `python rank_orders.py` to check all 246 candidate orders for the 12 files.
+
 **[Dutch ranking study](https://zaki-zzz.github.io/BylineScope/#en)** · Five sentence changes can reverse a pair. Five simultaneous reversals take 35. [Check the assumptions and replay](SENTENCES.md).
 
 **[Download current source](https://github.com/zaki-zzz/BylineScope/archive/refs/heads/main.zip)** · [Download Windows x64 Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.12.0/BylineScope-v0.12.0-windows-x64.zip) · [Read a sample PDF](READER.md#english) · [简体中文](README.zh-CN.md)
