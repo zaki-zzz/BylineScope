@@ -6,10 +6,10 @@ On 1,029 items, consider three classifiers with 978, 998 and 982 correct answers
 
 | Report | AB | AC | BC | Result |
 |---|---:|---:|---:|---|
-| Constructed from the files | 0.001 | 0.652 | 0.002 | One joint table exists |
+| Constructed from the files | 0.001 | 0.652 | 0.002 | At least one joint table fits |
 | Deliberately edited | 0.031 | 0.652 | 0.002 | Each pair works separately, but no joint table exists |
 
-This is the first additional rejection in the specified order at three places. The edited AB needs 78 disagreements. AC requires 44 and BC allows 24 or 26. Even 44 + 26 falls short of 78. The table constructed from the files is [22, 3, 5, 21, 5, 1, 15, 957] in ABC order from 000 to 111. The example uses 1NN-DTW, Arsenal and STC on ItalyPowerDemand.
+This is the first additional rejection in the specified order at three places. The edited AB needs 78 disagreements. AC requires 44 and BC allows 24 or 26. Even 44 + 26 falls short of 78. The table constructed from the files is [22, 3, 5, 21, 5, 1, 15, 957] in ABC order from 000 to 111. Rounding can admit multiple tables. The checker returns one feasible table, which may differ from the table constructed from the files. The example uses 1NN-DTW, Arsenal and STC on ItalyPowerDemand.
 
 ## Replay
 
@@ -59,4 +59,4 @@ The [earlier synthetic comparison](https://github.com/zaki-zzz/BylineScope/blob/
 
 41 组未改动的报告都相容。去掉 675 次越界改动，2,646 次有效改动中有 2,134 次能由逐对核查排除。联合核查额外排除 51 次，全部来自贡献了 35 组比较的 ItalyPowerDemand。还有 461 次改动后依然存在相容的正误表。Trace 的三个 p 值均为 1.000，没有有效改动。两位和四位小数下额外排除数分别为 81 和 15。
 
-首个例子中，我们把 AB 的 0.001 改成 0.031，需要 78 道分歧，AC 和 BC 最多合计 70 道。原始值和改动值可用上面的前两条命令核对，第三条命令重建全部对照。每次替换各计一次，多个组合会共享模型与样本。不能用这些数字推断论文错误率。
+打印值经过舍入，可能有多种相容的正误表。工具给出的一个可行解可能与源文件构造的表不同。首个例子中，我们把 AB 的 0.001 改成 0.031，需要 78 道分歧，AC 和 BC 最多合计 70 道。原始值和改动值可用上面的前两条命令核对，第三条命令重建全部对照。每次替换各计一次，多个组合会共享模型与样本。不能用这些数字推断论文错误率。
