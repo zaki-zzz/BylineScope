@@ -38,3 +38,10 @@ review-*.md
 !/evidence/orders03.json
 !/evidence/digits/inputs.json
 !/evidence/digits/binary.json
+!/evidence/matrices/boolq.json
+!/evidence/matrices/gsm8k.json
+!/evidence/matrices/hellaswag.json
+!/evidence/matrices/imdb.json
+!/evidence/matrices/openbook_qa.json
+!/evidence/matrices/sources.json
+!/evidence/matrices/truthful_qa.json

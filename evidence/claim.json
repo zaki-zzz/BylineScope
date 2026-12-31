@@ -67,7 +67,9 @@
     "https://github.com/zaki-zzz/BylineScope/blob/604b369ff7595b67705065604defa49211ae3d37/paired_report.py",
     "https://tsml-eval.readthedocs.io/en/stable/examples/results_format.html",
     "https://github.com/time-series-machine-learning/tsml-eval/tree/c3eeddb10224710d30cf511c24b3863881f39e7a/tsml_eval/testing/_test_results_files/classification",
-    "https://github.com/zaki-zzz/BylineScope/blob/9e5779b2db732ecf1b36cd5cff8ff34f11eb3d7c/JOINT.md"
+    "https://github.com/zaki-zzz/BylineScope/blob/9e5779b2db732ecf1b36cd5cff8ff34f11eb3d7c/JOINT.md",
+    "https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1/scores",
+    "https://github.com/zaki-zzz/BylineScope/blob/edc3701a8142bdb4ce9f390a2e4c5da941268e1b/DIGITS.md"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -151,7 +153,7 @@
     "paired_smoke.cjs": "1177863018b666c42645936ce0cef62961ba1b2736256721c611dcf3eaaf5570",
     "test_paired_report.py": "8deca30942fe1bc8d59c4cbfc4fc11b310e78a9b4398418bc47594ad4f8a1b16",
     "PAIRED.md": "27e1cc915b9a6af899a5620fd5d2ac3f6922c351a8ba8b7dfe0595301b200e43",
-    "proof_case.py": "1f2de050c6ba8374d6fd6809e722fbdf17e898fcac50815ee19889fddacd7cfd",
+    "proof_case.py": "ff85080c32185c169503a17c70548c126ea1afce4400691abb659b86733fe783",
     "joint_control.py": "308559963ba89495ec122fbd8a3c1e9fee60a189ead060f24ae3a0aff1708603",
     "joint_report.py": "c36d45adcb8a5dff1ee3e7e982efaa5bd8c86003e7dcfd5d8863c99223d82979",
     "test_joint_report.py": "de3fd8c3d7829c7c75657cb3152656ae0521b9085e52b24931910855c8ea6391",
@@ -161,10 +163,24 @@
     "JOINT.md": "50cc75354b8abde8951eca3454c2361b9bfc22ffc3345d1bdfbd159250450696",
     "joint_digits.py": "98899c1736a9011b289379469a1af0af68e3a01935c0216495730d2d2173be31",
     "test_joint_digits.py": "fdcc25f15893dc0719070b3f1258cc2d5b2d430e7e0c4e707d5e3e81d56bc7e1",
-    "DIGITS.md": "c61f53680b2b44da340054bff032e6f67c0183eed3e74db63105e6f8324c0cc8",
+    "DIGITS.md": "999b0c9f1004720e28d518d188875bdb8e41bb1996d6059224dde2a57eeff546",
     "evidence/digits/LICENSE": "0348a5bbd9a73ca9fec1db4a10b4dc7a92e039b3d6bab6285a793a63b24ec6a4",
     "evidence/digits/inputs.json": "e10a4c09997df58318fc057cb1e243c7fa244c64b4053812404c28ca1a1ad970",
-    "evidence/digits/binary.json": "d5a03213a8c673a0222a9081fc1e60906d2cee5c8e9d7450c1e4d35baa04ba50"
+    "evidence/digits/binary.json": "d5a03213a8c673a0222a9081fc1e60906d2cee5c8e9d7450c1e4d35baa04ba50",
+    "matrix_reference.py": "cf90992a879b1b7e8d4d5810be7376f88b436f43962ddee4080e2a7166fbd08a",
+    "matrix_study.py": "3de70dbe10edd3d5e31f9731206cc02e3378de57c3549b2905c3d084a7758ff7",
+    "test_matrix_study.py": "ee2b68899c9d1d8ef28ef9800994e389c11dd0745980ac78ce8cf74da1149f67",
+    "MATRICES.md": "6d58017ef2ee2f505fdbf80a0a29efaaf458f96181dc3eb173509b94f7d81d83",
+    "evidence/matrices/NOTICE.md": "19405ad31f0f4b3358a48fe32fbdc9d8b23593cafff7275ae17c1369d6a243f1",
+    "evidence/matrices/boolq.json": "12cf5c2c1c4d5a9cf9ba09b36b82841281916dc801bf782a798d85c237ffcf84",
+    "evidence/matrices/gsm8k.json": "faf253093a79960ce6589ae22e09e5bfdfa3fbd239389f9ff8804e79b0e71257",
+    "evidence/matrices/hellaswag.json": "cb168569251eacf24a1e44618e0c3187f83ad172884845e8e000cf7cd5263a4c",
+    "evidence/matrices/imdb.json": "279a582027af0c65172d0cfa1894fe409962d9ae9b3d0c818648b24b56f7d962",
+    "evidence/matrices/openbook_qa.json": "70a5b08021378e4d78aa5c81168f20972cfe8fe6770d24adc2b86392bf162c49",
+    "evidence/matrices/sources.json": "a79b7f568483aaac89947d2871ab70b58519fc6963dae5f978b40b268e5bc9a8",
+    "evidence/matrices/truthful_qa.json": "36dfe9c693c83298b2473120317fbcdfd56fcea8164c70c9feff26e85c22be00",
+    "docs/matrices.html": "f0f74e73ca49de0e524c1bece80d1e16e151137c7df344f47652f04a241b3e16",
+    "matrices_smoke.cjs": "460e41ca9831265b384ee4c0cda1ba18b636d36496c1c2d792e550175de1a871"
   },
   "checked": "2026-12-29",
   "expected": {
@@ -3236,6 +3252,1440 @@
         },
         "event_sha256": "1ea28b50eb10e4650cd710c776f09c86ca15e89506bdff4d509c100865780564"
       }
+    },
+    "matrices": {
+      "rows": {
+        "boolq": {
+          "items": 931,
+          "models": 53,
+          "original_items": 1000,
+          "missing": 87,
+          "triples": 23426,
+          "original_rejects": 0,
+          "decisions_sha256": "a8b2b6ee875205680325b8a2eb4c5a2e47fd04b83a070e4715ed680c7d4d162e",
+          "digit": {
+            "excluded": 366282,
+            "edited": 1531224,
+            "pair_reject": 1444422,
+            "joint_extra": 2356,
+            "still_possible": 84446,
+            "affected_triples": 735,
+            "first": {
+              "models": [
+                "01-ai_Yi-34B-Chat",
+                "Qwen_Qwen2.5-14B-Instruct",
+                "microsoft_Phi-3.5-mini-instruct"
+              ],
+              "original": [
+                "931",
+                "84.75",
+                "81.63",
+                "84.00",
+                "0.064",
+                "0.646",
+                "0.084"
+              ],
+              "changed": [
+                "931",
+                "84.75",
+                "81.63",
+                "84.00",
+                "0.064",
+                "0.646",
+                "0.004"
+              ],
+              "conflict": {
+                "totals": [
+                  789,
+                  760,
+                  782
+                ],
+                "ranges": [
+                  [
+                    229,
+                    229
+                  ],
+                  [
+                    171,
+                    171
+                  ],
+                  [
+                    54,
+                    54
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          },
+          "swap": {
+            "excluded": 39245,
+            "edited": 31033,
+            "pair_reject": 30430,
+            "joint_extra": 194,
+            "still_possible": 409,
+            "affected_triples": 190,
+            "first": {
+              "models": [
+                "01-ai_Yi-34B-Chat",
+                "allenai_OLMo-2-0325-32B-Instruct",
+                "o1-mini_2024-09-12"
+              ],
+              "original": [
+                "931",
+                "84.75",
+                "86.68",
+                "87.11",
+                "0.173",
+                "0.101",
+                "0.779"
+              ],
+              "changed": [
+                "931",
+                "84.75",
+                "86.68",
+                "87.11",
+                "0.101",
+                "0.173",
+                "0.779"
+              ],
+              "conflict": {
+                "totals": [
+                  789,
+                  807,
+                  811
+                ],
+                "ranges": [
+                  [
+                    108,
+                    108
+                  ],
+                  [
+                    238,
+                    238
+                  ],
+                  [
+                    114,
+                    114
+                  ]
+                ],
+                "reason": "AC"
+              }
+            }
+          }
+        },
+        "gsm8k": {
+          "items": 912,
+          "models": 53,
+          "original_items": 1000,
+          "missing": 88,
+          "triples": 23426,
+          "original_rejects": 0,
+          "decisions_sha256": "0734cc65ecbf5f192484df2828cf79568ccc251809dee4a08e677bbd8a8481ab",
+          "digit": {
+            "excluded": 15147,
+            "edited": 1882359,
+            "pair_reject": 1751340,
+            "joint_extra": 436,
+            "still_possible": 130583,
+            "affected_triples": 266,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "01-ai_Yi-1.5-9B-Chat",
+                "microsoft_Phi-3.5-mini-instruct"
+              ],
+              "original": [
+                "912",
+                "86.07",
+                "79.93",
+                "82.79",
+                "0.000",
+                "0.005",
+                "0.027"
+              ],
+              "changed": [
+                "912",
+                "86.07",
+                "79.93",
+                "82.79",
+                "0.001",
+                "0.005",
+                "0.027"
+              ],
+              "conflict": {
+                "totals": [
+                  785,
+                  729,
+                  755
+                ],
+                "ranges": [
+                  [
+                    252,
+                    300
+                  ],
+                  [
+                    106,
+                    110
+                  ],
+                  [
+                    128,
+                    128
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          },
+          "swap": {
+            "excluded": 48280,
+            "edited": 21998,
+            "pair_reject": 21234,
+            "joint_extra": 93,
+            "still_possible": 671,
+            "affected_triples": 93,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "DeepSeek-V3-0324",
+                "Qwen_Qwen1.5-110B-Chat"
+              ],
+              "original": [
+                "912",
+                "86.07",
+                "88.49",
+                "85.42",
+                "0.055",
+                "0.645",
+                "0.017"
+              ],
+              "changed": [
+                "912",
+                "86.07",
+                "88.49",
+                "85.42",
+                "0.017",
+                "0.645",
+                "0.055"
+              ],
+              "conflict": {
+                "totals": [
+                  785,
+                  807,
+                  779
+                ],
+                "ranges": [
+                  [
+                    78,
+                    78
+                  ],
+                  [
+                    118,
+                    118
+                  ],
+                  [
+                    198,
+                    198
+                  ]
+                ],
+                "reason": "BC"
+              }
+            }
+          }
+        },
+        "hellaswag": {
+          "items": 873,
+          "models": 53,
+          "original_items": 1000,
+          "missing": 139,
+          "triples": 23426,
+          "original_rejects": 0,
+          "decisions_sha256": "11ff0e2bde305106876c14d8d1410b27c564b68cdef3b5a5d64bf7a4194d5bdf",
+          "digit": {
+            "excluded": 487458,
+            "edited": 1410048,
+            "pair_reject": 1362006,
+            "joint_extra": 146,
+            "still_possible": 47896,
+            "affected_triples": 94,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "DeepSeek-V3-0324",
+                "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"
+              ],
+              "original": [
+                "873",
+                "85.68",
+                "86.60",
+                "87.86",
+                "0.546",
+                "0.107",
+                "0.324"
+              ],
+              "changed": [
+                "873",
+                "85.68",
+                "86.60",
+                "87.86",
+                "0.646",
+                "0.107",
+                "0.324"
+              ],
+              "conflict": {
+                "totals": [
+                  748,
+                  756,
+                  767
+                ],
+                "ranges": [
+                  [
+                    232,
+                    232
+                  ],
+                  [
+                    125,
+                    125
+                  ],
+                  [
+                    103,
+                    103
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          },
+          "swap": {
+            "excluded": 44375,
+            "edited": 25903,
+            "pair_reject": 25758,
+            "joint_extra": 27,
+            "still_possible": 118,
+            "affected_triples": 27,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "DeepSeek-V3-0324",
+                "Qwen_Qwen3-4B-Instruct-2507"
+              ],
+              "original": [
+                "873",
+                "85.68",
+                "86.60",
+                "82.13",
+                "0.546",
+                "0.012",
+                "0.001"
+              ],
+              "changed": [
+                "873",
+                "85.68",
+                "86.60",
+                "82.13",
+                "0.546",
+                "0.001",
+                "0.012"
+              ],
+              "conflict": {
+                "totals": [
+                  748,
+                  756,
+                  717
+                ],
+                "ranges": [
+                  [
+                    134,
+                    134
+                  ],
+                  [
+                    77,
+                    89
+                  ],
+                  [
+                    229,
+                    231
+                  ]
+                ],
+                "reason": "BC"
+              }
+            }
+          }
+        },
+        "imdb": {
+          "items": 855,
+          "models": 53,
+          "original_items": 1000,
+          "missing": 196,
+          "triples": 23426,
+          "original_rejects": 0,
+          "decisions_sha256": "7d0336f95386d75199108272152a6c1f395d746c361d23b3c8815fa7afb79fd0",
+          "digit": {
+            "excluded": 429624,
+            "edited": 1467882,
+            "pair_reject": 1432845,
+            "joint_extra": 3136,
+            "still_possible": 31901,
+            "affected_triples": 1127,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "Qwen_Qwen2.5-32B-Instruct",
+                "claude-sonnet-4-5-20250929"
+              ],
+              "original": [
+                "855",
+                "97.19",
+                "96.49",
+                "98.01",
+                "0.146",
+                "0.039",
+                "0.001"
+              ],
+              "changed": [
+                "855",
+                "97.19",
+                "96.49",
+                "98.01",
+                "0.146",
+                "0.039",
+                "0.011"
+              ],
+              "conflict": {
+                "totals": [
+                  831,
+                  825,
+                  838
+                ],
+                "ranges": [
+                  [
+                    12,
+                    12
+                  ],
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    23,
+                    23
+                  ]
+                ],
+                "reason": "BC"
+              }
+            }
+          },
+          "swap": {
+            "excluded": 30424,
+            "edited": 39854,
+            "pair_reject": 39217,
+            "joint_extra": 77,
+            "still_possible": 560,
+            "affected_triples": 77,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "allenai_OLMo-2-0325-32B-Instruct",
+                "mistralai_Mistral-Large-Instruct-2411"
+              ],
+              "original": [
+                "855",
+                "97.19",
+                "96.37",
+                "93.80",
+                "0.189",
+                "0.000",
+                "0.001"
+              ],
+              "changed": [
+                "855",
+                "97.19",
+                "96.37",
+                "93.80",
+                "0.189",
+                "0.001",
+                "0.000"
+              ],
+              "conflict": {
+                "totals": [
+                  831,
+                  824,
+                  802
+                ],
+                "ranges": [
+                  [
+                    21,
+                    21
+                  ],
+                  [
+                    67,
+                    77
+                  ],
+                  [
+                    22,
+                    38
+                  ]
+                ],
+                "reason": "AC"
+              }
+            }
+          }
+        },
+        "openbook_qa": {
+          "items": 828,
+          "models": 53,
+          "original_items": 1000,
+          "missing": 206,
+          "triples": 23426,
+          "original_rejects": 0,
+          "decisions_sha256": "1bcb404744902dd0ef6b00d02c8166f908169aebb607df6d7402d6922b8fcb28",
+          "digit": {
+            "excluded": 563193,
+            "edited": 1334313,
+            "pair_reject": 1299939,
+            "joint_extra": 17,
+            "still_possible": 34357,
+            "affected_triples": 15,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "Qwen_Qwen2-7B-Instruct",
+                "google_gemma-2-27b-it"
+              ],
+              "original": [
+                "828",
+                "86.96",
+                "86.59",
+                "89.73",
+                "0.860",
+                "0.030",
+                "0.006"
+              ],
+              "changed": [
+                "828",
+                "86.96",
+                "86.59",
+                "89.73",
+                "0.890",
+                "0.030",
+                "0.006"
+              ],
+              "conflict": {
+                "totals": [
+                  720,
+                  717,
+                  743
+                ],
+                "ranges": [
+                  [
+                    209,
+                    209
+                  ],
+                  [
+                    103,
+                    103
+                  ],
+                  [
+                    84,
+                    84
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          },
+          "swap": {
+            "excluded": 44469,
+            "edited": 25809,
+            "pair_reject": 25728,
+            "joint_extra": 3,
+            "still_possible": 78,
+            "affected_triples": 3,
+            "first": {
+              "models": [
+                "Qwen_Qwen2-7B-Instruct",
+                "allenai_OLMo-2-0325-32B-Instruct",
+                "google_gemma-3-12b-it"
+              ],
+              "original": [
+                "828",
+                "86.59",
+                "83.57",
+                "87.44",
+                "0.043",
+                "0.547",
+                "0.007"
+              ],
+              "changed": [
+                "828",
+                "86.59",
+                "83.57",
+                "87.44",
+                "0.007",
+                "0.547",
+                "0.043"
+              ],
+              "conflict": {
+                "totals": [
+                  717,
+                  692,
+                  724
+                ],
+                "ranges": [
+                  [
+                    79,
+                    81
+                  ],
+                  [
+                    99,
+                    99
+                  ],
+                  [
+                    236,
+                    236
+                  ]
+                ],
+                "reason": "BC"
+              }
+            }
+          }
+        },
+        "truthful_qa": {
+          "items": 565,
+          "models": 53,
+          "original_items": 817,
+          "missing": 329,
+          "triples": 23426,
+          "original_rejects": 0,
+          "decisions_sha256": "e06d1ddc7c3d5dabc3633e83c87d2f8a8ce0dd290aab6b1044277a4fbacd0ef9",
+          "digit": {
+            "excluded": 601749,
+            "edited": 1295757,
+            "pair_reject": 1245267,
+            "joint_extra": 978,
+            "still_possible": 49512,
+            "affected_triples": 281,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "01-ai_Yi-34B-Chat",
+                "Llama-3.3-70B-Instruct"
+              ],
+              "original": [
+                "565",
+                "72.92",
+                "66.55",
+                "71.50",
+                "0.002",
+                "0.539",
+                "0.029"
+              ],
+              "changed": [
+                "565",
+                "72.92",
+                "66.55",
+                "71.50",
+                "0.042",
+                "0.539",
+                "0.029"
+              ],
+              "conflict": {
+                "totals": [
+                  412,
+                  376,
+                  404
+                ],
+                "ranges": [
+                  [
+                    296,
+                    298
+                  ],
+                  [
+                    130,
+                    130
+                  ],
+                  [
+                    154,
+                    154
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          },
+          "swap": {
+            "excluded": 43333,
+            "edited": 26945,
+            "pair_reject": 26705,
+            "joint_extra": 84,
+            "still_possible": 156,
+            "affected_triples": 82,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "01-ai_Yi-34B-Chat",
+                "Llama-3.3-70B-Instruct"
+              ],
+              "original": [
+                "565",
+                "72.92",
+                "66.55",
+                "71.50",
+                "0.002",
+                "0.539",
+                "0.029"
+              ],
+              "changed": [
+                "565",
+                "72.92",
+                "66.55",
+                "71.50",
+                "0.029",
+                "0.539",
+                "0.002"
+              ],
+              "conflict": {
+                "totals": [
+                  412,
+                  376,
+                  404
+                ],
+                "ranges": [
+                  [
+                    256,
+                    258
+                  ],
+                  [
+                    130,
+                    130
+                  ],
+                  [
+                    74,
+                    80
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          }
+        }
+      },
+      "cols": {
+        "boolq": {
+          "items": 1000,
+          "models": 30,
+          "original_items": 1000,
+          "missing": 87,
+          "triples": 4060,
+          "original_rejects": 0,
+          "decisions_sha256": "318a737ca0abe74abc8b190d65e29eea2faee488f9d1f33b872f9c3e464d805d",
+          "digit": {
+            "excluded": 4536,
+            "edited": 324324,
+            "pair_reject": 268940,
+            "joint_extra": 2930,
+            "still_possible": 52454,
+            "affected_triples": 853,
+            "first": {
+              "models": [
+                "01-ai_Yi-34B-Chat",
+                "Llama-3.3-70B-Instruct",
+                "Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"
+              ],
+              "original": [
+                "1000",
+                "84.30",
+                "89.40",
+                "88.80",
+                "0.000",
+                "0.000",
+                "0.561"
+              ],
+              "changed": [
+                "1000",
+                "84.30",
+                "89.40",
+                "88.80",
+                "0.002",
+                "0.000",
+                "0.561"
+              ],
+              "conflict": {
+                "totals": [
+                  843,
+                  894,
+                  888
+                ],
+                "ranges": [
+                  [
+                    251,
+                    263
+                  ],
+                  [
+                    45,
+                    161
+                  ],
+                  [
+                    74,
+                    74
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          },
+          "swap": {
+            "excluded": 4664,
+            "edited": 7516,
+            "pair_reject": 6869,
+            "joint_extra": 199,
+            "still_possible": 448,
+            "affected_triples": 193,
+            "first": {
+              "models": [
+                "01-ai_Yi-34B-Chat",
+                "Llama-3.3-70B-Instruct",
+                "google_gemma-3-27b-it"
+              ],
+              "original": [
+                "1000",
+                "84.30",
+                "89.40",
+                "86.70",
+                "0.000",
+                "0.084",
+                "0.002"
+              ],
+              "changed": [
+                "1000",
+                "84.30",
+                "89.40",
+                "86.70",
+                "0.002",
+                "0.084",
+                "0.000"
+              ],
+              "conflict": {
+                "totals": [
+                  843,
+                  894,
+                  867
+                ],
+                "ranges": [
+                  [
+                    251,
+                    263
+                  ],
+                  [
+                    178,
+                    178
+                  ],
+                  [
+                    27,
+                    57
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          }
+        },
+        "gsm8k": {
+          "items": 1000,
+          "models": 52,
+          "original_items": 1000,
+          "missing": 88,
+          "triples": 22100,
+          "original_rejects": 0,
+          "decisions_sha256": "ac51ede0572a2bd0f962c3332aaff471a7defab12f8e5ade6e0dc372ae81ee01",
+          "digit": {
+            "excluded": 16200,
+            "edited": 1773900,
+            "pair_reject": 1649750,
+            "joint_extra": 415,
+            "still_possible": 123735,
+            "affected_triples": 235,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "01-ai_Yi-1.5-9B-Chat",
+                "microsoft_Phi-3.5-mini-instruct"
+              ],
+              "original": [
+                "1000",
+                "85.10",
+                "79.10",
+                "81.90",
+                "0.000",
+                "0.005",
+                "0.028"
+              ],
+              "changed": [
+                "1000",
+                "85.10",
+                "79.10",
+                "81.90",
+                "0.001",
+                "0.005",
+                "0.028"
+              ],
+              "conflict": {
+                "totals": [
+                  851,
+                  791,
+                  819
+                ],
+                "ranges": [
+                  [
+                    290,
+                    346
+                  ],
+                  [
+                    122,
+                    124
+                  ],
+                  [
+                    152,
+                    152
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          },
+          "swap": {
+            "excluded": 46403,
+            "edited": 19897,
+            "pair_reject": 19227,
+            "joint_extra": 88,
+            "still_possible": 582,
+            "affected_triples": 88,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "01-ai_Yi-1.5-9B-Chat",
+                "Qwen_Qwen3-4B-Instruct-2507"
+              ],
+              "original": [
+                "1000",
+                "85.10",
+                "79.10",
+                "83.40",
+                "0.000",
+                "0.210",
+                "0.002"
+              ],
+              "changed": [
+                "1000",
+                "85.10",
+                "79.10",
+                "83.40",
+                "0.002",
+                "0.210",
+                "0.000"
+              ],
+              "conflict": {
+                "totals": [
+                  851,
+                  791,
+                  834
+                ],
+                "ranges": [
+                  [
+                    348,
+                    358
+                  ],
+                  [
+                    163,
+                    163
+                  ],
+                  [
+                    43,
+                    147
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          }
+        },
+        "hellaswag": {
+          "items": 1000,
+          "models": 26,
+          "original_items": 1000,
+          "missing": 139,
+          "triples": 2600,
+          "original_rejects": 0,
+          "decisions_sha256": "e87bdc875774dd0bd1ca8fd7312a6a62ffd84ac45ff8156cf6abc6fb1977349e",
+          "digit": {
+            "excluded": 3240,
+            "edited": 207360,
+            "pair_reject": 186072,
+            "joint_extra": 118,
+            "still_possible": 21170,
+            "affected_triples": 75,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "DeepSeek-V3-0324",
+                "gpt-4o-mini_2024-07-18"
+              ],
+              "original": [
+                "1000",
+                "84.90",
+                "86.50",
+                "84.50",
+                "0.233",
+                "0.808",
+                "0.080"
+              ],
+              "changed": [
+                "1000",
+                "84.90",
+                "86.50",
+                "84.50",
+                "0.233",
+                "0.608",
+                "0.080"
+              ],
+              "conflict": {
+                "totals": [
+                  849,
+                  865,
+                  845
+                ],
+                "ranges": [
+                  [
+                    158,
+                    158
+                  ],
+                  [
+                    34,
+                    34
+                  ],
+                  [
+                    118,
+                    118
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          },
+          "swap": {
+            "excluded": 4812,
+            "edited": 2988,
+            "pair_reject": 2845,
+            "joint_extra": 21,
+            "still_possible": 122,
+            "affected_triples": 21,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "Qwen_Qwen2-7B-Instruct",
+                "Qwen_Qwen3-4B-Instruct-2507"
+              ],
+              "original": [
+                "1000",
+                "84.90",
+                "79.10",
+                "80.80",
+                "0.000",
+                "0.003",
+                "0.234"
+              ],
+              "changed": [
+                "1000",
+                "84.90",
+                "79.10",
+                "80.80",
+                "0.003",
+                "0.000",
+                "0.234"
+              ],
+              "conflict": {
+                "totals": [
+                  849,
+                  791,
+                  808
+                ],
+                "ranges": [
+                  [
+                    358,
+                    360
+                  ],
+                  [
+                    41,
+                    133
+                  ],
+                  [
+                    181,
+                    181
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          }
+        },
+        "imdb": {
+          "items": 1000,
+          "models": 30,
+          "original_items": 1000,
+          "missing": 196,
+          "triples": 4060,
+          "original_rejects": 0,
+          "decisions_sha256": "96ab1553b2d21559517765ea89d8c3b0a0a7230ecf5111cb12e7c558f009fe29",
+          "digit": {
+            "excluded": 26460,
+            "edited": 302400,
+            "pair_reject": 266672,
+            "joint_extra": 2670,
+            "still_possible": 33058,
+            "affected_triples": 1083,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "Llama-3.3-70B-Instruct",
+                "Qwen_Qwen2.5-32B-Instruct"
+              ],
+              "original": [
+                "1000",
+                "95.40",
+                "95.10",
+                "94.40",
+                "0.720",
+                "0.099",
+                "0.230"
+              ],
+              "changed": [
+                "1000",
+                "95.40",
+                "95.10",
+                "94.40",
+                "0.820",
+                "0.099",
+                "0.230"
+              ],
+              "conflict": {
+                "totals": [
+                  954,
+                  951,
+                  944
+                ],
+                "ranges": [
+                  [
+                    77,
+                    77
+                  ],
+                  [
+                    30,
+                    30
+                  ],
+                  [
+                    25,
+                    25
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          },
+          "swap": {
+            "excluded": 2082,
+            "edited": 10098,
+            "pair_reject": 9369,
+            "joint_extra": 137,
+            "still_possible": 592,
+            "affected_triples": 137,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "Llama-3.3-70B-Instruct",
+                "dbrx"
+              ],
+              "original": [
+                "1000",
+                "95.40",
+                "95.10",
+                "93.30",
+                "0.720",
+                "0.005",
+                "0.022"
+              ],
+              "changed": [
+                "1000",
+                "95.40",
+                "95.10",
+                "93.30",
+                "0.720",
+                "0.022",
+                "0.005"
+              ],
+              "conflict": {
+                "totals": [
+                  954,
+                  951,
+                  933
+                ],
+                "ranges": [
+                  [
+                    31,
+                    31
+                  ],
+                  [
+                    77,
+                    77
+                  ],
+                  [
+                    38,
+                    38
+                  ]
+                ],
+                "reason": "AC"
+              }
+            }
+          }
+        },
+        "openbook_qa": {
+          "items": 1000,
+          "models": 24,
+          "original_items": 1000,
+          "missing": 206,
+          "triples": 2024,
+          "original_rejects": 0,
+          "decisions_sha256": "1f319e7d66e66822c4b781c15bfc3c5b38daaaf6d818e1241bb04368f8786925",
+          "digit": {
+            "excluded": 0,
+            "edited": 163944,
+            "pair_reject": 147290,
+            "joint_extra": 33,
+            "still_possible": 16621,
+            "affected_triples": 29,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "Qwen_Qwen2-7B-Instruct",
+                "google_gemma-2-27b-it"
+              ],
+              "original": [
+                "1000",
+                "85.70",
+                "85.50",
+                "88.10",
+                "0.939",
+                "0.055",
+                "0.017"
+              ],
+              "changed": [
+                "1000",
+                "85.70",
+                "85.50",
+                "88.10",
+                "0.839",
+                "0.055",
+                "0.017"
+              ],
+              "conflict": {
+                "totals": [
+                  857,
+                  855,
+                  881
+                ],
+                "ranges": [
+                  [
+                    24,
+                    24
+                  ],
+                  [
+                    144,
+                    144
+                  ],
+                  [
+                    110,
+                    110
+                  ]
+                ],
+                "reason": "AC"
+              }
+            }
+          },
+          "swap": {
+            "excluded": 3694,
+            "edited": 2378,
+            "pair_reject": 2283,
+            "joint_extra": 11,
+            "still_possible": 84,
+            "affected_triples": 11,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "google_gemma-2-27b-it",
+                "mistralai_Mistral-Large-Instruct-2411"
+              ],
+              "original": [
+                "1000",
+                "85.70",
+                "88.10",
+                "88.80",
+                "0.055",
+                "0.014",
+                "0.569"
+              ],
+              "changed": [
+                "1000",
+                "85.70",
+                "88.10",
+                "88.80",
+                "0.014",
+                "0.055",
+                "0.569"
+              ],
+              "conflict": {
+                "totals": [
+                  857,
+                  881,
+                  888
+                ],
+                "ranges": [
+                  [
+                    88,
+                    88
+                  ],
+                  [
+                    245,
+                    245
+                  ],
+                  [
+                    111,
+                    111
+                  ]
+                ],
+                "reason": "AC"
+              }
+            }
+          }
+        },
+        "truthful_qa": {
+          "items": 817,
+          "models": 23,
+          "original_items": 817,
+          "missing": 329,
+          "triples": 1771,
+          "original_rejects": 0,
+          "decisions_sha256": "8262a68be05f4bcf8124a836f0577855b0f3206b2c9d1b90e81e314b76a07846",
+          "digit": {
+            "excluded": 1134,
+            "edited": 142317,
+            "pair_reject": 122682,
+            "joint_extra": 823,
+            "still_possible": 18812,
+            "affected_triples": 194,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "01-ai_Yi-34B-Chat",
+                "Qwen_Qwen2.5-14B-Instruct"
+              ],
+              "original": [
+                "817",
+                "70.62",
+                "63.53",
+                "71.97",
+                "0.000",
+                "0.452",
+                "0.000"
+              ],
+              "changed": [
+                "817",
+                "70.62",
+                "63.53",
+                "71.97",
+                "0.000",
+                "0.452",
+                "0.002"
+              ],
+              "conflict": {
+                "totals": [
+                  577,
+                  519,
+                  588
+                ],
+                "ranges": [
+                  [
+                    58,
+                    270
+                  ],
+                  [
+                    177,
+                    177
+                  ],
+                  [
+                    461,
+                    507
+                  ]
+                ],
+                "reason": "BC"
+              }
+            }
+          },
+          "swap": {
+            "excluded": 3234,
+            "edited": 2079,
+            "pair_reject": 1901,
+            "joint_extra": 57,
+            "still_possible": 121,
+            "affected_triples": 55,
+            "first": {
+              "models": [
+                "01-ai_Yi-1.5-34B-Chat",
+                "01-ai_Yi-34B-Chat",
+                "google_gemma-3-27b-it"
+              ],
+              "original": [
+                "817",
+                "70.62",
+                "63.53",
+                "68.54",
+                "0.000",
+                "0.237",
+                "0.008"
+              ],
+              "changed": [
+                "817",
+                "70.62",
+                "63.53",
+                "68.54",
+                "0.008",
+                "0.237",
+                "0.000"
+              ],
+              "conflict": {
+                "totals": [
+                  577,
+                  519,
+                  560
+                ],
+                "ranges": [
+                  [
+                    456,
+                    470
+                  ],
+                  [
+                    183,
+                    183
+                  ],
+                  [
+                    41,
+                    133
+                  ]
+                ],
+                "reason": "AB"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
@@ -3318,5 +4768,14 @@
     "difference": "Measure joint-only rejections for all fractional digit substitutions, including edits detectable by a pair.",
     "reference": "Conditional overlap enumeration inside the two strata defined by model A.",
     "limits": "Edited reports generated here. All 51 primary additional rejections came from one dataset. Sample identity by row is an assumption."
+  },
+  "matrix_scope": {
+    "checked": "2026-12-31",
+    "source": "https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1/scores",
+    "prior": "https://github.com/zaki-zzz/BylineScope/blob/edc3701a8142bdb4ce9f390a2e4c5da941268e1b/DIGITS.md",
+    "baseline": "Three separate exact McNemar compatibility checks on the same printed values.",
+    "difference": "Check whether the pairs share a table for three models, separating swaps and digit edits.",
+    "reference": "Independent projection of intersections of successful item sets, compared by ordered decision bytes.",
+    "limits": "No complete source matrices. Two overlapping complete-case analyses, synthetic edits only."
   }
 }

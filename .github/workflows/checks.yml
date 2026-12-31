@@ -87,3 +87,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node panels_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node paired_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node joint_smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node matrices_smoke.cjs

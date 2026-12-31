@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gueIjwWF83qsGOE52fQeT+NI5V0vPparSs2wshk6FHc='; style-src 'sha256-5xRE4Va/j9t8DXtWYlZyxLl86dy6R1CgzjPVltEUh2Q='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>BylineScope</title>
+<style>:root{
+ --zz-bg-stone:#f6f7f4; --zz-surface:#fff; --zz-surface-muted:#edf1ed;
+ --zz-pine:#142f2d; --zz-obsidian:#0f1716; --zz-ink:#142825; --zz-ink-muted:#4b5e58;
+ --zz-lime:#d6eb83; --zz-accent-ink:#155e4b; --zz-border:#cdd7d0; --zz-focus:#0052a6;
+ --fault:#932d09; --mono:Consolas,"SFMono-Regular",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zz-bg-stone);color:var(--zz-ink);font:15px/1.5 system-ui,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;text-autospace:normal;text-spacing-trim:space-first}
+:lang(zh){letter-spacing:0}
+[hidden]{display:none!important}
+.wrap{width:min(1184px,94%);margin:auto}
+header{background:var(--zz-pine);color:var(--zz-surface)}
+.mast,#controls,#controls>div,.switch,#headline,.asidehead,nav,.scale,footer{display:flex;align-items:center}
+.mast{height:58px;gap:11px}
+.mast svg{color:var(--zz-lime);background:var(--zz-pine)}
+.mast strong{font-size:18px}
+.mastlabel{font-size:12px;padding-left:18px;margin-left:8px;border-left:1px solid #9db0a5;color:#edf1ed;white-space:pre}
+button,summary,a{cursor:pointer;min-height:44px;font:inherit;color:inherit}
+button{border:0;background:transparent;padding:6px 14px;font-size:14px;font-weight:600}
+button:hover,summary:hover{background:var(--zz-surface-muted)}
+:focus-visible{outline:3px solid var(--zz-focus);outline-offset:2px;position:relative;z-index:2}
+#lang{margin-left:auto;border:1px solid #9db0a5;border-radius:6px;background:var(--zz-pine)}
+#lang:hover{background:var(--zz-obsidian)}
+#lang:focus-visible{outline-color:white}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,2.5vw,32px);line-height:1.28;margin:24px 0 6px;font-weight:700}
+h2{font-size:18px;line-height:1.4}
+p{color:var(--zz-ink-muted);font-size:14px}
+#controls{gap:16px 34px;margin:19px 0;flex-wrap:wrap;font-size:14px}
+#controls>div{gap:12px}
+.switch{border:1px solid #9db0a5;border-radius:6px;background:var(--zz-surface)}
+.switch button{flex:1;white-space:nowrap}
+.switch button[aria-pressed=true]{background:var(--zz-pine);color:var(--zz-surface);border-radius:6px}
+.switch button::before{content:"✓ ";font-weight:bold}
+.switch button[aria-pressed=false]::before{visibility:hidden}
+#mainpanel{border:1px solid var(--zz-border);background:var(--zz-surface);border-radius:8px}
+#headline{padding:17px 24px;gap:24px;background:var(--zz-pine);color:var(--zz-surface);border-radius:8px 8px 0 0}
+#headline strong{font:700 34px/1.05 var(--mono);color:var(--zz-lime);background:var(--zz-pine)}
+.rates{display:grid;gap:4px;font-size:13px;text-align:center;white-space:nowrap}
+#headline p{color:#e3ebe5;margin-top:4px;font-size:13px}
+.grid{display:grid;grid-template-columns:1.34fr 1fr}
+#chart,#detail{min-width:0;padding:21px 24px}
+#detail{border-left:1px solid var(--zz-border);background:#fafbf9;border-radius:0 0 8px 0}
+#chart>p,#sample{margin:5px 0 12px}
+#chart #affected{margin:14px 0 0;font-size:13px}
+.row{width:100%;display:grid;grid-template-columns:103px 1fr 70px 152px;align-items:center;text-align:right;padding:0 10px;gap:10px}
+.row>span:first-child{text-align:left}
+#axis{font-size:12px;color:var(--zz-ink-muted);padding-top:8px;padding-bottom:5px}
+.scale{justify-content:space-between}
+#bars{border-bottom:1px solid var(--zz-border)}
+#bars button{font-weight:500;border-top:1px solid var(--zz-border);border-left:3px solid transparent;padding-left:7px;min-height:47px}
+#bars button[aria-pressed=true]{background:var(--zz-surface-muted);border-left-color:var(--zz-accent-ink);font-weight:700}
+.track{height:12px;background:#e2e8e2}
+.track i{display:block;height:100%;background:var(--zz-accent-ink)}
+.row strong,.ratio,td,#models b{font-family:var(--mono)}
+.row strong{font-size:16px}
+.ratio{font-size:13px}
+.asidehead{justify-content:space-between;gap:12px}
+#badge{font-size:12px;font-weight:600;padding:2px 7px;border:1px solid #9db0a5;border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--zz-border)}
+th:first-child{text-align:left}
+thead th{font-size:13px;color:var(--zz-ink-muted);font-weight:500;padding:4px}
+td{font-size:15px}
+.changed{color:var(--fault);font-weight:700}
+.proof{font-size:14px;margin:14px 0 11px;padding-left:12px;border-left:3px solid var(--fault)}
+#formula{font:700 22px/1.3 var(--mono);color:var(--fault);overflow-wrap:anywhere}
+#reference,#models{font-size:13px}
+#models div{display:grid;grid-template-columns:1.2em 1fr auto;gap:6px;padding:4px;overflow-wrap:anywhere}
+#back{display:none}
+summary,a{color:var(--zz-accent-ink);font-weight:600;font-size:14px;padding:11px 0}
+nav{gap:20px;flex-wrap:wrap}
+footer{justify-content:space-between;align-items:flex-start;gap:12px 30px;margin:10px 0 25px}
+footer details{flex:1;min-width:0}
+footer p{margin-bottom:9px}
+code{overflow-wrap:anywhere;font-size:12px}
+@media(max-width:1060px){
+ .grid{grid-template-columns:1.2fr 1fr}
+ #chart,#detail{padding:17px}
+ .row{grid-template-columns:102px 1fr 60px 138px;gap:7px}
+ #controls{gap:12px}
+ .switch button{padding:5px 10px}
+}
+@media(max-width:930px){
+ .wrap{max-width:760px}
+ .grid{grid-template-columns:1fr}
+ #detail{border-left:0;border-top:1px solid var(--zz-border);border-radius:0 0 8px 8px}
+ #controls>div{display:block}
+ .switch{margin-top:4px}
+ #back{display:block;color:var(--zz-accent-ink);padding-left:0}
+ #chart,#detail{scroll-margin-top:8px}
+ footer{display:block}
+}
+@media(max-width:730px){
+ #controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0}
+ .switch button{padding:4px;font-size:13px}
+ #headline{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px}
+ #headline>div:last-child{grid-column:1/-1}
+ #headline strong{font-size:32px}
+ #headline h2{margin-top:6px}
+ .mastlabel{display:none}
+}
+@media(max-width:540px){
+ .wrap{width:94%}
+ .mast{height:54px}
+ #chart,#detail{padding:14px 12px}
+ h1{margin-top:16px} h2{font-size:16px}
+ h1,h2,p{text-wrap:balance}
+ p,#controls{font-size:13px}
+ .row{grid-template-columns:99px 1fr 58px;gap:3px 6px;font-size:13px;padding-right:4px}
+ .ratio{grid-row:2;grid-column:1/-1;font-size:12px}
+ #axis>span:last-child{display:none}
+ #bars button{padding-top:5px;padding-bottom:5px;min-height:56px}
+ .row strong{font-size:14px}
+ .track{height:10px}
+ #formula{font-size:19px}
+ nav{gap:12px} summary,a{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .track i{transition:width .2s ease-out}
+}
+@media print{
+ #lang,#back{display:none}
+ .grid{grid-template-columns:1fr}
+ .row{break-inside:avoid}
+ #detail{break-inside:avoid}
+ *{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+<svg aria-hidden="true" viewBox="0 0 36 32" width="32" height="30"><path d="M3 29 18 3l15 26Z" stroke="currentColor" fill="none" stroke-width="2"/><path d="M3 29 26 16H10l8 13 8-13" stroke="currentColor" fill="none" stroke-width="2"/></svg>
+<strong>BylineScope</strong>
+<span class="mastlabel" data-en="STATISTICAL CHECKS   /   06 BENCHMARKS">统计核查　/　六项基准</span>
+<button id="lang">English</button>
+</div></header>
+<main class="wrap">
+<h1 id="heading" data-en="Each pair checks out. Can all three be true?">逐对都通过，三组能同时成立吗？</h1>
+<p data-en="All six matrices had missing scores. Our original rule excluded all six. We filtered the scores in two supplementary analyses and created the reports and edits ourselves.">六张原表都有缺失，均未通过最初的筛选。以下两套补充分析基于筛选后的得分，比较和改动均由我们构造，与原作者无关。</p>
+<div id="controls">
+<div role="group" aria-labelledby="how"><b id="how" data-en="Missing scores">缺失处理</b><div class="switch">
+<button id="rows" data-en="Keep all models">保留全部模型</button>
+<button id="cols" data-en="Keep all items">保留全部题目</button>
+</div></div>
+<div role="group" aria-labelledby="what"><b id="what" data-en="Injected edit">人为改动</b><div class="switch">
+<button id="digit" data-en="Edit one digit">改一位数字</button>
+<button id="swap" data-en="Swap two p values">互换两个 p 值</button>
+</div></div>
+</div>
+<section id="mainpanel" aria-labelledby="heading">
+<div id="headline" role="status"><div class="rates"><strong id="rate"></strong><span data-en="of pairwise passes">占逐对通过数</span></div><div class="rates"><strong id="all"></strong><span data-en="of all valid edits">占全部有效改动</span></div><div><h2 id="summary"></h2><p id="counts"></p></div></div>
+<div class="grid">
+<div id="chart">
+<h2 data-en="Additional rejections after pairwise checks">逐对通过后，联合核查多排除了多少？</h2>
+<p data-en="Each row shows additional rejections / edits passing all pairs. Select a task to inspect one conflict.">各行显示额外排除数 / 逐对通过数。选择任务可查看冲突实例。</p>
+<div id="axis" class="row" aria-hidden="true"><span data-en="Task">任务</span><span class="scale"><span>0%</span><span id="max"></span></span><span data-en="Share">占比</span><span data-en="Extra / passed">额外排除 / 通过</span></div>
+<div id="bars"></div>
+<p id="affected"></p>
+</div>
+<section id="detail" role="region" aria-labelledby="task" tabindex="-1">
+<div class="asidehead"><h2 id="task"></h2><span id="badge"></span></div>
+<p id="sample"></p>
+<div id="example">
+<table><thead><tr><th data-en="Pair">配对</th><th data-en="Original p">原 p 值</th><th data-en="Edited p">改后 p 值</th><th data-en="Disagreements">分歧数范围</th></tr></thead><tbody id="pairs"></tbody></table>
+<div class="proof"><strong id="formula"></strong><div id="reason"></div></div>
+<p id="reference"></p>
+<details id="modelinfo"><summary data-en="Models and accuracies">模型和准确率</summary><div id="models"></div></details>
+</div>
+<p id="none" data-en="No additional rejection for this task and edit. There is no conflict to inspect.">此任务和改动方式下没有额外排除的报告，无冲突实例可展示。</p>
+<button id="back" data-en="↑ Back to tasks">↑ 返回任务列表</button>
+</section></div>
+</section>
+<footer>
+<details><summary data-en="Protocol, limitations and source files">实验规则、局限与源文件</summary>
+<p id="selection"></p>
+<p data-en="We paired binary scores by item key and formed every unordered triple of models per task. We used two decimal places for accuracy (%) and three for raw two-sided exact McNemar p values, rounding half up. All original reports passed.">在各任务内按题目编号配对二元得分，遍历所有无序三模型组合。准确率按百分数保留两位小数，双侧精确 McNemar 检验的原始 p 值保留三位小数，均按四舍五入处理。构造的原始报告均通过核查。</p>
+<p id="method"></p>
+<p data-en="Each event is counted once even when reports repeat. The two analyses overlap and differ in which items and models survive. Neither corrects for selective missingness. We constructed the reports and edits ourselves. These rates cannot estimate errors in published work.">按改动次数计数，打印值可以重复。两套分析有重叠，保留的题目和模型不同，均无法校正选择性缺失。报告及改动由我们构造，这些比例不能推断实际论文错误率。</p>
+<p data-en="Desai et al. · What AI Benchmarks Actually Measure · Six score matrices, CC BY 4.0. We filtered missing scores and derived counts.">Desai 等 · What AI Benchmarks Actually Measure · 六张得分矩阵，CC BY 4.0。本页使用剔除缺失值后的派生计数。</p>
+<code>matrix_study.py output (LF) SHA-256 · f819e45f0668a6561f2fbf1f31157d38d665c1b6fa4ced808077a5bb196f2ccf</code>
+</details>
+<nav><a href="https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1/scores" target="_blank" rel="noreferrer" data-en="Source data ↗">数据来源 ↗</a>
+<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0 ↗</a>
+<a id="live" href="https://zaki-zzz.github.io/BylineScope/joint.html#zh" target="_blank" rel="noreferrer" data-en="Check a report ↗">在线核验 ↗</a></nav>
+</footer>
+</main>
+<script type="application/json" id="raw">{"rows":{"boolq":{"items":931,"models":53,"original_items":1000,"missing":87,"triples":23426,"original_rejects":0,"decisions_sha256":"a8b2b6ee875205680325b8a2eb4c5a2e47fd04b83a070e4715ed680c7d4d162e","digit":{"excluded":366282,"edited":1531224,"pair_reject":1444422,"joint_extra":2356,"still_possible":84446,"affected_triples":735,"first":{"models":["01-ai_Yi-34B-Chat","Qwen_Qwen2.5-14B-Instruct","microsoft_Phi-3.5-mini-instruct"],"original":["931","84.75","81.63","84.00","0.064","0.646","0.084"],"changed":["931","84.75","81.63","84.00","0.064","0.646","0.004"],"conflict":{"totals":[789,760,782],"ranges":[[229,229],[171,171],[54,54]],"reason":"AB"}}},"swap":{"excluded":39245,"edited":31033,"pair_reject":30430,"joint_extra":194,"still_possible":409,"affected_triples":190,"first":{"models":["01-ai_Yi-34B-Chat","allenai_OLMo-2-0325-32B-Instruct","o1-mini_2024-09-12"],"original":["931","84.75","86.68","87.11","0.173","0.101","0.779"],"changed":["931","84.75","86.68","87.11","0.101","0.173","0.779"],"conflict":{"totals":[789,807,811],"ranges":[[108,108],[238,238],[114,114]],"reason":"AC"}}}},"gsm8k":{"items":912,"models":53,"original_items":1000,"missing":88,"triples":23426,"original_rejects":0,"decisions_sha256":"0734cc65ecbf5f192484df2828cf79568ccc251809dee4a08e677bbd8a8481ab","digit":{"excluded":15147,"edited":1882359,"pair_reject":1751340,"joint_extra":436,"still_possible":130583,"affected_triples":266,"first":{"models":["01-ai_Yi-1.5-34B-Chat","01-ai_Yi-1.5-9B-Chat","microsoft_Phi-3.5-mini-instruct"],"original":["912","86.07","79.93","82.79","0.000","0.005","0.027"],"changed":["912","86.07","79.93","82.79","0.001","0.005","0.027"],"conflict":{"totals":[785,729,755],"ranges":[[252,300],[106,110],[128,128]],"reason":"AB"}}},"swap":{"excluded":48280,"edited":21998,"pair_reject":21234,"joint_extra":93,"still_possible":671,"affected_triples":93,"first":{"models":["01-ai_Yi-1.5-34B-Chat","DeepSeek-V3-0324","Qwen_Qwen1.5-110B-Chat"],"original":["912","86.07","88.49","85.42","0.055","0.645","0.017"],"changed":["912","86.07","88.49","85.42","0.017","0.645","0.055"],"conflict":{"totals":[785,807,779],"ranges":[[78,78],[118,118],[198,198]],"reason":"BC"}}}},"hellaswag":{"items":873,"models":53,"original_items":1000,"missing":139,"triples":23426,"original_rejects":0,"decisions_sha256":"11ff0e2bde305106876c14d8d1410b27c564b68cdef3b5a5d64bf7a4194d5bdf","digit":{"excluded":487458,"edited":1410048,"pair_reject":1362006,"joint_extra":146,"still_possible":47896,"affected_triples":94,"first":{"models":["01-ai_Yi-1.5-34B-Chat","DeepSeek-V3-0324","Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"],"original":["873","85.68","86.60","87.86","0.546","0.107","0.324"],"changed":["873","85.68","86.60","87.86","0.646","0.107","0.324"],"conflict":{"totals":[748,756,767],"ranges":[[232,232],[125,125],[103,103]],"reason":"AB"}}},"swap":{"excluded":44375,"edited":25903,"pair_reject":25758,"joint_extra":27,"still_possible":118,"affected_triples":27,"first":{"models":["01-ai_Yi-1.5-34B-Chat","DeepSeek-V3-0324","Qwen_Qwen3-4B-Instruct-2507"],"original":["873","85.68","86.60","82.13","0.546","0.012","0.001"],"changed":["873","85.68","86.60","82.13","0.546","0.001","0.012"],"conflict":{"totals":[748,756,717],"ranges":[[134,134],[77,89],[229,231]],"reason":"BC"}}}},"imdb":{"items":855,"models":53,"original_items":1000,"missing":196,"triples":23426,"original_rejects":0,"decisions_sha256":"7d0336f95386d75199108272152a6c1f395d746c361d23b3c8815fa7afb79fd0","digit":{"excluded":429624,"edited":1467882,"pair_reject":1432845,"joint_extra":3136,"still_possible":31901,"affected_triples":1127,"first":{"models":["01-ai_Yi-1.5-34B-Chat","Qwen_Qwen2.5-32B-Instruct","claude-sonnet-4-5-20250929"],"original":["855","97.19","96.49","98.01","0.146","0.039","0.001"],"changed":["855","97.19","96.49","98.01","0.146","0.039","0.011"],"conflict":{"totals":[831,825,838],"ranges":[[12,12],[9,9],[23,23]],"reason":"BC"}}},"swap":{"excluded":30424,"edited":39854,"pair_reject":39217,"joint_extra":77,"still_possible":560,"affected_triples":77,"first":{"models":["01-ai_Yi-1.5-34B-Chat","allenai_OLMo-2-0325-32B-Instruct","mistralai_Mistral-Large-Instruct-2411"],"original":["855","97.19","96.37","93.80","0.189","0.000","0.001"],"changed":["855","97.19","96.37","93.80","0.189","0.001","0.000"],"conflict":{"totals":[831,824,802],"ranges":[[21,21],[67,77],[22,38]],"reason":"AC"}}}},"openbook_qa":{"items":828,"models":53,"original_items":1000,"missing":206,"triples":23426,"original_rejects":0,"decisions_sha256":"1bcb404744902dd0ef6b00d02c8166f908169aebb607df6d7402d6922b8fcb28","digit":{"excluded":563193,"edited":1334313,"pair_reject":1299939,"joint_extra":17,"still_possible":34357,"affected_triples":15,"first":{"models":["01-ai_Yi-1.5-34B-Chat","Qwen_Qwen2-7B-Instruct","google_gemma-2-27b-it"],"original":["828","86.96","86.59","89.73","0.860","0.030","0.006"],"changed":["828","86.96","86.59","89.73","0.890","0.030","0.006"],"conflict":{"totals":[720,717,743],"ranges":[[209,209],[103,103],[84,84]],"reason":"AB"}}},"swap":{"excluded":44469,"edited":25809,"pair_reject":25728,"joint_extra":3,"still_possible":78,"affected_triples":3,"first":{"models":["Qwen_Qwen2-7B-Instruct","allenai_OLMo-2-0325-32B-Instruct","google_gemma-3-12b-it"],"original":["828","86.59","83.57","87.44","0.043","0.547","0.007"],"changed":["828","86.59","83.57","87.44","0.007","0.547","0.043"],"conflict":{"totals":[717,692,724],"ranges":[[79,81],[99,99],[236,236]],"reason":"BC"}}}},"truthful_qa":{"items":565,"models":53,"original_items":817,"missing":329,"triples":23426,"original_rejects":0,"decisions_sha256":"e06d1ddc7c3d5dabc3633e83c87d2f8a8ce0dd290aab6b1044277a4fbacd0ef9","digit":{"excluded":601749,"edited":1295757,"pair_reject":1245267,"joint_extra":978,"still_possible":49512,"affected_triples":281,"first":{"models":["01-ai_Yi-1.5-34B-Chat","01-ai_Yi-34B-Chat","Llama-3.3-70B-Instruct"],"original":["565","72.92","66.55","71.50","0.002","0.539","0.029"],"changed":["565","72.92","66.55","71.50","0.042","0.539","0.029"],"conflict":{"totals":[412,376,404],"ranges":[[296,298],[130,130],[154,154]],"reason":"AB"}}},"swap":{"excluded":43333,"edited":26945,"pair_reject":26705,"joint_extra":84,"still_possible":156,"affected_triples":82,"first":{"models":["01-ai_Yi-1.5-34B-Chat","01-ai_Yi-34B-Chat","Llama-3.3-70B-Instruct"],"original":["565","72.92","66.55","71.50","0.002","0.539","0.029"],"changed":["565","72.92","66.55","71.50","0.029","0.539","0.002"],"conflict":{"totals":[412,376,404],"ranges":[[256,258],[130,130],[74,80]],"reason":"AB"}}}}},"cols":{"boolq":{"items":1000,"models":30,"original_items":1000,"missing":87,"triples":4060,"original_rejects":0,"decisions_sha256":"318a737ca0abe74abc8b190d65e29eea2faee488f9d1f33b872f9c3e464d805d","digit":{"excluded":4536,"edited":324324,"pair_reject":268940,"joint_extra":2930,"still_possible":52454,"affected_triples":853,"first":{"models":["01-ai_Yi-34B-Chat","Llama-3.3-70B-Instruct","Qwen_Qwen3-30B-A3B-Instruct-2507-FP8"],"original":["1000","84.30","89.40","88.80","0.000","0.000","0.561"],"changed":["1000","84.30","89.40","88.80","0.002","0.000","0.561"],"conflict":{"totals":[843,894,888],"ranges":[[251,263],[45,161],[74,74]],"reason":"AB"}}},"swap":{"excluded":4664,"edited":7516,"pair_reject":6869,"joint_extra":199,"still_possible":448,"affected_triples":193,"first":{"models":["01-ai_Yi-34B-Chat","Llama-3.3-70B-Instruct","google_gemma-3-27b-it"],"original":["1000","84.30","89.40","86.70","0.000","0.084","0.002"],"changed":["1000","84.30","89.40","86.70","0.002","0.084","0.000"],"conflict":{"totals":[843,894,867],"ranges":[[251,263],[178,178],[27,57]],"reason":"AB"}}}},"gsm8k":{"items":1000,"models":52,"original_items":1000,"missing":88,"triples":22100,"original_rejects":0,"decisions_sha256":"ac51ede0572a2bd0f962c3332aaff471a7defab12f8e5ade6e0dc372ae81ee01","digit":{"excluded":16200,"edited":1773900,"pair_reject":1649750,"joint_extra":415,"still_possible":123735,"affected_triples":235,"first":{"models":["01-ai_Yi-1.5-34B-Chat","01-ai_Yi-1.5-9B-Chat","microsoft_Phi-3.5-mini-instruct"],"original":["1000","85.10","79.10","81.90","0.000","0.005","0.028"],"changed":["1000","85.10","79.10","81.90","0.001","0.005","0.028"],"conflict":{"totals":[851,791,819],"ranges":[[290,346],[122,124],[152,152]],"reason":"AB"}}},"swap":{"excluded":46403,"edited":19897,"pair_reject":19227,"joint_extra":88,"still_possible":582,"affected_triples":88,"first":{"models":["01-ai_Yi-1.5-34B-Chat","01-ai_Yi-1.5-9B-Chat","Qwen_Qwen3-4B-Instruct-2507"],"original":["1000","85.10","79.10","83.40","0.000","0.210","0.002"],"changed":["1000","85.10","79.10","83.40","0.002","0.210","0.000"],"conflict":{"totals":[851,791,834],"ranges":[[348,358],[163,163],[43,147]],"reason":"AB"}}}},"hellaswag":{"items":1000,"models":26,"original_items":1000,"missing":139,"triples":2600,"original_rejects":0,"decisions_sha256":"e87bdc875774dd0bd1ca8fd7312a6a62ffd84ac45ff8156cf6abc6fb1977349e","digit":{"excluded":3240,"edited":207360,"pair_reject":186072,"joint_extra":118,"still_possible":21170,"affected_triples":75,"first":{"models":["01-ai_Yi-1.5-34B-Chat","DeepSeek-V3-0324","gpt-4o-mini_2024-07-18"],"original":["1000","84.90","86.50","84.50","0.233","0.808","0.080"],"changed":["1000","84.90","86.50","84.50","0.233","0.608","0.080"],"conflict":{"totals":[849,865,845],"ranges":[[158,158],[34,34],[118,118]],"reason":"AB"}}},"swap":{"excluded":4812,"edited":2988,"pair_reject":2845,"joint_extra":21,"still_possible":122,"affected_triples":21,"first":{"models":["01-ai_Yi-1.5-34B-Chat","Qwen_Qwen2-7B-Instruct","Qwen_Qwen3-4B-Instruct-2507"],"original":["1000","84.90","79.10","80.80","0.000","0.003","0.234"],"changed":["1000","84.90","79.10","80.80","0.003","0.000","0.234"],"conflict":{"totals":[849,791,808],"ranges":[[358,360],[41,133],[181,181]],"reason":"AB"}}}},"imdb":{"items":1000,"models":30,"original_items":1000,"missing":196,"triples":4060,"original_rejects":0,"decisions_sha256":"96ab1553b2d21559517765ea89d8c3b0a0a7230ecf5111cb12e7c558f009fe29","digit":{"excluded":26460,"edited":302400,"pair_reject":266672,"joint_extra":2670,"still_possible":33058,"affected_triples":1083,"first":{"models":["01-ai_Yi-1.5-34B-Chat","Llama-3.3-70B-Instruct","Qwen_Qwen2.5-32B-Instruct"],"original":["1000","95.40","95.10","94.40","0.720","0.099","0.230"],"changed":["1000","95.40","95.10","94.40","0.820","0.099","0.230"],"conflict":{"totals":[954,951,944],"ranges":[[77,77],[30,30],[25,25]],"reason":"AB"}}},"swap":{"excluded":2082,"edited":10098,"pair_reject":9369,"joint_extra":137,"still_possible":592,"affected_triples":137,"first":{"models":["01-ai_Yi-1.5-34B-Chat","Llama-3.3-70B-Instruct","dbrx"],"original":["1000","95.40","95.10","93.30","0.720","0.005","0.022"],"changed":["1000","95.40","95.10","93.30","0.720","0.022","0.005"],"conflict":{"totals":[954,951,933],"ranges":[[31,31],[77,77],[38,38]],"reason":"AC"}}}},"openbook_qa":{"items":1000,"models":24,"original_items":1000,"missing":206,"triples":2024,"original_rejects":0,"decisions_sha256":"1f319e7d66e66822c4b781c15bfc3c5b38daaaf6d818e1241bb04368f8786925","digit":{"excluded":0,"edited":163944,"pair_reject":147290,"joint_extra":33,"still_possible":16621,"affected_triples":29,"first":{"models":["01-ai_Yi-1.5-34B-Chat","Qwen_Qwen2-7B-Instruct","google_gemma-2-27b-it"],"original":["1000","85.70","85.50","88.10","0.939","0.055","0.017"],"changed":["1000","85.70","85.50","88.10","0.839","0.055","0.017"],"conflict":{"totals":[857,855,881],"ranges":[[24,24],[144,144],[110,110]],"reason":"AC"}}},"swap":{"excluded":3694,"edited":2378,"pair_reject":2283,"joint_extra":11,"still_possible":84,"affected_triples":11,"first":{"models":["01-ai_Yi-1.5-34B-Chat","google_gemma-2-27b-it","mistralai_Mistral-Large-Instruct-2411"],"original":["1000","85.70","88.10","88.80","0.055","0.014","0.569"],"changed":["1000","85.70","88.10","88.80","0.014","0.055","0.569"],"conflict":{"totals":[857,881,888],"ranges":[[88,88],[245,245],[111,111]],"reason":"AC"}}}},"truthful_qa":{"items":817,"models":23,"original_items":817,"missing":329,"triples":1771,"original_rejects":0,"decisions_sha256":"8262a68be05f4bcf8124a836f0577855b0f3206b2c9d1b90e81e314b76a07846","digit":{"excluded":1134,"edited":142317,"pair_reject":122682,"joint_extra":823,"still_possible":18812,"affected_triples":194,"first":{"models":["01-ai_Yi-1.5-34B-Chat","01-ai_Yi-34B-Chat","Qwen_Qwen2.5-14B-Instruct"],"original":["817","70.62","63.53","71.97","0.000","0.452","0.000"],"changed":["817","70.62","63.53","71.97","0.000","0.452","0.002"],"conflict":{"totals":[577,519,588],"ranges":[[58,270],[177,177],[461,507]],"reason":"BC"}}},"swap":{"excluded":3234,"edited":2079,"pair_reject":1901,"joint_extra":57,"still_possible":121,"affected_triples":55,"first":{"models":["01-ai_Yi-1.5-34B-Chat","01-ai_Yi-34B-Chat","google_gemma-3-27b-it"],"original":["817","70.62","63.53","68.54","0.000","0.237","0.008"],"changed":["817","70.62","63.53","68.54","0.008","0.237","0.000"],"conflict":{"totals":[577,519,560],"ranges":[[456,470],[183,183],[41,133]],"reason":"AB"}}}}}}</script>
+<script>"use strict";
+const $ = key => document.getElementById(key);
+const input = JSON.parse($('raw').textContent);
+const labels = {boolq:'BoolQ',gsm8k:'GSM8K',hellaswag:'HellaSwag',imdb:'IMDb',openbook_qa:'OpenBookQA',truthful_qa:'TruthfulQA'};
+const tasks = Object.keys(labels), pairs = ['AB','AC','BC'];
+const fmt = n => n.toLocaleString('en-US');
+const share = row => !row.pass ? '—' : (100 * row.extra / row.pass).toFixed(2)+'%';
+const strings = [...document.querySelectorAll('[data-en]')].map(el=>[el,el.textContent,el.dataset.en]);
+let mode='rows', arm='swap', chosen='boolq', english=location.hash==='#en';
+const t=(zh,en)=>english?en:zh;
+function put(id, value){$(id).textContent=value}
+function cell(parent, tag, value){
+ const el=document.createElement(tag);
+ el.textContent=value;
+ parent.append(el);
+ return el;
+}
+for(const key of tasks){
+ const button=cell($('bars'),'button','');
+ button.id='bar-'+key;
+ button.className='row';
+ button.setAttribute('aria-controls','detail');
+ cell(button,'span',labels[key]);
+ const track=cell(button,'span','');
+ track.className='track';
+ track.setAttribute('aria-hidden','true');
+ cell(track,'i','');
+ cell(button,'strong','');
+ cell(button,'span','').className='ratio';
+ button.onclick=()=>{
+   chosen=key;
+   inspect();
+   if(matchMedia('(max-width:930px)').matches){
+     $('detail').focus({preventScroll:true});
+     $('detail').scrollIntoView({block:'start'});
+   }
+ };
+}
+function inspect(){
+ for(const key of tasks) $('bar-'+key).setAttribute('aria-pressed', String(key===chosen));
+ const s=input[mode][chosen], m=s[arm], f=m.first;
+ put('task',labels[chosen]);
+ put('badge',f?t('首个联合冲突','First joint conflict'):t('无新增冲突','No extra conflict'));
+ const remove=mode==='rows'
+   ? t('去掉 '+fmt(s.original_items-s.items)+' 道题','Removed '+fmt(s.original_items-s.items)+' items')
+   : t('去掉 '+(53-s.models)+' 个模型','Removed '+(53-s.models)+' models');
+ put('sample',t('缺失 '+s.missing+' 格，'+remove+'。保留 '+fmt(s.items)+' 题，'+s.models+' 个模型。',s.missing+' missing scores. '+remove+'. Kept '+fmt(s.items)+' items × '+s.models+' models.'));
+ $('example').hidden=!f;
+ $('none').hidden=!!f;
+ $('modelinfo').open=false;
+ if(!f) return;
+ const {ranges,reason}=f.conflict;
+ $('pairs').replaceChildren();
+ for(const [i,name] of pairs.entries()){
+   const row=cell($('pairs'),'tr','');
+   const old=f.original[i+4], after=f.changed[i+4];
+   const [lo,hi]=ranges[i];
+   cell(row,'th',name).scope='row';
+   cell(row,'td',old);
+   const edited=cell(row,'td',(after===old?'':'→ ')+after);
+   if(after!==old) edited.className='changed';
+   cell(row,'td',lo===hi?fmt(lo):fmt(lo)+'–'+fmt(hi));
+ }
+ if(reason==='perimeter'){
+   const mins=ranges.map(r=>r[0]);
+   put('formula',mins.join(' + ')+' > '+(s.items*2));
+   put('reason',t('每题至多有两对正误不同。三对分歧数的下限之和已经超过题数的两倍。','At most two pairs can disagree on one item. The three minima already exceed twice the item count.'));
+ }else{
+   const i=pairs.indexOf(reason), rest=pairs.filter(pair=>pair!==reason);
+   const mins=ranges[i][0], [a,b]=ranges.filter((r,k)=>k!==i).map(r=>r[1]);
+   put('formula',mins+' > '+a+' + '+b+' = '+(a+b));
+   put('reason',t(reason+' 每有一道题正误不同，'+rest.join(' 或 ')+' 也会有分歧。后两对合计最多 '+(a+b)+' 次，达不到 '+reason+' 所需的 '+mins+' 次。',
+    'Each '+reason+' disagreement must also appear in '+rest.join(' or ')+'. Together they allow at most '+(a+b)+', below the '+mins+' required for '+reason+'.'));
+ }
+ put('reference',t('箭头标出改动。分歧数指一对模型中只有一个答对的题数。','Arrows mark edits. A pair disagrees when exactly one model is correct.'));
+ $('models').replaceChildren();
+ for(const [i,name] of f.models.entries()){
+   const entry=cell($('models'),'div','');
+   cell(entry,'b','ABC'[i]);
+   cell(entry,'span',name);
+   cell(entry,'b',f.original[1+i]+'%');
+ }
+}
+function render(){
+ document.documentElement.lang=english?'en':'zh';
+ for(const [el,zh,en] of strings) el.textContent=t(zh,en);
+ put('lang',t('English','中文'));
+ $('lang').lang=t('en','zh');
+ document.title='BylineScope · '+$('heading').textContent;
+ $('live').hash=english?'en':'zh';
+ for(const key of ['rows','cols','digit','swap']) $(key).setAttribute('aria-pressed',String(key===mode||key===arm));
+ const rows=tasks.map(key=>{
+   const s=input[mode][key], m=s[arm];
+   return {key,pass:m.edited-m.pair_reject,extra:m.joint_extra,edited:m.edited,excluded:m.excluded,
+           pair:m.pair_reject,still:m.still_possible,affected:m.affected_triples,triples:s.triples};
+ });
+ const sum=field=>rows.reduce((total,row)=>total+row[field],0);
+ const pass=sum('pass'), extra=sum('extra');
+ put('rate',share({pass,extra}));
+ put('all',share({pass:sum('edited'),extra}));
+ put('summary',t('逐对通过的 '+fmt(pass)+' 次改动中，联合核查又排除 '+fmt(extra)+' 次。',
+  'The joint check rejected '+fmt(extra)+' of '+fmt(pass)+' edits that passed every pair.'));
+ put('counts',t('有效改动 '+fmt(sum('edited'))+'　 /　 逐对排除 '+fmt(sum('pair'))+'　 /　 最终仍相容 '+fmt(sum('still')),
+   fmt(sum('edited'))+' valid edits   /   '+fmt(sum('pair'))+' rejected by individual pairs   /   '+fmt(sum('still'))+' still compatible'));
+ put('affected',t(fmt(sum('triples'))+' 个三模型组合中，'+fmt(sum('affected'))+' 组至少有一次改动只被联合核查排除。',
+   fmt(sum('affected'))+' of '+fmt(sum('triples'))+' model triples had at least one edit ruled out only by the joint check.'));
+ const max=arm==='swap'?40:10;
+ const ceiling=Math.max(max,...rows.map(r=>r.pass?10*Math.ceil(10*r.extra/r.pass):0));
+ put('max',ceiling+'%');
+ for(const row of rows){
+   const button=$('bar-'+row.key);
+   button.querySelector('i').style.width=(row.pass?10000*row.extra/row.pass/ceiling:0)+'%';
+   button.querySelector('strong').textContent=share(row);
+   button.querySelector('.ratio').textContent=fmt(row.extra)+' / '+fmt(row.pass);
+ }
+ put('selection',mode==='rows'
+  ?t('某道题只要有一个模型缺分，就将这道题从全部 53 个模型中去掉。','Remove an item from all 53 models if any score is missing.')
+  :t('一个模型只要有一道题缺分，就在该任务中去掉这个模型，保留全部题目。','Within each task remove any model with a missing score. Keep every item.'));
+ put('method',arm==='swap'
+  ?t('对每组三模型分别互换两列 p 值，按三种交换方式各试一次。排除打印值相同的 '+fmt(sum('excluded'))+' 次。',
+     'For each triple swap two printed p values in each of three ways. Exclude '+fmt(sum('excluded'))+' unchanged swaps.')
+  :t('将三个 p 值的每个小数位依次改成其他九个数字，每次只改一位。排除越界的 '+fmt(sum('excluded'))+' 次。',
+     'Replace each fractional digit of the three p values with each of the nine alternatives in turn. Exclude '+fmt(sum('excluded'))+' edits above 1.'));
+ inspect();
+}
+for(const key of ['rows','cols']) $(key).onclick=()=>{mode=key;render()};
+for(const key of ['swap','digit']) $(key).onclick=()=>{arm=key;render()};
+$('back').onclick=()=>{
+ $('bar-'+chosen).focus({preventScroll:true});
+ $('chart').scrollIntoView({block:'start'});
+};
+$('lang').onclick=()=>{location.hash=english?'zh':'en'};
+window.onhashchange=()=>{english=location.hash==='#en';render()};
+render();
+</script>
+</body>
+</html>

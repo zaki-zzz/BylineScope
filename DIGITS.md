@@ -1,6 +1,6 @@
 # What can one changed digit hide?
 
-[中文](#中文) · [Check three comparisons](https://zaki-zzz.github.io/BylineScope/joint.html#en) · [Method](JOINT.md)
+[中文](#中文) · [Check three comparisons](https://zaki-zzz.github.io/BylineScope/joint.html#en) · [Method](JOINT.md) · [Follow-up with item IDs / 含题目编号的后续对照](MATRICES.md)
 
 On 1,029 items, consider three classifiers with 978, 998 and 982 correct answers. We calculated two-sided exact McNemar p values from row positions in public test files, then changed **one digit ourselves**.
 
