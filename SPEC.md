@@ -573,3 +573,9 @@ witness is null or {totals, distances, cells} for the lexicographically first fe
 Frozen control. N=20, correct totals 6, 10, 14, p values printed to three decimal places. Form the Cartesian product of all individually attainable printed p values. Compare paired v1 and the joint check on every member against direct enumeration of all nonnegative eight-cell tables with those margins and direct binomial sums. Report false accepts and false rejects. Require valid witnesses, a strict improvement in false accepts and zero new false rejects. Replay this fixture in `python reproduce.py`. Check both languages, keyboard operation, narrow screens, input rejection and exported receipts.
 
 同一批题给出 A、B、C 三项准确率及 AB、AC、BC 的三个原始双侧精确 McNemar 检验值。先检查每一对，再判断是否有共同的三个答对总数，最后找一张八格联合表。统计单位是不同的答对总数组合。给出可行示例或分歧数范围与冲突原因。例表仅供复核，出现不相容时先检查分母、检验方法、舍入及原始记录。
+
+### Two-model command replay · 两模型命令行复算
+
+The paired v1 CLI accepts the four original strings as positional arguments. Replay both PAIRED.md examples in an isolated Python process and compare the serialized results with the function interface. With N=100 and 80%, 90%, require zero matches for 0.010 and two for 0.01. Verify the saved files from another working directory. The payload schema stays unchanged.
+
+四个位置参数按字符串保留精度。用文档中的两个命令实测表数，再从临时目录校验导出的 JSON。

@@ -235,10 +235,18 @@ def paired_control():
     from fractions import Fraction
     from collections import Counter
     import paired_report
+    import subprocess
+    import sys
     case = json.loads(Path("evidence/paired.json").read_bytes())
     if case != dict(size="100", a="80", b="90", digits=3):
         raise ValueError("expected the frozen paired control")
     n, a, b = (int(case[key]) for key in ("size", "a", "b"))
+    for p, matches in (("0.010", 0), ("0.01", 2)):
+        args = [case[key] for key in ("size", "a", "b")] + [p]
+        raw = subprocess.check_output([sys.executable, "-IB", paired_report.__file__, *args])
+        report = paired_report.verify(raw)["payload"]
+        if report["input"] != args or report["matched"] != matches:
+            raise ValueError("paired command drift")
     exact = Counter()
     scale = 10**case["digits"]
     for both in range(max(0, a + b - n), min(a, b) + 1):

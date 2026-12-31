@@ -125,7 +125,7 @@ def main():
             result = verify(args.verify.read_bytes())
             print("Verified", result["sha256"], result["payload"]["status"])
         elif not args.verify and len(args.values) == 4:
-            print(json.dumps(receipt(*args), indent=2))
+            print(json.dumps(receipt(*args.values), indent=2))
         else:
             parser.error("give N A_percent B_percent p, or --verify FILE")
     except (ValueError, OSError) as error:
