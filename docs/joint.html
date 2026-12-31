@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-dOrcyEfQTsVB+Vd72VpjavRZ1MNzZREy1hWpncvqR/g='; script-src 'sha256-YRm6IBJvcaXc6Yl9ZYHysJNCu0fYrI6SZ5auGWzGe9s='; worker-src blob:; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>BylineScope · Three paired tests</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing: border-box }
+:root {
+  --zz-obsidian: #0f1716;
+  --zz-bg-stone: #f6f7f4; --zz-surface: #fff; --zz-ink: #142825;
+  --zz-pine: #142f2d; --zz-ink-muted: #4b5e58; --zz-accent-ink: #155e4b;
+  --zz-border: #cdd7d0; --zz-line: #9db0a5; --zz-focus: #0052a6;
+  --zz-lime: #d6eb83; --zz-surface-muted: #edf1ed; --zz-warn: #932d09;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-autospace: normal; text-spacing-trim: space-first;
+  background: var(--zz-bg-stone); color: var(--zz-ink); line-height: 1.5;
+}
+:lang(zh) { letter-spacing: 0 }
+body, h1, h2, h3, p, figure { margin: 0 }
+header { background: var(--zz-pine); color: var(--zz-surface) }
+.wrap { width: min(1060px, calc(100% - 48px)); margin-inline: auto }
+header .wrap, .line, .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+header .wrap { min-height: 60px; gap: 14px }
+header b { font-size: 19px }
+#local { background: var(--zz-pine); font-size: 13px; color: var(--zz-lime) }
+header button { margin-left: auto; min-width: 76px; background: transparent; color: inherit }
+header button:hover { background: var(--zz-surface); color: var(--zz-pine) }
+main { padding: 22px 0 40px }
+h1 { font-size: clamp(23px, 3.3vw, 32px); line-height: 1.25 }
+h2 { font-size: 20px; line-height: 1.35 }
+h3 { font-size: 14px; color: var(--zz-ink-muted) }
+#sub, #caveat, #hint, #explain, #method, .caption { color: var(--zz-ink-muted) }
+#sub { margin: 6px 0 18px }
+#hint, .caption, #method, #caveat { font-size: 14px }
+button, input { min-height: 44px; font: inherit; background: var(--zz-surface);
+  border: 1px solid var(--zz-line); color: var(--zz-pine); border-radius: 6px; padding: 7px 14px }
+button, summary { cursor: pointer; font-weight: 600; font-size: 14px }
+button:hover { border-color: var(--zz-pine); background: var(--zz-surface-muted) }
+:focus-visible { outline: 3px solid var(--zz-focus); outline-offset: 3px }
+header :focus-visible { outline-color: white }
+.grid { display:grid; grid-template-columns:2fr 3fr; gap:16px; align-items:start }
+form, #report { min-width:0; padding:18px; border:1px solid var(--zz-border); border-radius:8px; background:white }
+.line { justify-content:space-between }
+label { font-size:14px; font-weight:600 }
+#size { font-size:16px }
+#n { width:100px }
+.fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px }
+.fields input { display:block; width:100%; margin-top:5px }
+input { font:16px Consolas,monospace; padding-inline:7px }
+form h3 { margin:16px 0 5px }
+.tools { margin:16px 0 10px }
+#go { background:var(--zz-lime); color:var(--zz-pine); flex:1 }
+#examples { border-top:1px solid var(--zz-border); margin-top:16px; padding-top:15px }
+#examples h3 { margin:0 0 7px }
+#examples button { flex:1; padding-inline:5px }
+#report[data-state="compatible"] #status { color:var(--zz-accent-ink) }
+#report[data-state="joint-conflict"] #status, #report[data-state="pair-impossible"] #status,
+#report[data-state="no-margins"] #status, #report[data-state="totals-conflict"] #status,
+#report[data-state="error"] #status { color:var(--zz-warn) }
+#explain { margin-top:8px }
+.counts { display:grid; grid-template-columns:repeat(3,1fr); margin:15px 0; border-block:1px solid var(--zz-border) }
+.counts div { padding:10px 3px; line-height:1.3 }
+.counts b { display:block; font:600 22px Consolas,monospace; margin-bottom:4px }
+figure, #cells { margin:12px 0; border-radius:6px; padding:13px; background:var(--zz-surface-muted) }
+figcaption, #wtitle { font-size:14px; font-weight:600 }
+#equation { font:600 19px/1.5 Consolas,monospace; color:var(--zz-warn); margin-top:8px }
+#chart { display:block; width:100%; margin-top:9px; height:81px }
+#chart rect { fill:var(--zz-accent-ink) }
+#chart .bad { fill:var(--zz-warn) }
+#chart .rail { fill:var(--zz-border) }
+#chart text { fill:var(--zz-ink); font:14px Consolas,monospace }
+#counts { display:grid; grid-template-columns:repeat(4,1fr); margin-block:10px; gap:5px }
+#counts div { background:white; border:1px solid var(--zz-border); border-radius:6px; padding:5px; text-align:center }
+#counts b { display:block; font-size:18px }
+#counts small { font:14px Consolas,monospace }
+#method { padding-top:11px; border-top:1px solid var(--zz-border); margin-top:12px }
+#hash { display:block; font-size:12px; color:var(--zz-ink-muted); overflow-wrap:anywhere; margin-top:8px }
+footer, small { color:var(--zz-ink-muted); font-size:14px }
+footer { margin-top:15px }
+summary { line-height:44px }
+[hidden] { display:none !important }
+@media (max-width:850px) {
+  .grid { grid-template-columns:1fr }
+  .wrap { width:min(600px,94%) }
+  form, #report { padding:14px }
+  main { padding-top:16px }
+  #examples { padding-top:9px; margin-top:10px }
+  form h3 { margin-top:9px }
+  .tools { margin:13px 0 8px }
+  .fields { gap:7px }
+}
+@media (max-width:410px) {
+  #local { display:none }
+  button, #examples button { padding-inline:7px; font-size:13px }
+  #counts { grid-template-columns:repeat(2,1fr) }
+  .counts small { font-size:13px }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>BylineScope</b><span id="local"></span><button id="lang">中文</button></div></header>
+<main class="wrap">
+<noscript>JavaScript is required. 需要启用 JavaScript。</noscript>
+<h1 id="heading"></h1><p id="sub"></p>
+<div class="grid">
+  <form novalidate autocomplete="off">
+    <div class="line"><label id="size" for="n"></label><input id="n" inputmode="numeric" value="20"></div>
+    <h3 id="accuracy"></h3>
+    <div class="fields">
+      <label>A (%)<input id="a" value="30" inputmode="decimal"></label>
+      <label>B (%)<input id="b" value="50" inputmode="decimal"></label>
+      <label>C (%)<input id="c" value="70" inputmode="decimal"></label>
+    </div>
+    <h3 id="pvalues"></h3>
+    <div class="fields">
+      <label>p AB<input id="ab" value="0.125" inputmode="decimal"></label>
+      <label>p AC<input id="ac" value="0.115" inputmode="decimal"></label>
+      <label>p BC<input id="bc" value="0.125" inputmode="decimal"></label>
+    </div>
+    <div class="tools"><button id="go" type="submit"></button><button type="button" id="reset"></button></div>
+    <p class="caption" id="hint"></p>
+    <div id="examples">
+      <h3 id="sample"></h3>
+      <div class="line"><button type="button" id="fail"></button><button type="button" id="pass"></button></div>
+    </div>
+  </form>
+  <section id="report" aria-live="polite">
+    <div class="line"><h2 id="status"></h2><button id="export" hidden></button></div>
+    <p id="explain"></p>
+    <div id="result" hidden>
+      <div class="counts">
+        <div><b id="pair"></b><small id="plabel"></small></div>
+        <div><b id="shared"></b><small id="slabel"></small></div>
+        <div><b id="feasible"></b><small id="flabel"></small></div>
+      </div>
+      <div id="cells" hidden><h3 id="wtitle"></h3><div id="counts"></div><p id="winfo" class="caption"></p></div>
+      <figure id="blocked" hidden>
+        <figcaption id="ctitle"></figcaption>
+        <svg id="chart" role="img" aria-labelledby="ctitle" xmlns="http://www.w3.org/2000/svg"></svg>
+        <p id="equation"></p><p id="rule" class="caption"></p>
+      </figure>
+      <p class="caption" id="pairs"></p>
+      <p class="caption" id="method"></p>
+      <code id="hash"></code>
+    </div>
+  </section>
+</div>
+<footer><details><summary id="help"></summary><p id="scope"></p></details></footer>
+</main>
+<script type="text/plain" id="worker">
+'use strict';
+
+function totals(n, text) {
+  if (!/^(?:0|[1-9][0-9]{0,2})(?:\.[0-9]{1,4})?$/.test(text)) throw Error('percent');
+  const scale = 10 ** ((text.split('.')[1] || '').length);
+  const units = Number(text.replace('.', ''));
+  if (units > 100 * scale) throw Error('percent');
+  const first = Math.max(0, Math.ceil((2 * units - 1) * n / (200 * scale)));
+  const last = Math.min(n, Math.ceil((2 * units + 1) * n / (200 * scale)) - 1);
+  return Array.from({length: last - first + 1}, (_, i) => first + i);
+}
+
+// Discordant cells k and k+d. For d >= 2, the exact p increases with k.
+// Keep only the interval of k that rounds to the printed value.
+function interval(d, cap, scale, units) {
+  if (d < 2) return units === scale ? [0, cap] : null;
+  let m = BigInt(d), den = 1n << m, edge = 1n, sum = 1n;
+  const low = 2n * units - 1n, high = low + 2n;
+  let first = null;
+  for (let k = 0; k <= cap; ++k) {
+    const scaled = 4n * scale * sum;
+    if (scaled >= high * den) return first === null ? null : [first, k - 1];
+    if (first === null && scaled >= low * den) {
+      if (units === scale) return [k, cap];
+      first = k;
+    }
+    const j = BigInt(k);
+    sum = 4n * sum - edge + edge * (m - j) / (j + 1n);
+    edge = edge * (m + 2n) * (m + 1n) / ((j + 1n) * (m + 1n - j));
+    den *= 4n;
+    m += 2n;
+  }
+  return first === null ? null : [first, cap];
+}
+
+function pair(n, left, right, text) {
+  if (!/^[01]\.[0-9]{1,6}$/.test(text)) throw Error('p');
+  const scale = 10n ** BigInt(text.length - 2), units = BigInt(text.replace('.', ''));
+  if (units > scale) throw Error('p');
+  const limits = new Map();
+  for (const a of left) for (const b of right) {
+    const d = Math.abs(a - b), cap = Math.min(a, b, n - a, n - b);
+    limits.set(d, Math.max(limits.get(d) || 0, cap));
+  }
+  const bounds = new Map();
+  for (const [d, cap] of limits) bounds.set(d, interval(d, cap, scale, units));
+  let count = 0;
+  const ranges = left.map(a => right.map(b => {
+    const d = Math.abs(a - b), cap = Math.min(a, b, n - a, n - b);
+    const span = bounds.get(d);
+    if (!span || span[0] > cap) return null;
+    ++count;
+    return [d + 2 * span[0], d + 2 * Math.min(cap, span[1])];
+  }));
+  return {count, ranges};
+}
+
+function witnessFor(n, totals, ranges) {
+  const distances = ranges.map(r => r[0]);
+  const largest = Math.max(...distances);
+  const fixed = distances.indexOf(largest);
+  let needed = 2 * largest - distances[0] - distances[1] - distances[2];
+  // All permitted distances have fixed parity. Any deficit is even.
+  for (let i = 0; i < 3 && needed > 0; ++i) {
+    if (i === fixed) continue;
+    const step = Math.min(needed, ranges[i][1] - distances[i]);
+    distances[i] += step;
+    needed -= step;
+  }
+  const [a, b, c] = totals;
+  const ab = (a + b - distances[0]) / 2;
+  const ac = (a + c - distances[1]) / 2;
+  const bc = (b + c - distances[2]) / 2;
+  const t = Math.max(0, ab + ac - a, ab + bc - b, ac + bc - c);
+  const cells = [n - a - b - c + ab + ac + bc - t, c - ac - bc + t,
+    b - ab - bc + t, bc - t, a - ab - ac + t, ac - t, ab - t, t];
+  return {cells, distances, totals};
+}
+
+function check(input) {
+  if (!Array.isArray(input) || input.length !== 7) throw Error('arity');
+  for (const text of input) if (typeof text !== 'string') throw Error('type');
+  if (!/^[1-9][0-9]{0,3}$/.test(input[0]) || Number(input[0]) > 5000) throw Error('size');
+  const n = Number(input[0]);
+  const counts = input.slice(1, 4).map(text => totals(n, text));
+  const [a, b, c] = counts;
+  const pairs = new Map();
+  function compare(i, j, text) {
+    const key = [input[i], input[j], text].join('/');
+    if (!pairs.has(key)) pairs.set(key, pair(n, counts[i - 1], counts[j - 1], text));
+    return pairs.get(key);
+  }
+  const ab = compare(1, 2, input[4]), ac = compare(1, 3, input[5]), bc = compare(2, 3, input[6]);
+  const pair_counts = [ab.count, ac.count, bc.count];
+  const excluded = [0, 0, 0, 0], reasons = ['perimeter', 'AB', 'AC', 'BC'];
+  let conflict = null, witness = null, shared = 0, feasible = 0;
+  for (let i = 0; i < a.length; ++i) for (let j = 0; j < b.length; ++j) {
+    const x = ab.ranges[i][j];
+    if (!x) continue;
+    for (let k = 0; k < c.length; ++k) {
+      const y = ac.ranges[i][k], z = bc.ranges[j][k];
+      if (!y || !z) continue;
+      ++shared;
+      const reason = x[0] + y[0] + z[0] > 2 * n ? 0 :
+        x[0] > y[1] + z[1] ? 1 : y[0] > x[1] + z[1] ? 2 : z[0] > x[1] + y[1] ? 3 : -1;
+      if (reason < 0) {
+        ++feasible;
+        if (!witness) witness = witnessFor(n, [a[i], b[j], c[k]], [x, y, z]);
+      } else {
+        ++excluded[reason];
+        if (!conflict) conflict = {ranges: [x, y, z], reason: reasons[reason], totals: [a[i], b[j], c[k]]};
+      }
+    }
+  }
+  const status = !a.length || !b.length || !c.length ? 'no-margins' :
+    pair_counts.includes(0) ? 'pair-impossible' : !shared ? 'totals-conflict' :
+    feasible ? 'compatible' : 'joint-conflict';
+  return {conflict, excluded, feasible, input, pair_counts, schema: 'bylinescope.joint.v1',
+    shared, status, witness};
+}
+
+self.onmessage = ({data}) => {
+  try {
+    self.postMessage({payload: check(data)});
+  } catch {
+    self.postMessage({error: true});
+  }
+};
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const inputs = ['n', 'a', 'b', 'c', 'ab', 'ac', 'bc'].map($);
+const edges = ['AB', 'AC', 'BC'];
+const t = (en, cn) => location.hash === '#zh' ? cn : en;
+const put = (id, value) => { $(id).textContent = value; };
+let receipt, worker, state = 'edited', request = 0;
+
+function drawConflict({totals, ranges, reason}, n) {
+  const index = edges.indexOf(reason);
+  const values = ranges.map((r, i) => r[index < 0 || index === i ? 0 : 1]);
+  const note = t('Disagreements for excluded totals A / B / C', '分歧题数 · 排除的答对数 A / B / C') + ' · ' + totals.join(' / ');
+  put('ctitle', note);
+  const chart = $('chart');
+  chart.replaceChildren();
+  function add(type, attrs, value) {
+    const el = document.createElementNS(chart.namespaceURI, type);
+    for (const [key,val] of Object.entries(attrs)) el.setAttribute(key, val);
+    if (value) el.textContent = value;
+    chart.append(el);
+  }
+  ranges.forEach(([lo,hi], i) => {
+    const y = 27 * i;
+    add('text', {x:0, y:y+18}, edges[i]);
+    const width = x => 100 * x / n + '%';
+    const panel = document.createElementNS(chart.namespaceURI, 'svg');
+    panel.setAttribute('x', '15%');
+    panel.setAttribute('width', '51%');
+    chart.append(panel);
+    function bar(w, style) {
+      const rect = document.createElementNS(chart.namespaceURI, 'rect');
+      rect.setAttribute('width', w);
+      rect.setAttribute('height', 10);
+      rect.setAttribute('y', y+8);
+      rect.setAttribute('class', style);
+      panel.append(rect);
+    }
+    bar('100%', 'rail');
+    bar(width(values[i]), index < 0 || index === i ? 'bad' : '');
+    add('text', {x:'100%',y:y+18,'text-anchor':'end'}, lo === hi ? String(lo) : lo + '–' + hi);
+  });
+  const others = values.filter((_,i) => index !== i);
+  put('equation', index < 0 ? values.join(' + ') + ' > ' + 2*n :
+    reason + '   ' + values[index] + ' > ' + others.join(' + '));
+  put('rule', index < 0 ?
+    t('Even the minimum sum of disagreements exceeds twice N. One question can split at most two pairs.',
+      '分歧题数的下限相加已超过题量的两倍。每道题最多让两对模型出现正误分歧。') :
+    t('The minimum for ' + reason + ' exceeds the other two maxima combined. When two models differ in correctness, at least one must disagree with the third.',
+      reason + ' 的最少分歧题数超过另外两对的最多分歧题数之和。两个模型一对一错时，第三个必定与其中一个不同。'));
+}
+
+function drawWitness({totals, cells, distances}) {
+  put('wtitle', t('Possible correct counts A / B / C', '可行答对数 A / B / C') + ' · ' + totals.join(' / '));
+  $('counts').replaceChildren(...cells.map((value, i) => {
+    const el = document.createElement('div');
+    const label = document.createElement('small');
+    label.textContent = i.toString(2).padStart(3,'0');
+    const count = document.createElement('b');
+    count.textContent = value;
+    el.append(label, count);
+    return el;
+  }));
+  put('winfo', t('Read A, B, C from left to right. 101 means A and C were correct and B was wrong. Disagreements AB / AC / BC',
+    '从左到右是 A、B、C。101 表示 A 和 C 答对，B 答错。AB / AC / BC 分歧题数') + ' · ' + distances.join(' / '));
+}
+
+function render() {
+  const zh = location.hash === '#zh';
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  put('lang', zh ? 'English' : '中文');
+  put('local', t('Offline table check','离线表格核查'));
+  put('heading', t('Can these three tests describe the same questions?', '三组检验能来自同一批题目吗？'));
+  document.title = 'BylineScope · ' + $('heading').textContent;
+  put('sub', t('Compare three models on the same items. Check whether one pattern of right and wrong answers explains all six printed values.',
+    '三个模型答同一批题。检查能否用一张逐题正误表，同时解释三项准确率和三个 p 值。'));
+  put('size', t('Questions · N','题目总数 · N'));
+  put('accuracy', t('Reported accuracies','报告的准确率'));
+  put('pvalues', t('Exact two-sided McNemar tests','双侧精确 McNemar 检验'));
+  put('go', t('Check together','联合核查'));
+  put('reset', t('Clear','清空'));
+  put('export', t('Save JSON','导出 JSON'));
+  put('hint', t('Keep trailing zeros. Use 1–5,000 items, 0–4 decimal places for percentages and 1–6 for raw p values.',
+    '保留末尾的零。题量限 1 至 5,000，百分比用 0 至 4 位小数，未经校正的 p 值用 1 至 6 位小数。'));
+  put('sample', t('Synthetic examples · only p AC changes','合成对照 · 只改 p AC'));
+  put('fail', t('Conflict · 0.115','冲突 · 0.115'));
+  put('pass', t('Possible · 0.008','可行 · 0.008'));
+  put('help', t('Assumptions and verification','适用范围与复核方法'));
+  put('scope', t('Same binary outcomes per item, half-up rounding, exact conditional tests. No disagreements gives p = 1. Different subsets, means across folds and adjusted or one-sided tests require another analysis. Check the sample, method and source before drawing conclusions. Verify a saved file in the source checkout with ',
+    '同一批题逐题记录正误，各输入按原精度四舍五入。采用双侧精确条件检验，无分歧时约定 p = 1。不同子集、跨折均值、校正后或单侧检验不适用。判断前请核对样本、检验方法和原文。在源码目录复核导出文件可运行 ') + 'python -IB joint_report.py --verify joint.json');
+  const states = {
+    edited: [t('Ready to check','等待核查'),t('Check the current inputs to see a result.','请按联合核查，复算当前输入。')],
+    working: [t('Checking…','核查中…'),''],
+    error: [t('Check the input format','请检查输入格式'),$('hint').textContent],
+    failed: [t('Could not finish','未完成核查'),t('Use a browser with Web Workers and SHA-256 support, or run the Python tool.','请使用支持 Web Workers 和 SHA-256 的浏览器，或运行 Python 版。')],
+    'no-margins': [t('No integer count','无对应的整数题数'),t('At least one percentage cannot come from this N.','至少一个准确率无法由这个题量得到。')],
+    'pair-impossible': [t('A paired test cannot fit','存在不相容的配对检验'),t('See the zero counts below. Check the printed digits and test variant.','请检查下方计数为零的模型对，核实印刷精度和检验版本。')],
+    'totals-conflict': [t('No shared totals','没有共用的答对数'),t('Every pair works on its own, but they require different correct counts for a model.','每一对单独都可行，但无法为每个模型选出一致的答对数。')],
+    'joint-conflict': [t('No joint table','三组检验无法同时成立'),t('All three pairs work separately. Their disagreements cannot fit on the same questions.','三对分别都能成立，但分歧题数无法来自同一批答题记录。')],
+    compatible: [t('A joint table is possible','存在相容的联合表'),t('One example is shown. Other tables may explain the same report.','以下展示一种可能，其他表也可能解释相同的报告。')]
+  };
+  $('report').dataset.state = state;
+  put('status',states[state][0]);
+  put('explain',states[state][1]);
+  $('export').hidden = $('result').hidden = !receipt;
+  if (!receipt) return;
+  const r = receipt.payload;
+  put('plabel', t('Pairs that fit','单独可行的对数'));
+  put('slabel', t('Shared totals','共用总数组合'));
+  put('flabel', t('Feasible totals','联合可行组合'));
+  put('pair', r.pair_counts.filter(Boolean).length + ' / 3');
+  put('shared',r.shared);
+  put('feasible',r.feasible);
+  $('cells').hidden = !r.witness;
+  $('blocked').hidden = !r.conflict;
+  if (r.witness) drawWitness(r.witness);
+  if (r.conflict) drawConflict(r.conflict, Number(r.input[0]));
+  put('pairs',t('Possible count pairs for AB / AC / BC','AB / AC / BC 各自可行的答对数组合')+' · '+r.pair_counts.join(' / '));
+  put('method', t('Shared totals count triples of correct counts that fit each test. Feasible totals also fit one joint table. Each triple counts once.',
+    '共用总数组合逐对满足检验，联合可行组合还须存在一张共同的逐题正误表。每组三个答对数只计一次。'));
+  put('hash','SHA-256  '+receipt.sha256);
+}
+
+function reset(next) {
+  request++;
+  if (worker) worker.terminate();
+  worker = null;
+  receipt = null;
+  state = next;
+  render();
+}
+
+function run() {
+  reset('working');
+  const ticket = request;
+  const url = URL.createObjectURL(new Blob([$('worker').textContent], {type:'text/javascript'}));
+  try {
+    worker = new Worker(url);
+    worker.onerror = () => { if (ticket === request) reset('failed'); };
+    worker.onmessage = async ({data}) => {
+      if (ticket !== request) return;
+      if (data.error) return reset('error');
+      worker.terminate();
+      worker = null;
+      try {
+        const bytes = new TextEncoder().encode(JSON.stringify(data.payload));
+        const hash = await crypto.subtle.digest('SHA-256', bytes);
+        if (ticket !== request) return;
+        const sha256 = Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2,'0')).join('');
+        receipt = {payload: data.payload, sha256};
+        state = receipt.payload.status;
+        render();
+      } catch {
+        if (ticket === request) reset('failed');
+      }
+    };
+    worker.postMessage(inputs.map(i => i.value));
+  } catch {
+    reset('failed');
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+function loadSample(ac) {
+  const row = ['20','30','50','70','0.125',ac,'0.125'];
+  inputs.forEach((el,i) => { el.value = row[i]; });
+  run();
+}
+document.querySelector('form').onsubmit = e => { e.preventDefault(); run(); };
+document.querySelector('form').oninput = () => reset('edited');
+$('reset').onclick = () => {
+  inputs.forEach(el => { el.value = ''; });
+  reset('edited');
+  $('n').focus();
+};
+$('pass').onclick = () => loadSample('0.008');
+$('fail').onclick = () => loadSample('0.115');
+$('lang').onclick = () => location.replace(t('#zh','#en'));
+window.addEventListener('hashchange',render);
+$('export').onclick = () => {
+  if (!receipt) return;
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)+'\n'],{type:'application/json'}));
+  link.download = 'joint.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),30000);
+};
+run();
+</script>
+</body>
+</html>
