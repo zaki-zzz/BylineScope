@@ -36,3 +36,5 @@ review-*.md
 !/evidence/archive02.json
 !/evidence/outputs03.json
 !/evidence/orders03.json
+!/evidence/digits/inputs.json
+!/evidence/digits/binary.json

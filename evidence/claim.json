@@ -64,7 +64,10 @@
     "https://www.statsmodels.org/stable/_modules/statsmodels/stats/contingency_tables.html#mcnemar",
     "https://github.com/MicheleNuijten/statcheck",
     "https://www.cs.columbia.edu/~blei/fogm/2023F/readings/WainwrightJordan2008.pdf#page=233",
-    "https://github.com/zaki-zzz/BylineScope/blob/604b369ff7595b67705065604defa49211ae3d37/paired_report.py"
+    "https://github.com/zaki-zzz/BylineScope/blob/604b369ff7595b67705065604defa49211ae3d37/paired_report.py",
+    "https://tsml-eval.readthedocs.io/en/stable/examples/results_format.html",
+    "https://github.com/time-series-machine-learning/tsml-eval/tree/c3eeddb10224710d30cf511c24b3863881f39e7a/tsml_eval/testing/_test_results_files/classification",
+    "https://github.com/zaki-zzz/BylineScope/blob/9e5779b2db732ecf1b36cd5cff8ff34f11eb3d7c/JOINT.md"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -148,14 +151,20 @@
     "paired_smoke.cjs": "1177863018b666c42645936ce0cef62961ba1b2736256721c611dcf3eaaf5570",
     "test_paired_report.py": "8deca30942fe1bc8d59c4cbfc4fc11b310e78a9b4398418bc47594ad4f8a1b16",
     "PAIRED.md": "27e1cc915b9a6af899a5620fd5d2ac3f6922c351a8ba8b7dfe0595301b200e43",
-    "proof_case.py": "e4db690f194969e151b7208bfdb1f83c6a2634ff86a186e9b3b19763e34d092c",
+    "proof_case.py": "1f2de050c6ba8374d6fd6809e722fbdf17e898fcac50815ee19889fddacd7cfd",
     "joint_control.py": "308559963ba89495ec122fbd8a3c1e9fee60a189ead060f24ae3a0aff1708603",
     "joint_report.py": "c36d45adcb8a5dff1ee3e7e982efaa5bd8c86003e7dcfd5d8863c99223d82979",
     "test_joint_report.py": "de3fd8c3d7829c7c75657cb3152656ae0521b9085e52b24931910855c8ea6391",
     "test_joint_page.py": "2cd014eb21e7f340c3a62da7d2bc313cbbed17230c2c4dda0348f8c309a5d5e0",
     "docs/joint.html": "c76d4ce1bae71a78e3b71f59511b64cf18454bd6075ae049dc3dd97864f310b1",
     "joint_smoke.cjs": "9c234d0815e94407afad4ab29275f13dc8f4dcfbe969f12c0d3ade4de184b681",
-    "JOINT.md": "06fa44a3ab503f54b577003b327d871a2182c07124580ed25868750afd8cd2df"
+    "JOINT.md": "50cc75354b8abde8951eca3454c2361b9bfc22ffc3345d1bdfbd159250450696",
+    "joint_digits.py": "98899c1736a9011b289379469a1af0af68e3a01935c0216495730d2d2173be31",
+    "test_joint_digits.py": "fdcc25f15893dc0719070b3f1258cc2d5b2d430e7e0c4e707d5e3e81d56bc7e1",
+    "DIGITS.md": "c61f53680b2b44da340054bff032e6f67c0183eed3e74db63105e6f8324c0cc8",
+    "evidence/digits/LICENSE": "0348a5bbd9a73ca9fec1db4a10b4dc7a92e039b3d6bab6285a793a63b24ec6a4",
+    "evidence/digits/inputs.json": "e10a4c09997df58318fc057cb1e243c7fa244c64b4053812404c28ca1a1ad970",
+    "evidence/digits/binary.json": "d5a03213a8c673a0222a9081fc1e60906d2cee5c8e9d7450c1e4d35baa04ba50"
   },
   "checked": "2026-12-29",
   "expected": {
@@ -2865,6 +2874,368 @@
       "paired_false_rejects": 0,
       "joint_false_accepts": 0,
       "joint_false_rejects": 0
+    },
+    "digit_edits": {
+      "3": {
+        "datasets": {
+          "ArrowHead": {
+            "originals": 4,
+            "original_rejects": 0,
+            "out_of_range": 0,
+            "edited": 324,
+            "pair_reject": 292,
+            "joint_extra": 0,
+            "still_possible": 32,
+            "missed_conflicts": 0,
+            "false_rejects": 0
+          },
+          "Chinatown": {
+            "originals": 1,
+            "original_rejects": 0,
+            "out_of_range": 54,
+            "edited": 27,
+            "pair_reject": 27,
+            "joint_extra": 0,
+            "still_possible": 0,
+            "missed_conflicts": 0,
+            "false_rejects": 0
+          },
+          "ItalyPowerDemand": {
+            "originals": 35,
+            "original_rejects": 0,
+            "out_of_range": 540,
+            "edited": 2295,
+            "pair_reject": 1815,
+            "joint_extra": 51,
+            "still_possible": 429,
+            "missed_conflicts": 0,
+            "false_rejects": 0
+          },
+          "Trace": {
+            "originals": 1,
+            "original_rejects": 0,
+            "out_of_range": 81,
+            "edited": 0,
+            "pair_reject": 0,
+            "joint_extra": 0,
+            "still_possible": 0,
+            "missed_conflicts": 0,
+            "false_rejects": 0
+          }
+        },
+        "total": {
+          "originals": 41,
+          "original_rejects": 0,
+          "out_of_range": 675,
+          "edited": 2646,
+          "pair_reject": 2134,
+          "joint_extra": 51,
+          "still_possible": 461,
+          "missed_conflicts": 0,
+          "false_rejects": 0
+        },
+        "first": {
+          "dataset": "ItalyPowerDemand",
+          "models": [
+            "1NN-DTW",
+            "Arsenal",
+            "STC"
+          ],
+          "source_cells": [
+            22,
+            3,
+            5,
+            21,
+            5,
+            1,
+            15,
+            957
+          ],
+          "original": [
+            "1029",
+            "95.04",
+            "96.99",
+            "95.43",
+            "0.001",
+            "0.652",
+            "0.002"
+          ],
+          "changed": [
+            "1029",
+            "95.04",
+            "96.99",
+            "95.43",
+            "0.031",
+            "0.652",
+            "0.002"
+          ],
+          "edge": "AB",
+          "digit": 2,
+          "conflict": {
+            "totals": [
+              978,
+              998,
+              982
+            ],
+            "ranges": [
+              [
+                78,
+                78
+              ],
+              [
+                44,
+                44
+              ],
+              [
+                24,
+                26
+              ]
+            ],
+            "reason": "AB"
+          }
+        },
+        "event_sha256": "5e699384fa3665835dcb3aa04bd739643da0c7568773bf8812ec8407365c0bcd"
+      },
+      "2": {
+        "datasets": {
+          "ArrowHead": {
+            "originals": 4,
+            "original_rejects": 0,
+            "out_of_range": 0,
+            "edited": 216,
+            "pair_reject": 158,
+            "joint_extra": 1,
+            "still_possible": 57,
+            "missed_conflicts": 0,
+            "false_rejects": 0
+          },
+          "Chinatown": {
+            "originals": 1,
+            "original_rejects": 0,
+            "out_of_range": 36,
+            "edited": 18,
+            "pair_reject": 14,
+            "joint_extra": 0,
+            "still_possible": 4,
+            "missed_conflicts": 0,
+            "false_rejects": 0
+          },
+          "ItalyPowerDemand": {
+            "originals": 35,
+            "original_rejects": 0,
+            "out_of_range": 360,
+            "edited": 1530,
+            "pair_reject": 930,
+            "joint_extra": 80,
+            "still_possible": 520,
+            "missed_conflicts": 0,
+            "false_rejects": 0
+          },
+          "Trace": {
+            "originals": 1,
+            "original_rejects": 0,
+            "out_of_range": 54,
+            "edited": 0,
+            "pair_reject": 0,
+            "joint_extra": 0,
+            "still_possible": 0,
+            "missed_conflicts": 0,
+            "false_rejects": 0
+          }
+        },
+        "total": {
+          "originals": 41,
+          "original_rejects": 0,
+          "out_of_range": 450,
+          "edited": 1764,
+          "pair_reject": 1102,
+          "joint_extra": 81,
+          "still_possible": 581,
+          "missed_conflicts": 0,
+          "false_rejects": 0
+        },
+        "first": {
+          "dataset": "ArrowHead",
+          "models": [
+            "Arsenal",
+            "DrCIF",
+            "TDE"
+          ],
+          "source_cells": [
+            9,
+            3,
+            3,
+            18,
+            5,
+            11,
+            7,
+            119
+          ],
+          "original": [
+            "175",
+            "81.14",
+            "84.00",
+            "86.29",
+            "0.51",
+            "0.16",
+            "0.54"
+          ],
+          "changed": [
+            "175",
+            "81.14",
+            "84.00",
+            "86.29",
+            "0.61",
+            "0.16",
+            "0.54"
+          ],
+          "edge": "AB",
+          "digit": 1,
+          "conflict": {
+            "totals": [
+              142,
+              147,
+              151
+            ],
+            "ranges": [
+              [
+                61,
+                61
+              ],
+              [
+                33,
+                33
+              ],
+              [
+                24,
+                24
+              ]
+            ],
+            "reason": "AB"
+          }
+        },
+        "event_sha256": "ccf38b2e732b14e1574d5228a8f420e60fa8e7e3010e4bf75d1965f9f41e9029"
+      },
+      "4": {
+        "datasets": {
+          "ArrowHead": {
+            "originals": 4,
+            "original_rejects": 0,
+            "out_of_range": 0,
+            "edited": 432,
+            "pair_reject": 396,
+            "joint_extra": 3,
+            "still_possible": 33,
+            "missed_conflicts": 0,
+            "false_rejects": 0
+          },
+          "Chinatown": {
+            "originals": 1,
+            "original_rejects": 0,
+            "out_of_range": 72,
+            "edited": 36,
+            "pair_reject": 36,
+            "joint_extra": 0,
+            "still_possible": 0,
+            "missed_conflicts": 0,
+            "false_rejects": 0
+          },
+          "ItalyPowerDemand": {
+            "originals": 35,
+            "original_rejects": 0,
+            "out_of_range": 720,
+            "edited": 3060,
+            "pair_reject": 2860,
+            "joint_extra": 12,
+            "still_possible": 188,
+            "missed_conflicts": 0,
+            "false_rejects": 0
+          },
+          "Trace": {
+            "originals": 1,
+            "original_rejects": 0,
+            "out_of_range": 108,
+            "edited": 0,
+            "pair_reject": 0,
+            "joint_extra": 0,
+            "still_possible": 0,
+            "missed_conflicts": 0,
+            "false_rejects": 0
+          }
+        },
+        "total": {
+          "originals": 41,
+          "original_rejects": 0,
+          "out_of_range": 900,
+          "edited": 3528,
+          "pair_reject": 3292,
+          "joint_extra": 15,
+          "still_possible": 221,
+          "missed_conflicts": 0,
+          "false_rejects": 0
+        },
+        "first": {
+          "dataset": "ArrowHead",
+          "models": [
+            "DrCIF",
+            "STC",
+            "TDE"
+          ],
+          "source_cells": [
+            11,
+            5,
+            3,
+            9,
+            5,
+            33,
+            5,
+            104
+          ],
+          "original": [
+            "175",
+            "84.00",
+            "69.14",
+            "86.29",
+            "0.0003",
+            "0.5413",
+            "0.0000"
+          ],
+          "changed": [
+            "175",
+            "84.00",
+            "69.14",
+            "86.29",
+            "0.0043",
+            "0.5413",
+            "0.0000"
+          ],
+          "edge": "AB",
+          "digit": 3,
+          "conflict": {
+            "totals": [
+              147,
+              121,
+              151
+            ],
+            "ranges": [
+              [
+                78,
+                78
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                30,
+                52
+              ]
+            ],
+            "reason": "AB"
+          }
+        },
+        "event_sha256": "1ea28b50eb10e4650cd710c776f09c86ca15e89506bdff4d509c100865780564"
+      }
     }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
@@ -2939,5 +3310,13 @@
     "baseline": "Apply paired_report.check to the three pairs separately.",
     "reference": "Enumerate all eight-cell counts at the fixed margins with direct binomial sums.",
     "limits": "Constructed report space, by design all three separate checks pass. No external incidence estimate."
+  },
+  "digit_scope": {
+    "checked": "2026-12-31",
+    "input": "17 tsml-eval classification fixtures. Pair by row. Form 41 constructed reports at each precision.",
+    "baseline": "Separate paired checks on each in-range substitution.",
+    "difference": "Measure joint-only rejections for all fractional digit substitutions, including edits detectable by a pair.",
+    "reference": "Conditional overlap enumeration inside the two strata defined by model A.",
+    "limits": "Edited reports generated here. All 51 primary additional rejections came from one dataset. Sample identity by row is an assumption."
   }
 }
