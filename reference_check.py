@@ -57,8 +57,13 @@ def _doi(s):
             s = unquote(url.path[1:], errors="strict")
         except ValueError:
             return ""
-    if (not s.isprintable() or any(c in s for c in '<>"@＠') or
-            re.search(r"%[0-9a-f]{2}", s, re.I) or s.endswith("/") or s != s.strip()):
+    if (not s.isprintable() or any(c in s for c in '"@＠%') or
+            s.endswith("/") or s != s.strip()):
+        return ""
+    if ("<" in s or ">" in s) and not re.fullmatch(
+        r"10\.\d{4,9}/[a-z0-9.():;_+/-]+<[a-z0-9.:-]+::[a-z0-9._:-]+>"
+        r"[a-z0-9.]+;[a-z0-9#+_-]+", s, re.I | re.ASCII
+    ):
         return ""
     return records._doi(s)
 

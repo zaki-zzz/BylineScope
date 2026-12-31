@@ -1,4 +1,53 @@
 "use strict";
+// A saved identifier is a complete field. Only prose has sentence punctuation.
+const CitationDoi=(()=>{
+ const resolver=/^https?:\/\/(?:dx\.)?doi\.org\//i;
+ const token=/(?:https?:\/\/(?:dx\.)?doi\.org\/|doi\s*[:：]\s*|\b)10\.\d{4,9}(?:\/|%2f)[^\s"“”，。；、【】]*/ig;
+ const legacy=/^10\.\d{4,9}\/[a-z0-9.():;_+\/-]+<[a-z0-9.:-]+::[a-z0-9._:-]+>[a-z0-9.]+;[a-z0-9#+_-]+$/i;
+ function key(s,prose=false){
+  if(typeof s!=="string"||s.length>512)return "";
+  let value=s.trim().replace(/^doi\s*[:：]\s*/i,"");
+  const url=resolver.test(value);
+  if(url){
+   value=value.replace(resolver,"");
+   if(/[?#]/.test(value))return ""
+  }
+  if(url||prose){
+   try{value=decodeURIComponent(value)}catch{return ""}
+  }
+  if(!/^10\.\d{4,9}\/[^\s%@"＠\\，。；、【】\p{C}]+$/iu.test(value)||value.endsWith("/")||
+     value.split("/").some(x=>x==="."||x===".."))return "";
+  if(/[<>]/.test(value)&&!legacy.test(value))return "";
+  return value.toLowerCase()
+ }
+ // PDF text extraction can put the SICI item number on the next line.
+ const wrapped=/(10\.\d{4,9}(?:\/|%2f)[^\s<>"，。；、【】]{1,510})\s+(?=(?:<|%3c)[a-z0-9.:%-]{1,96}(?:::|%3a%3a))/ig;
+ function continues(previous,line){
+  if(!/^(?:<|%3c)/i.test(line))return false;
+  const last=previous.slice(-525).match(/\S+$/)?.[0];
+  return !!last&&(last+" "+line.slice(0,105)).search(wrapped)!==-1
+ }
+ function scan(text,cv=false){
+  text=text.replace(wrapped,"$1");
+  const tokens=[];
+  const tail=text.replace(token,(raw,at)=>{
+   const split=cv?raw.search(/[\u3000-\u303f\u3400-\u9fff，。：；！]/u):-1;
+   const rest=split<0?"":raw.slice(split);
+   if(rest)raw=raw.slice(0,split);
+   let value=raw.replace(/[.,;:!?'’”]+$/g,"");
+   if(text[at-1]==="<"&&value.endsWith(">"))value=value.slice(0,-1);
+   for(const [a,b] of [["(",")"],["[","]"],["{","}"]]){
+    const extra=value.split(b).length-value.split(a).length;
+    for(let i=0;i<extra&&value.endsWith(b);i++)value=value.slice(0,-1)
+   }
+   tokens.push({value,doi:key(value,true)});
+   return " "+rest
+  });
+  return {tokens,tail}
+ }
+ return Object.freeze({key,scan,continues})
+})();
+
 // Map explicit numeric keys in local text. A link describes a position only.
 const CiteMap=(()=>{
  const sample=[
@@ -36,18 +85,6 @@ const CiteMap=(()=>{
   if(/(?:^|[\s=(,])[a-zA-Z]\s*$|\w\.\w+$/.test(before)||/^\s*(?:[=<>≤≥+×÷*/^_]|行|列|页|章|节)/.test(after))return true;
   return !/[\p{L}]/u.test(before+after)
  }
- function cleanDoi(s){
-  if(typeof s!=="string"||s.length>550)return "";
-  let value=s.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi\s*[:：]\s*)/i,"").replace(/[.,;:!?'’”]+$/g,"");
-  for(const [a,b] of [["(",")"],["[","]"],["{","}"]]){
-   while(value.endsWith(b)&&value.split(b).length>value.split(a).length)value=value.slice(0,-1)
-  }
-  return /^10\.\d{4,9}\/[^\s<>@"\\，。；、【】]+$/i.test(value)&&!/%[0-9a-f]{2}|\/$/i.test(value)?value.toLowerCase():""
- }
- function findDois(s){
-  const all=s.match(/\b10\.\d{4,9}\/[^\s<>"，。；、【】]+/ig)||[];
-  return [...new Set(all.map(cleanDoi).filter(Boolean))]
- }
  const bounded=(s,limit=240)=>typeof s==="string"?s.slice(0,limit):"";
  function crossref(snapshot){
   if(snapshot?.schema!=="references/1"||!Array.isArray(snapshot.rows)||snapshot.rows.length>120||!snapshot.rows.length||
@@ -55,7 +92,7 @@ const CiteMap=(()=>{
    throw Error("请使用「参考文献」导出的 references/1 JSON。");
   const groups=new Map();
   for(const row of snapshot.rows){
-   const doi=cleanDoi(row.input.doi);
+   const doi=CitationDoi.key(row.input.doi);
    if(!doi)continue;
    if(!groups.has(doi))groups.set(doi,[]);
    groups.get(doi).push(row)
@@ -72,7 +109,7 @@ const CiteMap=(()=>{
   const [row]=rows, state=row.state;
   if(!["matched","partial","different"].includes(state))
    return {state:["not_indexed","unavailable","skipped","invalid"].includes(state)?state:"unverified"};
-  if(row.candidates.length!==1||cleanDoi(row.candidates[0]?.doi)!==doi)return {state:"unverified"};
+  if(row.candidates.length!==1||CitationDoi.key(row.candidates[0]?.doi)!==doi)return {state:"unverified"};
   const source=row.candidates[0],checks={},input={};
   for(const field of ["title","author","year"]){
    const v=row.checks?.[field];
@@ -165,9 +202,11 @@ const CiteMap=(()=>{
    }
   }
   const mentions=rows.filter(row=>row.number).length;
-  const frequency=new Map();
+  const frequency=new Map(),incomplete=new Set();
   for(const e of entries){
-   e.dois=findDois(e.text);
+   const {tokens}=CitationDoi.scan(e.text);
+   if(tokens.some(t=>!t.doi))incomplete.add(e.id);
+   e.dois=[...new Set(tokens.map(t=>t.doi).filter(Boolean))];
    for(const d of e.dois)frequency.set(d,(frequency.get(d)||0)+1);
    if(!e.mentions.length){
     const state=groups.get(e.number).length>1?"duplicate":(!mentions||e.possible.length||coverage!=="numbered")?"unknown":"unseen";
@@ -181,7 +220,7 @@ const CiteMap=(()=>{
    if(snapshot.demo!==simulated)throw Error("示例与自选材料不可混用，请移除参考文献 JSON。");
    source.references={checked_at:bounded(snapshot.checked_at,64),sha256:bounded(snapshotSha256,64),demo:snapshot.demo};
    for(const e of entries){
-    e.reference=linkRecord(e,records,frequency);
+    e.reference=incomplete.has(e.id)?{state:"unverified"}:linkRecord(e,records,frequency);
     if(e.reference.state==="attached")summary.attached++
    }
   }
@@ -191,4 +230,4 @@ const CiteMap=(()=>{
  }
  return Object.freeze({analyze,crossref,states,sample,maxText})
 })();
-if(typeof module!=="undefined")module.exports=CiteMap;
+if(typeof module!=="undefined")module.exports=Object.freeze({...CiteMap,CitationDoi});

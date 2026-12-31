@@ -4,12 +4,11 @@ const CvDiff=(()=>{
  const trim=s=>typeof s==="string"?s.trim():"";
  const normalize=s=>trim(s).normalize("NFKC").toLowerCase().replace(/[\u200B-\u200D\uFEFF]/gu,"");
  const canonical=s=>normalize(s).replace(/[\p{Pd}“”‘’"'.,:;!?\s，、。！？：；·《》()[\]{}]/gu," ").trim();
- const doiPattern=/\b10\.\d{4,9}\/[^\s"<>\u3000-\u303f\u3400-\u9fff，。：；！]+/igu;
+ const identifiers=typeof module==="undefined"?CitationDoi:require("./cite_map.js").CitationDoi;
+ const doiPattern=/\b10\.\d{4,9}(?:\/|%2f)/i;
  function doiKey(value){
-  let x=normalize(value).replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi\s*:\s*)/,"");
-  x=x.replace(/[.,;:!?'"”’\]}]+$/u,"");
-  while(x.endsWith(")")&&x.split(")").length>x.split("(").length)x=x.slice(0,-1);
-  return /^10\.\d{4,9}\/\S+$/u.test(x)?x:""
+  const {tokens,tail}=identifiers.scan(trim(value),true);
+  return tokens.length===1&&!tail.trim()?tokens[0].doi:""
  }
  const unique=xs=>[...new Set(xs)];
  const allowedLink=value=>/^https:\/\/(?:dblp\.org|(?:dx\.)?doi\.org|www\.ebi\.ac\.uk|openalex\.org|arxiv\.org)\/[^\s\\]*$/i.test(trim(value))?trim(value):"";
@@ -28,11 +27,12 @@ const CvDiff=(()=>{
    if(heading.test(s)){inside=true;continue}
    if(nextHeading.test(s)){if(sections)inside=false;continue}
    if(!inside||!s)continue;
-   const prev=rows.at(-1),marker=outline.test(s)&&!/^10\.\d{4,9}\//.test(s);
+   const prev=rows.at(-1),marker=outline.test(s)&&!/^10\.\d{4,9}(?:\/|%2f)/i.test(s);
    const doiOnly=/^(?:doi\s*[:：]|https?:\/\/(?:dx\.)?doi\.org\/)/i.test(s);
    if(prev&&!marker&&prev.page===page&&(
+      identifiers.continues(prev.raw,s)||
       (doiOnly&&!prev.raw.match(doiPattern)&&prev.raw.length>=8)||
-      (prev.numbered&&/^\s{2,}/.test(value)&&!prev.raw.match(doiPattern)&&!/^10\.\d{4,9}\//.test(s)))){
+      (prev.numbered&&/^\s{2,}/.test(value)&&!prev.raw.match(doiPattern)&&!/^10\.\d{4,9}(?:\/|%2f)/i.test(s)))){
     prev.raw+=" "+s;prev.last=index+1
    }else rows.push({line:index+1,last:index+1,page,raw:s,numbered:marker});
    if(rows.length>300)throw Error("超过 300 条，请分批对账，或先删除非论文文字。");
@@ -52,9 +52,9 @@ const CvDiff=(()=>{
     role:e.kind,source:allowedLink(e.source),origin:trim(e.origin).slice(0,60),basis:trim(e.basis).slice(0,280)
    }));
   const inbound=(b.updates?.state==="found"&&Array.isArray(b.updates.items)?b.updates.items:[])
-   .filter(e=>e?.direction==="updated-by").map(e=>({type:trim(e.type).slice(0,100),doi:doiKey(e.doi),date:trim(e.date).slice(0,40)}));
+   .filter(e=>e?.direction==="updated-by").map(e=>({type:trim(e.type).slice(0,100),doi:identifiers.key(e.doi),date:trim(e.date).slice(0,40)}));
   const title=trim(w.title);
-  return {title,doi:doiKey(w.doi),venue:trim(w.venue).slice(0,250),year:String(w.year??"").slice(0,8),
+  return {title,doi:identifiers.key(w.doi),venue:trim(w.venue).slice(0,250),year:String(w.year??"").slice(0,8),
    track:["Main","Workshop","Findings","Demo","预印本"].includes(b.track)?b.track:null,position:valid?pos:null,
    count:valid?b.count:null,flags,inbound,noticeState:trim(b.updates?.state)||"not_checked",
    alphabetical:!!b.alpha,correspondenceDiffers:!!b.correspondenceDiffers,
@@ -129,8 +129,9 @@ const CvDiff=(()=>{
   });
   const results=rows.map(row=>{
    const raw=normalize(row.raw);
-   const ids=unique((raw.match(doiPattern)||[]).map(doiKey).filter(Boolean));
-   const phrase=canonical(raw.replace(doiPattern," ").replace(outline,""));
+   const {tokens,tail}=identifiers.scan(row.raw,true);
+   const ids=unique(tokens.map(t=>t.doi).filter(Boolean));
+   const phrase=canonical(tail.replace(outline,""));
    const starts=new Set(),full=[],similar=[];
    for(let j=0;j+5<=phrase.length;j++){
     const part=phrase.slice(j,j+5);
@@ -152,6 +153,7 @@ const CvDiff=(()=>{
     });
     return result
    };
+   if(tokens.some(t=>!t.doi))return candidates("DOI 不完整或无法识别，请核对原文。");
    if(ids.length>1)return candidates("同一行多个 DOI，请拆行核对。");
    if(!options.length){result.basis="在所选书目范围内未定位。请检查书目覆盖和版本。";return result}
    if(ids.length&&!exact.length)return candidates("题名有线索，但未匹配此 DOI，可能是不同版本。");

@@ -29,6 +29,30 @@ test("correction notices are directional, never proof of non-disclosure",()=>{
 test("a preprint DOI cannot be replaced by a different DOI",()=>{
  const r=row(title+" 10.48550/arxiv.1234.56789 第一作者");assert.equal(r.match,"candidate");assert.equal(r.checks.length,0)
 });
+test("a DOI suffix cannot transfer authorship checks to a prefix or title match",()=>{
+ const prefix="10.1002/(sici)1521-3951(199911)216:1";
+ const id=prefix+"<135::aid-pssb135>3.0.co;2-#";
+ const text=value=>title+" "+value+" First author";
+ for(const value of [id,"https://doi.org/"+encodeURIComponent(id),id.replace("<","\n<")]){
+  const wrong=row(text(value),{},[{...base,doi:prefix}]);
+  assert.equal(wrong.match,"candidate");
+  assert.equal(wrong.work,null);
+  assert.deepEqual(wrong.checks,[]);
+  const right=row(text(value),{},[{...base,doi:id}]);
+  assert.equal(right.basis,"DOI");
+  assert.deepEqual(right.ids,[id]);
+  assert.equal(right.work.doi,id)
+ }
+ for(const value of [prefix+"<135::",doi+" https://doi.org/10.1111%2Fother",doi+" 10.1234/ab%ZZ"]){
+  const r=row(text(value));
+  assert.equal(r.match,"candidate");
+  assert.equal(r.work,null);
+  assert.equal(r.checks.length,0)
+ }
+ const other=row(text(doi),{},[{...base,doi:doi+"."}]);
+ assert.equal(other.match,"candidate");
+ assert.equal(other.work,null)
+});
 test("multiple works and incomplete titles stay candidates",()=>{
  const extra={...base,doi:doi+"2"};
  assert.equal(row(title,{},[base,extra]).match,"candidate");
