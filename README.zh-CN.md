@@ -2,6 +2,8 @@
 
 **在本机核对论文署名脚注，复算表格里的数字。** 点开一处差异，回到原文，看看舍入能否解释它。
 
+**[六项准确率和汇总值相符吗？](https://zaki-zzz.github.io/BylineScope/drop.html#zh)** 修改一个数字，看看舍入能否解释六题的差距。[用公开计数复算 48 项检验](DROP.md#中文)，比较两种计算方向。
+
 **[三对检验各自都成立，合起来呢？](https://zaki-zzz.github.io/BylineScope/joint.html#zh)** A 与 B、B 与 C 各有 4 道题的正误不同，A 和 C 可能有 20 道不同吗？[核对三者共用的正误表](JOINT.md#中文)。
 
 [把两列 p 值放反会怎样？](https://zaki-zzz.github.io/BylineScope/matrices.html#zh) 切换六个任务和两种缺失处理方法，查看哪一步发现了矛盾。[复算对照](MATRICES.md#中文)。

@@ -45,3 +45,4 @@ review-*.md
 !/evidence/matrices/openbook_qa.json
 !/evidence/matrices/sources.json
 !/evidence/matrices/truthful_qa.json
+!/evidence/drop.json

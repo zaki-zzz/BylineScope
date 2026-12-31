@@ -2,6 +2,8 @@
 
 **Check author footnotes and table arithmetic in a paper, right on your computer.** Trace a finding to the source line and see whether rounding could explain the difference.
 
+**[Can six scores agree with the total?](https://zaki-zzz.github.io/BylineScope/drop.html#en)** Try the reported percentages, then change one. [Recompute 48 tests from the published counts](DROP.md) and see which direction explains the table.
+
 **[Three tests pass in pairs. Can they all be true?](https://zaki-zzz.github.io/BylineScope/joint.html#en)** A and B disagree on four questions. B and C disagree on four. Can A and C disagree on twenty? [Check one joint table](JOINT.md).
 
 [What if two p values trade places?](https://zaki-zzz.github.io/BylineScope/matrices.html#en) Switch between six tasks and two missing-score rules. [Replay both checks](MATRICES.md).
