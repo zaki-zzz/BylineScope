@@ -304,6 +304,7 @@ def replay():
     import joint_digits
     import matrix_study
     import matrix_reference
+    import drop_study
     import linked_counts
     import shared_study
     import archive_counts
@@ -338,7 +339,8 @@ def replay():
                 rank_changes=rank_changes.proof(), rank_orders=rank_orders.proof(),
                 subrankings=subrankings.replay(), panel_page=panel_control(),
                 paired_reports=paired_control(), joint_reports=joint_control.control(),
-                digit_edits=joint_digits.replay(), matrices=matrices)
+                digit_edits=joint_digits.replay(), matrices=matrices,
+                published_drop=drop_study.replay())
 
 
 if __name__ == "__main__":

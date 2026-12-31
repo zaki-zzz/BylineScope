@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2OMrxqI3E+OkcOXR8aTLV0eZq9KT8gLy2L25mBkiNyo='; style-src 'sha256-eEVbE0V7y+yGtgVro8nnCiOyCl9LnRMzuK+Rs9AU+M0='; base-uri 'none'; form-action 'none'">
+<title>BylineScope · Tables 2 &amp; 5</title>
+<style>:root {
+  --zz-bg-stone: #f6f7f4;
+  --zz-surface: #ffffff;
+  --zz-surface-muted: #edf1ed;
+  --zz-pine: #142f2d;
+  --zz-obsidian: #0f1716;
+  --zz-ink: #162b26;
+  --zz-ink-muted: #475e55;
+  --zz-lime: #d6eb83;
+  --zz-accent-ink: #155e4b;
+  --zz-border: #cdd7d0;
+  --zz-focus: #0052a6;
+  font: 16px/1.45 "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: var(--zz-ink);
+  background: var(--zz-bg-stone);
+  font-variant-numeric: tabular-nums;
+  text-autospace: normal;
+  text-spacing-trim: space-first;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+:lang(zh) { letter-spacing: 0 }
+:focus-visible { outline: 3px solid var(--zz-focus); outline-offset: 2px }
+.wrap { width: min(1060px, 94%); margin-inline: auto }
+header { color: white; background: var(--zz-pine) }
+header .wrap, .toolbar, .total, h2, footer, .key { display: flex; align-items: center; gap: 10px }
+header .wrap { min-height: 56px }
+header b { font-size: 19px }
+header a, header svg { color: white }
+header a { margin-left: auto; padding: 10px; font-weight: 600 }
+header :focus-visible { outline-color: white }
+.strap { padding-left: 12px; border-left: 1px solid #9db0a5; font-size: 14px }
+a { color: var(--zz-accent-ink); text-underline-offset: 3px }
+a:hover, summary:hover { text-decoration-thickness: 2px }
+.eyebrow, th, .intro, aside, footer, #reason { color: var(--zz-ink-muted) }
+.eyebrow { margin: 24px 0 4px; font-weight: 600; font-size: 14px }
+h1 { color: var(--zz-pine); font-size: clamp(23px, 4vw, 38px); margin: 0; line-height: 1.2 }
+.intro { max-width: 96ch; margin: 10px 0 16px }
+.toolbar { flex-wrap: wrap; gap: 8px }
+#mode { margin-right: auto; color: var(--zz-accent-ink); font-size: 15px }
+#mode.edited { color: #8b350c }
+button, input { border: 1px solid #82978e; border-radius: 6px; color: var(--zz-ink); background: white; font: inherit; min-height: 44px }
+button, summary { cursor: pointer; font-weight: 600 }
+button { padding: 6px 14px }
+#demo { color: var(--zz-pine); background: var(--zz-lime); border-color: #86984e }
+button:hover { border-color: var(--zz-pine); text-decoration: underline }
+.layout { display: grid; grid-template-columns: 1.12fr 1fr; gap: 16px; margin: 14px 0 }
+section { border: 1px solid var(--zz-border); border-radius: 8px; background: var(--zz-surface); min-width: 0 }
+.result { grid-column: 2; grid-row: 1 }
+h2, .total, footer, .key { justify-content: space-between }
+h2 { font-size: 17px; margin: 0; padding: 0 16px; background: var(--zz-surface-muted); border-radius: 8px 8px 0 0 }
+h2 a { font-size: 14px; padding: 13px 0; white-space: nowrap }
+table { width: 100%; border-spacing: 0; text-align: right }
+th, td { border-top: 1px solid var(--zz-border); padding: 4px 12px }
+th { font-size: 14px; font-weight: 600; padding-block: 9px }
+th:first-child { text-align: left }
+tbody th, tfoot th { color: var(--zz-pine) }
+td, input, code, .key b { font-family: Consolas, monospace }
+input { width: 8ch; padding-inline: 5px; text-align: right; font-size: 16px }
+input[aria-invalid="true"] { border: 2px solid #932d09 }
+tfoot, tfoot th { font-weight: bold; background: var(--zz-surface-muted) }
+tfoot td:last-child { border-radius: 0 0 8px 0 }
+tfoot th { border-radius: 0 0 0 8px }
+.total, .output { padding: 18px 20px; border-top: 1px solid var(--zz-border) }
+#headline { display: block; color: var(--zz-accent-ink); font-size: clamp(22px, 3vw, 30px); line-height: 1.3 }
+#headline.alert { color: #932d09 }
+#reason { margin: 6px 0 12px }
+.key, .axis { font-size: 14px }
+.key { margin-top: 18px }
+#plot svg { width: 100%; display: block; height: 24px; color: var(--zz-accent-ink) }
+#plot svg:first-of-type { color: var(--zz-pine) }
+.axis { display: flex; justify-content: space-between; color: var(--zz-ink-muted) }
+aside, details, footer { font-size: 14px; margin: 14px 0 }
+aside { border-left: 3px solid #9db0a5; padding-left: 10px }
+details, footer { border-top: 1px solid var(--zz-border) }
+summary { padding-block: 12px; color: var(--zz-accent-ink) }
+details p { margin: 4px 0 12px }
+footer { flex-wrap: wrap; margin-top: 0; padding: 16px 0 }
+cite { font-style: normal }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr }
+  .result { grid-column: 1 }
+  #mode { flex-basis: 100% }
+}
+@media (max-width: 560px) {
+  .strap { display: none }
+  .eyebrow { margin-top: 14px; font-size: 13px }
+  .intro { font-size: 14px; margin-bottom: 10px }
+  .layout { gap: 12px; margin-block: 12px }
+  .total, .output { padding: 10px }
+  .total { font-size: 14px }
+  .key { margin-top: 8px }
+  #reason { font-size: 14px; margin-bottom: 6px }
+  th, td { padding-inline: 3px; font-size: 12px }
+  h2 { padding-inline: 10px; font-size: 15px }
+  h2 a, button { font-size: 14px }
+  button { padding-inline: 10px }
+  input { width: 7.3ch; padding-inline: 3px }
+  details code { font-size: 12px }
+}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<svg aria-hidden="true" viewBox="0 0 36 32" width="32" height="30"><path d="M3 29 18 3l15 26Z M3 29 26 16H10l8 13 8-13" stroke="currentColor" fill="none" stroke-width="2"/></svg>
+<b>BylineScope</b><span class="strap" data-zh="跨表复算">Cross-table replay</span>
+<a id="lang" href="#zh" lang="zh">中文</a>
+</div></header>
+<main class="wrap">
+<p class="eyebrow">ICLR 2026 &nbsp; / &nbsp; Kübler et al. &nbsp; / &nbsp; <code>transformers</code></p>
+<h1 data-zh="六项准确率与汇总值相符吗？">Do the six scores add up?</h1>
+<p class="intro" data-zh="对照两张表的首个 transformers 行。假设两表使用相同的 25,282 道题，每题等权、按对错计分，百分比四舍五入到小数点后两位。可修改任一准确率，观察可能的答对题数。">Compare the first transformers row in each table. Assume the same 25,282 questions, one point per correct answer, and percentages rounded half up to two decimals. Edit a score to see the possible counts.</p>
+<div class="toolbar">
+<strong id="mode"></strong>
+<button id="demo" type="button" data-zh="模拟汇总 42.54%">Simulate 42.54% total</button>
+<button id="reset" type="button" data-zh="还原原表">Reset</button>
+</div>
+<div class="layout">
+<section class="result">
+<h2><span data-zh="表 2 · 汇总准确率">Table 2 · Pooled accuracy</span><a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/70de9e3948645a1be2de657f14d85c6d-Paper-Conference.pdf#page=8" target="_blank" rel="noreferrer" data-zh="第 8 页 ↗">p. 8 ↗</a></h2>
+<div class="total"><label for="pooled" data-zh="全部 25,282 题">All 25,282 questions</label><span><input id="pooled" inputmode="decimal" autocomplete="off" value="42.51"> %</span></div>
+<div class="output" role="status" aria-atomic="true">
+<strong id="headline"></strong>
+<p id="reason"></p>
+<div id="plot"></div>
+</div>
+</section>
+<section class="breakdown">
+<h2><span data-zh="表 5 · 分项准确率">Table 5 · Individual scores</span><a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/70de9e3948645a1be2de657f14d85c6d-Paper-Conference.pdf#page=17" target="_blank" rel="noreferrer" data-zh="第 17 页 ↗">p. 17 ↗</a></h2>
+<table>
+<thead><tr><th data-zh="任务">Task</th><th data-zh="题量">Items</th><th data-zh="准确率 %">Score %</th><th data-zh="可能答对">Correct</th></tr></thead>
+<tbody></tbody>
+<tfoot><tr><th scope="row" data-zh="合计">Sum</th><td>25,282</td><td></td><td id="parts"></td></tr></tfoot>
+</table>
+</section>
+</div>
+<aside data-zh="这里只核对同一批样本的微平均。若样本有筛除、任务权重不同或使用部分得分，应重新核对计分规则。结果无法判定差异原因或作者意图。">This checks a micro-average over identical items. Exclusions, task weighting or partial credit require a different calculation. The result cannot establish a cause or intent.</aside>
+<details>
+<summary data-zh="手算方法与舍入边界">How to check the rounding by hand</summary>
+<p data-zh="将百分数去掉小数点得到整数 u，例如 42.51% 对应 4251。对题量 n 枚举 0 至 n 的整数答对数 k，仅保留满足下式的值。">Remove the decimal point from each percentage to get an integer u. For 42.51%, u is 4251. With n items, keep each integer k from 0 through n that satisfies</p>
+<code>(2u − 1)n ≤ 20,000k &lt; (2u + 1)n</code>
+<p data-zh="以表 2 原值为例，42.51% 对应的真实百分比至少为 42.505%，且小于 42.515%。乘以 25,282 并除以 100，只有 10,747 和 10,748 两个整数落在其中。">For the printed Table 2 value of 42.51%, the underlying percentage must be at least 42.505% and below 42.515%. Multiply each endpoint by 25,282 and divide by 100. The only integers inside are 10,747 and 10,748.</p>
+<p data-zh="下界取等，上界不取等。分别累加六项下界和上界，再与汇总区间比较。两区间重叠只说明存在可行整数解，无法反推实际答对数。">Include the lower tie and exclude the upper tie. Sum the six minima and maxima separately and compare with the pooled interval. Overlap shows a possible solution, without identifying the actual counts.</p>
+</details>
+<footer>
+<cite><a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/70de9e3948645a1be2de657f14d85c6d-Paper-Conference.pdf#page=8" rel="noreferrer" target="_blank">Kübler et al. · When LLMs Get Significantly Worse · ICLR 2026 ↗</a></cite>
+<a href="https://github.com/zaki-zzz/BylineScope/blob/main/DROP.md" rel="noreferrer" target="_blank" data-zh="方法与代码 ↗">Methods &amp; code ↗</a>
+</footer>
+</main>
+<script>'use strict';
+const $ = selector => document.querySelector(selector);
+const tasks = [
+  ['BBH', 5761, '50.69'], ['GPQA', 1192, '28.52'], ['IFEVAL', 541, '73.94'],
+  ['MATH', 5000, '45.18'], ['MMLU-Pro', 12032, '37.77'], ['MUSR', 756, '38.49']
+];
+const n = tasks.reduce((sum, [, count]) => sum + count, 0);
+let zh = false;
+const t = (en, cn) => zh ? cn : en;
+const fmt = x => x.toLocaleString('en-US');
+const interval = ([a, b]) => a === b ? fmt(a) : fmt(a) + '–' + fmt(b);
+const controls = tasks.map(([name, count, score]) => {
+  const row = $('tbody').insertRow();
+  const th = document.createElement('th');
+  th.scope = 'row';
+  th.textContent = name;
+  row.append(th);
+  row.insertCell().textContent = fmt(count);
+  const input = document.createElement('input');
+  input.inputMode = 'decimal';
+  input.autocomplete = 'off';
+  input.value = score;
+  row.insertCell().append(input);
+  return {name, count, score, input, output: row.insertCell()};
+});
+const pooled = {name: 'Table 2', count: n, input: $('#pooled'), score: '42.51'};
+const all = controls.concat(pooled);
+
+function bounds(text, count) {
+  if (!/^(?:0|[1-9]\d?|100)\.\d{2}$/.test(text)) return null;
+  const u = Number(text.replace('.', ''));
+  if (u > 10000) return null;
+  // Half-up, with an open upper endpoint. All products are below 506 million.
+  const low = Math.max(0, Math.ceil((2 * u - 1) * count / 20000));
+  const high = Math.min(count, Math.floor(((2 * u + 1) * count - 1) / 20000));
+  return [low, high];
+}
+
+function element(tag, className, text) {
+  const el = document.createElement(tag);
+  el.className = className;
+  el.textContent = text;
+  return el;
+}
+function draw(parts, total) {
+  const low = Math.min(parts[0], total[0]);
+  const high = Math.max(parts[1], total[1]);
+  const axis = element('div', 'axis', '');
+  axis.append(element('span', '', fmt(low)), element('span', '', fmt(high)));
+  const svgNS = 'http://www.w3.org/2000/svg';
+  for (const [label, range] of [
+    [t('Table 5 sum', '表 5 合计'), parts], [t('Table 2 total', '表 2 汇总'), total]
+  ]) {
+    const key = element('div', 'key', label);
+    key.append(element('b', '', interval(range)));
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    const pos = k => (high === low ? 50 : 2 + 96 * (k - low) / (high - low)) + '%';
+    function line(a, b, width, color) {
+      const l = document.createElementNS(svgNS, 'line');
+      for (const [k, v] of Object.entries({x1:pos(a), x2:pos(b), y1:12, y2:12,
+          stroke:color, 'stroke-width':width, 'stroke-linecap':'round'})) l.setAttribute(k, v);
+      svg.append(l);
+    }
+    line(low, high, 3, '#cdd7d0');
+    line(...range, 8, 'currentColor');
+    $('#plot').append(key, svg);
+  }
+  if (low !== high) $('#plot').append(axis);
+}
+
+function update() {
+  const changed = controls.some(c => c.input.value !== c.score);
+  const demo = !changed && pooled.input.value === '42.54';
+  const edited = changed || pooled.input.value !== pooled.score;
+  $('#mode').classList.toggle('edited', edited);
+  $('#mode').textContent = demo ? t('Simulation · hypothetical total', '人为示例 · 假设汇总值') :
+    edited ? t('Edited values · simulation', '已改动 · 模拟数据') : t('Printed values', '论文原值');
+  $('#plot').replaceChildren();
+  $('#parts').textContent = '—';
+  let error = '';
+  const parts = [0, 0];
+  let total;
+  for (const c of all) {
+    const range = bounds(c.input.value, c.count);
+    const ok = range && range[0] <= range[1];
+    c.input.setAttribute('aria-invalid', String(!ok));
+    if (c.output) c.output.textContent = ok ? interval(range) : (range ? '∅' : '—');
+    if (!ok) {
+      const label = c === pooled ? t('Table 2', '表 2') : c.name;
+      error ||= label + ' · ' + (range ?
+        t('No integer count rounds to this score.', '没有整数答对数能舍入到这个百分比。') :
+        t('Enter 0.00 to 100.00 with two decimals.', '请输入 0.00 至 100.00 之间的数字，保留两位小数。'));
+    } else if (c === pooled) total = range;
+    else { parts[0] += range[0]; parts[1] += range[1]; }
+    if (c === controls.at(-1) && !error) $('#parts').textContent = interval(parts);
+  }
+  const title = $('#headline');
+  const reason = $('#reason');
+  if (error) {
+    title.className = 'alert';
+    title.textContent = t('Check the input', '请检查输入');
+    reason.textContent = error;
+    return;
+  }
+  const lo = Math.max(parts[0], total[0]);
+  const hi = Math.min(parts[1], total[1]);
+  const gap = lo - hi;
+  title.className = gap > 0 ? 'alert' : '';
+  title.textContent = gap > 0 ?
+    t('At least ' + fmt(gap) + (gap === 1 ? ' answer apart' : ' answers apart'), '最少相差 ' + fmt(gap) + ' 题') :
+    t('Counts overlap', '答对题数有交集');
+  reason.textContent = gap > 0 ?
+    t('The closest endpoints give ', '最近的两个端点相减为 ') + fmt(lo) + ' − ' + fmt(hi) + ' = ' + fmt(gap) + t('.', '。') :
+    t('Compatible count of correct answers · ', '共同可行的答对题数为 ') + interval([lo, hi]);
+  draw(parts, total);
+}
+
+function language() {
+  zh = location.hash === '#zh';
+  document.documentElement.lang = t('en', 'zh');
+  document.querySelectorAll('[data-zh]').forEach(el => {
+    el.dataset.en ??= el.textContent;
+    el.textContent = t(el.dataset.en, el.dataset.zh);
+  });
+  $('#lang').textContent = t('中文', 'English');
+  $('#lang').lang = t('zh', 'en');
+  $('#lang').href = t('#zh', '#en');
+  for (const c of controls) c.input.setAttribute('aria-label', c.name + t(' score (%)', ' 准确率（%）'));
+  document.title = 'BylineScope · ' + $('h1').textContent;
+  update();
+}
+function restore(example) {
+  for (const c of all) c.input.value = c.score;
+  if (example) pooled.input.value = '42.54';
+  update();
+}
+$('#demo').addEventListener('click', () => restore(true));
+$('#reset').addEventListener('click', () => restore(false));
+document.addEventListener('input', update);
+window.addEventListener('hashchange', language);
+language();
+</script>
+</body>
+</html>

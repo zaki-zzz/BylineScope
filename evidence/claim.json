@@ -69,7 +69,9 @@
     "https://github.com/time-series-machine-learning/tsml-eval/tree/c3eeddb10224710d30cf511c24b3863881f39e7a/tsml_eval/testing/_test_results_files/classification",
     "https://github.com/zaki-zzz/BylineScope/blob/9e5779b2db732ecf1b36cd5cff8ff34f11eb3d7c/JOINT.md",
     "https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1/scores",
-    "https://github.com/zaki-zzz/BylineScope/blob/edc3701a8142bdb4ce9f390a2e4c5da941268e1b/DIGITS.md"
+    "https://github.com/zaki-zzz/BylineScope/blob/edc3701a8142bdb4ce9f390a2e4c5da941268e1b/DIGITS.md",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/70de9e3948645a1be2de657f14d85c6d-Paper-Conference.pdf",
+    "https://github.com/amazon-science/LLM-Accuracy-Stats/blob/ec2fa1d6ebc5c2690560ded97deef887f16836ec/aggregation_script.py#L144-L203"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -153,7 +155,7 @@
     "paired_smoke.cjs": "1177863018b666c42645936ce0cef62961ba1b2736256721c611dcf3eaaf5570",
     "test_paired_report.py": "8deca30942fe1bc8d59c4cbfc4fc11b310e78a9b4398418bc47594ad4f8a1b16",
     "PAIRED.md": "27e1cc915b9a6af899a5620fd5d2ac3f6922c351a8ba8b7dfe0595301b200e43",
-    "proof_case.py": "ff85080c32185c169503a17c70548c126ea1afce4400691abb659b86733fe783",
+    "proof_case.py": "91af0a4e7ea79906db1482a0e18437e9f45d018a7cc71f52d2234696e5760071",
     "joint_control.py": "308559963ba89495ec122fbd8a3c1e9fee60a189ead060f24ae3a0aff1708603",
     "joint_report.py": "c36d45adcb8a5dff1ee3e7e982efaa5bd8c86003e7dcfd5d8863c99223d82979",
     "test_joint_report.py": "de3fd8c3d7829c7c75657cb3152656ae0521b9085e52b24931910855c8ea6391",
@@ -180,7 +182,15 @@
     "evidence/matrices/sources.json": "a79b7f568483aaac89947d2871ab70b58519fc6963dae5f978b40b268e5bc9a8",
     "evidence/matrices/truthful_qa.json": "36dfe9c693c83298b2473120317fbcdfd56fcea8164c70c9feff26e85c22be00",
     "docs/matrices.html": "f0f74e73ca49de0e524c1bece80d1e16e151137c7df344f47652f04a241b3e16",
-    "matrices_smoke.cjs": "460e41ca9831265b384ee4c0cda1ba18b636d36496c1c2d792e550175de1a871"
+    "matrices_smoke.cjs": "460e41ca9831265b384ee4c0cda1ba18b636d36496c1c2d792e550175de1a871",
+    "drop_study.py": "ff31e18000fdd5ef23237b1da4805395a6b14844f305e358e22b112b38be9972",
+    "exact_drop.py": "371605d3f2672f1d71b219a45ba730f38417987a722b44ed89281c72f0033c4d",
+    "drop_source.py": "037f50245c7c24b1daa8fd246613ff945f86435ee12165679a42b245113c8618",
+    "test_exact_drop.py": "bc9cdbd5b9345f8d3b2440b47dadd1d7c5eeb9a28b73ce28c4efeef8f4e32da1",
+    "DROP.md": "3674c67d63897802e50a5351b53aaa6f8506e16d151bc7774a3eed2889dedd7c",
+    "docs/drop.html": "c57712a582e6abf8b54dcbabdcd3a9fcd1177fac74d07d0be3a25a76a59507ea",
+    "drop_smoke.cjs": "d2a7c589aaee665ec5c2ff9fff5fa45ac50c628f977cd95de1a2b7abb233d000",
+    "evidence/drop.json": "8d184d5e8c1385599e7475d9fd317a4e2013c19c4b9dd8d0ae6bd990848fdb6c"
   },
   "checked": "2026-12-29",
   "expected": {
@@ -4686,6 +4696,768 @@
           }
         }
       }
+    },
+    "published_drop": {
+      "ranges": [
+        {
+          "table": 6,
+          "name": "Baseline 3.1 8B",
+          "total": [
+            10728,
+            10728
+          ],
+          "pooled": [
+            10726,
+            10728
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 6,
+          "name": "Baseline (rerun)",
+          "total": [
+            10733,
+            10733
+          ],
+          "pooled": [
+            10731,
+            10733
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 6,
+          "name": "transformers",
+          "total": [
+            10754,
+            10755
+          ],
+          "pooled": [
+            10747,
+            10748
+          ],
+          "gap": 6,
+          "closed_gap": 6
+        },
+        {
+          "table": 6,
+          "name": "TP1",
+          "total": [
+            10731,
+            10731
+          ],
+          "pooled": [
+            10731,
+            10733
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 6,
+          "name": "A100",
+          "total": [
+            10764,
+            10765
+          ],
+          "pooled": [
+            10764,
+            10766
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 6,
+          "name": "w4a16",
+          "total": [
+            10290,
+            10290
+          ],
+          "pooled": [
+            10289,
+            10291
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 6,
+          "name": "FP8",
+          "total": [
+            10739,
+            10739
+          ],
+          "pooled": [
+            10739,
+            10741
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 6,
+          "name": "w8a16",
+          "total": [
+            10700,
+            10701
+          ],
+          "pooled": [
+            10699,
+            10700
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 6,
+          "name": "FP8-dynamic",
+          "total": [
+            10716,
+            10716
+          ],
+          "pooled": [
+            10716,
+            10718
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 6,
+          "name": "w8a8",
+          "total": [
+            10723,
+            10723
+          ],
+          "pooled": [
+            10721,
+            10723
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 6,
+          "name": "KV-FP8",
+          "total": [
+            10528,
+            10529
+          ],
+          "pooled": [
+            10529,
+            10531
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 7,
+          "name": "Baseline 3.3 70B",
+          "total": [
+            11592,
+            11592
+          ],
+          "pooled": [
+            11591,
+            11592
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 7,
+          "name": "w4a16",
+          "total": [
+            3589,
+            3589
+          ],
+          "pooled": [
+            3589,
+            3590
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 7,
+          "name": "FP8-dynamic",
+          "total": [
+            11552,
+            11552
+          ],
+          "pooled": [
+            11552,
+            11553
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 7,
+          "name": "w8a8",
+          "total": [
+            11469,
+            11469
+          ],
+          "pooled": [
+            11469,
+            11470
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 7,
+          "name": "KV-FP8",
+          "total": [
+            11534,
+            11534
+          ],
+          "pooled": [
+            11534,
+            11535
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 8,
+          "name": "Baseline Mistral",
+          "total": [
+            14344,
+            14344
+          ],
+          "pooled": [
+            14344,
+            14346
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 8,
+          "name": "FP8-dynamic",
+          "total": [
+            14322,
+            14322
+          ],
+          "pooled": [
+            14321,
+            14323
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 8,
+          "name": "w4a16",
+          "total": [
+            14124,
+            14125
+          ],
+          "pooled": [
+            14124,
+            14126
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 9,
+          "name": "Baseline 3.1B 8B",
+          "total": [
+            8273,
+            8273
+          ],
+          "pooled": [
+            8272,
+            8273
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        },
+        {
+          "table": 9,
+          "name": "2:4 Sparse",
+          "total": [
+            7617,
+            7617
+          ],
+          "pooled": [
+            7617,
+            7618
+          ],
+          "gap": 0,
+          "closed_gap": 0
+        }
+      ],
+      "tests": [
+        {
+          "table": 6,
+          "name": "Baseline (rerun)",
+          "pooled": "6.29192516474E-1",
+          "fisher": "8.68154890819E-1",
+          "maximum": "8.04365616307E-1",
+          "lower": "2.17116721798E-1",
+          "tie": "2.14823381045E-2",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              200580,
+              201602
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              53749,
+              54811
+            ],
+            "compatible": false
+          },
+          "opposite_decision": false
+        },
+        {
+          "table": 6,
+          "name": "TP1",
+          "pooled": "5.64478278954E-1",
+          "fisher": "8.87853150617E-1",
+          "maximum": "7.58485505969E-1",
+          "lower": "2.49409849337E-1",
+          "tie": "7.89535530526E-3",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              189070,
+              190172
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              61796,
+              62910
+            ],
+            "compatible": false
+          },
+          "opposite_decision": false
+        },
+        {
+          "table": 6,
+          "name": "A100",
+          "pooled": "9.20542965008E-1",
+          "fisher": "9.83487693646E-1",
+          "maximum": "9.93165185080E-1",
+          "lower": "2.93561065215E-2",
+          "tie": "2.25212916012E-2",
+          "pooled_match": "within",
+          "fisher_match": "outside",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              248184,
+              248396
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              7123,
+              7557
+            ],
+            "compatible": false
+          },
+          "opposite_decision": true
+        },
+        {
+          "table": 6,
+          "name": "w4a16",
+          "pooled": "4.80415903534E-15",
+          "fisher": "2.83963520923E-15",
+          "maximum": "7.89482800210E-11",
+          "lower": "9.99999999930E-1",
+          "tie": "9.23500808666E-12",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": true,
+          "upper_mc": {
+            "band": [
+              0,
+              0
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              250000,
+              250000
+            ],
+            "compatible": false
+          },
+          "opposite_decision": true
+        },
+        {
+          "table": 6,
+          "name": "FP8",
+          "pooled": "6.00937199558E-1",
+          "fisher": "5.51639472858E-1",
+          "maximum": "2.82396854741E-1",
+          "lower": "7.22981219148E-1",
+          "tie": "5.37807388945E-3",
+          "pooled_match": "within",
+          "fisher_match": "outside",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              70020,
+              71179
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              180169,
+              181321
+            ],
+            "compatible": false
+          },
+          "opposite_decision": false
+        },
+        {
+          "table": 6,
+          "name": "w8a16",
+          "pooled": "2.10523577313E-1",
+          "fisher": "1.33252889735E-2",
+          "maximum": "1.34425326070E-2",
+          "lower": "9.89383143271E-1",
+          "tie": "2.82567587766E-3",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              3213,
+              3510
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              247213,
+              247477
+            ],
+            "compatible": false
+          },
+          "opposite_decision": true
+        },
+        {
+          "table": 6,
+          "name": "FP8-dynamic",
+          "pooled": "4.00794502140E-1",
+          "fisher": "5.19091867766E-1",
+          "maximum": "4.28720328650E-1",
+          "lower": "5.81251547153E-1",
+          "tie": "9.97187580326E-3",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              106543,
+              107818
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              144677,
+              145948
+            ],
+            "compatible": false
+          },
+          "opposite_decision": false
+        },
+        {
+          "table": 6,
+          "name": "w8a8",
+          "pooled": "4.63318106912E-1",
+          "fisher": "2.74082564672E-1",
+          "maximum": "2.03890201530E-1",
+          "lower": "8.19543093319E-1",
+          "tie": "2.34332948490E-2",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              50454,
+              51492
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              204390,
+              205380
+            ],
+            "compatible": false
+          },
+          "opposite_decision": false
+        },
+        {
+          "table": 6,
+          "name": "KV-FP8",
+          "pooled": "1.68885660339E-5",
+          "fisher": "4.44370979249E-4",
+          "maximum": "9.24727201817E-4",
+          "lower": "9.99121084307E-1",
+          "tie": "4.58115090488E-5",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              193,
+              271
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              249741,
+              249817
+            ],
+            "compatible": false
+          },
+          "opposite_decision": true
+        },
+        {
+          "table": 7,
+          "name": "w4a16",
+          "pooled": "2.12346127260E-1452",
+          "fisher": "6.50720369341E-1564",
+          "maximum": "5.45508483157E-1032",
+          "lower": "1.00000000000E+0",
+          "tie": "4.87584187674E-1032",
+          "pooled_match": "printed-zero",
+          "fisher_match": "printed-zero",
+          "same_decisions": 3,
+          "below_step": true,
+          "upper_mc": {
+            "band": [
+              0,
+              0
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              250000,
+              250000
+            ],
+            "compatible": false
+          },
+          "opposite_decision": true
+        },
+        {
+          "table": 7,
+          "name": "FP8-dynamic",
+          "pooled": "6.33036978918E-2",
+          "fisher": "6.05749115321E-2",
+          "maximum": "1.13973202396E-1",
+          "lower": "9.27083644210E-1",
+          "tie": "4.10568466056E-2",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              28085,
+              28903
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              231435,
+              232105
+            ],
+            "compatible": false
+          },
+          "opposite_decision": false
+        },
+        {
+          "table": 7,
+          "name": "w8a8",
+          "pooled": "1.34133161514E-5",
+          "fisher": "1.83458706819E-4",
+          "maximum": "8.37893087999E-5",
+          "lower": "9.99928452543E-1",
+          "tie": "1.22418520210E-5",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              10,
+              34
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              249970,
+              249992
+            ],
+            "compatible": false
+          },
+          "opposite_decision": true
+        },
+        {
+          "table": 7,
+          "name": "KV-FP8",
+          "pooled": "2.51189183027E-2",
+          "fisher": "7.56644205974E-2",
+          "maximum": "4.58989222716E-2",
+          "lower": "9.56109844720E-1",
+          "tie": "2.00876699154E-3",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              11206,
+              11745
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              238763,
+              239290
+            ],
+            "compatible": false
+          },
+          "opposite_decision": true
+        },
+        {
+          "table": 8,
+          "name": "FP8-dynamic",
+          "pooled": "3.06722065355E-1",
+          "fisher": "6.24421397229E-1",
+          "maximum": "5.69544785115E-1",
+          "lower": "4.40826930217E-1",
+          "tie": "1.03717153319E-2",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              141748,
+              143024
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              109567,
+              110846
+            ],
+            "compatible": false
+          },
+          "opposite_decision": false
+        },
+        {
+          "table": 8,
+          "name": "w4a16",
+          "pooled": "1.29872142609E-5",
+          "fisher": "2.84153022436E-5",
+          "maximum": "7.95239353455E-3",
+          "lower": "9.92836598943E-1",
+          "tie": "7.88992477670E-4",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": false,
+          "upper_mc": {
+            "band": [
+              1875,
+              2103
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              248100,
+              248317
+            ],
+            "compatible": false
+          },
+          "opposite_decision": true
+        },
+        {
+          "table": 9,
+          "name": "2:4 Sparse",
+          "pooled": "1.09448031607E-19",
+          "fisher": "1.89324248967E-35",
+          "maximum": "8.96000506276E-25",
+          "lower": "1.00000000000E+0",
+          "tie": "1.32597355271E-25",
+          "pooled_match": "within",
+          "fisher_match": "within",
+          "same_decisions": 3,
+          "below_step": true,
+          "upper_mc": {
+            "band": [
+              0,
+              0
+            ],
+            "compatible": true
+          },
+          "lower_mc": {
+            "band": [
+              250000,
+              250000
+            ],
+            "compatible": false
+          },
+          "opposite_decision": true
+        }
+      ],
+      "inferred": {
+        "flips": [
+          697,
+          699
+        ],
+        "tested": 2097,
+        "pairs": [
+          [
+            339,
+            359
+          ]
+        ]
+      },
+      "checked_task_cells": 115
     }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
@@ -4777,5 +5549,14 @@
     "difference": "Check whether the pairs share a table for three models, separating swaps and digit edits.",
     "reference": "Independent projection of intersections of successful item sets, compared by ordered decision bytes.",
     "limits": "No complete source matrices. Two overlapping complete-case analyses, synthetic edits only."
+  },
+  "published_drop_scope": {
+    "checked": "2026-12-31",
+    "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/70de9e3948645a1be2de657f14d85c6d-Paper-Conference.pdf",
+    "prior": "https://github.com/amazon-science/LLM-Accuracy-Stats/blob/ec2fa1d6ebc5c2690560ded97deef887f16836ec/aggregation_script.py#L144-L203",
+    "baseline": "Monte Carlo maximum standardized drop with the public default of 250000 trials.",
+    "difference": "Integer tail counts for both directions and ties with fixed task disagreement counts. Compare directions against Table 2 and cross-check rounded Table 5 sums.",
+    "reference": "Exhaustive small cases, Tables 2 and 5 through 9, and a conditional simulation sensitivity check.",
+    "limits": "Unknown original seed, draws and item data. Assume independent task simulations. Compare pooled counts only under equal item weights on identical binary samples."
   }
 }

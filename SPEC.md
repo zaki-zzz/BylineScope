@@ -603,3 +603,13 @@ Cover every unordered triple of retained model IDs sorted by code point. Use the
 The self-contained bilingual report at `docs/matrices.html#en` or `#zh` must display counts from the replay, expose both denominators and show a checkable conflict when available. Serve no telemetry. Keep the two filters and the edit types separate.
 
 双语图页须与离线结果相同，分别显示占逐对通过和全部有效改动的比例，切换处理方式或改动类型时同步刷新示例。
+
+## Published accuracy drops · 已发表准确率对照
+
+2026-12-31. [Kübler et al., ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/file/70de9e3948645a1be2de657f14d85c6d-Paper-Conference.pdf), Tables 2 and 5–9. [Aggregation implementation](https://github.com/amazon-science/LLM-Accuracy-Stats/blob/ec2fa1d6ebc5c2690560ded97deef887f16836ec/aggregation_script.py#L144-L203). Compute the inclusive tail of the maximum of independent standardized binomial counts via strict lower tails and integer comparisons. Report both tails and tie mass. Skip tasks without flips and abstain on all zeros.
+
+`exact_drop.py` takes up to 64 pairs of nonnegative integers (baseline only, variant only) and 20,000 total flips. Preserve exact event counts and the power-of-two denominator. Compare against exhaustive small cases and the resolution of the upstream default simulation. A simulated zero is not a contradiction.
+
+`drop_study.py` checks all 21 pooled accuracy ranges against the summed task ranges assuming the same micro-averaged items. Use nearest rounding half up and also closed endpoints. Preserve missing and malformed tokens. Recompute pooled, Fisher and max-drop values only from available disagreement counts. Check aggregate-only implications separately. The editable `docs/drop.html` case must distinguish printed inputs from edits.
+
+按同批样本、按题数汇总的前提核对 21 行。由分歧数复算单侧统计量，比较正文和算法所述方向，保留缺项。没有重跑模型，改数只作试算。
