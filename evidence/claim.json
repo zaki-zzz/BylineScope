@@ -62,7 +62,9 @@
     "https://github.com/ZihanWangKi/CrossWeigh/blob/77d0c2dbf1a039211426f0fecb11daabba8e7bd1/data/conllpp_test.txt",
     "https://www.cs.ox.ac.uk/files/4439/GottlobMinimalCP11.pdf",
     "https://www.statsmodels.org/stable/_modules/statsmodels/stats/contingency_tables.html#mcnemar",
-    "https://github.com/MicheleNuijten/statcheck"
+    "https://github.com/MicheleNuijten/statcheck",
+    "https://www.cs.columbia.edu/~blei/fogm/2023F/readings/WainwrightJordan2008.pdf#page=233",
+    "https://github.com/zaki-zzz/BylineScope/blob/604b369ff7595b67705065604defa49211ae3d37/paired_report.py"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -141,12 +143,19 @@
     "docs/panels_view.js": "0b2fb28788e3dfc4707eaef1f6e8ba914770cf87883e8fa2ea6e02175e060f5d",
     "test_panel_page.py": "2f4df1eda214f81ca43f9822df727206c15c3bcf3f011ddbd1419cbecea39a89",
     "evidence/paired.json": "d6be63e8badb88b3eefc1c8c5460d259a5ca308e97562656e9d3488592632d10",
-    "paired_report.py": "2766c0c89e2ce70b269ab5b4590d86d0e430c4bcb00dd00b9e5a117369c9f2aa",
+    "paired_report.py": "bb3c74abc63b3c5d999bda11ac7bd99d6a7ae5798f143d3666a690fa04c2fd3d",
     "docs/paired.html": "25a7d375afd2263c1c5c3e9da3a1dcd98568ad372aae98c572da7117e840ac83",
     "paired_smoke.cjs": "1177863018b666c42645936ce0cef62961ba1b2736256721c611dcf3eaaf5570",
-    "test_paired_report.py": "f2de88a068f113b9241bf3a53ba8cd7b7dd94d56a1fd448165fa29eeeec9e8a5",
+    "test_paired_report.py": "8deca30942fe1bc8d59c4cbfc4fc11b310e78a9b4398418bc47594ad4f8a1b16",
     "PAIRED.md": "27e1cc915b9a6af899a5620fd5d2ac3f6922c351a8ba8b7dfe0595301b200e43",
-    "proof_case.py": "bed7315fa804be019bca07ade352ad2146d23b1f057163230f172a9bf4e2b5d0"
+    "proof_case.py": "e4db690f194969e151b7208bfdb1f83c6a2634ff86a186e9b3b19763e34d092c",
+    "joint_control.py": "308559963ba89495ec122fbd8a3c1e9fee60a189ead060f24ae3a0aff1708603",
+    "joint_report.py": "c36d45adcb8a5dff1ee3e7e982efaa5bd8c86003e7dcfd5d8863c99223d82979",
+    "test_joint_report.py": "de3fd8c3d7829c7c75657cb3152656ae0521b9085e52b24931910855c8ea6391",
+    "test_joint_page.py": "2cd014eb21e7f340c3a62da7d2bc313cbbed17230c2c4dda0348f8c309a5d5e0",
+    "docs/joint.html": "c76d4ce1bae71a78e3b71f59511b64cf18454bd6075ae049dc3dd97864f310b1",
+    "joint_smoke.cjs": "9c234d0815e94407afad4ab29275f13dc8f4dcfbe969f12c0d3ade4de184b681",
+    "JOINT.md": "06fa44a3ab503f54b577003b327d871a2182c07124580ed25868750afd8cd2df"
   },
   "checked": "2026-12-29",
   "expected": {
@@ -2847,6 +2856,15 @@
       "range_false_rejects": 0,
       "discrete_false_accepts": 0,
       "discrete_false_rejects": 0
+    },
+    "joint_reports": {
+      "tables": 328,
+      "reports": 343,
+      "feasible": 223,
+      "paired_false_accepts": 120,
+      "paired_false_rejects": 0,
+      "joint_false_accepts": 0,
+      "joint_false_rejects": 0
     }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
@@ -2912,5 +2930,14 @@
     "baseline": "Accept the inclusive interval between the smallest and largest printed p.",
     "reference": "Direct binomial sums for 11 feasible overlaps.",
     "limits": "Synthetic arithmetic only. Two-sided exact conditional test, half-up rounding, no adjustments."
+  },
+  "three_report_scope": {
+    "checked": "2026-12-31",
+    "input": "20 shared items, totals 6, 10, 14. Cartesian product of the three individually attainable p sets at three places.",
+    "overlap": "Binary triangle bounds and forward McNemar tests are established. The previous check inverts one rounded test.",
+    "difference": "Require one integer correctness table for three rounded tests on shared items.",
+    "baseline": "Apply paired_report.check to the three pairs separately.",
+    "reference": "Enumerate all eight-cell counts at the fixed margins with direct binomial sums.",
+    "limits": "Constructed report space, by design all three separate checks pass. No external incidence estimate."
   }
 }

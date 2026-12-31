@@ -1,6 +1,10 @@
 """Direct table enumeration for small inputs and regressions on printed precision."""
 import json
+import subprocess
+import sys
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 from math import comb
@@ -29,6 +33,20 @@ def brute(n, places_a, places_b, places_p):
 
 
 class PairedReportTests(unittest.TestCase):
+    def test_documented_cli_round_trip(self):
+        cmd = [sys.executable, "-IB", str(Path(paired.__file__).resolve())]
+        with TemporaryDirectory() as directory:
+            for p, status, matches in (("0.010", "incompatible", 0), ("0.01", "compatible", 2)):
+                with self.subTest(p=p):
+                    args = ["100", "80", "90", p]
+                    raw = subprocess.check_output([*cmd, *args], cwd=directory)
+                    payload = json.loads(raw)["payload"]
+                    self.assertEqual(payload["input"], args)
+                    self.assertEqual((payload["status"], payload["matched"]), (status, matches))
+                    (Path(directory)/"paired.json").write_bytes(raw)
+                    output = subprocess.check_output([*cmd, "--verify", "paired.json"], cwd=directory)
+                    self.assertEqual(output.split()[-1], status.encode())
+
     def test_direct_sums(self):
         self.assertEqual(paired_control(), dict(
             tables=11, printed=1001, bins=[2, 6, 13, 21, 31, 41, 52, 64, 76, 87, 99],

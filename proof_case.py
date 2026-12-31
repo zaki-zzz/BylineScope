@@ -235,10 +235,18 @@ def paired_control():
     from fractions import Fraction
     from collections import Counter
     import paired_report
+    import subprocess
+    import sys
     case = json.loads(Path("evidence/paired.json").read_bytes())
     if case != dict(size="100", a="80", b="90", digits=3):
         raise ValueError("expected the frozen paired control")
     n, a, b = (int(case[key]) for key in ("size", "a", "b"))
+    for p, matches in (("0.010", 0), ("0.01", 2)):
+        args = [case[key] for key in ("size", "a", "b")] + [p]
+        raw = subprocess.check_output([sys.executable, "-IB", paired_report.__file__, *args])
+        report = paired_report.verify(raw)["payload"]
+        if report["input"] != args or report["matched"] != matches:
+            raise ValueError("paired command drift")
     exact = Counter()
     scale = 10**case["digits"]
     for both in range(max(0, a + b - n), min(a, b) + 1):
@@ -292,6 +300,7 @@ def replay():
                 outside += int(flag)
     if misses or injected == 0 or len({tuple(i["hidden"]) for i in data}) != len(data):
         raise ValueError("missed injection or invalid cohort")
+    import joint_control
     import linked_counts
     import shared_study
     import archive_counts
@@ -320,7 +329,7 @@ def replay():
                 linked_counts=linked_counts_control(), fixed_outputs=fixed_outputs.proof(),
                 rank_changes=rank_changes.proof(), rank_orders=rank_orders.proof(),
                 subrankings=subrankings.replay(), panel_page=panel_control(),
-                paired_reports=paired_control())
+                paired_reports=paired_control(), joint_reports=joint_control.control())
 
 
 if __name__ == "__main__":
