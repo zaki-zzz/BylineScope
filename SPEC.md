@@ -589,3 +589,17 @@ Use testResample0.csv for every estimator under classification/{estimator}/Predi
 Build percentages with two places and calculate raw p values directly. Primary precision three, also report two and four separately. Replace exactly one fractional p digit at a time with each of the other nine digits. Count out-of-range values separately. Compare individual and joint checks on every valid edit against independent overlap enumeration conditional on the first model. Validate every unedited report and every returned witness. Count each edit per dataset, model triple, edge, position and replacement. Repeated strings across triples are distinct events. Report additional rejections, still possible edits, disagreements, per-dataset counts and an ordered event digest. Require zero discrepancies with the reference and at least one extra rejection at primary precision. Suppress no zero-gain strata.
 
 此前的合成对照检验算术边界。本轮用公开测试文件构造同批正误记录，逐位替换一个小数位，统计逐对检查漏掉的联合矛盾。逐行对齐是实验定义。改动由本项目生成，不归于上游。按数据集与精度分开报告，结果不能估计实际论文中的错误率。
+
+## Item-keyed score matrices · 逐题编号的得分矩阵
+
+2026-12-31. [Desai et al.](https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1/scores) supply item-keyed scores. The [previous control](https://github.com/zaki-zzz/BylineScope/blob/edc3701a8142bdb4ce9f390a2e4c5da941268e1b/DIGITS.md) stipulates row pairing and edits a digit. Here we use source item keys and add a transposition control. Keep only keys, model identifiers, binary scores and explicit missingness. Verify the six pinned file digests before optional offline Parquet conversion. Reject duplicate or blank keys, invalid scores and unequal widths. Scope keys by task.
+
+The initial complete-matrix rule admitted no tasks. After inspecting missingness, freeze two supplementary analyses before calculating test results. For BoolQ, GSM8K, HellaSwag, IMDb, OpenBookQA and TruthfulQA separately remove every incomplete row (rows) or independently remove every incomplete model column (cols). Never impute, iterate, pool, or conceal a zero-gain task.
+
+Cover every unordered triple of retained model IDs sorted by code point. Use the same raw exact McNemar and rounding conventions as the digit control with two decimal places for percentages and three for p. Check originals. Replace each fractional p digit with each alternative, and separately swap each pair of printed p values once. Exclude out-of-range replacements and unchanged swaps respectively. For each task and control publish all denominators, pair rejections, additional joint rejections, still compatible events and triple counts with any extra rejection. Compare ordered decisions against independent integer-overlap enumeration. Recheck examples with the CLI. Treat the reports and edits as our own constructions.
+
+六个原表均有空值，最初规则未纳入任何任务。看过缺失情况后，分别保留完整题目或完整模型，两种补充分析分开计数。检验值由本项目构造。每种组合都做单数字替换及两列互换，保留无增益结果。不能据此估计论文错误率或评价模型优劣。
+
+The self-contained bilingual report at `docs/matrices.html#en` or `#zh` must display counts from the replay, expose both denominators and show a checkable conflict when available. Serve no telemetry. Keep the two filters and the edit types separate.
+
+双语图页须与离线结果相同，分别显示占逐对通过和全部有效改动的比例，切换处理方式或改动类型时同步刷新示例。

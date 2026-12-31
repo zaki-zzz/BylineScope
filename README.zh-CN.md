@@ -4,6 +4,8 @@
 
 **[三对检验各自都成立，合起来呢？](https://zaki-zzz.github.io/BylineScope/joint.html#zh)** A 与 B、B 与 C 各有 4 道题的正误不同，A 和 C 可能有 20 道不同吗？[核对三者共用的正误表](JOINT.md#中文)。
 
+[把两列 p 值放反会怎样？](https://zaki-zzz.github.io/BylineScope/matrices.html#zh) 切换六个任务和两种缺失处理方法，查看哪一步发现了矛盾。[复算对照](MATRICES.md#中文)。
+
 **[80% 和 90% 能得到 p = 0.010 吗？](https://zaki-zzz.github.io/BylineScope/paired.html#zh)** 同一批 100 题，按双侧精确 McNemar 检验，11 张可能的配对表都得不到这个印刷值。改成 `0.01` 就有两张表符合。[核对公式与导出结果](PAIRED.md#中文)。
 
 **[只换两句标注，排名会反转吗？](https://zaki-zzz.github.io/BylineScope/fixed.html#zh)** · 两份公开英语预测在两版完整标注上先后顺序相同。替换两句时，17,205 种组合中有 105 种使排名反转。运行 `python fixed_outputs.py --zh` [核对全部 66 对](FIXED.md#中文)。[同样改两句，整张表有 3,388 种改法改变排名](RANK-CHANGES.md#中文)。

@@ -302,6 +302,8 @@ def replay():
         raise ValueError("missed injection or invalid cohort")
     import joint_control
     import joint_digits
+    import matrix_study
+    import matrix_reference
     import linked_counts
     import shared_study
     import archive_counts
@@ -318,6 +320,11 @@ def replay():
     typed = typed_counts.study(typed_counts.load())["summary"]
     revisions = revision_bounds.replay()
     sentences = sentence_budget.replay(prior=revisions)
+    matrices = matrix_study.replay()
+    recorded = {mode: {task: values["decisions_sha256"] for task, values in tasks.items()}
+                for mode, tasks in matrices.items()}
+    if recorded != matrix_reference.replay(matrix_study.ROOT):
+        raise ValueError("disagreement between the two matrix replays")
     baseline, observed = sentence_budget.comparison(sentences)
     return dict(baseline=baseline, observed=observed, revision_bounds=revisions,
                 sentence_budget=sentences,
@@ -331,7 +338,7 @@ def replay():
                 rank_changes=rank_changes.proof(), rank_orders=rank_orders.proof(),
                 subrankings=subrankings.replay(), panel_page=panel_control(),
                 paired_reports=paired_control(), joint_reports=joint_control.control(),
-                digit_edits=joint_digits.replay())
+                digit_edits=joint_digits.replay(), matrices=matrices)
 
 
 if __name__ == "__main__":
