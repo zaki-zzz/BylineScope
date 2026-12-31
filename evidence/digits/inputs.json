@@ -1,0 +1,19 @@
+{
+  "1NN-DTW/Predictions/Chinatown/testResample0.csv": "e18f6c925b59782b7de1140bd3ee723bcad28022fc7f4cbf64e6c5f74473f319",
+  "1NN-DTW/Predictions/ItalyPowerDemand/testResample0.csv": "3019905e3ee7936797251257bbd5feb3daac50a570a69b4680f40b632532af08",
+  "1NN-DTW/Predictions/Trace/testResample0.csv": "03328284ebac2cee7877313d541872fbf4ddc1fabe8fb3b445749b46e0b32493",
+  "Arsenal/Predictions/ArrowHead/testResample0.csv": "e58208743b2e6571eee90946bcfc4f8442cd8f011c6ceeebea7c6853ad19ce71",
+  "Arsenal/Predictions/ItalyPowerDemand/testResample0.csv": "ddeddf214cdd4738e25fff1bb7a8b8a34f995627fb79d47b2a6cd9dc9d92cbee",
+  "DrCIF/Predictions/ArrowHead/testResample0.csv": "a76a4bd90dab86a7f3073976d5e3a5fcde83afd8ed78c5b6a042ccfc55d4a11e",
+  "DrCIF/Predictions/ItalyPowerDemand/testResample0.csv": "f94f37c70005d0577fef249bb198b36d5adf613373bf9d2788b4b5d7058f4870",
+  "ROCKET/Predictions/Chinatown/testResample0.csv": "fa30bc965d0175c7e7d6c36ce2682c8a26e7e1306ed9e9b9f16d9bd2c1f4b3e1",
+  "ROCKET/Predictions/ItalyPowerDemand/testResample0.csv": "7423273380531e2813baa1135b2e7f292ca1748653b58bbe4981fb99de0c06cc",
+  "ROCKET/Predictions/Trace/testResample0.csv": "4df7b87dbb45eae143e30014516cdd2832e58a621dcd6cdfa29f34ce24e3fee3",
+  "STC/Predictions/ArrowHead/testResample0.csv": "28a971c11fd99e820c7a8518dc0f074e988891c158601ea8267296e255a02a30",
+  "STC/Predictions/ItalyPowerDemand/testResample0.csv": "831f0f855b957687767c3440aec8216059950f740a75f9e763ba473e0c8758bd",
+  "TDE/Predictions/ArrowHead/testResample0.csv": "42dd16299fe74fbf7d34d98de7281655b3445276c406acffd177dd5e0c0e0ad3",
+  "TDE/Predictions/ItalyPowerDemand/testResample0.csv": "c94e68547074555accc4f78007898406cdc4fdf5ccdde70936d570b829646c67",
+  "TSF/Predictions/Chinatown/testResample0.csv": "b1f623a8b0bba90d787757f3a6f585369653519ff048f87d8c160095c588a669",
+  "TSF/Predictions/ItalyPowerDemand/testResample0.csv": "2620589971bc60ca0624ca59bca1405e59a53878e5e73cd7bdab89726ec662c1",
+  "TSF/Predictions/Trace/testResample0.csv": "ce9758a53d644a90d83671c6e431bf297ccb7c883b0d68ba3fba78dc110c4640"
+}

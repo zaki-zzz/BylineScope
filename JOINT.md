@@ -49,9 +49,11 @@ On 31 December 2026 the comparison used [statsmodels](https://www.statsmodels.or
 
 For the synthetic totals above, each pair permits seven distinct three-place p values. [Direct enumeration](joint_control.py) splits all possible AB tables by C and evaluates the binomial sums independently. The 328 eight-cell tables produce 223 distinct reports among the 343 combinations. Separate checks accept all 343, including 120 impossible reports. The joint check accepts exactly 223 with no false accepts or false rejects in this control. The control deliberately includes only reports that pass all three separate checks. These counts say nothing about error rates in papers.
 
+[What happens when one printed digit changes?](DIGITS.md) Replay 41 constructed comparisons from 17 classification files.
+
 ## 中文
 
-[本地核查三组比较](https://zaki-zzz.github.io/BylineScope/joint.html#zh) · [两模型核查](PAIRED.md#中文)
+[本地核查三组比较](https://zaki-zzz.github.io/BylineScope/joint.html#zh) · [两模型核查](PAIRED.md#中文) · [用 17 份公开测试文件复算单位数字替换实验](DIGITS.md#中文)
 
 三个模型在同一批 20 道题上分别答对 6、10、14 题。AB、AC、BC 的双侧精确 McNemar 检验分别报告 0.125、0.115、0.125。单独核查时，每一对都成立。它们要求的分歧题数依次为 4、20、4。只要 A 与 C 一对一错，B 必然与其中一个不同。于是 AC 最多只能有 8 道分歧，和报告要求的 20 道冲突。
 

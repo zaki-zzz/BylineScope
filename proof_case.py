@@ -301,6 +301,7 @@ def replay():
     if misses or injected == 0 or len({tuple(i["hidden"]) for i in data}) != len(data):
         raise ValueError("missed injection or invalid cohort")
     import joint_control
+    import joint_digits
     import linked_counts
     import shared_study
     import archive_counts
@@ -329,7 +330,8 @@ def replay():
                 linked_counts=linked_counts_control(), fixed_outputs=fixed_outputs.proof(),
                 rank_changes=rank_changes.proof(), rank_orders=rank_orders.proof(),
                 subrankings=subrankings.replay(), panel_page=panel_control(),
-                paired_reports=paired_control(), joint_reports=joint_control.control())
+                paired_reports=paired_control(), joint_reports=joint_control.control(),
+                digit_edits=joint_digits.replay())
 
 
 if __name__ == "__main__":
