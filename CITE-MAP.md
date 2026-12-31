@@ -12,6 +12,8 @@
 4. 可选用「参考文献」页已导出的 `references/1` JSON。只在条目含一个明确 DOI、该 DOI 在文末及快照输入各出现一条、唯一返回候选 DOI 相同且比对字段状态一致时展示原查询的字段。重复查询、纯题名检索或未收录都会分别处理。示例只能配示例快照。此处不会重新访问 Crossref。导入比对的是快照内输入值，不能据此判断被引论文是否支持正文观点。
 5. 核对原始材料后，逐条标记「已回看原文」「需补材料」或「非引文或提取有误」，写下依据，导出 JSON 或加入本地资料包。修改正文、切换稿件或清空前先保存。导出包括命中节选、识别的文末条目、来源说明、快照字段和人工笔记，分享前请检查权限及敏感内容。
 
+**先核对完整 DOI。** [Crossref 的旧式 SICI 示例](https://www.crossref.org/documentation/member-setup/constructing-your-dois/suffixes-containing-special-characters/)在 `216:1` 后还有 `<135::AID-PSSB135>3.0.CO;2-#`。如果 PDF 恰好在 `<` 前换行，核对时会拼接这段可辨认的后缀。只命中前半段的快照不会带入字段。简历对账也只把同题名、不同 DOI 的记录列为候选。其他断行请对照原文确认。
+
 ## Walkthrough
 
 Open **引文定位 / Citation map → Demo**. The fictional paper contains a range, one missing key, two entries numbered 2, an unused entry and two ambiguous numeric spans. Select a card’s body or bibliography position to inspect the marked passage. Review the surrounding claims and the cited source yourself.
@@ -19,6 +21,8 @@ Open **引文定位 / Citation map → Demo**. The fictional paper contains a ra
 Paste the paper with a standalone **References**, **Bibliography** or **参考文献** heading. You can also choose UTF-8 TXT or a PDF with selectable text. Opening `index.html` directly uses the bundled PDF.js reader offline. The local app also supports [Poppler](PDF-TOOLS.md#english). Use the optional source field to record the edition and reader, since line and column numbers can differ across engines. Each entry starts on a separate line with a numeric label such as `[1]`, `(1)` or `1. `. The page makes no external queries.
 
 You can attach a previously exported `references/1` report. A single distinct DOI in the entry must identify one bibliography item, one DOI input and one matching candidate with consistent check flags. Expand **Imported fields** to inspect the earlier input and response. Title-only searches and duplicate DOI rows stay unresolved. Demo and user materials are kept separate. The imported data describes an earlier query. Evaluating support for a claim requires reading the cited passage in context.
+
+**Check the whole DOI.** In [Crossref’s legacy SICI example](https://www.crossref.org/documentation/member-setup/constructing-your-dois/suffixes-containing-special-characters/), `216:1` is followed by `<135::AID-PSSB135>3.0.CO;2-#`. The comparison rejoins a recognizable suffix split just before `<` in PDF text. A snapshot matching only the prefix supplies no fields. In CV Diff, a matching title with a different DOI remains a candidate. Check other line breaks against the source.
 
 Review states record personal follow-up. Export JSON or save to the local bundle before editing, replacing or clearing a paper. Exports contain excerpts, parsed references, supplied source labels, imported fields and notes. Check these before sharing.
 

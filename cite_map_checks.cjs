@@ -102,6 +102,42 @@ test("ambiguous, title-only, unavailable and inconsistent records cannot import 
  const malformed=snapshot();malformed.rows[0].checks={...checks,title:"different"};
  assert.equal(state(malformed),"unverified")
 });
+test("legacy suffixes never inherit a prefix's field comparisons",()=>{
+ const prefix="10.1002/(SICI)1521-3951(199911)216:1";
+ const doi=prefix+"<135::AID-PSSB135>3.0.CO;2-#";
+ const encoded="https://doi.org/"+encodeURIComponent(doi).replace("%2F","/");
+ const report=(text,row)=>parse("Study [1].\nReferences\n[1] "+text,{snapshot:row});
+ for(const value of [doi,encoded,"https://doi.org/"+doi.replace("#","%23"),
+                      doi.replace("<","\n<"),encoded.replace("%3C","\n%3C")]){
+  const r=report(value+".",snapshot(doi));
+  assert.deepEqual(r.entries[0].dois,[doi.toLowerCase()]);
+  assert.equal(r.summary.attached,1);
+  assert.equal(r.entries[0].text,"[1] "+value+".");
+  assert.equal(report(value,snapshot(prefix)).summary.attached,0);
+  assert.equal(report(value,snapshot(doi.replace("135::","136::"))).summary.attached,0)
+ }
+ assert.equal(report(prefix+"<135::",snapshot(prefix)).summary.attached,0);
+ assert.equal(report(prefix+"\n<135::",snapshot(prefix)).summary.attached,0);
+ assert.equal(report(doi+"\n[2] "+encoded,snapshot(doi)).entries[0].reference.state,"repeated_doi");
+});
+test("compare complete structured DOI fields and count encoded alternatives",()=>{
+ const id="10.1234/a+b", link="https://dx.doi.org/10.1234%2Fa%2Bb";
+ const compare=(value,s)=>parse("Study [1].\nReferences\n[1] "+value,{snapshot:s}).entries[0].reference.state;
+ assert.equal(compare(id,snapshot(id+".")),"no_row");
+ const foreign=snapshot(id);foreign.rows[0].candidates[0].doi=id+".";
+ assert.equal(compare(id,foreign),"unverified");
+ assert.equal(compare(link,snapshot(id)),"attached");
+ assert.equal(compare(id,snapshot(link)),"attached");
+ assert.equal(compare("<"+link+">.",snapshot(id)),"attached");
+ assert.equal(compare(id+" "+link,snapshot(id)),"attached");
+ assert.equal(compare(id+" https://doi.org/10.1234%2Fdef",snapshot(id)),"multiple_dois");
+ const both=snapshot(id);both.rows.push(snapshot(link).rows[0]);
+ assert.equal(compare(id,both),"repeated_row");
+ for(const other of ["10.1234/b%25FF", "10.1234/b%ZZ","10.1234/b<1::","https://doi.org/10.1234/b?x=1"]){
+  assert.notEqual(compare(id+" "+other,snapshot(id)),"attached")
+ }
+});
+
 test("examples cannot be merged with a non-demo snapshot or unsupported JSON",()=>{
  const s=snapshot();
  assert.throws(()=>M.analyze(M.sample,{snapshot:s}),/示例/);

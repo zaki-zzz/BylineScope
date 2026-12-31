@@ -95,6 +95,23 @@ class ReferenceTest(unittest.TestCase):
         self.assertEqual([r["state"] for r in rows], ["invalid"]*4)
         self.read.assert_not_called()
 
+    def test_legacy_suffixes_stay_complete(self):
+        value = "10.1002/(SICI)1521-3951(199911)216:1<135::AID-PSSB135>3.0.CO;2-#"
+        encoded = "10.1002/%28SICI%291521-3951%28199911%29216%3A1%3C135%3A%3AAID-PSSB135%3E3.0.CO%3B2-%23"
+        self.read.return_value = payload(work(DOI=value))
+        rows = self.run_rows({"doi": value}, {"doi": "https://doi.org/"+encoded})
+        self.read.assert_called_once_with(ref.BASE+"/"+ref.quote(value.lower(), safe="/"), ref.MAX_BYTES)
+        for row in rows:
+            self.assertEqual(row["state"], "partial")
+            self.assertEqual(row["candidates"][0]["doi"], value.lower())
+            self.assertTrue(row["source"].endswith("%3E3.0.co%3B2-%23"))
+
+    def test_malformed_angle_suffix_is_not_a_shorter_lookup(self):
+        for suffix in ["old<1::", "old<note>", "old<1::AID-s>3.0.CO;2-#<note>", "abc>"]:
+            row, = self.run_rows({"doi": "10.1234/"+suffix, "title": "Test"}, search=True)
+            self.assertEqual(row["state"], "invalid")
+        self.read.assert_not_called()
+
     def test_doi_path_encoding(self):
         raw = "10.0000/A?b&c#D"
         self.read.return_value = payload(work(DOI=raw))

@@ -54,22 +54,15 @@
   const marker=/^\s*(?:\[\s*\d{1,4}\s*\]|【\d{1,4}】|\(\d{1,3}\)|\d{1,3}[.、)](?=\s|\p{L}))\s*/u;
   const heading=/^\s*(?:\d{1,2}[.]?\s*)?(?:references(?:\s+cited)?|bibliography|参\s*考\s*文\s*[献獻])\s*[:：]?\s*$/i;
   const sectionEnd=/^\s*(?:appendix(?:\s+[A-Z])?|acknowledg(?:e)?ments?|附录[一二三四A-Z]?|致谢)\s*[:：]?\s*$/i;
-  const DOI=/(?:https?:\/\/(?:dx\.)?doi\.org\/|doi\s*[:：]?\s*)?(10\.\d{4,9}\/[^\s<>"，。；、【】]+)/ig;
   function entry(row,raw=""){
     return {data:{doi:"",title:"",author:"",year:"",...row},raw}
   }
-  function tidyDoi(doi){
-    let s=doi.replace(/[.,;:!?'"”’]+$/g,"");
-    for(const [open,close] of [["(",")"],["[","]"],["{","}"]]){
-      if(s.endsWith(close)&&s.split(close).length>s.split(open).length)s=s.slice(0,-1)
-    }
-    return s
-  }
   function draft(raw){
     const clean=raw.replace(marker,"").trim();
-    const found=Array.from(clean.matchAll(DOI),m=>tidyDoi(m[1]));
+    const parsed=CitationDoi.scan(clean);
+    const found=parsed.tokens.map(t=>t.doi||t.value);
     if(found.length>1)return found.map(doi=>entry({doi},raw));
-    const tail=clean.replace(DOI,"").replace(/\s+/g," ").trim();
+    const tail=parsed.tail.replace(/\s+/g," ").trim();
     const date=tail.match(/\b(?:18|19|20)\d{2}(?=[a-z]?[).,;:\s]|$)/i);
     const quoted=tail.match(/["“《]([^"”》]+)["”》]/);
     let title=quoted?.[1]||"";
@@ -96,9 +89,10 @@
     }
     const grouped=[], numbered=linesOnly.some(l=>marker.test(l));
     for(const line of linesOnly){
-      if(!numbered||marker.test(line))grouped.push([line]);
+      if(!numbered&&grouped.length&&CitationDoi.continues(grouped.at(-1).at(-1).trimEnd(),line.trimStart()))grouped.at(-1).push(line);
+      else if(!numbered||marker.test(line))grouped.push([line]);
       else if(grouped.length)grouped.at(-1).push(line);
-      else if(/10\.\d{4,9}\//.test(line))grouped.push([line])
+      else if(/10\.\d{4,9}(?:\/|%2f)/i.test(line))grouped.push([line])
     }
     let items=grouped.flatMap(g=>draft(g.join("\n").replace(/(10\.\d{4,9}\/(?:\S*[-/])?)\n\s*/g,"$1").replace(/\s+/g," ")));
     let hint=start>=0?"从参考文献标题后提取。":"未找到独立的参考文献标题。";
@@ -114,7 +108,7 @@
     return {search_titles:opt.checked,rows:current().map(({data})=>{
       const item={};
       for(const k of fields)item[k]=data[k].trim().replace(/\s+/g," ");
-      item.doi=item.doi.replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi\s*:\s*)/i,"").toLowerCase();
+      item.doi=CitationDoi.key(item.doi)||item.doi;
       return item
     })}
   }
@@ -138,7 +132,7 @@
         valid=false;msg=labels[bad]+"超长或含控制符，请编辑（最多 "+limits[bad]+" 字符）"
       }else if(item.year&&!/^[1-9]\d{3}$/.test(item.year)){
         msg="请检查四位年份";valid=false
-      }else if(item.doi&&(!/^10\.\d{4,9}\/[^\s<>@＠"\\]+$/i.test(item.doi)||/%[0-9a-f]{2}|\/$/i.test(item.doi))){
+      }else if(item.doi&&!CitationDoi.key(item.doi)){
         msg="DOI 格式待核，请修改或移除该编号";valid=false
       }else if(item.doi){
         msg="DOI　"+item.doi;n++
