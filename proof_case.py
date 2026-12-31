@@ -216,6 +216,19 @@ def linked_counts_control():
     return report
 
 
+def panel_control():
+    """Check the same six and seven file selections used by the browser replay."""
+    report = panel_page.replay()
+    rows = next(panel_page.records())["rows"]
+    def cheapest(files):
+        return min((cost for cost, order, _ in rows
+                    if [x for x in order if x in files] == files), default=None)
+    six = [9, 6, 12, 11, 1, 7]
+    if cheapest(six) != 49 or cheapest([2] + six) is not None:
+        raise ValueError("unexpected costs for the panel navigation example")
+    return report
+
+
 def replay():
     data = json.loads(Path("evidence/means.json").read_bytes())
     flags = outside = misses = injected = 0
@@ -274,7 +287,7 @@ def replay():
                 practice=practice_control(), identity=identity_control(), pdf_sections=pdf_sections(),
                 linked_counts=linked_counts_control(), fixed_outputs=fixed_outputs.proof(),
                 rank_changes=rank_changes.proof(), rank_orders=rank_orders.proof(),
-                subrankings=subrankings.replay(), panel_page=panel_page.replay())
+                subrankings=subrankings.replay(), panel_page=panel_control())
 
 
 if __name__ == "__main__":

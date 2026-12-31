@@ -93,7 +93,15 @@ function draw() {
   set('doc','Study ↗','研究说明 ↗');set('code','Proof checker ↗','核验代码 ↗');
   $('doc').hash=zh?'中文':'';
 }
-$('language').onclick=()=>{zh=!zh;draw()};
+window.addEventListener('hashchange',()=>{
+  zh=location.hash==='#zh';
+  draw();
+});
+$('language').onclick=()=>{
+  history.replaceState(null,'',zh?'#en':'#zh');
+  zh=!zh;
+  draw();
+};
 $('case').onchange=draw;
 $('first').onclick=()=>{page=-1;$('case').selectedIndex=0;change(core.slice(1))};
 $('all').onclick=()=>change(target);
