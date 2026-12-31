@@ -84,3 +84,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node evidence_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" BYLINE_BROWSER=chrome node design_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node language_smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node panels_smoke.cjs

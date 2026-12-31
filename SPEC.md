@@ -543,3 +543,9 @@ Check against literal ordered subsequences, include small constructed instances,
 The page needs only local resources. Test the array against the verified input, and compare the browser lookup for all 4 × 4,096 file selections to direct subsequence matching. Include the 52 empty or singleton cases in the internal solver test, with no ranking verdict for these in the UI. Test both languages and desktop and mobile viewport widths.
 
 只演示指定的一个目标顺序。每次选择至少两份文件，返回保持所选相对顺序的最小改动量与完整实例。图表显示同规模所有小组中所需改动的最大值。页面查询存档记录，Python 程序核验原始证明。
+
+### Language links · 语言链接
+
+2026-12-31 UTC+8. On the [previous page](https://github.com/zaki-zzz/BylineScope/blob/e1a5c64ee5eb908e1a8ceec4e6e4d8f4396e0f1b/docs/panels_view.js), only initial load read the fragment. Follow `#zh` and `#en` in the same tab and through history. Other fragments default to English. The language button replaces the current fragment. Switching languages keeps the selected files, label setting and computed result. The link specifies only the language.
+
+同一页打开中英文链接或前进后退时，保留当前文件、参考标注与计算结果。按钮更新当前链接的语言。链接只指定语言，新开页面仍从默认六份文件开始。
