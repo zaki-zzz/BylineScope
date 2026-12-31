@@ -229,6 +229,38 @@ def panel_control():
     return report
 
 
+def paired_control():
+    """Enumerate possible overlaps and use direct sums, independent of the recurrence."""
+    from math import comb
+    from fractions import Fraction
+    from collections import Counter
+    import paired_report
+    case = json.loads(Path("evidence/paired.json").read_bytes())
+    if case != dict(size="100", a="80", b="90", digits=3):
+        raise ValueError("expected the frozen paired control")
+    n, a, b = (int(case[key]) for key in ("size", "a", "b"))
+    exact = Counter()
+    scale = 10**case["digits"]
+    for both in range(max(0, a + b - n), min(a, b) + 1):
+        m, k = a + b - 2 * both, min(a, b) - both
+        p = min(1, Fraction(2 * sum(comb(m, j) for j in range(k + 1)), 2**m))
+        exact[int(p * scale + Fraction(1, 2))] += 1
+    baseline = set(range(min(exact), max(exact) + 1))
+    accepted = set()
+    for unit in range(scale + 1):
+        text = f"{unit // scale}.{unit % scale:03d}"
+        result = paired_report.check(str(n), str(a), str(b), text)
+        if dict(result["bins"]) != exact or result["matched"] != exact[unit]:
+            raise ValueError("paired table counts disagree with direct sums")
+        if result["matched"]:
+            accepted.add(unit)
+    return dict(tables=sum(exact.values()), printed=scale + 1, bins=sorted(exact),
+                range_false_accepts=len(baseline - set(exact)),
+                range_false_rejects=len(set(exact) - baseline),
+                discrete_false_accepts=len(accepted - set(exact)),
+                discrete_false_rejects=len(set(exact) - accepted))
+
+
 def replay():
     data = json.loads(Path("evidence/means.json").read_bytes())
     flags = outside = misses = injected = 0
@@ -287,7 +319,8 @@ def replay():
                 practice=practice_control(), identity=identity_control(), pdf_sections=pdf_sections(),
                 linked_counts=linked_counts_control(), fixed_outputs=fixed_outputs.proof(),
                 rank_changes=rank_changes.proof(), rank_orders=rank_orders.proof(),
-                subrankings=subrankings.replay(), panel_page=panel_control())
+                subrankings=subrankings.replay(), panel_page=panel_control(),
+                paired_reports=paired_control())
 
 
 if __name__ == "__main__":
