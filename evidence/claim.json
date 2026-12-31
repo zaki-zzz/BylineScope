@@ -60,7 +60,9 @@
     "https://aclanthology.org/2021.acl-long.558/",
     "https://github.com/neulab/SpanNER/tree/dc9af161f54a9f866fddbba3f24bd54b3808b99a/combination/results/conll03",
     "https://github.com/ZihanWangKi/CrossWeigh/blob/77d0c2dbf1a039211426f0fecb11daabba8e7bd1/data/conllpp_test.txt",
-    "https://www.cs.ox.ac.uk/files/4439/GottlobMinimalCP11.pdf"
+    "https://www.cs.ox.ac.uk/files/4439/GottlobMinimalCP11.pdf",
+    "https://www.statsmodels.org/stable/_modules/statsmodels/stats/contingency_tables.html#mcnemar",
+    "https://github.com/MicheleNuijten/statcheck"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -137,7 +139,14 @@
     "docs/panels_data.js": "766a7b9bcdb5869eddbe0448942fb4245aca4ed1a393f6fbd3fa7b48875eea9e",
     "docs/panels_lookup.js": "ae34cad2e08ae8c4e8e7c40215be3b6289b975fc783de661efa04325f2d7d008",
     "docs/panels_view.js": "0b2fb28788e3dfc4707eaef1f6e8ba914770cf87883e8fa2ea6e02175e060f5d",
-    "test_panel_page.py": "2f4df1eda214f81ca43f9822df727206c15c3bcf3f011ddbd1419cbecea39a89"
+    "test_panel_page.py": "2f4df1eda214f81ca43f9822df727206c15c3bcf3f011ddbd1419cbecea39a89",
+    "evidence/paired.json": "d6be63e8badb88b3eefc1c8c5460d259a5ca308e97562656e9d3488592632d10",
+    "paired_report.py": "2766c0c89e2ce70b269ab5b4590d86d0e430c4bcb00dd00b9e5a117369c9f2aa",
+    "docs/paired.html": "25a7d375afd2263c1c5c3e9da3a1dcd98568ad372aae98c572da7117e840ac83",
+    "paired_smoke.cjs": "1177863018b666c42645936ce0cef62961ba1b2736256721c611dcf3eaaf5570",
+    "test_paired_report.py": "f2de88a068f113b9241bf3a53ba8cd7b7dd94d56a1fd448165fa29eeeec9e8a5",
+    "PAIRED.md": "27e1cc915b9a6af899a5620fd5d2ac3f6922c351a8ba8b7dfe0595301b200e43",
+    "proof_case.py": "bed7315fa804be019bca07ade352ad2146d23b1f057163230f172a9bf4e2b5d0"
   },
   "checked": "2026-12-29",
   "expected": {
@@ -2817,6 +2826,27 @@
         228
       ],
       "sha256": "766a7b9bcdb5869eddbe0448942fb4245aca4ed1a393f6fbd3fa7b48875eea9e"
+    },
+    "paired_reports": {
+      "tables": 11,
+      "printed": 1001,
+      "bins": [
+        2,
+        6,
+        13,
+        21,
+        31,
+        41,
+        52,
+        64,
+        76,
+        87,
+        99
+      ],
+      "range_false_accepts": 87,
+      "range_false_rejects": 0,
+      "discrete_false_accepts": 0,
+      "discrete_false_rejects": 0
     }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
@@ -2873,5 +2903,14 @@
       0
     ],
     "limits": "Eleven finite underestimates and one impossible order admitted. Each order counts once regardless of the size of the gap. These are projections of an already verified table."
+  },
+  "paired_scope": {
+    "checked": "2026-12-31",
+    "input": "100 paired questions, 80% and 90%, all 1001 three-place p reports",
+    "overlap": "statsmodels computes exact p from counts. statcheck checks reported test statistics.",
+    "difference": "Recover the discrete support and witnesses given rounded margins and a rounded p.",
+    "baseline": "Accept the inclusive interval between the smallest and largest printed p.",
+    "reference": "Direct binomial sums for 11 feasible overlaps.",
+    "limits": "Synthetic arithmetic only. Two-sided exact conditional test, half-up rounding, no adjustments."
   }
 }

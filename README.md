@@ -2,6 +2,8 @@
 
 **Check author footnotes and table arithmetic in a paper, right on your computer.** Trace a finding to the source line and see whether rounding could explain the difference.
 
+**[Can 80% vs 90% give p = 0.010?](https://zaki-zzz.github.io/BylineScope/paired.html#en)** On 100 paired questions, all 11 possible tables miss that printed value under the two-sided exact McNemar test. Type `0.01` and two tables fit. [Check the calculation and verify a saved report](PAIRED.md).
+
 **[Can two sentences change the winner?](https://zaki-zzz.github.io/BylineScope/fixed.html#en)** · On two published English outputs the same file leads under both complete references. Of 17,205 two-sentence substitutions, 105 flip the order. [Recheck all 66 comparisons](FIXED.md) or [count the 3,388 revisions that change the table](RANK-CHANGES.md).
 
 [How many pairs can reverse at once?](ORDERS.md) Of 13 pairs that can each reverse, at most 10 reverse together. A common revision needs at least 26 sentences to do it. Run `python rank_orders.py` to check all 246 candidate orders for the 12 files.

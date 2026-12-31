@@ -2,6 +2,8 @@
 
 **在本机核对论文署名脚注，复算表格里的数字。** 点开一处差异，回到原文，看看舍入能否解释它。
 
+**[80% 和 90% 能得到 p = 0.010 吗？](https://zaki-zzz.github.io/BylineScope/paired.html#zh)** 同一批 100 题，按双侧精确 McNemar 检验，11 张可能的配对表都得不到这个印刷值。改成 `0.01` 就有两张表符合。[核对公式与导出结果](PAIRED.md#中文)。
+
 **[只换两句标注，排名会反转吗？](https://zaki-zzz.github.io/BylineScope/fixed.html#zh)** · 两份公开英语预测在两版完整标注上先后顺序相同。替换两句时，17,205 种组合中有 105 种使排名反转。运行 `python fixed_outputs.py --zh` [核对全部 66 对](FIXED.md#中文)。[同样改两句，整张表有 3,388 种改法改变排名](RANK-CHANGES.md#中文)。
 
 [13 对排名都能分别反转，一起最多反转几对？](ORDERS.md#中文) 从原版标注出发，所有文件共用一份改法时最多反转 10 对，至少改 26 句。运行 `python -X utf8 rank_orders.py --zh` 核对 12 份预测的 246 种候选顺序。

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Yxcf3PflHD4ZQRBJMVpNz2GQfGafxEwWjhl0dnVduCI='; script-src 'sha256-pnSFr9R4RQSM6PMTgsNkKleZGF+dd3CedvdLW/ioHbc='; worker-src blob:; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>BylineScope · Paired accuracy reports</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing: border-box }
+:root {
+  --zz-bg-stone: #f6f7f4; --zz-surface: #fff; --zz-ink: #142825;
+  --zz-pine: #142f2d; --zz-muted: #4b5e58; --zz-accent-ink: #155e4b;
+  --zz-border: #cdd7d0; --zz-line: #9db0a5; --zz-focus: #0052a6;
+  --zz-lime: #d6eb83; --zz-soft: #edf1ed; --zz-warn: #932d09;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-autospace: normal; text-spacing-trim: space-first;
+  background: var(--zz-bg-stone); color: var(--zz-ink); line-height: 1.5;
+}
+:lang(zh) { letter-spacing: 0 }
+body, h1, h2, h3, p, figure { margin: 0 }
+header { background: var(--zz-pine); color: var(--zz-surface) }
+.wrap { width: min(1060px, calc(100% - 48px)); margin-inline: auto }
+header .wrap, .line, .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+header .wrap { min-height: 60px; gap: 14px }
+header b { font-size: 19px }
+#local { font-size: 13px; color: var(--zz-lime) }
+header button { margin-left: auto; min-width: 76px; background: transparent; color: inherit }
+header button:hover { background: var(--zz-surface); color: var(--zz-pine) }
+main { padding: 22px 0 40px }
+h1 { font-size: clamp(23px, 3.3vw, 32px); line-height: 1.25 }
+h2 { font-size: 20px; line-height: 1.35 }
+h3 { font-size: 14px; color: var(--zz-muted) }
+#sub, #caveat, #hint, #explain, #method, .caption { color: var(--zz-muted) }
+#sub { margin: 6px 0 18px }
+#hint, .caption, #method, #caveat { font-size: 14px }
+button, input { min-height: 44px; font: inherit; background: var(--zz-surface);
+  border: 1px solid var(--zz-line); color: var(--zz-pine); border-radius: 6px; padding: 7px 14px }
+button, summary { cursor: pointer; font-weight: 600; font-size: 14px }
+button:hover { border-color: var(--zz-pine); background: var(--zz-soft) }
+:focus-visible { outline: 3px solid var(--zz-focus); outline-offset: 3px }
+header :focus-visible { outline-color: white }
+button:disabled { cursor: default; color: var(--zz-muted); background: var(--zz-soft) }
+.primary { background: var(--zz-lime); border-color: #99b743 }
+.primary:hover { background: var(--zz-lime); outline: 2px solid var(--zz-pine) }
+form, #report, details { padding: 18px 20px; border: 1px solid var(--zz-border);
+  background: var(--zz-surface); border-radius: 8px }
+#fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 12px; align-items: end }
+label { font-size: 14px; font-weight: 600 }
+input, .num { font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums }
+input { display: block; width: 100%; margin-top: 6px; font-size: 18px; font-weight: 500 }
+input[aria-invalid=true] { border: 2px solid var(--zz-warn) }
+#submit { padding-inline: 24px }
+.tools { margin-top: 12px; gap: 8px }
+#hint { margin-right: auto }
+#notice { color: var(--zz-warn); font-weight: 600 }
+#notice:not(:empty) { margin-top: 12px }
+#report, details, #caveat { margin-top: 14px }
+#status { flex: 1 1 200px }
+#report[data-state=incompatible] #status, #report[data-state=no-margins] #status { color: var(--zz-warn) }
+#report[data-state=compatible] #status { color: var(--zz-accent-ink) }
+#explain { margin: 4px 0 14px }
+figure { padding: 12px 16px; background: var(--zz-soft); border-radius: 6px }
+figcaption { font-size: 14px; font-weight: 600 }
+svg { display: block; width: 100%; height: 68px; margin-top: 4px; overflow: visible }
+svg text { font: 13px ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums }
+#cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 14px; margin-top: 14px }
+article { border: 1px solid var(--zz-border); border-radius: 6px; padding: 12px 16px }
+article[data-role=hit] { border: 2px solid var(--zz-accent-ink); padding: 11px 15px }
+article .num { font-weight: 700; font-size: 22px }
+article .caption { margin-left: auto }
+table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; text-align: right }
+th, td { padding: 5px 6px; border: 1px solid var(--zz-border) }
+th { background: var(--zz-soft); color: var(--zz-muted); font-size: 13px }
+th:first-child { text-align: left }
+td { font-family: ui-monospace, Consolas, monospace }
+article button { width: 100%; margin-top: 4px }
+details { padding-block: 8px }
+summary { line-height: 44px }
+#method { padding-bottom: 8px; white-space: pre-line }
+#digest { overflow-wrap: anywhere; font-size: 13px; color: var(--zz-muted); margin-top: 12px }
+[hidden] { display: none !important }
+@media (max-width: 745px) {
+  .wrap { width: calc(100% - 28px) }
+  main { padding-top: 18px }
+  form, #report, details { padding: 12px }
+  #fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px }
+  #submit { grid-column: 1/-1 }
+  #hint { width: 100% }
+  #examples button { flex: 1 1 auto }
+  #examples { width: 100% }
+  .tools { gap: 6px }
+  #status, #export { flex-basis: 100% }
+  #explain { margin-top: 10px }
+  figure { padding-inline: 10px }
+}
+@media (max-width: 480px) {
+  #local { display: none }
+  #examples { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+  #examples button { padding-inline: 4px; font-size: 13px }
+  input { padding-inline: 8px }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>BylineScope</b><span id="local"></span><button id="language"></button></div></header>
+<main class="wrap">
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+  <noscript>This offline tool requires JavaScript. 此离线工具需要 JavaScript。</noscript>
+  <form autocomplete="off" novalidate>
+    <div id="fields">
+      <label><span id="nLabel"></span><input id="size" inputmode="numeric" value="100" spellcheck="false"></label>
+      <label><span id="aLabel"></span><input id="a" inputmode="decimal" value="80" spellcheck="false"></label>
+      <label><span id="bLabel"></span><input id="b" inputmode="decimal" value="90" spellcheck="false"></label>
+      <label><span id="pLabel"></span><input id="p" inputmode="decimal" value="0.010" spellcheck="false"></label>
+      <button class="primary" id="submit" type="submit"></button>
+    </div>
+    <div class="tools">
+      <p id="hint"></p>
+      <div class="line" id="examples">
+        <button type="button" id="gap"></button><button type="button" id="match"></button>
+      </div>
+    </div>
+    <p id="notice" role="status"></p>
+  </form>
+  <section id="report" aria-labelledby="status" hidden>
+    <div class="line">
+      <h2 id="status" aria-live="polite"></h2>
+      <button id="export"></button>
+    </div>
+    <p id="explain"></p>
+    <figure><figcaption id="scale"></figcaption><svg role="img" aria-labelledby="scale legend"></svg><p id="legend" class="caption"></p></figure>
+    <div id="cards"></div>
+    <p id="digest" class="num" hidden></p>
+  </section>
+  <p id="caveat"></p>
+  <details><summary id="more"></summary><p id="method"></p></details>
+</main>
+<script id="worker" type="text/plain">
+// Worker. Count each feasible 2x2 table once. No floating-point probability tests.
+function check(input) {
+  const [size, a, b, printed] = input;
+  const n = Number(size);
+  if (!/^[1-9][0-9]{0,3}$/.test(size) || n > 5000) throw Error('size');
+  function totals(text, field) {
+    if (!/^(?:0|[1-9][0-9]{0,2})(?:\.[0-9]{1,4})?$/.test(text)) throw Error(field);
+    const scale = 10 ** ((text.split('.')[1] || '').length);
+    const want = Number(text.replace('.', ''));
+    if (want > 100 * scale) throw Error(field);
+    // Integer products here are below 2^34. Compare at the original precision.
+    const possible = [];
+    for (let i = 0; i <= n; ++i) {
+      const twice = 200 * i * scale;
+      if ((2 * want - 1) * n <= twice && twice < (2 * want + 1) * n) possible.push(i);
+    }
+    return possible;
+  }
+  const left = totals(a, 'a'), right = totals(b, 'b');
+  if (!/^[01]\.[0-9]{1,6}$/.test(printed)) throw Error('p');
+  const digits = printed.length - 2;
+  const scale = 10n ** BigInt(digits);
+  const target = Number(printed.replace('.', ''));
+  if (target > scale) throw Error('p');
+
+  // A margin pair contributes at k iff its capacity >= k. Each group is
+  // sorted by the smaller margin so that its first live witness is minimal.
+  const groups = new Map();
+  for (const x of left) for (const y of right) {
+    const delta = x - y;
+    if (!groups.has(delta)) groups.set(delta, []);
+    groups.get(delta).push({s: Math.min(x, y), cap: Math.min(x, y, n - x, n - y)});
+  }
+  const counts = new Map();
+  let tables = 0, lower = null, hit = null, higher = null;
+  function earlier(cells, prior) {
+    for (let i = 0; i < 4; ++i) {
+      if (cells[i] !== prior[i]) return cells[i] < prior[i];
+    }
+    return false;
+  }
+  for (const [delta, group] of groups) {
+    const d = Math.abs(delta);
+    const x = Math.max(0, delta), y = Math.max(0, -delta);
+    let m = BigInt(d), den = 1n << m, edge = 1n, sum = 1n;
+    let first = 0, end = group.length;
+    for (let k = 0; ; ++k) {
+      // cap = min(s, n-d-s), so surviving margins form a contiguous slice.
+      while (first < end && group[first].cap < k) first++;
+      while (first < end && group[end - 1].cap < k) end--;
+      if (end === first) break;
+      const num = 2n * sum < den ? 2n * sum : den;
+      const p = Number((2n * scale * num + den) / (2n * den));
+      counts.set(p, (counts.get(p) || 0) + end - first);
+      tables += end - first;
+      const s = group[first].s;
+      const cells = [s-k, x+k, y+k, n-d-k-s];
+      const old = p === target ? hit : p < target ? lower : higher;
+      if (!old || Math.abs(p-target) < Math.abs(old.p-target) ||
+          (p === old.p && earlier(cells, old.cells))) {
+        const item = {p, cells};
+        if (p === target) hit = item;
+        else if (p < target) lower = item;
+        else higher = item;
+      }
+      const j = BigInt(k);
+      sum = 4n * sum - edge + edge * (m - j) / (j + 1n);
+      edge = edge * (m + 2n) * (m + 1n) / ((j + 1n) * (m + 1n - j));
+      den *= 4n;
+      m += 2n;
+    }
+  }
+  function entry(obj) {
+    if (!obj) return null;
+    const str = String(obj.p).padStart(digits + 1, '0');
+    return {cells: obj.cells, count: counts.get(obj.p), p: str[0] + '.' + str.slice(1)};
+  }
+  return {
+    bins: Array.from(counts).sort((a, b) => a[0] - b[0]),
+    higher: entry(higher), hit: entry(hit), input, lower: entry(lower),
+    matched: counts.get(target) || 0, schema: 'bylinescope.paired.v1',
+    status: hit ? 'compatible' : tables ? 'incompatible' : 'no-margins', tables
+  };
+}
+self.onmessage = ({data}) => {
+  try { self.postMessage({payload: check(data)}); }
+  catch (e) { self.postMessage({error: e.message}); }
+};
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const zh = () => location.hash === '#zh';
+const t = (en, cn) => zh() ? cn : en;
+const fields = ['size', 'a', 'b', 'p'];
+const names = {
+  local: ['Offline calculation', '本机计算'],
+  language: ['中文', 'English'],
+  title: ['Can these accuracies and p-value coexist?', '两项准确率和 p 值能同时成立吗？'],
+  sub: ['Two models, the same questions, a two-sided exact McNemar test. Find every possible paired table from the printed numbers.',
+        '两个模型回答同一批问题，用双侧精确 McNemar 检验比较。根据印出的数字反查所有可能的整数配对表。'],
+  nLabel: ['Questions · N', '题数 N'], aLabel: ['A accuracy (%)', 'A 准确率 (%)'],
+  bLabel: ['B accuracy (%)', 'B 准确率 (%)'], pLabel: ['Printed p', '印出的 p 值'],
+  submit: ['Check tables', '核对配对表'],
+  hint: ['Keep the trailing zeros. Try 0.010, then 0.01.', '保留末尾的零。试试把 0.010 改成 0.01。'],
+  gap: ['Example · 0.010', '示例 · 0.010'], match: ['Example · 0.013', '示例 · 0.013'],
+  export: ['Save JSON + SHA-256', '导出 JSON 与 SHA-256'],
+  caveat: ['A match shows one possible explanation. A mismatch calls for a check of the test, sample and rounding rules. No conduct is inferred.',
+           '相容表只是一种可能的解释。若无解，请核对检验方法、样本和舍入规则。结果不用于判定个人行为。'],
+  more: ['Assumptions, formula and offline verification', '适用范围、计算公式与离线复算'],
+  method: [
+    'Use 1–5000 paired binary outcomes. Enter percentages with 0–4 decimal places and p with 1–6. Use a decimal point. Each value is rounded half up at its own precision. Exclude averages across folds, different denominators, inequalities, adjusted, one-sided, asymptotic and mid-p tests.\n\nFor x questions correct only for A and y only for B, let m = x + y and k = min(x, y). Compute p = min(1, 2 × Σ C(m, j) / 2ᵐ) over j = 0…k with integers. When m = 0, use p = 1 by convention. Each table counts once, irrespective of item order.\n\nThe JSON lists all attainable printed values in last-place units and their table counts. Cells are [both correct, A only, B only, neither]. Save the file and run python paired_report.py --verify paired.json in the repository to recompute the results. SHA-256 binds the payload to its digest. It cannot authenticate a source.',
+    '同一批 1 至 5000 题，每题只计对错。百分比保留 0 至 4 位小数，p 值保留 1 至 6 位小数。用小数点输入，分别按原位数四舍五入。排除多折平均、不同分母、不等式、校正后 p 值、单侧、渐近及 mid-p 检验。\n\n仅 A 答对 x 题，仅 B 答对 y 题。令 m = x + y，k = min(x, y)。用整数计算 p = min(1, 2 × Σ C(m, j) / 2ᵐ)，从 j = 0 累加到 k。无分歧时约定 p = 1。每张表只计一次，不区分题号排列。\n\nJSON 按 p 值末位的单位列出所有可达值和表数。四格依次为两者均对、仅 A 对、仅 B 对、两者均错。在仓库运行 python paired_report.py --verify paired.json 重新计算。SHA-256 用于核对内容，无法认证来源。']
+};
+let payload, worker, error, saved;
+const msg = {
+  size: ['Enter an integer from 1 through 5000.', '请输入 1 至 5000 的整数。'],
+  a: ['A needs a percentage from 0 to 100 with up to four decimal places.', 'A 请输入 0 至 100 的百分数，最多四位小数。'],
+  b: ['B needs a percentage from 0 to 100 with up to four decimal places.', 'B 请输入 0 至 100 的百分数，最多四位小数。'],
+  p: ['Enter p from 0 to 1 with one to six decimal places, for example 0.010.', '请输入 0 至 1 的 p 值，保留一至六位小数，例如 0.010。'],
+  worker: ['Could not calculate. Check browser support for Web Workers and BigInt.', '计算未完成，请检查浏览器对 Web Workers 和 BigInt 的支持。'],
+  crypto: ['Export requires Web Crypto. Open this file locally or over HTTPS.', '导出需要 Web Crypto，请在本机打开文件或使用 HTTPS。'],
+  busy: ['Checking integer tables…', '正在核对整数表…'],
+  edited: ['Inputs changed. Run the check again.', '输入已改变，请重新核对。']
+};
+function translate() {
+  document.documentElement.lang = zh() ? 'zh-CN' : 'en';
+  for (const [key, pair] of Object.entries(names)) $(key).textContent = t(...pair);
+  $('language').lang = zh() ? 'en' : 'zh-CN';
+  document.title = 'BylineScope · ' + $('title').textContent;
+  render();
+}
+function fixed(unit, digits) {
+  const value = String(unit).padStart(digits + 1, '0');
+  return value[0] + '.' + value.slice(1);
+}
+function plot() {
+  const svg = document.querySelector('svg');
+  if (!payload || !payload.tables) return;
+  const {bins, input} = payload;
+  const digits = input[3].length - 2, target = Number(input[3].replace('.', ''));
+  const min = Math.min(target, bins[0][0]), max = Math.max(target, bins[bins.length-1][0]);
+  const w = svg.clientWidth;
+  if (!w) return;
+  const pos = p => min === max ? w/2 : 4 + (w-8)*(p-min)/(max-min);
+  svg.replaceChildren();
+  function mark(tag, attrs, content) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if (content) el.textContent = content;
+    svg.append(el);
+  }
+  const ink = '#142f2d', accent = payload.hit ? '#155e4b' : '#932d09';
+  const x = pos(target);
+  const ticks = new Set(bins.map(([unit]) => Math.round(pos(unit))));
+  mark('path', {d: 'M4 36 H' + (w-4), stroke: '#9db0a5'});
+  mark('path', {d: Array.from(ticks, p => 'M' + p + ' 29v14').join(' '), stroke: ink, 'stroke-width': 2});
+  mark('path', {d: 'M' + x + ' 18v31', stroke: accent, 'stroke-width': 2, 'stroke-dasharray': '3 2'});
+  mark('path', {d: 'M' + x + ' 18l-5 6h10z', fill: accent});
+  mark('text', {x: Math.min(w-50,Math.max(50,x)), y: 13, fill: accent, 'text-anchor':'middle'}, 'p = ' + input[3]);
+  if (min === max) {
+    mark('text', {x:w/2, y:63, fill: ink, 'text-anchor':'middle'}, fixed(min, digits));
+  } else {
+    mark('text', {x:0, y:63, fill: ink}, fixed(min, digits));
+    mark('text', {x:w, y:63, fill: ink, 'text-anchor':'end'}, fixed(max, digits));
+  }
+  $('scale').textContent = t('Attainable printed p values · ', '可达的印刷 p 值 · ') + bins.length;
+  $('legend').textContent = t('Bars show attainable values. The pointer marks your input. Close bars may overlap.',
+                              '短竖线代表可达值，箭头标出输入值。相邻竖线可能重叠。');
+}
+function add(parent, tag, text, className) {
+  const item = document.createElement(tag);
+  if (text !== null) item.textContent = text;
+  if (className) item.className = className;
+  parent.append(item);
+  return item;
+}
+function witness(role, title) {
+  const item = payload[role];
+  if (!item) return;
+  const card = add($('cards'), 'article', null);
+  card.dataset.role = role;
+  add(card, 'h3', title);
+  const line = add(card, 'div', null, 'line');
+  add(line, 'span', 'p = ' + item.p, 'num');
+  add(line, 'span', t(item.count + (item.count === 1 ? ' table' : ' tables'), item.count + ' 张表'), 'caption');
+  const table = add(card, 'table', null);
+  table.setAttribute('aria-label', t('One possible table at p = ', '一张可能的配对表，p = ') + item.p);
+  const [both, a, b, neither] = item.cells;
+  const rows = [['A / B', t('B right','B 对'), t('B wrong','B 错')],
+                [t('A right','A 对'), both, a], [t('A wrong','A 错'), b, neither]];
+  rows.forEach((row, i) => {
+    const tr = add(table, 'tr', null);
+    row.forEach((cell, j) => {
+      const th = add(tr, i && j ? 'td' : 'th', cell);
+      if (!(i && j)) th.scope = i ? 'row' : 'col';
+    });
+  });
+  if (role !== 'hit') {
+    const choose = add(card, 'button', t('Check p = ', '核对 p = ') + item.p);
+    choose.onclick = () => { $('p').value = item.p; run(); $('p').focus({preventScroll:true}); };
+  } else {
+    add(card, 'p', t('One matching table. Rows are A, columns are B.', '相容表示例，行是 A，列是 B。'), 'caption');
+  }
+}
+function render() {
+  $('notice').textContent = error ? t(...(msg[error] || msg.worker)) : '';
+  $('report').hidden = !payload;
+  $('submit').disabled = !!worker;
+  $('digest').hidden = !saved;
+  $('digest').textContent = saved ? 'SHA-256  ' + saved : '';
+  $('cards').replaceChildren();
+  if (!payload) return;
+  const {input, tables, matched, status} = payload;
+  $('report').dataset.state = status;
+  document.querySelector('figure').hidden = !tables;
+  $('cards').hidden = !tables;
+  if (!tables) {
+    $('status').textContent = t('The accuracies have no integer solution', '准确率没有整数解');
+    $('explain').textContent = t('At least one percentage is impossible at this sample size. Check denominators and averaging before comparing p.',
+                                 '至少一项百分比无法由这个题数得到。请先核对分母和平均方式。');
+    return;
+  }
+  $('status').textContent = matched ? t('Compatible at p = ', '存在相容表，p = ') + input[3]
+                                    : t('No matching table at p = ', '没有相容表，p = ') + input[3];
+  const gap = !matched && payload.lower && payload.higher;
+  $('explain').textContent = t(matched + ' of ' + tables + ' tables match the printed p. ',
+                              '符合两项准确率的 ' + tables + ' 张表中，有 ' + matched + ' 张也符合印出的 p 值。') +
+    (gap ? t('This value lies in a gap between attainable results.', '这个值落在两个可达结果之间的空档。')
+         : matched ? t('One example per value is shown.', '每个值展示一张示例表。')
+                   : t('The input is outside the attainable range.', '输入值超出可达范围。'));
+  plot();
+  witness('lower', t('Nearest lower value', '相邻的较低值'));
+  witness('hit', t('Printed value', '印出的值'));
+  witness('higher', t('Nearest higher value', '相邻的较高值'));
+}
+function reset() {
+  if (worker) worker.terminate();
+  worker = payload = saved = error = null;
+  for (const id of fields) $(id).removeAttribute('aria-invalid');
+}
+function run() {
+  reset();
+  const url = URL.createObjectURL(new Blob([$('worker').textContent], {type:'text/javascript'}));
+  try {
+    const job = new Worker(url);
+    worker = job;
+    error = 'busy';
+    job.onmessage = ({data}) => {
+      if (job !== worker) return;
+      reset();
+      payload = data.payload;
+      error = data.error;
+      if (fields.includes(error)) {
+        $(error).setAttribute('aria-invalid', 'true');
+        $(error).focus();
+      }
+      render();
+    };
+    job.onerror = () => {
+      if (job === worker) { reset(); error = 'worker'; render(); }
+    };
+    job.postMessage(fields.map(id => $(id).value));
+  } catch {
+    reset();
+    error = 'worker';
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+  render();
+}
+const form = document.querySelector('form');
+form.onsubmit = event => { event.preventDefault(); run(); };
+form.oninput = () => { reset(); error = 'edited'; render(); };
+for (const [id, value] of [['match', '0.013'], ['gap', '0.010']]) {
+  $(id).onclick = () => { form.reset(); $('p').value = value; run(); };
+}
+$('export').onclick = async () => {
+  const snapshot = payload;
+  if (!snapshot) return;
+  try {
+    // The worker emits ASCII keys in sorted order, including all nested entries.
+    const bytes = new TextEncoder().encode(JSON.stringify(snapshot));
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    if (snapshot !== payload) return;
+    saved = Array.from(new Uint8Array(digest), x => x.toString(16).padStart(2, '0')).join('');
+    const data = JSON.stringify({payload, sha256:saved}) + '\n';
+    const link = document.createElement('a');
+    link.download = 'paired.json';
+    link.href = URL.createObjectURL(new Blob([data], {type:'application/json'}));
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    error = null;
+  } catch { error = 'crypto'; }
+  render();
+};
+$('language').onclick = () => {
+  location.replace(zh() ? '#en' : '#zh');
+};
+window.addEventListener('hashchange', translate);
+new ResizeObserver(plot).observe(document.querySelector('figure'));
+translate();
+run();
+</script>
+</body>
+</html>
