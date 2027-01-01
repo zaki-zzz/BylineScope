@@ -740,3 +740,31 @@ The four columns are top, bottom, original covered count, revised count.
 The link and lines share the same horizontal extent. Python checks these
 intervals independently. The Node test compares the actual reader to the
 same three rows. These synthetic cases do not estimate population rates.
+
+## Five references in the browser · 2027-01-01
+
+Open `docs/doi.html#en/2` or `#zh/2` to examine the printed 2025 and
+embedded 2026 together. Keep the original five synthetic rows in PDF order.
+Allow direct selection, keyboard navigation, browser history, a language
+switch, a link overlay and inspection of the whole page. Present both
+conflicting targets as text and leave the no-link example unresolved.
+Do not visit DOI URLs, accept uploads or request anything beyond local
+page assets. No machine judgement of author intent or human study claims.
+
+Use the same BrowserLines matcher as the offline reader. Package the
+recorded PDF.js rendering, line boxes and annotations of the bundled
+sample. Bind them to the source PDF digest. Compare all five outcomes
+against the original file in a real browser. Count rows missing a single
+target in a print-only view and the annotated view. Count a row with
+two different targets as unresolved. Do not pool synthetic examples
+with the previous observations on published articles.
+
+中英文演示复用离线工具的判定程序。仅用五条合成样例，切换语言、标注和
+整页时保留当前条目。链接只作文本显示。对照原始 PDF 核对坐标和结果，
+仅统计示例中无法唯一识别链接目标的行数。实际论文核查仍在下载版完成。
+
+After a language change the URL can change before the browser handles
+the hash event. Check the rendered language and the selected row together
+before reading the translated controls. The counts are language independent.
+
+切换语言后同时核对页面语言和选中行，确认译文已显示。两种语言的读数应一致。

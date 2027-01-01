@@ -101,6 +101,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/byline-browser" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node reviewer/reviewer_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node reader_smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node doi_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node atlas_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node received_smoke.cjs
           NODE_PATH="$RUNNER_TEMP/byline-browser/node_modules" node evidence_smoke.cjs
