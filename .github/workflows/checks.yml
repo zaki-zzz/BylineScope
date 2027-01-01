@@ -66,6 +66,28 @@ jobs:
       - run: python -B benchmark.py
       - run: python -B design_gate.py
       - run: python -B -X utf8 check_setup.py --require-pdf
+      - name: Test the extracted Windows build with its bundled interpreter
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = Join-Path $env:RUNNER_TEMP 'workbench-source.zip'
+          $app = Join-Path $env:RUNNER_TEMP 'workbench-win.zip'
+          $dest = Join-Path $env:RUNNER_TEMP '便携 workbench'
+          git archive --format=zip --prefix=BylineScope/ -o "$source" HEAD
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -IB windows_portable.py "$source" "$app"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -IB -m zipfile -e "$app" "$dest"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Set-Location -LiteralPath (Join-Path $dest 'BylineScope')
+          & .\start.cmd --check-pdf
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & .\runtime\python.exe -B -X utf8 -m unittest test_release_downloads
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & .\runtime\python.exe -B -X utf8 benchmark.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node --test cite_map_checks.cjs cv_checks.cjs
       - run: python -B -X utf8 -m unittest discover -v
       - run: python -B -X utf8 walkthrough.py --out sample-results
       - run: python -B -X utf8 screen.py --demo --out demo-run

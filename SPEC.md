@@ -613,3 +613,23 @@ The self-contained bilingual report at `docs/matrices.html#en` or `#zh` must dis
 `drop_study.py` checks all 21 pooled accuracy ranges against the summed task ranges assuming the same micro-averaged items. Use nearest rounding half up and also closed endpoints. Preserve missing and malformed tokens. Recompute pooled, Fisher and max-drop values only from available disagreement counts. Check aggregate-only implications separately. The editable `docs/drop.html` case must distinguish printed inputs from edits.
 
 按同批样本、按题数汇总的前提核对 21 行。由分歧数复算单侧统计量，比较正文和算法所述方向，保留缺项。没有重跑模型，改数只作试算。
+
+## Workbench distribution · 工作台发行
+
+2027-01-01. Check the two README download paths together. On a workbench
+version tag the generic ZIP, portable ZIP and checksum links must match
+that tag. Study releases use their own tags. Test the extracted Windows
+archive with its own Python interpreter and the optional PDF tools
+available on PATH. Keep browser-only and portable instructions separate.
+
+For the v0.14.0 citation attachment comparison, use the v0.13.1 module
+and the module from 7c80fdc on the same generated cases. Verify both
+release modules by SHA-256. Keep the earlier regression and the new
+prefix sample separate. The unit is a distinct constructed input.
+Require the selected DOI and attached snapshot DOI to agree on each
+new positive. See [DOI-TRIAL.md](DOI-TRIAL.md) for controls and limits.
+The default offline comparison remains the sentence-budget replay.
+
+工作台版本标签须对应中英文入口中的通用包、便携包及校验链接。另发的实验使用
+独立标签。Windows 上实际解压，再用内置解释器实测。引文关联的两套构造输入
+分开报告，保留原有逐句改标复算。
