@@ -2,6 +2,8 @@
 
 **Check author footnotes and table arithmetic in a paper, right on your computer.** Trace a finding to the source line and see whether rounding could explain the difference.
 
+**[The page says 2025. Where does the link point?](DESTINATIONS.md)** Open the second reference in the five-case PDF. Compare the printed text with its embedded destination offline. The DOI field stays blank.
+
 **[Which page did this DOI come from?](PRINTED.md)** Open two identical citations on different pages. Try the offline PDF in the source checkout and replay the results from 99 papers.
 
 **[Why does one DOI stay blank?](REFERENCES.md#why-does-a-doi-stay-blank)** Try a two-line example. On 60 additional PDFs, shortened lookup previews fell from 41 to zero. [See which complete identifiers also need review.](REFERENCES.md#browser-test-2027-01-01)

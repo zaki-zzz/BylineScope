@@ -696,3 +696,29 @@ on the same inputs as a post hoc follow-up.
 将待核 DOI 与原 PDF 物理页、行号一起保存。相同文字在两页出现时必须分别定位。
 页边界两侧均可查看。按需本地打开，文件摘要不符时不展示，原行不符时不标记。
 查看不会改变查询或导出数据。关闭、改动或切批后取消过期渲染。
+
+## Embedded DOI evidence · 2027-01-01
+
+When the reader can mark a held source on its verified page, show the
+single DOI destination attached to those lines, separately from the printed
+text. Use local PDF annotations only. Show how many marked lines carry that
+destination. Abstain on multiple DOI targets, invalid coordinates, unreadable
+annotations or unverified text. Keep the value inert. Never fetch it,
+autofill it or change the lookup, preview, report or original citation.
+
+Compare source views with and without this evidence on all held rows of
+the next 96 JOSS candidates. Count missing evidence and independent
+agreements, disagreements and abstentions. Preserve a misleading target
+in the synthetic control. A link can differ from what was printed.
+
+待核原页只读显示同一 DOI 链接目标及其覆盖的标记行数。显示前核对文件和原行。
+不打开链接，不改输入或查询。多目标、无可读目标、几何信息无效时保留原页供人工核对。
+链接与印刷文字可能不同。按待核行计数，单列另一提取器的支持、冲突与无法核对。
+
+Keep the first 96-candidate comparison. Thin continuation rectangles can
+occupy less than half a line. Require each vertical midpoint to fall in
+the other interval, and half the narrower width to overlap. Recheck those
+cases separately from a fresh 60-candidate comparison. Keep all abstentions.
+
+保留首次测量。短链接框按纵向中心互含、横向至少覆盖较窄一方的一半来判断。
+复测首批时标明为事后修正，另取随后 60 篇独立报告。

@@ -48,3 +48,5 @@ review-*.md
 !/evidence/drop.json
 !/evidence/printed-location.json
 !/evidence/printed-pages.pdf
+!/evidence/doi-destinations.pdf
+!/evidence/doi-destinations.json

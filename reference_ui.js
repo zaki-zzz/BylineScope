@@ -194,6 +194,24 @@
     sheet.close();
     sheet.remove()
   }
+  function linkEvidence(result,total){
+    const item=node("div","","refTarget");
+    if(result?.doi){
+      item.dataset.covered=String(result.covered);
+      const count=result.covered+"/"+total;
+      item.append(node("b","PDF 链接目标 / PDF link target"),
+        node("span","覆盖 "+count+" 行 / "+count+" lines"),
+        node("code",result.doi),
+        node("small","请对照原文，链接可能有误。 / Compare with the print. A link can be wrong."))
+    }else{
+      const hint={
+        multiple:"标记行有多个 DOI 链接，请核对原页。 / Multiple DOI targets. Check the page.",
+        absent:"标记行未找到可读的 DOI 链接。 / No readable DOI link on these lines."
+      };
+      item.append(node("span",hint[result?.state]||"无法读取链接。 / Links unavailable."))
+    }
+    return item
+  }
   async function inspect(n,marks){
     closeSource();
     const source=original, controller=new AbortController();
@@ -210,7 +228,7 @@
     sheet.addEventListener("close",()=>{if(reading?.sheet===sheet)closeSource()});
     sheet.showModal();
     try{
-      const page=await BrowserPdf.raster(source.file,n,controller.signal,true);
+      const page=await BrowserPdf.raster(source.file,n,controller.signal,true,marks);
       if(controller.signal.aborted)return;
       if(page.sha256!==source.sha256||page.page!==n){
         info.textContent="文件或页码不一致，请重新导入。 / File or page changed. Import again.";
@@ -252,6 +270,7 @@
           marked=!marked;mark.textContent=marked?"隐藏标框 / Hide marks":"显示标框 / Show marks";draw()
         });
         actions.append(toggle,mark);
+        content.before(linkEvidence(page.destination,boxes.length));
         info.textContent="已定位 "+boxes.length+" 行，标框仅指示原行。 / "+boxes.length+(boxes.length===1?" line":" lines")+" marked for review."
       }else info.textContent="行位置未对齐，请核对整页。 / Lines differ. Check the full page.";
       draw();content.append(canvas)
@@ -277,8 +296,10 @@
       remove.setAttribute("aria-label","移除第 "+(i+1)+" 条");
       const buttons=bar(node("b","文献 "+(i+1)),remove);
       if(original&&places)for(const n of new Set(places.map(m=>m.page))){
-        buttons.append(do46("查看第 "+n+" 页 / Page "+n,
-          ()=>inspect(n,places.filter(m=>m.page===n)),"refOrigin"))
+          const marks=places.filter(m=>m.page===n);
+          const button=do46("查看第 "+n+" 页 / Page "+n,()=>inspect(n,marks),"refOrigin");
+          button.title=marks.map(m=>m.text).join("\n");
+          buttons.append(button)
       }
       row.append(buttons);
       if(raw)row.append(node("p",raw,"refSource"));

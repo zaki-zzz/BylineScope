@@ -126,6 +126,35 @@ const BrowserLines=(()=>{
   flush();
   return {lines,notes:[...notes]}
  }
- return Object.freeze({read})
+ // Work in the same viewport as the printed lines. Link rectangles are
+ // independent of their visible labels, so never complete a DOI from text.
+ function destination(annotations,view,lines){
+  const hits=new Set();
+  let doi="";
+  for(const a of annotations){
+   if(a?.subtype!=="Link"||typeof a.url!=="string")continue;
+   const match=/^https?:\/\/(?:dx\.)?doi\.org\/(10\.\d{4,9}\/[A-Z0-9._:;()+%/-]{1,480})$/i.exec(a.url);
+   if(!match)continue;
+   if(!Array.isArray(a.rect)||a.rect.length!==4||!a.rect.every(Number.isFinite))return {state:"unreadable"};
+   if(!matrix(view.transform))return {state:"unreadable"};
+   const [xx,xy,yx,yy,dx,dy]=view.transform;
+   const [u,v,u2,v2]=a.rect;
+   const x=xx*u+yx*v+dx,y=xy*u+yy*v+dy;
+   const x2=xx*u2+yx*v2+dx,y2=xy*u2+yy*v2+dy;
+   if(![x,y,x2,y2].every(Number.isFinite)||x===x2||y===y2)return {state:"unreadable"};
+   for(const line of lines){
+    const w=Math.min(line.x+line.w,Math.max(x,x2))-Math.max(line.x,Math.min(x,x2));
+    // Thin continuation links can fit completely inside a taller line.
+    // Each vertical interval must contain the centre of the other.
+    const separation=Math.abs(y+y2-(2*line.y+line.h));
+    if(w<Math.min(line.w,Math.abs(x2-x))*.5||separation>Math.min(line.h,Math.abs(y2-y)))continue;
+    if(doi&&doi.toLowerCase()!==match[1].toLowerCase())return {state:"multiple"};
+    doi=doi||match[1];
+    hits.add(line)
+   }
+  }
+  return doi?{doi,covered:hits.size}:{state:"absent"}
+ }
+ return Object.freeze({read,destination})
 })();
 if(typeof module!=="undefined")module.exports=BrowserLines;

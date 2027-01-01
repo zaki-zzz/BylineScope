@@ -1,5 +1,7 @@
 # Which page did this DOI come from?
 
+[Compare a DOI link with its printed label](DESTINATIONS.md) · [核对链接与印刷文字](DESTINATIONS.md#中文)
+
 [中文](#中文) · [Two-page example](evidence/printed-pages.pdf) · [Recorded observations](evidence/printed-location.json)
 
 A line ends in a period. The next one reads `2024`. The digits could finish an identifier or start a separate field. The reference form leaves the DOI blank. You can now inspect both lines on the original PDF before deciding what belongs in the query.

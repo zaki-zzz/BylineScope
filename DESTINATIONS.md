@@ -1,0 +1,51 @@
+# The page says 2025. Where does the link point?
+
+[中文](#中文) · [Five cases in one PDF](evidence/doi-destinations.pdf) · [Observation ledger](evidence/doi-destinations.json)
+
+Open `index.html` in a desktop browser, choose **References** and load the sample PDF from the extracted folder. Open the page for the **second** held citation. Its printed DOI ends in **2025**. The embedded destination ends in **2026**. The sheet displays both without visiting the link. The empty DOI field gives you the final decision.
+
+| Row | What appears on the page | What the reader shows |
+| --- | --- | --- |
+| 1 | Identifier split at a period | A single destination on both lines |
+| 2 | Print and destination differ | The PDF target next to the original image |
+| 3 | Conflicting links | Multiple targets, no choice made |
+| 4 | Plain text | No readable DOI link |
+| 5 | Page number after the period | Only the first line carries the link |
+
+## What the evidence means
+
+For a verified file, page and matching line text, the reader projects PDF.js link rectangles into the same viewport as the page image. Each vertical interval must contain the other's midpoint. Horizontally, at least half of the narrower interval must overlap. Coverage counts marked lines intersecting the same destination. The reader accepts a limited set of HTTP(S) doi.org and dx.doi.org paths. It preserves URL escaping in the displayed path. A link covering another phrase on the same line can still qualify. The count concerns lines, never exact character spans.
+
+The destination is inert text. There is no automatic correction, resolution or upload. Close with Escape. The query preview and saved report stay as they were.
+
+## A measured failure and a separate check
+
+On 2027-01-01 we used [a fixed archive of JOSS papers](https://github.com/openjournals/joss-papers/tree/5321f6481ffc95e0a8165565d08119100ca77108). Sort the 3,841 root names matching `joss.[0-9]{5}` by the SHA-256 of ASCII `links01/` plus the name, breaking ties by name. Take ranks 281-376, then 377-436, counting from 1. One file in each group exceeded the 6 MiB trial limit. Neither was replaced. All other PDFs opened.
+
+The [earlier viewer](https://github.com/zaki-zzz/BylineScope/tree/46a859ce575118c4ef10a1bf5e00101529ffc07a) showed the printed page with no embedded destinations. We ran both forms in Edge 159.0.4402.78 with PDF.js 6.5.438. Every held row had one page control. The original values, preview and report matched across versions and before and after opening all views. We observed no HTTP requests from the audit page.
+
+| Panel | PDFs | Form rows | Held rows without a visible destination, old to new | Same target in two readers | Line counts differ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Initial rule | 95 | 1,174 | 170 to 1 | 169 | 26 |
+| Adjusted rule, same papers | 95 | 1,174 | 170 to 1 | 169 | 0 |
+| Fresh papers, adjusted rule | 59 | 847 | 139 to 4 | 135 | 0 |
+
+The initial rule required a link to cover half the line height. A continuation link only 15 pixels tall inside a 32-pixel line exposed a miss. We replaced this condition with the midpoint test before processing the next group. In the fresh group, 68 destinations appeared on one line and 67 on two. Two views had multiple targets and two had invalid rectangles. In the first group a doubled resolver prefix stayed unresolved.
+
+A separate PyMuPDF pass received the paper, page and printed lines without the browser targets. It located text spans and checked character centres inside link rectangles. Comparison removes the resolver, decodes URL escapes once and folds case. Both readers share the source page and the PDF's own annotations. This comparison checks agreement on the embedded destination. It cannot establish the intended citation, registration, time saved or correctness of a paper. Rows within a paper are related. Both groups share publishing infrastructure.
+
+Run `python doi_destinations.py` to recount saved observations, or `python reproduce.py` for the broader repository checks. Recounting needs neither the papers nor a browser. Each document record lists PDF digest, row and batch totals, before and after form digests and held row numbers. Each view lists document, row, page, marked lines, old and new destination digests, line count, second-reader digest, line count and status. The initial pass stores its differing fields in the same order. Raw text and source PDFs stay local. Run `node reader_smoke.cjs` with Playwright Core and a supported browser to exercise the five synthetic cases.
+
+[PDFx](https://github.com/metachris/pdfx) extracts links, [GROBID](https://github.com/grobidOrg/grobid/blob/master/doc/Coordinates-in-PDF.md) exposes PDF coordinates and [Metacheck issue 411](https://github.com/scienceverse/metacheck/issues/411) describes split identifiers. This comparison measures visibility of inert link evidence on held rows against the previous BylineScope viewer.
+
+## 中文
+
+在电脑上解压后打开 `index.html`，进入「参考文献」，导入 `evidence/doi-destinations.pdf`，点击第二条的原页按钮。印刷编号以 **2025** 结尾，PDF 里的链接却以 **2026** 结尾。看看第五条，数字 1 是页码，链接只覆盖上一行。第一条是正常跨行，第三条有冲突，第四条没有链接。按 Esc 退出，输入框、查询预览和报告都保持原样。
+
+原页需要匹配文件摘要、页码和文字。工具按页面坐标找出与标记行相交的链接，只显示唯一可读的 DOI 路径。覆盖行数按行框计算，同一行的其他短语也可能带链接。工具不访问链接，不自动补全，也不据此判定论文有问题。
+
+首批 96 篇候选有 1 篇超限。95 篇产生 1,174 行，其中 68 篇有 170 条待核行。169 条能看到目标，1 条重复写了两次解析网址前缀。第一次测量有 26 条与另一工具的覆盖行数不一致。检查发现，有的链接框完整落在文字框内，却不到文字框高度的一半。将规则改成纵向中心互含，重测原样本后不再有这类分歧。
+
+另取 60 篇候选，同样有 1 篇超限。59 篇产生 847 行，其中 46 篇有 139 条待核行。旧版显示 0 条链接目标，新版显示 135 条。68 条覆盖一行，67 条覆盖两行。另 2 条链接冲突、2 条坐标无效，保留人工核查。两批都没有替换超限论文。
+
+独立的 PyMuPDF 程序拿到页码和原文，重新定位字符，再查链接矩形。两套程序在新样本的 135 条上读到相同目标，覆盖行数也相同。两者共用同一份 PDF 的链接，不能据此证明引用正确。没有测量真人操作时间。运行 `python doi_destinations.py` 可以离线复算三组观察数据。
