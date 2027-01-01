@@ -2,7 +2,7 @@
 
 **Check author footnotes and table arithmetic in a paper, right on your computer.** Trace a finding to the source line and see whether rounding could explain the difference.
 
-**[A DOI breaks after the slash. Which citation gets the evidence?](DOI-TRIAL.md)** Replay the two release modules on 300 public identifiers. The previous version missed both line breaks for each identifier. The current version attaches them and still declines all 1,800 negative controls.
+**[When does a line break point to the wrong paper?](PAPER-LINKS.md)** Replay 511 link fragments from published software papers. Correct attachments rose from 451 to 477. See why a period followed by a year can still require a manual check. [Earlier synthetic test](DOI-TRIAL.md).
 
 **[Can six scores agree with the total?](https://zaki-zzz.github.io/BylineScope/drop.html#en)** Try the reported percentages, then change one. [Recompute 48 tests from the published counts](DROP.md) and see which direction explains the table.
 
@@ -20,13 +20,13 @@
 
 **[Dutch ranking study](https://zaki-zzz.github.io/BylineScope/#en)** · Five sentence changes can reverse a pair. Five simultaneous reversals take 35. [Check the assumptions and replay](SENTENCES.md).
 
-**[Download current source](https://github.com/zaki-zzz/BylineScope/archive/refs/heads/main.zip)** · [Download Windows x64 Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.0/BylineScope-v0.14.0-windows-x64.zip) · [Read a sample PDF](READER.md#english) · [简体中文](README.zh-CN.md)
+**[Download current source](https://github.com/zaki-zzz/BylineScope/archive/refs/heads/main.zip)** · [Download Windows x64 Portable ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.1/BylineScope-v0.14.1-windows-x64.zip) · [Read a sample PDF](READER.md#english) · [简体中文](README.zh-CN.md)
 
 Extract the source ZIP. Open `index.html`, switch to **English** and go to **Bundle → Open received bundle → Try evidence map**. Choose **Discrepancies** and follow the link to the source row. A mismatch is a reason to review the calculation.
 
 [![Synthetic evidence map linking a table discrepancy to the original row and attachment](map-en.png)](REVIEW.md#english)
 
-[Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.0/BylineScope-v0.14.0.zip) · [SHA-256 checksums](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.14.0) · [Review Criteria](INTEGRITY.md)
+[Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.1/BylineScope-v0.14.1.zip) · [SHA-256 checksums](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.14.1) · [Review Criteria](INTEGRITY.md)
 
 [Eleven tables agree row by row. Why does none add up?](TYPED.md) Check a proposed count vector against 12 CoNLL-2002 papers with `python typed_counts.py`.
 
@@ -73,7 +73,7 @@ For a quick local check run `python reproduce.py`. The full 100-case evaluation 
 
 ### 1. Instant Browser Mode (No Python or Installation Required)
 
-1. Download and extract the [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.0/BylineScope-v0.14.0.zip) (or clone this repository).
+1. Download and extract the [Generic ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.1/BylineScope-v0.14.1.zip) (or clone this repository).
 2. Double-click **`index.html`** and click **`English`** in the top-right corner.
 3. Try any offline synthetic walkthrough immediately:
    - **Local PDF bylines**: Click **Try sample** under *Read local PDF first page*, click the three author names in order, then click **Check byline →** ([READER.md](READER.md#english)).
@@ -82,7 +82,7 @@ For a quick local check run `python reproduce.py`. The full 100-case evaluation 
 
 ### 2. Full Local Server Mode (Live Metadata & Poppler Table Arithmetic)
 
-- **Windows x64 Portable**: Extract [BylineScope-v0.14.0-windows-x64.zip](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.0/BylineScope-v0.14.0-windows-x64.zip) into a new local folder and run **`start.cmd`** (CPython runtime included; run [`install-pdf.cmd`](PDF-TOOLS.md) to optionally add pinned Poppler tools; details in [WINDOWS.md](WINDOWS.md)).
+- **Windows x64 Portable**: Extract [BylineScope-v0.14.1-windows-x64.zip](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.1/BylineScope-v0.14.1-windows-x64.zip) into a new local folder and run **`start.cmd`** (CPython runtime included; run [`install-pdf.cmd`](PDF-TOOLS.md) to optionally add pinned Poppler tools; details in [WINDOWS.md](WINDOWS.md)).
 - **macOS / Linux / Source**: Requires Python 3.11+ (standard library only, no `pip` dependencies) and optional [Poppler](https://poppler.freedesktop.org/) (`pdftotext`, `pdftoppm`) for server-side PDF arithmetic:
 
 ```sh
