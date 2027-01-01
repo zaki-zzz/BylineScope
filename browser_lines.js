@@ -138,11 +138,33 @@ const BrowserLines=(()=>{
    left>=Math.min(first.x,last.x)-2*Math.max(first.h,last.h)&&
    right<=Math.max(first.x+first.w,last.x+last.w)+2*Math.max(first.h,last.h)
  }
+ // PDF.js emits eight coordinates per area, normalized to two horizontal pairs.
+ function linkAreas({rect,quadPoints:q}){
+  if(q==null)return [rect];
+  if(!(Array.isArray(q)||ArrayBuffer.isView(q))||!q.length||q.length%8)return null;
+  const areas=[];
+  for(let i=0;i<q.length;i+=8){
+   const x=q[i],y=q[i+1],x2=q[i+2],y2=q[i+5];
+   if(![x,y,x2,y2].every(Number.isFinite)||q[i+3]!==y||q[i+4]!==x||q[i+6]!==x2||q[i+7]!==y2)return null;
+   areas.push([x,y,x2,y2])
+  }
+  return areas
+ }
+ function rectangularTargets(annotations){
+  const targets=new Set();
+  for(const a of annotations){
+   if(a?.subtype!=="Link"||a.quadPoints!=null||!Array.isArray(a.rect)||
+      a.rect.length!==4||!a.rect.every(Number.isFinite))continue;
+   const [x,y,x2,y2]=a.rect;
+   if(x!==x2&&y!==y2)targets.add(a.url)
+  }
+  return targets
+ }
  // Work in the same viewport as the printed lines. Link rectangles are
  // independent of their visible labels, so never complete a DOI from text.
  function destination(annotations,view,lines){
   const hits=new Set();
-  let doi="";
+  let rectangles,doi="",multiple=false;
   for(const a of annotations){
    if(a?.subtype!=="Link"||typeof a.url!=="string")continue;
    const match=/^https?:\/\/(?:dx\.)?doi\.org\/(10\.\d{4,9}\/[A-Z0-9._:;()+%/-]{1,480})$/i.exec(a.url);
@@ -150,24 +172,34 @@ const BrowserLines=(()=>{
    if(!Array.isArray(a.rect)||a.rect.length!==4||!a.rect.every(Number.isFinite))return {state:"unreadable"};
    if(!matrix(view.transform))return {state:"unreadable"};
    const [xx,xy,yx,yy,dx,dy]=view.transform;
-   const [u,v,u2,v2]=a.rect;
-   const x=xx*u+yx*v+dx,y=xy*u+yy*v+dy;
-   const x2=xx*u2+yx*v2+dx,y2=xy*u2+yy*v2+dy;
-   if(![x,y,x2,y2].every(Number.isFinite)||x===x2||y===y2)return {state:"unreadable"};
-   const pair=!a.quadPoints?.length&&spansPair(lines,Math.min(x,x2),Math.min(y,y2),Math.max(x,x2),Math.max(y,y2));
-   for(const line of lines){
-    const w=Math.min(line.x+line.w,Math.max(x,x2))-Math.max(line.x,Math.min(x,x2));
-    // Thin continuation links can fit completely inside a taller line.
-    // Each vertical interval must contain the centre of the other.
-    const separation=Math.abs(y+y2-(2*line.y+line.h));
-    const height=Math.abs(y2-y);
-    if(!pair&&(height>2*line.h||w<Math.min(line.w,Math.abs(x2-x))*.5||
-       separation>Math.min(line.h,height)))continue;
-    if(doi&&doi.toLowerCase()!==match[1].toLowerCase())return {state:"multiple"};
-    doi=doi||match[1];
-    hits.add(line)
+   const areas=linkAreas(a);
+   if(!areas)return {state:"unreadable"};
+   for(const [u,v,u2,v2] of areas){
+    const x=xx*u+yx*v+dx,y=xy*u+yy*v+dy;
+    const x2=xx*u2+yx*v2+dx,y2=xy*u2+yy*v2+dy;
+    if(![x,y,x2,y2].every(Number.isFinite))return {state:"unreadable"};
+    if(a.quadPoints==null&&u===u2&&v===v2&&
+       lines.every(l=>x<l.x||x>l.x+l.w||y<l.y||y>l.y+l.h)){
+     rectangles??=rectangularTargets(annotations);
+     if(rectangles.has(a.url))continue;
+    }
+    if(x===x2||y===y2)return {state:"unreadable"};
+    const pair=!a.quadPoints?.length&&spansPair(lines,Math.min(x,x2),Math.min(y,y2),Math.max(x,x2),Math.max(y,y2));
+    for(const line of lines){
+     const w=Math.min(line.x+line.w,Math.max(x,x2))-Math.max(line.x,Math.min(x,x2));
+     // Thin continuation links can fit completely inside a taller line.
+     // Each vertical interval must contain the centre of the other.
+     const separation=Math.abs(y+y2-(2*line.y+line.h));
+     const height=Math.abs(y2-y);
+     if(!pair&&(height>2*line.h||w<Math.min(line.w,Math.abs(x2-x))*.5||
+        separation>Math.min(line.h,height)))continue;
+     if(doi&&doi.toLowerCase()!==match[1].toLowerCase())multiple=true;
+     doi=doi||match[1];
+     hits.add(line)
+    }
    }
   }
+  if(multiple)return {state:"multiple"};
   return doi?{doi,covered:hits.size}:{state:"absent"}
  }
  return Object.freeze({read,destination})

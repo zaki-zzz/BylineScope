@@ -50,3 +50,4 @@ review-*.md
 !/evidence/printed-pages.pdf
 !/evidence/doi-destinations.pdf
 !/evidence/doi-destinations.json
+!/evidence/link-areas.json

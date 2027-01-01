@@ -7,6 +7,7 @@ import benchmark
 import printed_location
 import doi_destinations
 import doi_exercise
+import link_areas
 import fixed_outputs
 import rank_changes
 import rank_orders
@@ -361,7 +362,7 @@ def replay():
                 paired_reports=paired_control(), joint_reports=joint_control.control(),
                 digit_edits=joint_digits.replay(), matrices=matrices,
                 published_drop=drop_study.replay(), printed_location=printed_location.replay(),
-                wrapped_line_control=wrapped_line_control(),
+                wrapped_line_control=wrapped_line_control(), link_areas=link_areas.replay(),
                 doi_destinations=doi_destinations.replay(),
                 doi_exercise=exercise)
 

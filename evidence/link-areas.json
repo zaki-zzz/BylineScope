@@ -1,0 +1,1661 @@
+{
+ "engine": "PDF.js 6.5.438",
+ "browser": "159.0.4402.78",
+ "sha256": "079cde3bc9f93c78a523bf918c0cd57f0b1ad3f4f9cf4c98e6f5cfed2d7590e2",
+ "labels": "7fe222773b9feebbf5affd4f1754a55d8be2931fe9090f2d01c2f35dc01ae761",
+ "revision": "8af165c506f205bae9acf06e85f9060eb9c2000c",
+ "before": "dbe935af2cb79bab433677796a5ee2ff711058c641f75cf299352385b95a8aa7",
+ "after": "8b2200cb19e276e09c74aa4e6d84b03a6caa2fb181de56a82aabbdb8a981a3a6",
+ "baseline": [
+  {
+   "id": "Q001",
+   "actual": {
+    "doi": "10.5555/q001.ref001",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q002",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q003",
+   "actual": {
+    "doi": "10.5555/z003.alt003",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q004",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q005",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q006",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q007",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q008",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q009",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q010",
+   "actual": {
+    "doi": "10.5555/z010.alt010",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q011",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q012",
+   "actual": {
+    "doi": "10.5555/z012.alt012",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q013",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q014",
+   "actual": {
+    "doi": "10.5555/z014.alt014",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q015",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q016",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q017",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q018",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q019",
+   "actual": {
+    "doi": "10.5555/z019.alt019",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q020",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q021",
+   "actual": {
+    "doi": "10.5555/z021.alt021",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q022",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q023",
+   "actual": {
+    "doi": "10.5555/z023.alt023",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q024",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q025",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q026",
+   "actual": {
+    "doi": "10.5555/q026.ref026",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q027",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q028",
+   "actual": {
+    "doi": "10.5555/z028.alt028",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q029",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q030",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q031",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q032",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q033",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q034",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q035",
+   "actual": {
+    "doi": "10.5555/q035.ref035",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q036",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q037",
+   "actual": {
+    "doi": "10.5555/z037.alt037",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q038",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q039",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q040",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q041",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q042",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q043",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q044",
+   "actual": {
+    "doi": "10.5555/z044.alt044",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q045",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q046",
+   "actual": {
+    "doi": "10.5555/z046.alt046",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q047",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q048",
+   "actual": {
+    "doi": "10.5555/z048.alt048",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q049",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q050",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q051",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q052",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q053",
+   "actual": {
+    "doi": "10.5555/z053.alt053",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q054",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q055",
+   "actual": {
+    "doi": "10.5555/z055.alt055",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q056",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q057",
+   "actual": {
+    "doi": "10.5555/z057.alt057",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q058",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q059",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q060",
+   "actual": {
+    "doi": "10.5555/q060.ref060",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q061",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q062",
+   "actual": {
+    "doi": "10.5555/z062.alt062",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q063",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q064",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q065",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q066",
+   "actual": {
+    "doi": "10.5555/z066.alt066",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q067",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q068",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q069",
+   "actual": {
+    "doi": "10.5555/q069.ref069",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q070",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q071",
+   "actual": {
+    "doi": "10.5555/z071.alt071",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q072",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q073",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q074",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q075",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q076",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q077",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q078",
+   "actual": {
+    "doi": "10.5555/z078.alt078",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q079",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q080",
+   "actual": {
+    "doi": "10.5555/z080.alt080",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q081",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q082",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q083",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q084",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q085",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q086",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q087",
+   "actual": {
+    "doi": "10.5555/z087.alt087",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q088",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q089",
+   "actual": {
+    "doi": "10.5555/z089.alt089",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q090",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q091",
+   "actual": {
+    "doi": "10.5555/z091.alt091",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q092",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q093",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q094",
+   "actual": {
+    "doi": "10.5555/q094.ref094",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q095",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q096",
+   "actual": {
+    "doi": "10.5555/z096.alt096",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q097",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q098",
+   "actual": {
+    "doi": "10.5555/z098.alt098",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q099",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q100",
+   "actual": {
+    "doi": "10.5555/z100.alt100",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q101",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q102",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q103",
+   "actual": {
+    "doi": "10.5555/q103.ref103",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q104",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q105",
+   "actual": {
+    "doi": "10.5555/z105.alt105",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q106",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q107",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q108",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q109",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q110",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q111",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q112",
+   "actual": {
+    "doi": "10.5555/z112.alt112",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q113",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q114",
+   "actual": {
+    "doi": "10.5555/z114.alt114",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q115",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q116",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q117",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q118",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q119",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q120",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q121",
+   "actual": {
+    "doi": "10.5555/z121.alt121",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q122",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q123",
+   "actual": {
+    "doi": "10.5555/z123.alt123",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q124",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q125",
+   "actual": {
+    "doi": "10.5555/z125.alt125",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q126",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q127",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q128",
+   "actual": {
+    "doi": "10.5555/q128.ref128",
+    "covered": 1
+   }
+  }
+ ],
+ "current": [
+  {
+   "id": "Q001",
+   "actual": {
+    "doi": "10.5555/q001.ref001",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q002",
+   "actual": {
+    "doi": "10.5555/z002.alt002",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q003",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q004",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q005",
+   "actual": {
+    "doi": "10.5555/q005.ref005",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q006",
+   "actual": {
+    "doi": "10.5555/q006.ref006",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q007",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q008",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q009",
+   "actual": {
+    "doi": "10.5555/z009.alt009",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q010",
+   "actual": {
+    "doi": "10.5555/q010.ref010",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q011",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q012",
+   "actual": {
+    "doi": "10.5555/z012.alt012",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q013",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q014",
+   "actual": {
+    "doi": "10.5555/z014.alt014",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q015",
+   "actual": {
+    "doi": "10.5555/q015.ref015",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q016",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q017",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q018",
+   "actual": {
+    "doi": "10.5555/z018.alt018",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q019",
+   "actual": {
+    "doi": "10.5555/q019.ref019",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q020",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q021",
+   "actual": {
+    "doi": "10.5555/z021.alt021",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q022",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q023",
+   "actual": {
+    "doi": "10.5555/z023.alt023",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q024",
+   "actual": {
+    "doi": "10.5555/q024.ref024",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q025",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q026",
+   "actual": {
+    "doi": "10.5555/q026.ref026",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q027",
+   "actual": {
+    "doi": "10.5555/z027.alt027",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q028",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q029",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q030",
+   "actual": {
+    "doi": "10.5555/q030.ref030",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q031",
+   "actual": {
+    "doi": "10.5555/q031.ref031",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q032",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q033",
+   "actual": {
+    "doi": "10.5555/q033.ref033",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q034",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q035",
+   "actual": {
+    "doi": "10.5555/q035.ref035",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q036",
+   "actual": {
+    "doi": "10.5555/z036.alt036",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q037",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q038",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q039",
+   "actual": {
+    "doi": "10.5555/q039.ref039",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q040",
+   "actual": {
+    "doi": "10.5555/q040.ref040",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q041",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q042",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q043",
+   "actual": {
+    "doi": "10.5555/z043.alt043",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q044",
+   "actual": {
+    "doi": "10.5555/q044.ref044",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q045",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q046",
+   "actual": {
+    "doi": "10.5555/z046.alt046",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q047",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q048",
+   "actual": {
+    "doi": "10.5555/z048.alt048",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q049",
+   "actual": {
+    "doi": "10.5555/q049.ref049",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q050",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q051",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q052",
+   "actual": {
+    "doi": "10.5555/z052.alt052",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q053",
+   "actual": {
+    "doi": "10.5555/q053.ref053",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q054",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q055",
+   "actual": {
+    "doi": "10.5555/z055.alt055",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q056",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q057",
+   "actual": {
+    "doi": "10.5555/z057.alt057",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q058",
+   "actual": {
+    "doi": "10.5555/q058.ref058",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q059",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q060",
+   "actual": {
+    "doi": "10.5555/q060.ref060",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q061",
+   "actual": {
+    "doi": "10.5555/z061.alt061",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q062",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q063",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q064",
+   "actual": {
+    "doi": "10.5555/q064.ref064",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q065",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q066",
+   "actual": {
+    "doi": "10.5555/z066.alt066",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q067",
+   "actual": {
+    "doi": "10.5555/q067.ref067",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q068",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q069",
+   "actual": {
+    "doi": "10.5555/q069.ref069",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q070",
+   "actual": {
+    "doi": "10.5555/z070.alt070",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q071",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q072",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q073",
+   "actual": {
+    "doi": "10.5555/q073.ref073",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q074",
+   "actual": {
+    "doi": "10.5555/q074.ref074",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q075",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q076",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q077",
+   "actual": {
+    "doi": "10.5555/z077.alt077",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q078",
+   "actual": {
+    "doi": "10.5555/q078.ref078",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q079",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q080",
+   "actual": {
+    "doi": "10.5555/z080.alt080",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q081",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q082",
+   "actual": {
+    "doi": "10.5555/q082.ref082",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q083",
+   "actual": {
+    "doi": "10.5555/q083.ref083",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q084",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q085",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q086",
+   "actual": {
+    "doi": "10.5555/z086.alt086",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q087",
+   "actual": {
+    "doi": "10.5555/q087.ref087",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q088",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q089",
+   "actual": {
+    "doi": "10.5555/z089.alt089",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q090",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q091",
+   "actual": {
+    "doi": "10.5555/z091.alt091",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q092",
+   "actual": {
+    "doi": "10.5555/q092.ref092",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q093",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q094",
+   "actual": {
+    "doi": "10.5555/q094.ref094",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q095",
+   "actual": {
+    "doi": "10.5555/z095.alt095",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q096",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q097",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q098",
+   "actual": {
+    "doi": "10.5555/z098.alt098",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q099",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q100",
+   "actual": {
+    "doi": "10.5555/z100.alt100",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q101",
+   "actual": {
+    "doi": "10.5555/q101.ref101",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q102",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q103",
+   "actual": {
+    "doi": "10.5555/q103.ref103",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q104",
+   "actual": {
+    "doi": "10.5555/z104.alt104",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q105",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q106",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q107",
+   "actual": {
+    "doi": "10.5555/q107.ref107",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q108",
+   "actual": {
+    "doi": "10.5555/q108.ref108",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q109",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q110",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q111",
+   "actual": {
+    "doi": "10.5555/z111.alt111",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q112",
+   "actual": {
+    "doi": "10.5555/q112.ref112",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q113",
+   "actual": {
+    "doi": "10.5555/z113.alt113",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q114",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q115",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q116",
+   "actual": {
+    "doi": "10.5555/q116.ref116",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q117",
+   "actual": {
+    "doi": "10.5555/q117.ref117",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q118",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q119",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q120",
+   "actual": {
+    "doi": "10.5555/z120.alt120",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q121",
+   "actual": {
+    "doi": "10.5555/q121.ref121",
+    "covered": 2
+   }
+  },
+  {
+   "id": "Q122",
+   "actual": {
+    "state": "multiple"
+   }
+  },
+  {
+   "id": "Q123",
+   "actual": {
+    "doi": "10.5555/z123.alt123",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q124",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q125",
+   "actual": {
+    "doi": "10.5555/z125.alt125",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q126",
+   "actual": {
+    "doi": "10.5555/q126.ref126",
+    "covered": 1
+   }
+  },
+  {
+   "id": "Q127",
+   "actual": {
+    "state": "absent"
+   }
+  },
+  {
+   "id": "Q128",
+   "actual": {
+    "doi": "10.5555/q128.ref128",
+    "covered": 1
+   }
+  }
+ ]
+}

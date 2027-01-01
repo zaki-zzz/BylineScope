@@ -79,6 +79,10 @@
     "https://github.com/grobidOrg/grobid/blob/master/doc/Coordinates-in-PDF.md"
   ],
   "inputs": {
+    "test_link_areas.py": "9fa1c42d7152c737549a0dac136fc61b5323f952c21e97bcaecfc1a11a3076a6",
+    "link_areas_smoke.cjs": "1cffc2d19c83650553a4e4cdf03661b890c70e28161b2dc45d5801b2bff127a1",
+    "link_areas.py": "9644da0f0d851c4b9645120755d4d136a745478ac0383e9fbc9024afb4aa834e",
+    "evidence/link-areas.json": "09ef29ae89e2e9c8b50959e375f12dc4695655255393eb01680148d8a4de992b",
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
     "skills/bylinescope/scripts/byline.py": "ac2216ab3336d523e98eb7c774edb199f1b38dd12315c6003f5a45aaac89d085",
     "skills/bylinescope/scripts/tabcheck.py": "338173ec18d65ba42c289f4f18578c405eb1cd1c05e783a7f89b27749956c204",
@@ -160,7 +164,7 @@
     "paired_smoke.cjs": "1177863018b666c42645936ce0cef62961ba1b2736256721c611dcf3eaaf5570",
     "test_paired_report.py": "8deca30942fe1bc8d59c4cbfc4fc11b310e78a9b4398418bc47594ad4f8a1b16",
     "PAIRED.md": "27e1cc915b9a6af899a5620fd5d2ac3f6922c351a8ba8b7dfe0595301b200e43",
-    "proof_case.py": "9a0ec5c19edce9f189a961c60248ad3dbb0990894de9f91fdaffe7fe2214fec3",
+    "proof_case.py": "9d019654724b13e2b767a5abde693d855e7d6f910f132f6266640a1346628ed7",
     "joint_control.py": "308559963ba89495ec122fbd8a3c1e9fee60a189ead060f24ae3a0aff1708603",
     "joint_report.py": "c36d45adcb8a5dff1ee3e7e982efaa5bd8c86003e7dcfd5d8863c99223d82979",
     "test_joint_report.py": "de3fd8c3d7829c7c75657cb3152656ae0521b9085e52b24931910855c8ea6391",
@@ -206,10 +210,10 @@
     "doi_destinations.py": "fa8db00f2499779fe566b40c67733dea29a0f2b8695c1d37fac8b25a2cc66be6",
     "evidence/doi-destinations.json": "d78f8faf3b1b682414e6b4ffeef3544b397451c2757863167b027750a736f5bd",
     "evidence/doi-destinations.pdf": "2aa4130e600cb7211f206b92f1d441858e60e2ff50498e806d225a3de3e41d26",
-    "browser_lines.js": "dbe935af2cb79bab433677796a5ee2ff711058c641f75cf299352385b95a8aa7",
-    "browser_line_checks.cjs": "93c1d59e6eb2989131a87a50dbbc7ca0fe4dedbe7e7a4b0fa6ee567ee027e738",
+    "browser_lines.js": "8b2200cb19e276e09c74aa4e6d84b03a6caa2fb181de56a82aabbdb8a981a3a6",
+    "browser_line_checks.cjs": "09630000b8c0b74d1cc40b8e64805f633dc627f9d52bfebcbe7916b7f16a76d7",
     "capture_doi.cjs": "122bebd5109ed9f48538454d8c2464818d4ef1522b7e35568b85880f0505bb9a",
-    "docs/browser_lines.js": "dbe935af2cb79bab433677796a5ee2ff711058c641f75cf299352385b95a8aa7",
+    "docs/browser_lines.js": "8b2200cb19e276e09c74aa4e6d84b03a6caa2fb181de56a82aabbdb8a981a3a6",
     "docs/doi-sample.js": "c3dc4b3768e273e78f6eefd51a9ee1224f08eba139216323f7a1370756d047bc",
     "docs/doi-sheet.png": "0f261d4c9cc659cf827dfc13d3914de5e07f3e9528fe317b6a2454f06fb26229",
     "docs/doi.css": "961f1a336e7cf40cb3e4d55c42f821c28431411da6a4e4c379a92a9c6b2de713",
@@ -5510,6 +5514,43 @@
       "opened_papers": 56,
       "other": 15
     },
+    "link_areas": {
+      "baseline": {
+        "total": 128,
+        "correct": 56,
+        "rectangle_errors": 0,
+        "spurious": 8,
+        "wrong": 8,
+        "missed": 40,
+        "coverage_errors": 0,
+        "conflicts_missed": 16,
+        "detected": 16,
+        "false_flags": 8,
+        "missed_differences": 16,
+        "same": 40,
+        "different": 32,
+        "absent": 32,
+        "multiple": 24
+      },
+      "current": {
+        "total": 128,
+        "correct": 128,
+        "rectangle_errors": 0,
+        "spurious": 0,
+        "wrong": 0,
+        "missed": 0,
+        "coverage_errors": 0,
+        "conflicts_missed": 0,
+        "detected": 32,
+        "false_flags": 0,
+        "missed_differences": 0,
+        "same": 40,
+        "different": 32,
+        "absent": 32,
+        "multiple": 24
+      },
+      "regressions": 0
+    },
     "wrapped_line_control": [[100, 130, 0, 2], [111, 119, 0, 0], [0, 210, 1, 0]],
     "doi_exercise": {
       "print_missing": 5,
@@ -5708,5 +5749,14 @@
     "baseline": "Remove the seven annotation rectangles and retain the printed text",
     "method": "Compare link targets on the same five rows with annotations present",
     "limits": "One controlled sheet with seven single-line boxes. No inference about DOI validity, prevalence or human review time."
+  },
+  "link_areas_scope": {
+    "checked": "2027-01-01",
+    "source": "https://pdfa.org/introducing-non-rectangular-links-to-pdf/",
+    "prior": "https://github.com/mozilla/pdf.js/issues/6811",
+    "unit": "Incorrect destination or coverage on 128 generated cases",
+    "baseline": "BylineScope 8af165c uses the enclosing Link rectangle",
+    "method": "Match PDF.js rectangular quadrilaterals individually with marked lines",
+    "limits": "Sixteen designs in eight layouts. No field frequency, DOI resolution, misconduct or human performance estimate."
   }
 }
