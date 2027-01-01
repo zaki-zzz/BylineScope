@@ -663,3 +663,13 @@ when the latter contains no digits. Keep uncertain entries for manual review.
 
 在 `(SICI)` 后断行的旧式编号仅在通过现有完整语法检查后合并。右括号后
 的编号或句点后的单个字母串也可能存在歧义。此时保留原文供核对。
+
+The reference form must not promote an unresolved fragment to a query by
+validating its shorter first line again. Keep the printed source visible
+for correction. Do not infer a DOI across a blank line or PDF page break.
+Only explicit edits can supply a lookup key for a held row. Preserve valid
+neighbouring entries, complete four-column input and the existing snapshot format.
+
+参考文献查询框保留待核片段的原文，不将截短的首行重新当作查询编号。
+空行与 PDF 换页隔开的片段不自动拼接。待核行由使用者补充查询字段后再查。
+相邻完整条目、四列输入和快照格式保持不变。
