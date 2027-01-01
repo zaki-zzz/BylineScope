@@ -2,6 +2,8 @@
 
 **在本机核对论文署名脚注，复算表格里的数字。** 点开一处差异，回到原文，看看舍入能否解释它。
 
+**[为什么 DOI 一栏留空？](REFERENCES.md#为什么-doi-一栏留空)** 试试两行示例。另取 60 份 PDF 离线导入，查询预览中的截短编号从 41 降至 0。完整编号也可能需要人工核对。
+
 **[断行后，证据会挂到另一篇论文吗？](PAPER-LINKS.md#中文)** 用已发表软件论文的 511 个链接片段复算。正确关联从 451 增至 477。看一个句点后的年份为什么还需要人工核对。[早期构造测试](DOI-TRIAL.md#中文)。
 
 **[六项准确率和汇总值相符吗？](https://zaki-zzz.github.io/BylineScope/drop.html#zh)** 修改一个数字，看看舍入能否解释六题的差距。[用公开计数复算 48 项检验](DROP.md#中文)，比较两种计算方向。
@@ -20,13 +22,13 @@
 
 **[荷语排名研究](https://zaki-zzz.github.io/BylineScope/#zh)** · 在荷语算例中，换 5 句标注就可能反转一对排名，同时反转 5 对至少要换 35 句。[查看条件与复算方法](SENTENCES.md#中文)。
 
-**[下载当前源码](https://github.com/zaki-zzz/BylineScope/archive/refs/heads/main.zip)** · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.1/BylineScope-v0.14.1-windows-x64.zip) · [试读示例 PDF](READER.md) · [English](README.md)
+**[下载当前源码](https://github.com/zaki-zzz/BylineScope/archive/refs/heads/main.zip)** · [下载 Windows x64 便携版](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.2/BylineScope-v0.14.2-windows-x64.zip) · [试读示例 PDF](READER.md) · [English](README.md)
 
 解压当前源码，打开 `index.html`，依次点「证据包 → 打开收到的证据包 → 试用证据关系图」。从虚构示例的差异项跳回原表，检查计算口径。单凭差异不能判断学术不端。
 
 [![虚构证据关系图，从表格差异追溯到原始行和附件](map-zh.png)](REVIEW.md)
 
-[通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.1/BylineScope-v0.14.1.zip) · [SHA-256 校验文件](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.14.1) · [学术诚信核查标准](INTEGRITY.md)
+[通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.2/BylineScope-v0.14.2.zip) · [SHA-256 校验文件](https://github.com/zaki-zzz/BylineScope/releases/tag/v0.14.2) · [学术诚信核查标准](INTEGRITY.md)
 
 [逐行看有 11 张表相容，加起来为什么一张都不行？](TYPED.md#中文说明) 在当前源码目录运行 `python typed_counts.py`，用 12 篇参赛论文核对候选计数。
 
@@ -71,7 +73,7 @@
 
 ### 1. 浏览器直接打开（无需安装 Python）
 
-1. 下载并完整解压[通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.1/BylineScope-v0.14.1.zip)（或克隆本仓库）。
+1. 下载并完整解压[通用版 ZIP](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.2/BylineScope-v0.14.2.zip)（或克隆本仓库）。
 2. 双击打开 **`index.html`**，直接体验内置虚构案例（全程 0 外部请求）：
    - **本机 PDF 署名追查**：在首页「读取本机 PDF 首页核对署名」点 **试读虚构 PDF**，按顺序点选三位作者姓名，再点 **查看署名证据 →**（[READER.md](READER.md)）。
    - **离线全球机构目录**：点击 **全球机构与实验室**，断网检索 149,903 家机构（含中国 34 个省级与港澳台快捷筛选及 Wikidata 中文检索名），查看上下级关系并导出 CSV/JSON（[ATLAS.md](ATLAS.md)）。
@@ -79,7 +81,7 @@
 
 ### 2. 启动本机服务（联网查公开书目 + Poppler 表格复算）
 
-- **Windows x64 便携版**：解压 [BylineScope-v0.14.1-windows-x64.zip](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.1/BylineScope-v0.14.1-windows-x64.zip) 到新的本机目录，双击 **`start.cmd`**（已内置 CPython 运行时；需要 PDF 表格复算时双击 [`install-pdf.cmd`](PDF-TOOLS.md) 选装固定校验的便携 Poppler，详见 [WINDOWS.md](WINDOWS.md)）。
+- **Windows x64 便携版**：解压 [BylineScope-v0.14.2-windows-x64.zip](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.2/BylineScope-v0.14.2-windows-x64.zip) 到新的本机目录，双击 **`start.cmd`**（已内置 CPython 运行时；需要 PDF 表格复算时双击 [`install-pdf.cmd`](PDF-TOOLS.md) 选装固定校验的便携 Poppler，详见 [WINDOWS.md](WINDOWS.md)）。
 - **macOS / Linux / 通用源码版**：需要 Python 3.11+（仅用标准库，无需 `pip`）；表格复算需安装 [Poppler](https://poppler.freedesktop.org/)（确保命令行可运行 `pdftotext` 与 `pdftoppm`）：
 
 ```sh

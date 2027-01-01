@@ -75,3 +75,45 @@ Requests are sequential and identical lookup keys are reused within one run. Rat
 [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) · [Crossref rate limits](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/) · [Crossref query examples](https://www.crossref.org/documentation/retrieve-metadata/rest-api/tips-for-using-the-crossref-rest-api/)
 
 已有项目包括 [Bib-Hallucination-Checker](https://github.com/TUM-AVS/Bib-Hallucination-Checker) 和 [citation-audit](https://github.com/mmobarakhossen/citation-audit)。本模块侧重将 DOI 对照、可选择的题名检索和本机字段比较分开记录。
+
+## Why does a DOI stay blank?
+
+Open `index.html#references`, paste these fictional lines, and select **提取条目** (extract entries).
+
+```text
+References
+[1] https://doi.org/10.1234/j.
+2024
+[2] https://doi.org/10.1234/next
+```
+
+The first line might end with sentence punctuation followed by a page number. It might also continue a DOI. Keep the first row for review. Only the second identifier should appear in the preview. Check the printed source before filling the first DOI. Enabling title search for the batch leaves the held row out of the query. A manual title edit can make it eligible. Turn off title search when you only want DOI queries.
+
+### Browser test, 2027-01-01
+
+[Offline receipts and optional rerun](https://github.com/zaki-zzz/BylineScope/releases/download/v0.14.2/BylineScope-Preview-0.14.2.zip) · [Fix and CI](https://github.com/zaki-zzz/BylineScope/pull/34) · [Earlier fragment test](PAPER-LINKS.md)
+
+[PDFx](https://github.com/metachris/pdfx) extracts links and [GROBID](https://github.com/grobidOrg/grobid) parses scholarly references. This test follows a printed resolver link into the editable field and query preview. In v0.14.1 a rejected token could reappear as a shorter identifier when the form used its printed prefix as a fallback.
+
+We fixed the form and test harness before retrieving papers 221–280 in the [previous ordering](PAPER-LINKS.md). All 60 [JOSS PDFs](https://github.com/openjournals/joss-papers/tree/5321f6481ffc95e0a8165565d08119100ca77108) loaded locally in Windows Edge 159 with PDF.js 6.5.438. PyMuPDF identified 1,054 groups by document, page and resolver URI. We excluded 261 links back to the host paper, 156 with missing or different printed resolver strings and 3 unsupported targets. The remaining 634 positions in 43 papers represent 604 distinct identifiers.
+
+For each position we searched the imported source rows of that document for the complete printed URL, ignoring case and whitespace but checking token boundaries. We required one occurrence, an unshared row and no repeated target. The app does not expose a page coordinate in the draft.
+
+| Outcome at a labelled position | v0.14.1 | v0.14.2 |
+| --- | ---: | ---: |
+| Complete DOI proposed | 452 | 452 |
+| Strict prefix proposed | 41 | 0 |
+| Complete field blocked by validation | 1 | 0 |
+| Empty field held for review | 0 | 42 |
+| Full URL absent from a source row | 81 | 81 |
+| Ambiguous row assignment | 59 | 59 |
+
+All 41 short previews in 25 papers became review rows. One older identifier containing angle brackets lost its prefilled text. Its query was already blocked. In a separate check, 79 correctly proposed host identifiers followed by a period and a page number now need manual review too. Results measure draft lookups in these files. Crossref received no queries, and positions with missing source URLs may still have a DOI elsewhere.
+
+## 为什么 DOI 一栏留空
+
+在「参考文献」中粘贴上面的虚构示例，点「提取条目」。第一条末尾的句点和下一行的 2024 既可能属于 DOI，也可能是句号和页码。预览中应只列第二条。先看原文再补全第一条。仅勾选题名查询不会发出待核行的推测题名，手动编辑题名后可以重新选择查询。
+
+2027 年 1 月 1 日固定修复代码和测试方法后，另取 60 份 JOSS 论文，在 Edge 中通过文件选择器逐篇离线导入。43 份提供 634 个符合条件的印刷链接位置。两个版本均有 452 个完整编号进入预览。25 份文档中的 41 个截短编号全部改为人工核对。另有一个旧式完整编号不再预填，旧版也阻止了它的查询。81 处在原文行中找不到完整网址，59 处无法唯一定位。
+
+另测本篇 DOI 后接句点和独立页码的行，79 个原本正确的查询也被暂缓。以上数字描述预览，未向 Crossref 发出查询。下载上方对照包，解压后运行 `python -IBS Verify.py`，可用 Python 3.10 以上版本复算记录。
