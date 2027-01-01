@@ -36,7 +36,9 @@ test("one tight link around two lines can have its centre in the gap",()=>{
   assert.deepEqual(result,covered?{doi:expected.doi,covered}:{state:"absent"});
  }
  assert.deepEqual(destination([wrapped],view,lines),expected);
- assert.deepEqual(destination([{...wrapped,quadPoints:[10,110,30,110,10,100,30,100]}],view,lines),{state:"absent"});
+ assert.deepEqual(destination([{...wrapped,quadPoints:[10,110,30,110,10,100,30,100]}],view,lines),
+  {doi:expected.doi,covered:1});
+ assert.deepEqual(destination([{...wrapped,quadPoints:[10,119,30,119,10,111,30,111]}],view,lines),{state:"absent"});
  assert.deepEqual(destination([link([0,100,600,130])],view,lines),{state:"absent"});
  assert.deepEqual(destination([link([10,100,210,170])],view,[lines[0],{...lines[1],y:160}]),{state:"absent"});
  assert.deepEqual(destination([link([210,130,10,100])],view,lines.slice().reverse()),expected);
@@ -172,4 +174,46 @@ test("classic script needs neither the DOM nor a PDF.js global",()=>{
  const browser=require("node:vm").runInNewContext(script+"\nBrowserLines",{});
  const data={items:[run("联",20,500),run("系",42,500)],styles};
  assert.equal(JSON.stringify(browser.read(data,view)),JSON.stringify(read(data,view)))
+});
+
+test("explicit link regions leave gaps and preserve conflicting destinations",()=>{
+ const {destination}=require("./browser_lines.js");
+ const view={transform:[1,0,0,-1,0,200]};
+ const lines=[120,100,80].map(y=>({x:40,y,w:90,h:10}));
+ const area=y=>[40,y,130,y,40,y-10,130,y-10];
+ const raw={subtype:"Link",url:"https://doi.org/10.5555/example",rect:[40,70,130,120]};
+ const a={...raw,quadPoints:Float32Array.from([...area(80),...area(80),...area(120)])};
+ assert.deepEqual(destination([a],view,lines),{doi:"10.5555/example",covered:2});
+ assert.deepEqual(destination([a],view,[lines[1]]),{state:"absent"});
+ const other={...raw,url:"https://doi.org/10.5555/other",quadPoints:area(80)};
+ for(const values of [[a,other],[other,a]])assert.deepEqual(destination(values,view,lines),{state:"multiple"});
+ const turned=[{x:70,y:40,w:10,h:90}];
+ assert.equal(destination([a],{transform:[0,1,1,0,0,0]},turned).covered,1);
+ const corrupt={...other,quadPoints:area(80).concat(area(80).fill(10))};
+ for(const values of [[a,corrupt],[corrupt,a]])assert.deepEqual(destination(values,view,lines),{state:"unreadable"});
+ for(const quadPoints of [[],[1,2,3],area(80).concat([1]),area(80).fill(1),[...area(80).slice(0,7),91],
+     area(80).map(String),[null,80,130,80,null,70,130,70]]){
+  assert.deepEqual(destination([{...raw,quadPoints}],view,lines),{state:"unreadable"});
+ }
+});
+
+test("a repeated point off the selected line cannot suppress or add link evidence",()=>{
+ const {destination}=require("./browser_lines.js");
+ const view={transform:[1,0,0,1,0,0]},lines=[{x:10,y:100,w:70,h:10}];
+ const link=(name,rect)=>({subtype:"Link",url:"https://doi.org/10.5555/"+name,rect});
+ const local=link("local",[10,100,80,110]);
+ const other=link("other",[20,41,80,53]),point=link("other",[0,0,0,0]);
+ for(const pair of [[other,point],[point,other]]){
+  assert.deepEqual(destination(pair,view,lines),{state:"absent"});
+  assert.deepEqual(destination([local,...pair],view,lines),{doi:"10.5555/local",covered:1});
+  assert.deepEqual(destination([...pair,local,link("other",local.rect)],view,lines),{state:"multiple"});
+ }
+ const bad={state:"unreadable"};
+ for(const rect of [[10,100,10,100],[35,103,35,103],[0,1,0,7],[0,1,7,1],[0,0,NaN,0]]){
+  assert.deepEqual(destination([local,other,link("other",rect)],view,lines),bad);
+ }
+ assert.deepEqual(destination([local,point],view,lines),bad);
+ assert.deepEqual(destination([local,point,point],view,lines),bad);
+ assert.deepEqual(destination([local,point,{...other,subtype:"Text"}],view,lines),bad);
+ assert.deepEqual(destination([local,point,link("OTHER",other.rect)],view,lines),bad);
 });

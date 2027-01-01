@@ -768,3 +768,28 @@ the hash event. Check the rendered language and the selected row together
 before reading the translated controls. The counts are language independent.
 
 切换语言后同时核对页面语言和选中行，确认译文已显示。两种语言的读数应一致。
+
+## Explicit link areas · 2027-01-01
+
+When PDF.js provides explicit rectangular Link quadrilaterals, test each
+area separately against the marked lines. Ignore the space between areas.
+Count a line once, even for repeated areas. Preserve competing destinations.
+A broad enclosing rectangle cannot fill a gap. Keep the two-line shortcut
+for links without quadrilaterals. Reject malformed coordinate groups instead
+of guessing a target. The unit remains a line with a visible destination.
+
+PDF.js 给出分开的矩形链接区域时，逐块核对标记行。区域之间的空隙不算链接。
+同一行重复覆盖只计一次。保留不同目标之间的冲突。仅当链接没有分块时才应用
+紧贴两行的规则。分块坐标异常时保留待核状态。仍按行计数。
+
+A point-sized link outside all selected lines may be ignored only when
+its exact URL also has a nonempty rectangular link on that page. The point
+never contributes coverage. Keep a point on a selected line, an isolated
+point or a zero-width or zero-height segment unresolved.
+
+面积为零的点不计作链接覆盖。只有该点位于所有标记行之外且同页另有完全
+相同网址的普通有效矩形时才忽略它。压线点、孤立点、零宽或零高的线段仍待核对。
+
+Check every recognized DOI area before reporting a conflict. A malformed
+area takes precedence over conflicting targets in either annotation order.
+先检查所有可识别的 DOI 区域。遇到异常坐标时优先报告无法读取，与链接顺序无关。
