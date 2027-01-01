@@ -117,11 +117,12 @@ window.BrowserPdf=(()=>{
    return {pages,notes,truncated:doc.numPages>160,layoutPartial:notes.length>0}
   })
  }
- async function raster(file,n,signal){
+ async function raster(file,n,signal,withLines=false){
   return run(file,signal,async(doc,lib)=>{
    if(!Number.isInteger(n)||n<1||n>doc.numPages)throw error("page");
-   const page=await doc.getPage(n);
-   return {...await render(page,dimension(page),lib),page:n}
+   const page=await doc.getPage(n),view=dimension(page);
+   const boxes=withLines?await layout(page,view):{};
+   return {...await render(page,view,lib),...boxes,page:n}
   })
  }
  async function front(file,signal){

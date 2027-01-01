@@ -17,6 +17,23 @@
 #referencePanel .refDiff {color:#955006;font-weight:650}
 #referencePanel [hidden]{display:none}
 #refRows button{padding:5px 12px;font-size:14px}
+#refRows .refOrigin{color:var(--zz-accent-ink);min-height:44px;border-color:var(--zz-border-strong)}
+#refSheet{width:min(1040px,95vw);max-height:90vh;max-width:95vw;overflow:auto;box-sizing:border-box;
+  background:var(--zz-bg-stone);color:var(--zz-ink);border:1px solid var(--zz-border-strong);border-radius:8px;
+  padding:0 14px 10px;font-variant-numeric:tabular-nums}
+#refSheet .refActions{position:sticky;top:0;margin:0;padding:10px 0;background:var(--zz-bg-stone);
+  border-bottom:1px solid var(--zz-border)}
+#refSheet .refActions b{margin-right:auto}
+#refSheet button{min-height:44px;font-size:14px}
+#refSheet .refDigest{overflow-wrap:anywhere;font:12px/1.6 Consolas,monospace;color:var(--zz-ink-muted)}
+#refSheet .refViewport{overflow:auto;background:#fff;border:1px solid var(--zz-border)}
+#refSheet canvas{display:block;width:100%;height:auto;margin:auto}
+#refSheet .refDetail canvas{width:auto;max-width:none}
+#refSheet button:focus-visible,#refRows .refOrigin:focus-visible,#refSheet .refViewport:focus-visible{outline:3px solid var(--zz-focus);outline-offset:2px}
+@media(max-width:540px){
+ #refSheet .refActions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #refSheet button{padding:4px 6px;line-height:1.25}
+}
 #refPreview{padding:10px 0}
 #refPreview ol{margin:6px 0;padding-left:24px}
 #refStatus{margin-top:12px}

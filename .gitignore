@@ -46,3 +46,5 @@ review-*.md
 !/evidence/matrices/sources.json
 !/evidence/matrices/truthful_qa.json
 !/evidence/drop.json
+!/evidence/printed-location.json
+!/evidence/printed-pages.pdf

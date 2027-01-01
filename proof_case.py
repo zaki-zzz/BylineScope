@@ -4,6 +4,7 @@ import csv
 import json
 from collections import Counter
 import benchmark
+import printed_location
 import fixed_outputs
 import rank_changes
 import rank_orders
@@ -340,7 +341,7 @@ def replay():
                 subrankings=subrankings.replay(), panel_page=panel_control(),
                 paired_reports=paired_control(), joint_reports=joint_control.control(),
                 digit_edits=joint_digits.replay(), matrices=matrices,
-                published_drop=drop_study.replay())
+                published_drop=drop_study.replay(), printed_location=printed_location.replay())
 
 
 if __name__ == "__main__":

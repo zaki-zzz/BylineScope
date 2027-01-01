@@ -2,6 +2,8 @@
 
 **Check author footnotes and table arithmetic in a paper, right on your computer.** Trace a finding to the source line and see whether rounding could explain the difference.
 
+**[Which page did this DOI come from?](PRINTED.md)** Open two identical citations on different pages. Try the offline PDF in the source checkout and replay the results from 99 papers.
+
 **[Why does one DOI stay blank?](REFERENCES.md#why-does-a-doi-stay-blank)** Try a two-line example. On 60 additional PDFs, shortened lookup previews fell from 41 to zero. [See which complete identifiers also need review.](REFERENCES.md#browser-test-2027-01-01)
 
 **[When does a line break point to the wrong paper?](PAPER-LINKS.md)** Replay 511 link fragments from published software papers. Correct attachments rose from 451 to 477. See why a period followed by a year can still require a manual check. [Earlier synthetic test](DOI-TRIAL.md).

@@ -26,7 +26,7 @@
   const opt=pin("refTitles",node("input")), run=pin("refRun",do46("核对本批文献",()=>submit(false),"go"));
   const next=do46("下一批",()=>move(1)), prev=do46("上一批",()=>move(-1)), count=node("b");
   const paging=bar(prev,count,next), notes=node("p","","caption"), workspace=node("div"), rules=node("article");
-  let batches=[], at=0, ticket=0, working=false;
+  let batches=[], at=0, ticket=0, working=false, original=null, reading=null;
   const current=()=>batches[at] || [];
 
   text.placeholder="每行一条，或粘贴含 [1]、[2] 等编号的参考文献。\n也支持四列，用制表符分隔 DOI、题名、作者、年份。";
@@ -57,24 +57,32 @@
   function entry(row,raw=""){
     return {data:{doi:"",title:"",author:"",year:"",...row},raw}
   }
-  function draft(raw){
-    const clean=raw.replace(marker,"").trim();
+  function draft(raw,positions){
+    const unmarked=raw.replace(marker,"").trimStart(), clean=unmarked.trimEnd();
+    const skipped=positions?raw.slice(0,raw.length-unmarked.length).split("\n").length-1:0;
     // A rejected token can look like a valid shorter DOI. Never promote
     // its printed value to a lookup key. Scan unrelated lines separately.
-    const found=[], tails=[];
+    const found=[], tails=[], places=[];
     const lines=clean.split("\n");
     for(let i=0;i<lines.length;i++){
       const start=i;
       while(i+1<lines.length&&CitationDoi.continues(lines[i].trimEnd(),lines[i+1].trim()))i++;
       const parsed=CitationDoi.scan(lines.slice(start,i+1).join("\n"));
       const gap=lines[i+1]===""&&CitationDoi.continues(lines[i].trimEnd(),lines[i+2]?.trim());
-      for(const token of parsed.tokens)found.push(gap?"":token.doi);
+      for(const token of parsed.tokens){
+        const doi=gap?"":token.doi;
+        found.push(doi);
+        if(!doi&&positions){
+          const lines=positions.slice(start+skipped,i+skipped+(gap?3:1)).filter(Boolean);
+          places[found.length-1]=lines
+        }
+      }
       // A standalone numeric continuation is not evidence of publication year.
       tails.push(parsed.tokens.some(t=>!t.doi)&&start<i?CitationDoi.scan(lines[start]).tail:parsed.tail);
       if(gap)i+=2
     }
-    const held=()=>({...entry({},raw),review:true});
-    if(found.length>1)return found.map(doi=>doi?entry({doi},raw):held());
+    if(found.length>1)return found.map((doi,i)=>doi?entry({doi},raw):
+      {...entry({},raw),review:true,places:places[i]});
     const tail=tails.join(" ").replace(/\s+/g," ").trim();
     const date=tail.match(/\b(?:18|19|20)\d{2}(?=[a-z]?[).,;:\s]|$)/i);
     const quoted=tail.match(/["“《]([^"”》]+)["”》]/);
@@ -86,10 +94,10 @@
     }
     if(!title && !date && !found.length)title=tail;
     const result=entry({doi:found[0]||"",title:title.trim(),year:date?.[0]||""},raw);
-    if(found[0]==="")result.review=true;
+    if(found[0]===""){result.review=true;result.places=places[0]}
     return [result]
   }
-  function parseText(s,pdf){
+  function parseText(s,pdf,positions){
     const lines=s.replace(/^\uFEFF/,"").replace(/\u00ad/g,"").replace(/\f/g,"\n\n").split(/\r\n?|\n/);
     const start=lines.findIndex(l=>heading.test(l));
     const body=lines.slice(start+1);
@@ -105,16 +113,20 @@
     }
     const grouped=[], numbered=linesOnly.some(l=>marker.test(l));
     let gap=false;
-    for(const line of section){
+    for(const [offset,line] of section.entries()){
       if(!line.trim()){gap=true;continue}
+      const pos=positions?.[start+1+offset];
       const previous=grouped.at(-1);
-      if(previous&&(numbered?!marker.test(line):CitationDoi.continues(previous.at(-1).trimEnd(),line.trim()))){
-        if(gap)previous.push("");
-        previous.push(line)
-      }else if(!numbered||marker.test(line)||/10\.\d{4,9}(?:\/|%2f)/i.test(line))grouped.push([line]);
+      if(previous&&(numbered?!marker.test(line):CitationDoi.continues(previous.text.at(-1).trimEnd(),line.trim()))){
+        if(gap){previous.text.push("");previous.positions?.push(null)}
+        previous.text.push(line);
+        previous.positions?.push(pos)
+      }else if(!numbered||marker.test(line)||/10\.\d{4,9}(?:\/|%2f)/i.test(line)){
+        grouped.push({text:[line],positions:positions?[pos]:null})
+      }
       gap=false
     }
-    let items=grouped.flatMap(g=>draft(g.join("\n")));
+    let items=grouped.flatMap(g=>draft(g.text.join("\n"),g.positions));
     let hint=start>=0?"从参考文献标题后提取。":"未找到独立的参考文献标题。";
     if(pdf && !numbered){
       items=items.filter(x=>x.data.doi||x.review);
@@ -174,13 +186,87 @@
     run.disabled=working||!live||!valid||!n;
     run.textContent="核对本批文献（"+n+" 条可查询）"
   }
+  function closeSource(){
+    if(!reading)return;
+    const {controller,sheet}=reading;
+    reading=null;
+    controller.abort();
+    sheet.close();
+    sheet.remove()
+  }
+  async function inspect(n,marks){
+    closeSource();
+    const source=original, controller=new AbortController();
+    const sheet=pin("refSheet",node("dialog")), content=node("div");
+    const title=node("b","原文第 "+n+" 页 / Page "+n);
+    sheet.setAttribute("aria-label",title.textContent);
+    const close=do46("关闭 / Close",closeSource);
+    const actions=bar(title,close);
+    const info=node("p","正在本机渲染… / Rendering locally…","caption");
+    info.setAttribute("role","status");
+    sheet.append(actions,info,content,node("p","SHA-256 "+source.sha256,"refDigest"));
+    panel.append(sheet);
+    reading={controller,sheet};
+    sheet.addEventListener("close",()=>{if(reading?.sheet===sheet)closeSource()});
+    sheet.showModal();
+    try{
+      const page=await BrowserPdf.raster(source.file,n,controller.signal,true);
+      if(controller.signal.aborted)return;
+      if(page.sha256!==source.sha256||page.page!==n){
+        info.textContent="文件或页码不一致，请重新导入。 / File or page changed. Import again.";
+        return
+      }
+      const image=new Image();
+      image.src=page.image;
+      await image.decode();
+      if(controller.signal.aborted)return;
+      const boxes=marks.map(m=>page.lines[m.index]);
+      const aligned=boxes.length>0&&boxes.every((box,i)=>box&&box.text===marks[i].text);
+      const canvas=node("canvas");
+      canvas.setAttribute("aria-label",title.textContent);
+      content.className="refViewport";
+      content.tabIndex=0;
+      content.setAttribute("role","region");
+      content.setAttribute("aria-label","原页图像 / Source image");
+      const ctx=canvas.getContext("2d");
+      let whole=!aligned, marked=aligned;
+      function draw(){
+        // Keep detail at its native raster size even on narrow screens.
+        const left=whole?0:Math.max(0,Math.min(...boxes.map(b=>b.x))-18);
+        const right=whole?page.width:Math.min(page.width,Math.max(...boxes.map(b=>b.x+b.w))+18);
+        const top=whole?0:Math.max(0,Math.min(...boxes.map(b=>b.y))-36);
+        const end=whole?page.height:Math.min(page.height,Math.max(...boxes.map(b=>b.y+b.h))+36);
+        content.classList.toggle("refDetail",!whole);
+        canvas.width=right-left;canvas.height=end-top;
+        ctx.drawImage(image,-left,-top);
+        if(marked)for(const b of boxes){
+          ctx.strokeStyle="#155e4b";ctx.lineWidth=3;
+          ctx.strokeRect(b.x-left-2,b.y-top-2,b.w+4,b.h+4)
+        }
+      }
+      if(aligned){
+        const toggle=do46("整页 / Full page",()=>{
+          whole=!whole;toggle.textContent=whole?"局部 / Detail":"整页 / Full page";draw()
+        });
+        const mark=do46("隐藏标框 / Hide marks",()=>{
+          marked=!marked;mark.textContent=marked?"隐藏标框 / Hide marks":"显示标框 / Show marks";draw()
+        });
+        actions.append(toggle,mark);
+        info.textContent="已定位 "+boxes.length+" 行，标框仅指示原行。 / "+boxes.length+(boxes.length===1?" line":" lines")+" marked for review."
+      }else info.textContent="行位置未对齐，请核对整页。 / Lines differ. Check the full page.";
+      draw();content.append(canvas)
+    }catch{
+      if(!controller.signal.aborted)info.textContent="无法显示此页，请核对原文件。 / Open the original file to check this page."
+    }
+  }
   function invalidate(){
+    closeSource();
     ++ticket;working=false;
     status.textContent="";report.replaceChildren()
   }
   function redraw(){
     rows.replaceChildren();
-    current().forEach(({data,raw,review},i)=>{
+    current().forEach(({data,raw,review,places},i)=>{
       const row=node("article"), grid=node("div","","refGrid");
       const remove=do46("移除",()=>{
         invalidate();opt.checked=false;
@@ -189,7 +275,12 @@
         redraw()
       });
       remove.setAttribute("aria-label","移除第 "+(i+1)+" 条");
-      row.append(bar(node("b","文献 "+(i+1)),remove));
+      const buttons=bar(node("b","文献 "+(i+1)),remove);
+      if(original&&places)for(const n of new Set(places.map(m=>m.page))){
+        buttons.append(do46("查看第 "+n+" 页 / Page "+n,
+          ()=>inspect(n,places.filter(m=>m.page===n)),"refOrigin"))
+      }
+      row.append(buttons);
       if(raw)row.append(node("p",raw,"refSource"));
       for(const k of fields){
         const field=node("input");
@@ -222,16 +313,27 @@
     rows.lastChild.querySelector("input").focus()
   }
   function reset(keepText=false){
-    invalidate();batches=[];at=0;opt.checked=false;
+    invalidate();batches=[];at=0;opt.checked=false;original=null;
     if(!keepText)text.value="";
     file.value="";
     notes.textContent="每批至多 12 条，带文字层的 PDF 可离线读取。切换批次或编辑条目前请先保存已有报告。 Open a searchable PDF offline. Review up to 12 entries per batch.";
     redraw()
   }
-  function ingest(source,pdf,truncated=false,partial=false){
+  function ingest(source,pdf,truncated=false,partial=false,doc=null){
     reset(true);
     if(source.length>4400000){notes.textContent="内容过长。请仅粘贴文末参考文献。";return}
-    const {items,hint}=parseText(source,pdf);
+    // Keep a parallel map through the two newlines at each page boundary.
+    // Do not locate references by searching for their text after grouping.
+    let positions=null;
+    if(doc&&/^[a-f0-9]{64}$/.test(doc.sha256)&&doc.pages.every(p=>!p.includes("\f")&&!p.endsWith("\r"))){
+      original={file:doc.file,sha256:doc.sha256};
+      positions=[];
+      doc.pages.forEach((page,i)=>{
+        if(i)positions.push(null);
+        page.split(/\r\n?|\n/).forEach((text,index)=>positions.push({page:i+1,index,text}))
+      })
+    }
+    const {items,hint}=parseText(source,pdf,positions);
     for(let i=0;i<items.length;i+=MAX)batches.push(items.slice(i,i+MAX));
     notes.textContent=hint+" 共提取 "+items.length+" 条。"+
       (truncated?"PDF 提取达到页数上限，文末可能缺失。":"")+(partial?"文字框不完整，请检查原件。 Check original layout. ":"")+
@@ -253,7 +355,8 @@
       notes.textContent="正在本机提取… / Extracting locally…";
       if(pdf){
         const result=await window.extractText50(f);
-        if(code===ticket)ingest(result.pages.join("\f"),true,result.truncated,result.layoutPartial)
+        if(code===ticket)ingest(result.pages.join("\f"),true,result.truncated,result.layoutPartial,
+          {file:f,pages:result.pages,sha256:result.sha256})
       }else{
         const source=await f.text();
         if(code===ticket){text.value=source;ingest(source,false)}
