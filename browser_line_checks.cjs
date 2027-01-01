@@ -24,6 +24,29 @@ test("the link evidence follows only the marked rows, even when the print differ
  assert.deepEqual(destination([a],view,[{...lines[0],x:300}]),{state:"absent"});
 });
 
+test("one tight link around two lines can have its centre in the gap",()=>{
+ const {destination}=require("./browser_lines.js");
+ const lines=[{x:10,y:100,w:200,h:10},{x:10,y:120,w:200,h:10}];
+ const view={transform:[1,0,0,1,0,0]};
+ const link=(rect,id="abc")=>({subtype:"Link",rect,url:"https://doi.org/10.1234/"+id});
+ const wrapped=link([10,100,210,130]),expected={doi:"10.1234/abc",covered:2};
+ const control=require("./evidence/claim.json").expected.wrapped_line_control;
+ for(const [lo,hi,,covered] of control){
+  const result=destination([link([10,lo,210,hi])],view,lines);
+  assert.deepEqual(result,covered?{doi:expected.doi,covered}:{state:"absent"});
+ }
+ assert.deepEqual(destination([wrapped],view,lines),expected);
+ assert.deepEqual(destination([{...wrapped,quadPoints:[10,110,30,110,10,100,30,100]}],view,lines),{state:"absent"});
+ assert.deepEqual(destination([link([0,100,600,130])],view,lines),{state:"absent"});
+ assert.deepEqual(destination([link([10,100,210,170])],view,[lines[0],{...lines[1],y:160}]),{state:"absent"});
+ assert.deepEqual(destination([link([210,130,10,100])],view,lines.slice().reverse()),expected);
+ for(const rect of [[10,111,210,119],[0,0,600,230],[0,0,600,210],[10,100,210,160]]){
+  assert.deepEqual(destination([link(rect)],view,lines),{state:"absent"});
+ }
+ assert.deepEqual(destination([wrapped],view,[lines[0],{...lines[1],x:220}]),{state:"absent"});
+ assert.deepEqual(destination([wrapped,link([10,100,210,110],"other")],view,lines),{state:"multiple"});
+});
+
 test("the continuation link can be thinner than half a text line",()=>{
  const {destination}=require("./browser_lines.js");
  const lines=[{x:90,y:0,w:500,h:32},{x:90,y:26,w:70,h:32}];

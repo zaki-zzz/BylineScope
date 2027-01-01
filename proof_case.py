@@ -271,6 +271,20 @@ def paired_control():
                 discrete_false_rejects=len(set(exact) - accepted))
 
 
+def wrapped_line_control():
+    """Vertical slice only. Both lines share the same width as each synthetic link."""
+    lines = [(100, 110), (120, 130)]
+    results = []
+    for lo, hi in [(100, 130), (111, 119), (0, 210)]:
+        individual = sum(lo * 2 <= a + b <= hi * 2 and a * 2 <= lo + hi <= b * 2
+                         for a, b in lines)
+        # The lines are ten pixels high with a ten-pixel gap.
+        tight = abs(lo - 100) <= 5 and abs(hi - 130) <= 5
+        revised = 2 if tight else individual if hi - lo <= 20 else 0
+        results.append([lo, hi, individual, revised])
+    return results
+
+
 def replay():
     data = json.loads(Path("evidence/means.json").read_bytes())
     flags = outside = misses = injected = 0
@@ -343,6 +357,7 @@ def replay():
                 paired_reports=paired_control(), joint_reports=joint_control.control(),
                 digit_edits=joint_digits.replay(), matrices=matrices,
                 published_drop=drop_study.replay(), printed_location=printed_location.replay(),
+                wrapped_line_control=wrapped_line_control(),
                 doi_destinations=doi_destinations.replay())
 
 
