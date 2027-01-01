@@ -22,20 +22,41 @@ const CitationDoi=(()=>{
  }
  // PDF text extraction can put the SICI item number on the next line.
  const wrapped=/(10\.\d{4,9}(?:\/|%2f)[^\s<>"，。；、【】]{1,510})\s+(?=(?:<|%3c)[a-z0-9.:%-]{1,96}(?:::|%3a%3a))/ig;
- function continues(previous,line){
-  const last=previous.slice(-525).match(/\S+$/)?.[0];
-  if(!last)return false;
+ function joinable(last,line){
+  if(/\/\(SICI\)$/i.test(last))return legacy.test(key(last+line,true));
+  const numbered=/^[a-z0-9][a-z0-9.-]{0,120}\(\d{1,6}\)[a-z0-9-]{1,120}[.,;]?$/i;
+  if(/^https?:\/\/(?:dx\.)?doi\.org\/10\.$/i.test(last)){
+   const suffix=line.match(/^\d{4,9}\/(\S+)$/)?.[1];
+   return !!suffix&&(/^[a-z0-9][a-z0-9._+%/:-]{0,495}[,;]?$/i.test(suffix)||numbered.test(suffix))
+  }
   if(/^(?:<|%3c)/i.test(line))return (last+" "+line.slice(0,105)).search(wrapped)!==-1;
   if(/^-\d{1,32}$/.test(line))return /\b10\.\d{4,9}(?:\/|%2f)[a-z0-9._+/-]+$/i.test(last);
   // Require a standalone suffix. A second DOI starts a new token.
-  return /\b10\.\d{4,9}(?:\/|%2f)(?:[^\s，。；、【】]*[-/])?$/i.test(last)&&
-   !/^10\.\d{4,9}(?:\/|%2f)/i.test(line)&&/^[a-z0-9][a-z0-9._+%/-]{0,510}[.,;]?$/i.test(line)
+  if(!/\b10\.\d{4,9}(?:\/|%2f)(?:[^\s，。；、【】]*[-/])?$/i.test(last)||
+     /^10\.\d{4,9}(?:\/|%2f)/i.test(line))return false;
+  return /^[a-z0-9][a-z0-9._+%/-]{0,510}[.,;]?$/i.test(line)||numbered.test(line)
  }
+ // Keep a possible continuation in the original entry in both the map and CV.
+ // A page number and a numeric suffix can look identical after a period.
+ function boundary(previous,line){
+  const last=previous.slice(-525).match(/\S+$/)?.[0];
+  if(!last||!line)return "";
+  if(joinable(last,line))return "join";
+  if(line.length>512||!/\b10\.\d{4,9}(?:\/|%2f)\S+$/i.test(last))return "";
+  if(/^10\.\d{4,9}(?:\/|%2f)/i.test(line))return "";
+  if(/\)$/.test(last)&&/^\d+(?:%3c|<|-)/i.test(line))return "review";
+  if(/[._]$/.test(last)&&/^[a-z0-9][a-z0-9._+%/-]*[.,;]?$/i.test(line))return "review";
+  return ""
+ }
+ function continues(previous,line){return !!boundary(previous,line)}
  function scan(text,cv=false){
+  let ambiguous=false;
   if(text.includes("\n")){
    const lines=[];
    for(const line of text.split(/\r?\n/)){
-    if(lines.length&&continues(lines.at(-1).trimEnd(),line.trim())){
+    const action=lines.length&&boundary(lines.at(-1).trimEnd(),line.trim());
+    if(action==="review")ambiguous=true;
+    if(action==="join"){
      lines[lines.length-1]=lines.at(-1).trimEnd()+line.trim()
     }else lines.push(line)
    }
@@ -53,7 +74,7 @@ const CitationDoi=(()=>{
     const extra=value.split(b).length-value.split(a).length;
     for(let i=0;i<extra&&value.endsWith(b);i++)value=value.slice(0,-1)
    }
-   tokens.push({value,doi:key(value,true)});
+   tokens.push({value,doi:ambiguous?"":key(value,true)});
    return " "+rest
   });
   return {tokens,tail}

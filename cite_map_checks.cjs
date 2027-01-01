@@ -102,6 +102,69 @@ test("ambiguous, title-only, unavailable and inconsistent records cannot import 
  const malformed=snapshot();malformed.rows[0].checks={...checks,title:"different"};
  assert.equal(state(malformed),"unverified")
 });
+test("a resolver can break after 10. without making a list item a DOI",()=>{
+ for(const resolver of ["https://doi.org/","http://dx.doi.org/"]){
+  const line=resolver+"10.\n   1234/part.05";
+  const r=parse("Study [1].\nReferences\n[1] "+line,{snapshot:snapshot("10.1234/part.05")});
+  assert.equal(r.summary.attached,1);
+  assert.deepEqual(r.entries[0].dois,["10.1234/part.05"]);
+  assert.equal(r.entries[0].text,"[1] "+line);
+  assert.equal(r.entries[0].endLine,4)
+ }
+ for(const text of ["10.\n2024/05","https://doi.org/10.\n\n2024/05","https://doi.org/10.\f2024/05",
+                   "https://doi.org/10.\n2024/05 Another field","https://example.org/10.\n2024/05"]){
+  assert.equal(parse("Study [1].\nReferences\n[1] "+text,{snapshot:snapshot("10.2024/05")}).summary.attached,0)
+ }
+});
+test("numeric line after a suffix period can be either a page or part of the identifier",()=>{
+ for(const [part,rest] of [["part.","2024"],["part.","2020.108046"],["j.","t.2023.5"],
+                           ["part_","26"],["part(2001)","058%3C1341:OPPITV%3E2.0.CO;2"]]){
+  const prefix="10.0000/"+part, short=prefix.replace(/\.$/,"");
+  for(const saved of [short,prefix+rest]){
+   const text="[1] https://doi.org/"+prefix+"\n"+rest;
+   const r=parse("Study [1].\nReferences\n"+text,{snapshot:snapshot(saved)});
+   assert.equal(r.summary.attached,0);
+   assert.equal(r.entries[0].reference.state,"unverified");
+   assert.deepEqual(r.entries[0].dois,[]);
+   assert.equal(r.entries[0].text,text)
+  }
+ }
+});
+test("ordinary text, decorated page numbers and new references stay independent",()=>{
+ for(const line of ["Another field", "2024 edition","-2-","[2] 10.0000/other","2. Another paper","Appendix"]){
+  const r=parse(paper+"\n"+line,{snapshot:snapshot()});
+  assert.equal(r.summary.attached,1,line)
+ }
+ const r=parse(paper+"\n10.0000/other",{snapshot:snapshot()});
+ assert.equal(r.entries[0].reference.state,"multiple_dois")
+});
+test("recognize a complete SICI tail after its marker, never its partial snapshot",()=>{
+ const prefix="10.1002/(SICI)",rest="1521-3951(199911)216:1<135::AID-PSSB135>3.0.CO;2-#";
+ const full=prefix+rest, url="https://doi.org/"+prefix+"\n"+encodeURIComponent(rest);
+ const read=(s,doi)=>parse("Study [1].\nReferences\n[1] "+s,{snapshot:snapshot(doi)});
+ assert.equal(read(url,prefix).summary.attached,0);
+ assert.equal(read(url,full).summary.attached,1);
+ assert.equal(read(url.split("%3C")[0],prefix).summary.attached,0);
+ assert.equal(read(url.replace("\n","\f"),full).summary.attached,0)
+});
+test("parenthesized codes and dotted words do not donate a snapshot to the prefix",()=>{
+ for(const [prefix,tail] of [["a(81)","90108-5"],["cran.","package.example"],["pkg.bio.","Library"]]){
+  const p="10.0000/"+prefix;
+  for(const saved of [p.replace(/\.$/,""),p+tail]){
+   const r=parse("Study [1].\nReferences\n[1] https://doi.org/"+p+"\n"+tail,{snapshot:snapshot(saved)});
+   assert.equal(r.summary.attached,0);
+   assert.equal(r.entries[0].reference.state,"unverified")
+  }
+ }
+});
+test("a wrapped suffix can include a parenthesized number",()=>{
+ const doi="10.0000/0045-7930(73)90027-3";
+ const r=parse("Study [1].\nReferences\n[1] https://doi.org/10.0000/\n0045-7930(73)90027-3",{snapshot:snapshot(doi)});
+ assert.equal(r.summary.attached,1);
+ assert.deepEqual(r.entries[0].dois,[doi])
+ const earlier=parse("Study [1].\nReferences\n[1] https://doi.org/10.\n0000/0045-7930(73)90027-3",{snapshot:snapshot(doi)});
+ assert.equal(earlier.summary.attached,1)
+});
 test("wrapped DOI does not inherit the short identifier's evidence",()=>{
  const read=(s,d)=>parse("Paper [1].\nReferences\n[1] "+s,{snapshot:snapshot(d)});
  for(const prefix of ["10.0000/part-","10.0000/part/","10.0000/"]){

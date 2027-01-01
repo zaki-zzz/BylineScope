@@ -633,3 +633,33 @@ The default offline comparison remains the sentence-budget replay.
 工作台版本标签须对应中英文入口中的通用包、便携包及校验链接。另发的实验使用
 独立标签。Windows 上实际解压，再用内置解释器实测。引文关联的两套构造输入
 分开报告，保留原有逐句改标复算。
+
+### Printed DOI boundaries / DOI 换行边界
+
+Use the same boundary rule for the citation map and CV comparison.
+Keep the printed citation text and locations. A resolver URL ending at
+`doi.org/10.` may continue on the next line on the same page if that entire
+line supplies a registrant and suffix. A bare `10.` cannot anchor that join.
+A standalone suffix after a slash can contain a balanced parenthesized number.
+Preserve the next numbered entry and any independent DOI.
+
+A period or underscore before a standalone numeric fragment can belong to
+either the identifier or another field. Also check for an item number with
+an encoded angle bracket after a year. Keep these fragments for review and
+withhold both the shortened and guessed match. Page labels with delimiters
+and ordinary prose stay separate. Keep the schemas and release comparison.
+
+引文定位与简历对账共用边界规则，保留原文和行号。
+解析网址末尾的 `doi.org/10.` 可以和同页紧邻下一行的
+完整注册号及后缀拼接。孤立的 `10.` 不够。斜杠后的独立后缀允许带括号的
+数字。句点或下划线后的独立数字片段，以及年份括号后带编码尖括号的编号，
+需要结合原文核对。保留片段，暂不向截短或猜测的标识关联快照。新编号条目、
+独立 DOI 和带分隔符的页码保持独立。
+
+For a break immediately after `(SICI)`, only rejoin a complete legacy
+identifier under the existing syntax check. A structured tail after a
+parenthesis or a single token after a period can be ambiguous even
+when the latter contains no digits. Keep uncertain entries for manual review.
+
+在 `(SICI)` 后断行的旧式编号仅在通过现有完整语法检查后合并。右括号后
+的编号或句点后的单个字母串也可能存在歧义。此时保留原文供核对。

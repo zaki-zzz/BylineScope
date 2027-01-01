@@ -29,6 +29,19 @@ test("correction notices are directional, never proof of non-disclosure",()=>{
 test("a preprint DOI cannot be replaced by a different DOI",()=>{
  const r=row(title+" 10.48550/arxiv.1234.56789 第一作者");assert.equal(r.match,"candidate");assert.equal(r.checks.length,0)
 });
+test("a DOI URL split after 10. keeps the correct CV work and both lines",()=>{
+ const url="https://doi.org/10.\n0000/fiction";
+ const r=row("[1] "+title+" "+url);
+ assert.deepEqual([r.line,r.last,r.work?.doi],[1,2,doi])
+});
+test("an ambiguous numeric tail cannot silently confirm the shorter DOI in a CV",()=>{
+ for(const tail of ["2024","part.12"]){
+  const r=row("[1] "+title+" https://doi.org/"+doi+".\n"+tail);
+  assert.equal(r.last,2);
+  assert.equal(r.work,null);
+  assert.deepEqual(r.checks,[])
+ }
+});
 test("a wrapped DOI selects the same work and preserves its line range",()=>{
  const prefix="10.0000/part-",full=prefix+"2";
  const short={...base,doi:prefix},right={...base,doi:full,byline:{position:1,count:3}};
