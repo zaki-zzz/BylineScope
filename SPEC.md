@@ -673,3 +673,26 @@ neighbouring entries, complete four-column input and the existing snapshot forma
 参考文献查询框保留待核片段的原文，不将截短的首行重新当作查询编号。
 空行与 PDF 换页隔开的片段不自动拼接。待核行由使用者补充查询字段后再查。
 相邻完整条目、四列输入和快照格式保持不变。
+
+### Inspect a held PDF reference / 查看待核行所在的原页
+
+2027-01-01. [PDFx](https://github.com/metachris/pdfx) collects PDF links,
+[GROBID](https://github.com/grobidOrg/grobid) parses citations and
+[Metacheck](https://github.com/scienceverse/metacheck/issues/411) describes
+links split during extraction. Here a held DOI draft must lead back to
+the corresponding printed lines before a query. Preserve all extraction
+and consent decisions. Carry physical page and line numbers through
+grouping, including repeated text and uncertain page breaks. Render on
+request from the local file. Require the same SHA-256 before displaying
+the image. Mark lines only when the browser rendering and extracted
+text agree at those positions. Drop stale renders on close, edit,
+removal, reimport, clear or batch change. Keep file and coordinates
+out of queries and reports.
+
+Compare the two released preview forms on 99 JOSE papers. Count
+non-host links and host footers separately. Check the new control
+on the same inputs as a post hoc follow-up.
+
+将待核 DOI 与原 PDF 物理页、行号一起保存。相同文字在两页出现时必须分别定位。
+页边界两侧均可查看。按需本地打开，文件摘要不符时不展示，原行不符时不标记。
+查看不会改变查询或导出数据。关闭、改动或切批后取消过期渲染。

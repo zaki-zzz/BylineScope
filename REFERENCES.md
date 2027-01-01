@@ -1,5 +1,7 @@
 # 核对参考文献 / Reference checks
 
+[从待核行打开 PDF 原页](PRINTED.md#中文) · [Inspect a held reference on its original page](PRINTED.md)
+
 检查每一行引用和 Crossref 返回的记录在哪些字段上相符、不同或缺少信息。结果保留原始行号、规范化后的输入、实际比对字段及来源链接。题名检索只列候选。作者匹配只比较署名文本，不确认人的身份。
 
 ## 从 PDF 离线提取

@@ -71,7 +71,9 @@
     "https://huggingface.co/datasets/madesai/what-ai-benchmarks-actually-measure/tree/312b2fc765628cadbdc6117afee77f76803f2ba1/scores",
     "https://github.com/zaki-zzz/BylineScope/blob/edc3701a8142bdb4ce9f390a2e4c5da941268e1b/DIGITS.md",
     "https://proceedings.iclr.cc/paper_files/paper/2026/file/70de9e3948645a1be2de657f14d85c6d-Paper-Conference.pdf",
-    "https://github.com/amazon-science/LLM-Accuracy-Stats/blob/ec2fa1d6ebc5c2690560ded97deef887f16836ec/aggregation_script.py#L144-L203"
+    "https://github.com/amazon-science/LLM-Accuracy-Stats/blob/ec2fa1d6ebc5c2690560ded97deef887f16836ec/aggregation_script.py#L144-L203",
+    "https://github.com/scienceverse/metacheck/issues/411",
+    "https://github.com/openjournals/jose-papers/tree/0d16f2defb70092a1b5146d764a00016260b9d12"
   ],
   "inputs": {
     "evidence/means.json": "e6969ce875eb7dc3008fc6a3f67c3abde8f7162d2b796c1b86e0ed41ed0b2b59",
@@ -155,7 +157,7 @@
     "paired_smoke.cjs": "1177863018b666c42645936ce0cef62961ba1b2736256721c611dcf3eaaf5570",
     "test_paired_report.py": "8deca30942fe1bc8d59c4cbfc4fc11b310e78a9b4398418bc47594ad4f8a1b16",
     "PAIRED.md": "27e1cc915b9a6af899a5620fd5d2ac3f6922c351a8ba8b7dfe0595301b200e43",
-    "proof_case.py": "91af0a4e7ea79906db1482a0e18437e9f45d018a7cc71f52d2234696e5760071",
+    "proof_case.py": "b3dd86a4180042d99b2e9dabcddad4d6f97e430f090a7af74476deab27faf7ab",
     "joint_control.py": "308559963ba89495ec122fbd8a3c1e9fee60a189ead060f24ae3a0aff1708603",
     "joint_report.py": "c36d45adcb8a5dff1ee3e7e982efaa5bd8c86003e7dcfd5d8863c99223d82979",
     "test_joint_report.py": "de3fd8c3d7829c7c75657cb3152656ae0521b9085e52b24931910855c8ea6391",
@@ -190,7 +192,14 @@
     "DROP.md": "3674c67d63897802e50a5351b53aaa6f8506e16d151bc7774a3eed2889dedd7c",
     "docs/drop.html": "c57712a582e6abf8b54dcbabdcd3a9fcd1177fac74d07d0be3a25a76a59507ea",
     "drop_smoke.cjs": "d2a7c589aaee665ec5c2ff9fff5fa45ac50c628f977cd95de1a2b7abb233d000",
-    "evidence/drop.json": "8d184d5e8c1385599e7475d9fd317a4e2013c19c4b9dd8d0ae6bd990848fdb6c"
+    "evidence/drop.json": "8d184d5e8c1385599e7475d9fd317a4e2013c19c4b9dd8d0ae6bd990848fdb6c",
+    "printed_location.py": "d55f13020f03f8e130f53e12260187cc6d17afb30c277fd22a6acccee88369d8",
+    "evidence/printed-location.json": "9e8ee8e848067c87c4c19821f91014032bcecf338eb2be039836aa984ec0215e",
+    "browser_pdf.js": "50e1e318aaf8757ebd449fea594efe284422cec9a3488f8aeff09d92d471f9b9",
+    "reference_ui.css": "9f9c21b0543f0f96a062d1602e3c9bf64ddfad06bebfcc086ff81ffc5f92a22b",
+    "reference_ui.js": "e6835213e9f35614bd82cb6c0bd06651115432d36dca87a4225e06c12f65915b",
+    "reader_smoke.cjs": "07a8ece26f62766dc0ebf0d0ff5e1886606e6eef3a11ab227cbcf2c9e9e4ff94",
+    "evidence/printed-pages.pdf": "88db7a1cb5aee84a556fdc1a3807bae9aa2c4173e5c050d75caad1dfeaa296ea"
   },
   "checked": "2026-12-29",
   "expected": {
@@ -5458,6 +5467,29 @@
         ]
       },
       "checked_task_cells": 115
+    },
+    "printed_location": {
+      "pages": 450,
+      "rows": 907,
+      "batches": 123,
+      "no_page_before": 118,
+      "no_page_after": 0,
+      "opened": 118,
+      "wrapped": 230,
+      "supported": 115,
+      "short_to_held": 46,
+      "exact": 442,
+      "missing": 76,
+      "ambiguous": 71,
+      "footers": 57,
+      "first_pass": 49,
+      "unresolved": 3,
+      "papers": 99,
+      "links": 635,
+      "affected": 29,
+      "host_papers": 35,
+      "opened_papers": 56,
+      "other": 15
     }
   },
   "identity_scope": "24 synthetic profiles. Count wrong and missed pair links within each namespace using equal names vs consistent DBLP PID or ORCID. Independent Python replay checks frozen pairs and the six-item bag. Node checks the browser implementation. This measures fixture behavior only.",
@@ -5558,5 +5590,12 @@
     "difference": "Integer tail counts for both directions and ties with fixed task disagreement counts. Compare directions against Table 2 and cross-check rounded Table 5 sums.",
     "reference": "Exhaustive small cases, Tables 2 and 5 through 9, and a conditional simulation sensitivity check.",
     "limits": "Unknown original seed, draws and item data. Assume independent task simulations. Compare pooled counts only under equal item weights on identical binary samples."
+  },
+  "printed_location_scope": {
+    "checked": "2027-01-01",
+    "unit": "Held reference rows on the same 99 JOSE PDFs",
+    "baseline": "v0.14.2 has no row-level link to the physical source page",
+    "method": "Carry line positions through grouping and render the original page on demand",
+    "limits": "Post hoc page and region checks. Three ambiguous rows. No inference about metadata correctness or reviewer time."
   }
 }

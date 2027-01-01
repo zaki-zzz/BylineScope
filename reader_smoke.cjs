@@ -66,6 +66,9 @@ async function smoke(){
   const pdf=await fixture.pdf({format:"A4"});
   await fixture.setContent('<p>References</p><p>[1] 10.1234/page-</p><p style="break-before:page">2024</p><p>[2] 10.1234/other</p>');
   const pageSplit=await fixture.pdf({format:"A4"});
+  await fixture.setContent('<p>References</p><p>[1] 10.1234/repeat.</p><p>2024</p>'+
+    '<p style="break-before:page">[1] 10.1234/repeat.</p><p>2024</p>');
+  const repeated=await fixture.pdf({format:"A4"});
   const digest=createHash("sha256").update(pdf).digest("hex");
   await fixture.close();
   await file("#readFile",pdf);
@@ -116,6 +119,83 @@ async function smoke(){
   await file("#refFile",pageSplit);
   await page.waitForFunction(()=>document.querySelector("#refRows").textContent.includes("10.1234/other"));
   assert.deepEqual(await page.locator('#refRows input[name="doi"]').evaluateAll(xs=>xs.map(x=>x.value)),["","10.1234/other"]);
+  const anchors=page.locator("#refRows .refOrigin");
+  assert.equal(await anchors.count(),2,"a held fragment across a page break needs both pages");
+  assert.match(await anchors.nth(0).innerText(),/Page 1\b/);
+  assert.match(await anchors.nth(1).innerText(),/Page 2\b/);
+  await file("#refFile",repeated);
+  await page.waitForFunction(()=>document.querySelector("#refRows").textContent.includes("10.1234/repeat"));
+  assert.equal(await anchors.count(),2);
+  const previewBefore=await page.innerText("#refPreview");
+  // Finish the first image after another reference has already opened.
+  await page.evaluate(()=>{
+    const decode=HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode=async function(){
+      HTMLImageElement.prototype.decode=decode;
+      await decode.call(this);
+      await new Promise(resolve=>{window.releaseFirst=resolve})
+    }
+  });
+  await anchors.first().click();
+  await page.waitForFunction(()=>window.releaseFirst);
+  await page.keyboard.press("Escape");
+  await page.waitForSelector("#refSheet",{state:"detached"});
+  const size=page.viewportSize();
+  await page.setViewportSize({width:360,height:740});
+  for(const i of [1,0]){
+    await anchors.nth(i).click();
+    await page.waitForSelector("#refSheet[open] canvas");
+    if(i===1){
+      await page.evaluate(()=>window.releaseFirst());
+      await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+      const buttons=page.locator("#refSheet button");
+      const full=await buttons.filter({hasText:"Full page"}).boundingBox();
+      const hide=await buttons.filter({hasText:"Hide marks"}).boundingBox();
+      assert.ok(Math.abs(full.y-hide.y)<=2,"keep both toggles on the same line at 360px");
+      if(process.env.BYLINE_QA_DIR)await page.locator("#refSheet").screenshot({path:path.join(process.env.BYLINE_QA_DIR,"source-mobile.png")})
+    }
+    assert.equal(await page.locator("#refSheet canvas").count(),1);
+    assert.ok(await page.locator("#refSheet").evaluate(s=>s.scrollWidth<=s.clientWidth));
+    const source=await page.innerText("#refSheet");
+    assert.match(source,new RegExp("Page "+(i+1)+"\\b"));
+    assert.ok(source.includes(createHash("sha256").update(repeated).digest("hex")));
+    assert.match(source,/2 lines/);
+    const canvas=page.locator("#refSheet canvas");
+    assert.ok(await canvas.evaluate(c=>c.clientWidth>=c.width),"read detail without shrinking the glyphs");
+    const crop=await canvas.evaluate(c=>c.height);
+    await page.locator("#refSheet button").filter({hasText:"Full page"}).click();
+    assert.ok(await canvas.evaluate(c=>c.height)>crop);
+    await page.locator("#refSheet button").filter({hasText:"Hide marks"}).click();
+    await page.locator("#refSheet button").filter({hasText:"Show marks"}).waitFor();
+    await page.keyboard.press("Escape");
+    await page.waitForSelector("#refSheet canvas",{state:"detached"});
+    await page.setViewportSize(size);
+  }
+  assert.equal(await page.innerText("#refPreview"),previewBefore);
+  await page.click("#refClear");
+  assert.equal(await anchors.count(),0);
+  await page.evaluate(()=>{
+    const extract=window.extractText50;
+    window.extractText50=async f=>{
+      window.extractText50=extract;
+      return {...await extract(f),sha256:"0".repeat(64)}
+    }
+  });
+  await file("#refFile",repeated);
+  await anchors.first().click();
+  await page.locator("#refSheet").getByText(/File or page changed/).waitFor();
+  assert.equal(await page.locator("#refSheet canvas").count(),0);
+  await page.keyboard.press("Escape");
+  await page.click("#refClear");
+  await file("#refFile",fs.readFileSync(path.join(__dirname,"evidence","printed-pages.pdf")));
+  await anchors.nth(1).waitFor();
+  assert.deepEqual(await anchors.allTextContents(),["查看第 1 页 / Page 1","查看第 2 页 / Page 2"]);
+  await anchors.nth(1).click();
+  await page.waitForSelector("#refSheet canvas");
+  await page.getByRole("button",{name:/Full page/}).click();
+  if(process.env.BYLINE_QA_DIR)await page.locator("#refSheet").screenshot({path:path.join(process.env.BYLINE_QA_DIR,"printed.png")});
+  await page.keyboard.press("Escape");
+  await page.click("#refClear");
   await click("#people");await click("#readTofigAFiles");
   await page.waitForFunction(()=>document.querySelector("#figAList").options.length&&document.querySelector("#figurePanel").innerText.includes("PDF.js"));
   await page.fill("#figBPages","2");await file("#figBFiles",pdf);
