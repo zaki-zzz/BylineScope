@@ -59,10 +59,23 @@
   }
   function draft(raw){
     const clean=raw.replace(marker,"").trim();
-    const parsed=CitationDoi.scan(clean);
-    const found=parsed.tokens.map(t=>t.doi||t.value);
-    if(found.length>1)return found.map(doi=>entry({doi},raw));
-    const tail=parsed.tail.replace(/\s+/g," ").trim();
+    // A rejected token can look like a valid shorter DOI. Never promote
+    // its printed value to a lookup key. Scan unrelated lines separately.
+    const found=[], tails=[];
+    const lines=clean.split("\n");
+    for(let i=0;i<lines.length;i++){
+      const start=i;
+      while(i+1<lines.length&&CitationDoi.continues(lines[i].trimEnd(),lines[i+1].trim()))i++;
+      const parsed=CitationDoi.scan(lines.slice(start,i+1).join("\n"));
+      const gap=lines[i+1]===""&&CitationDoi.continues(lines[i].trimEnd(),lines[i+2]?.trim());
+      for(const token of parsed.tokens)found.push(gap?"":token.doi);
+      // A standalone numeric continuation is not evidence of publication year.
+      tails.push(parsed.tokens.some(t=>!t.doi)&&start<i?CitationDoi.scan(lines[start]).tail:parsed.tail);
+      if(gap)i+=2
+    }
+    const held=()=>({...entry({},raw),review:true});
+    if(found.length>1)return found.map(doi=>doi?entry({doi},raw):held());
+    const tail=tails.join(" ").replace(/\s+/g," ").trim();
     const date=tail.match(/\b(?:18|19|20)\d{2}(?=[a-z]?[).,;:\s]|$)/i);
     const quoted=tail.match(/["“《]([^"”》]+)["”》]/);
     let title=quoted?.[1]||"";
@@ -72,14 +85,17 @@
       if(after && /[.。(]$/.test(before))title=after.split(/[。]|[.]\s+|\s+In:\s+/)[0];
     }
     if(!title && !date && !found.length)title=tail;
-    return [entry({doi:found[0]||"",title:title.trim(),year:date?.[0]||""},raw)]
+    const result=entry({doi:found[0]||"",title:title.trim(),year:date?.[0]||""},raw);
+    if(found[0]==="")result.review=true;
+    return [result]
   }
   function parseText(s,pdf){
-    const lines=s.replace(/^\uFEFF/,"").replace(/\u00ad/g,"").split(/\r\n?|\n|\f/);
+    const lines=s.replace(/^\uFEFF/,"").replace(/\u00ad/g,"").replace(/\f/g,"\n\n").split(/\r\n?|\n/);
     const start=lines.findIndex(l=>heading.test(l));
     const body=lines.slice(start+1);
     const end=start>=0?body.findIndex(l=>sectionEnd.test(l)):-1;
-    const linesOnly=body.slice(0,end<0?body.length:end).filter(l=>l.trim());
+    const section=body.slice(0,end<0?body.length:end);
+    const linesOnly=section.filter(l=>l.trim());
     if(!pdf && linesOnly.length && linesOnly.every(l=>l.split("\t").length===4)){
       if(/^doi\t(?:title|题名)\t/i.test(linesOnly[0]))linesOnly.shift();
       return {items:linesOnly.map(l=>{
@@ -88,16 +104,20 @@
       }),hint:"已按四列 TSV 读入。"}
     }
     const grouped=[], numbered=linesOnly.some(l=>marker.test(l));
-    for(const line of linesOnly){
-      if(!numbered&&grouped.length&&CitationDoi.continues(grouped.at(-1).at(-1).trimEnd(),line.trimStart()))grouped.at(-1).push(line);
-      else if(!numbered||marker.test(line))grouped.push([line]);
-      else if(grouped.length)grouped.at(-1).push(line);
-      else if(/10\.\d{4,9}(?:\/|%2f)/i.test(line))grouped.push([line])
+    let gap=false;
+    for(const line of section){
+      if(!line.trim()){gap=true;continue}
+      const previous=grouped.at(-1);
+      if(previous&&(numbered?!marker.test(line):CitationDoi.continues(previous.at(-1).trimEnd(),line.trim()))){
+        if(gap)previous.push("");
+        previous.push(line)
+      }else if(!numbered||marker.test(line)||/10\.\d{4,9}(?:\/|%2f)/i.test(line))grouped.push([line]);
+      gap=false
     }
     let items=grouped.flatMap(g=>draft(g.join("\n")));
     let hint=start>=0?"从参考文献标题后提取。":"未找到独立的参考文献标题。";
     if(pdf && !numbered){
-      items=items.filter(x=>x.data.doi);
+      items=items.filter(x=>x.data.doi||x.review);
       hint+=" PDF 未识别到编号，暂取含 DOI 的行，请手动补充其他文献。"
     }else if(!pdf && !numbered)hint+=" 按非空行提取。";
     else hint+=" 按编号合并续行。";
@@ -105,7 +125,10 @@
   }
 
   function payload(){
-    return {search_titles:opt.checked,rows:current().map(({data})=>{
+    return {search_titles:opt.checked,rows:current().map(({data,review})=>{
+      // Retain the local metadata for a corrected DOI. Never switch a held
+      // line to an inferred title search when another row opts in.
+      if(review&&!data.doi.trim())return {doi:"",title:"",author:"",year:""};
       const item={};
       for(const k of fields)item[k]=data[k].trim().replace(/\s+/g," ");
       item.doi=CitationDoi.key(item.doi)||item.doi;
@@ -125,7 +148,7 @@
     workspace.inert=working;
     const lines=node("ol"), planned=payload();
     let valid=true, n=0;
-    for(const item of planned.rows){
+    for(const [index,item] of planned.rows.entries()){
       const bad=fields.find(k=>Array.from(item[k]).length>limits[k]||/[\x00-\x1f\x7f]/.test(item[k]));
       let msg;
       if(bad){
@@ -134,6 +157,8 @@
         msg="请检查四位年份";valid=false
       }else if(item.doi&&!CitationDoi.key(item.doi)){
         msg="DOI 格式待核，请修改或移除该编号";valid=false
+      }else if(!item.doi&&!item.title&&current()[index].review){
+        msg="不发送 · 请对照原文补全 DOI / Check the printed DOI before lookup."
       }else if(item.doi){
         msg="DOI　"+item.doi;n++
       }else if(item.title&&opt.checked&&(/[@＠]|https?:\/\//i.test(item.title)||!/[\p{L}\p{N}]/u.test(item.title))){
@@ -155,7 +180,7 @@
   }
   function redraw(){
     rows.replaceChildren();
-    current().forEach(({data,raw},i)=>{
+    current().forEach(({data,raw,review},i)=>{
       const row=node("article"), grid=node("div","","refGrid");
       const remove=do46("移除",()=>{
         invalidate();opt.checked=false;
@@ -174,10 +199,11 @@
         if(k==="year")field.inputMode="numeric";
         field.oninput=()=>{
           data[k]=field.value;
+          if(k==="title")current()[i].review=false;
           if(k==="title"||k==="doi")opt.checked=false;
           invalidate();refresh()
         };
-        grid.append(label(labels[k],field))
+        grid.append(label(k==="doi"&&review?"DOI · 核对原文 / Review source":labels[k],field))
       }
       row.append(grid);rows.append(row)
     });
@@ -227,7 +253,7 @@
       notes.textContent="正在本机提取… / Extracting locally…";
       if(pdf){
         const result=await window.extractText50(f);
-        if(code===ticket)ingest(result.pages.join("\n"),true,result.truncated,result.layoutPartial)
+        if(code===ticket)ingest(result.pages.join("\f"),true,result.truncated,result.layoutPartial)
       }else{
         const source=await f.text();
         if(code===ticket){text.value=source;ingest(source,false)}

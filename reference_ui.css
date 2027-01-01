@@ -10,7 +10,7 @@
 #referencePanel textarea {resize:vertical}
 #referencePanel .refConsent {display:flex;gap:8px;align-items:center}
 #referencePanel .refConsent input {flex:none;width:18px;height:18px;accent-color:#175e50}
-#referencePanel .refSource {font-size:14px;max-height:8em;overflow:auto;color:#4c625c;background:#f3f7f4;border-radius:8px;padding:9px 12px}
+#referencePanel .refSource {font-size:14px;max-height:8em;overflow:auto;white-space:pre-wrap;color:#4c625c;background:#f3f7f4;border-radius:8px;padding:9px 12px}
 #referencePanel .refBadge {font-size:14px;background:#e5efeb;color:#154739;border-radius:8px;padding:3px 9px}
 #referencePanel .refResult {margin:12px 0 0;border-top:1px solid #d8e3db;padding:10px 0 0}
 #referencePanel .refDetails {display:grid;grid-template-columns:3em 5em minmax(0,1fr);font-size:14px;align-items:baseline;margin:5px 0;overflow-wrap:anywhere}

@@ -64,6 +64,8 @@ async function smoke(){
   const fixture=await context.newPage();
   await fixture.setContent('<!doctype html><meta charset=utf-8><style>body{font:18px Arial, sans-serif;margin:40px}section{break-before:page}</style><h1>Fictional paper</h1><p>Ada Demo * </p><p>Bo Example *</p><p>Cy Fixture</p><p>* Ada Demo and Bo Example contributed equally.</p><p>Corresponding author: Cy Fixture</p><p>Test paragraph [1].</p><section>Second page</section><p>References</p><p>[1] Example. Test source. 2012. 10.0000/fold</p>');
   const pdf=await fixture.pdf({format:"A4"});
+  await fixture.setContent('<p>References</p><p>[1] 10.1234/page-</p><p style="break-before:page">2024</p><p>[2] 10.1234/other</p>');
+  const pageSplit=await fixture.pdf({format:"A4"});
   const digest=createHash("sha256").update(pdf).digest("hex");
   await fixture.close();
   await file("#readFile",pdf);
@@ -88,6 +90,32 @@ async function smoke(){
   await click("#people");await click("#readTorefFile");
   await page.waitForFunction(()=>[...document.querySelectorAll("#refRows input")].some(x=>x.value.includes("10.0000/fold")));
   if(local)assert(await page.isDisabled("#refRun"));
+  // Inspect editable fields as well as the preview. A truncated prefix can
+  // pass DOI validation by itself even if the original break is ambiguous.
+  const refs=async text=>{
+    await page.fill("#refPaste",text);await click("#refParse");
+    return page.locator('#refRows input[name="doi"]').evaluateAll(xs=>xs.map(x=>x.value))
+  };
+  const broken="https://doi.org/10.1234/j.\n2024";
+  assert.deepEqual(await refs('References\n[1] Study (2018). "Clock". '+broken+"\n[2] 10.1234/next"),["","10.1234/next"]);
+  assert.ok((await page.locator("#refRows .refSource").first().innerText()).includes(broken));
+  assert.equal(await page.locator('#refRows input[name="title"]').first().inputValue(),"Clock");
+  assert.equal(await page.locator('#refRows input[name="year"]').first().inputValue(),"2018");
+  assert.doesNotMatch(await page.innerText("#refPreview"),/10\.1234\/j/);
+  await page.check("#refTitles");
+  assert.doesNotMatch(await page.innerText("#refPreview"),/10\.1234\/j|Clock/);
+  await page.locator('#refRows input[name="doi"]').first().fill("10.1234/j.2024");
+  assert.match(await page.innerText("#refPreview"),/10\.1234\/j\.2024/);
+  assert.equal(await page.isChecked("#refTitles"),false);
+  for(const gap of ["\n\n","\f"]){
+    assert.deepEqual(await refs("[1] 10.1234/part-"+gap+"2024"),[""]);
+    assert.equal(await page.locator('#refRows input[name="year"]').first().inputValue(),"");
+  }
+  assert.deepEqual(await refs("10.1234/part-\n2024"),["10.1234/part-2024"]);
+  assert.deepEqual(await refs("10.1234/j.\tTitle\tName\t2024"),["10.1234/j."]);
+  await file("#refFile",pageSplit);
+  await page.waitForFunction(()=>document.querySelector("#refRows").textContent.includes("10.1234/other"));
+  assert.deepEqual(await page.locator('#refRows input[name="doi"]').evaluateAll(xs=>xs.map(x=>x.value)),["","10.1234/other"]);
   await click("#people");await click("#readTofigAFiles");
   await page.waitForFunction(()=>document.querySelector("#figAList").options.length&&document.querySelector("#figurePanel").innerText.includes("PDF.js"));
   await page.fill("#figBPages","2");await file("#figBFiles",pdf);
