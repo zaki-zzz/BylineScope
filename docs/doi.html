@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>BylineScope · DOI link inspector</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="doi.css">
+<script src="browser_lines.js" defer></script>
+<script src="doi-sample.js" defer></script>
+<script src="doi.js" defer></script>
+</head>
+<body>
+<header>
+ <nav class="wrap" aria-label="BylineScope">
+  <a class="brand" href="https://github.com/zaki-zzz/BylineScope">
+   <svg viewBox="0 0 34 30" width="31" height="28" aria-hidden="true"><path d="M1 5h8l16 20h8M1 25h8L25 5h8" stroke="#d6eb83" stroke-width="3" fill="none"/><path d="M1 15h7m18 0h7" stroke="white" stroke-width="3"/></svg>
+   BylineScope
+  </a>
+  <span class="context" data-t="context"></span>
+  <button type="button" id="language">中文</button>
+ </nav>
+</header>
+<main class="wrap">
+ <noscript>Enable JavaScript to inspect the five fictional references. / 启用 JavaScript 查看五条合成引用。</noscript>
+ <div class="intro">
+  <div><h1 data-t="title"></h1><p data-t="intro"></p></div>
+  <a class="download" href="https://github.com/zaki-zzz/BylineScope/releases/tag/doi-targets-2"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-t="download"></span></a>
+ </div>
+ <div id="cases" role="group"></div>
+ <article>
+  <section class="source" aria-labelledby="paperTitle">
+   <div class="tools">
+    <h2 id="paperTitle" data-t="paper"></h2>
+    <button type="button" aria-pressed="true" id="overlay"><span class="check" aria-hidden="true"></span><span data-t="boxes"></span></button>
+    <button type="button" id="pageMode" aria-pressed="false"></button>
+   </div>
+   <div id="preview">
+    <div id="viewport"><img src="doi-sheet.png" alt="" width="1232" height="1800">
+     <svg id="ink" viewBox="0 0 1232 1800" aria-hidden="true"></svg>
+    </div>
+   </div>
+   <div class="legend"><i></i><span data-t="legend"></span><span id="coverage"></span></div>
+  </section>
+  <section class="reading" aria-labelledby="linkTitle" aria-live="polite" aria-atomic="true">
+   <h2 id="linkTitle" data-t="target"></h2>
+   <div id="targets"></div>
+   <div id="verdict"><h3 id="finding"></h3><p id="why"></p></div>
+   <p class="note" data-t="note"></p>
+  </section>
+ </article>
+ <details>
+  <summary data-t="how"></summary>
+  <p data-t="method"></p>
+  <p id="digest"></p>
+  <div class="links">
+   <a id="pdf" href="https://github.com/zaki-zzz/BylineScope/blob/cd6bbe3ad6671208c5ffa60851630a5fe864a6ce/evidence/doi-destinations.pdf" data-t="pdf"></a>
+   <a id="source" href="https://github.com/zaki-zzz/BylineScope/blob/cd6bbe3ad6671208c5ffa60851630a5fe864a6ce/browser_lines.js" data-t="code"></a>
+  </div>
+ </details>
+ <footer><span data-t="evidence"></span><a id="report" data-t="report" href="https://github.com/zaki-zzz/BylineScope/blob/cd6bbe3ad6671208c5ffa60851630a5fe864a6ce/DESTINATIONS.md"></a></footer>
+</main>
+</body></html>

@@ -2,7 +2,7 @@
 
 **Check author footnotes and table arithmetic in a paper, right on your computer.** Trace a finding to the source line and see whether rounding could explain the difference.
 
-**[The page says 2025. Where does the link point?](DESTINATIONS.md)** Open the second reference in the five-case PDF. Compare the printed text with its embedded destination offline. The DOI field stays blank.
+**[The page says 2025. Where does the link point?](https://zaki-zzz.github.io/BylineScope/doi.html#en/2)** Toggle the PDF link boxes in five fictional citations. No installation or upload. [Read the comparison on published papers](DESTINATIONS.md).
 
 **[Which page did this DOI come from?](PRINTED.md)** Open two identical citations on different pages. Try the offline PDF in the source checkout and replay the results from 99 papers.
 

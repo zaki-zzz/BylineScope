@@ -160,7 +160,7 @@
     "paired_smoke.cjs": "1177863018b666c42645936ce0cef62961ba1b2736256721c611dcf3eaaf5570",
     "test_paired_report.py": "8deca30942fe1bc8d59c4cbfc4fc11b310e78a9b4398418bc47594ad4f8a1b16",
     "PAIRED.md": "27e1cc915b9a6af899a5620fd5d2ac3f6922c351a8ba8b7dfe0595301b200e43",
-    "proof_case.py": "7bc0a55bd2091a59f447066368758da933aaf6470fbdebbf9a4a5196a6c56c6b",
+    "proof_case.py": "53d2f930b0444f3edd62d070f6cfd5411c43e7958ff423cc71018c4c42c2ea52",
     "joint_control.py": "308559963ba89495ec122fbd8a3c1e9fee60a189ead060f24ae3a0aff1708603",
     "joint_report.py": "c36d45adcb8a5dff1ee3e7e982efaa5bd8c86003e7dcfd5d8863c99223d82979",
     "test_joint_report.py": "de3fd8c3d7829c7c75657cb3152656ae0521b9085e52b24931910855c8ea6391",
@@ -208,6 +208,16 @@
     "evidence/doi-destinations.pdf": "2aa4130e600cb7211f206b92f1d441858e60e2ff50498e806d225a3de3e41d26",
     "browser_lines.js": "dbe935af2cb79bab433677796a5ee2ff711058c641f75cf299352385b95a8aa7",
     "browser_line_checks.cjs": "93c1d59e6eb2989131a87a50dbbc7ca0fe4dedbe7e7a4b0fa6ee567ee027e738",
+    "capture_doi.cjs": "122bebd5109ed9f48538454d8c2464818d4ef1522b7e35568b85880f0505bb9a",
+    "docs/browser_lines.js": "dbe935af2cb79bab433677796a5ee2ff711058c641f75cf299352385b95a8aa7",
+    "docs/doi-sample.js": "c3dc4b3768e273e78f6eefd51a9ee1224f08eba139216323f7a1370756d047bc",
+    "docs/doi-sheet.png": "0f261d4c9cc659cf827dfc13d3914de5e07f3e9528fe317b6a2454f06fb26229",
+    "docs/doi.css": "961f1a336e7cf40cb3e4d55c42f821c28431411da6a4e4c379a92a9c6b2de713",
+    "docs/doi.html": "0645f6098da4093fa98db2136b9a2a7c60b6a2f74fa1d0165bb2963cb507ae38",
+    "docs/doi.js": "7d5bf60bd4f33192579f130e7df34a8a4665fa218f69513a4270f75df8b29f64",
+    "doi_exercise.py": "a33e48cb7f2e26315c7b84852d7752a0be25de055d28d0c786a7fcce99935b98",
+    "doi_smoke.cjs": "92ed20bb11988457329fd863cabdbe11f02af6428593e5157689a6c3f9f7bc31",
+    "test_doi_exercise.py": "aeffcc4302c0ea9178a1a46e4e06e79587021390cb787ccd112cdeae922131e0",
     "test_doi_destinations.py": "d403cbb1c28539bcd514f5989ca589d198104212fa409b38fdb9652c9965da1a"
   },
   "checked": "2026-12-29",
@@ -5501,6 +5511,14 @@
       "other": 15
     },
     "wrapped_line_control": [[100, 130, 0, 2], [111, 119, 0, 0], [0, 210, 1, 0]],
+    "doi_exercise": {
+      "print_missing": 5,
+      "annotated_missing": 2,
+      "unique": 3,
+      "conflicts": 1,
+      "empty": 1,
+      "line_hits": [2, 2, 2, 0, 1]
+    },
     "doi_destinations": {
       "initial": {
         "papers": 95,
@@ -5682,5 +5700,13 @@
     "baseline": "The previous page viewer displays the printed page without annotation destinations.",
     "method": "Display a single inert resolver path intersecting marked source lines. Recount all views and compare with a second parser.",
     "limits": "Retrospective first-panel fix. Separate fresh panel from the same venue. Link evidence cannot establish DOI correctness or time saved."
+  },
+  "doi_exercise_scope": {
+    "checked": "2027-01-01",
+    "source": "https://github.com/highkite/pdfAnnotate/blob/master/examples/pdfjsExample.html",
+    "unit": "Synthetic rows without a unique embedded destination on one PDF sheet",
+    "baseline": "Remove the seven annotation rectangles and retain the printed text",
+    "method": "Compare link targets on the same five rows with annotations present",
+    "limits": "One controlled sheet with seven single-line boxes. No inference about DOI validity, prevalence or human review time."
   }
 }

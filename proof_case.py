@@ -6,6 +6,7 @@ from collections import Counter
 import benchmark
 import printed_location
 import doi_destinations
+import doi_exercise
 import fixed_outputs
 import rank_changes
 import rank_orders
@@ -358,7 +359,8 @@ def replay():
                 digit_edits=joint_digits.replay(), matrices=matrices,
                 published_drop=drop_study.replay(), printed_location=printed_location.replay(),
                 wrapped_line_control=wrapped_line_control(),
-                doi_destinations=doi_destinations.replay())
+                doi_destinations=doi_destinations.replay(),
+                doi_exercise=doi_exercise.replay())
 
 
 if __name__ == "__main__":

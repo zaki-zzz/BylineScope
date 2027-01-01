@@ -2,6 +2,16 @@
 
 [中文](#中文) · [Five cases in one PDF](evidence/doi-destinations.pdf) · [Observation ledger](evidence/doi-destinations.json)
 
+### [Try all five in your browser](https://zaki-zzz.github.io/BylineScope/doi.html#en/2)
+
+Use the arrows to change rows. Switch off **Link boxes** to read the print alone. Row 3 displays both destinations in this exercise. The full reader reports the conflict without choosing either one. Open `docs/doi.html` in a source checkout to try it offline.
+
+On 2027-01-01 we compared this exercise with [a PDF.js annotation example](https://github.com/highkite/pdfAnnotate/blob/master/examples/pdfjsExample.html). Both show annotations over a rendered page. Here the question is which embedded destinations intersect each flagged reference. The exercise uses one recorded PDF.js page, seven rectangles and the reader’s live matching code. The explanations are written for this sheet.
+
+Run `python doi_exercise.py` to check the original PDF, image and code. Hiding the annotation data leaves five rows without a unique **embedded** destination. Including it leaves two, one conflict and one absent link. The Python check locates the centres of these seven single-line boxes independently. This is a synthetic control. It measures neither DOI validity nor reading time. With the browser dependencies from the checks workflow, `node doi_smoke.cjs` compares the exercise with the full reader. Maintainers can regenerate the assets with `node capture_doi.cjs` and review changes in rendering before updating any digests.
+
+### Inspect your own copy
+
 Open `index.html` in a desktop browser, choose **References** and load the sample PDF from the extracted folder. Open the page for the **second** held citation. Its printed DOI ends in **2025**. The embedded destination ends in **2026**. The sheet displays both without visiting the link. The empty DOI field gives you the final decision.
 
 | Row | What appears on the page | What the reader shows |
@@ -41,6 +51,12 @@ Run `python doi_destinations.py` to recount saved observations, or `python repro
 [PDFx](https://github.com/metachris/pdfx) extracts links, [GROBID](https://github.com/grobidOrg/grobid/blob/master/doc/Coordinates-in-PDF.md) exposes PDF coordinates and [Metacheck issue 411](https://github.com/scienceverse/metacheck/issues/411) describes split identifiers. This comparison measures visibility of inert link evidence on held rows against the previous BylineScope viewer.
 
 ## 中文
+
+[在线切换五例](https://zaki-zzz.github.io/BylineScope/doi.html#zh/2)，或从源码目录离线打开 `docs/doi.html`。方向键切换条目，关闭“链接框”可单看原文。第三例列出两个不同目标。完整阅读器只提示冲突，不选定其中一个。
+
+2027 年 1 月 1 日对照了 [PDF.js 标注示例](https://github.com/highkite/pdfAnnotate/blob/master/examples/pdfjsExample.html)。两者都在页面上叠加标注。这里还用离线阅读器的匹配程序核对每条引用所覆盖的链接。样例页和七个链接框来自 PDF.js，解释文字按例编写。
+
+运行 `python doi_exercise.py` 核对原 PDF、页面图和程序。仅保留印刷文字时，五条都无法确定唯一的内嵌目标。加入链接框后，余下两条，一条冲突，一条没有链接。Python 用七个单行框的中心独立核对。这组对照仅用于检验合成样例，与下文的真实论文分开统计。按工作流准备浏览器环境后，运行 `node doi_smoke.cjs` 可与完整阅读器逐条比对。
 
 2027 年 1 月 1 日补测。单个链接框紧贴两行时，中心可能落在行间。针对没有分段四边形的两行框，现单独检查每行横向覆盖、外边界和行距。单行匹配排除高度超过行高两倍的框。运行 `node reader_smoke.cjs` 可生成紧框、行间框和整页框三页样例。下方的实测记录保留修复前的版本。
 
