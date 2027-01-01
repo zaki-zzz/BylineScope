@@ -160,7 +160,7 @@
     "paired_smoke.cjs": "1177863018b666c42645936ce0cef62961ba1b2736256721c611dcf3eaaf5570",
     "test_paired_report.py": "8deca30942fe1bc8d59c4cbfc4fc11b310e78a9b4398418bc47594ad4f8a1b16",
     "PAIRED.md": "27e1cc915b9a6af899a5620fd5d2ac3f6922c351a8ba8b7dfe0595301b200e43",
-    "proof_case.py": "a571adb3a5b21afa16c66bac2c5898689baf2e134d4b6269641dca9ca8b105a1",
+    "proof_case.py": "7bc0a55bd2091a59f447066368758da933aaf6470fbdebbf9a4a5196a6c56c6b",
     "joint_control.py": "308559963ba89495ec122fbd8a3c1e9fee60a189ead060f24ae3a0aff1708603",
     "joint_report.py": "c36d45adcb8a5dff1ee3e7e982efaa5bd8c86003e7dcfd5d8863c99223d82979",
     "test_joint_report.py": "de3fd8c3d7829c7c75657cb3152656ae0521b9085e52b24931910855c8ea6391",
@@ -201,13 +201,13 @@
     "browser_pdf.js": "2b93e687f74aadcb3654cd83fcdb5f13e6c7bde5a3f2c4cda3117a1cf185ba00",
     "reference_ui.css": "8f8ca8bcf562107a5373f830506a7d2e96d224c0b1ffbf3dca4146cd504f177f",
     "reference_ui.js": "f76f2b33ef5f5b179a6cba00c3e2941f9a304420162f1bada4d61f977c602511",
-    "reader_smoke.cjs": "1ccce8532be36a878c1da920763dce5603035a82a313204883ac08cfe25fc634",
+    "reader_smoke.cjs": "5a72ab59381ea3a39ffad659892cc7be3266ffcac8fea53d476bba848d8a1326",
     "evidence/printed-pages.pdf": "88db7a1cb5aee84a556fdc1a3807bae9aa2c4173e5c050d75caad1dfeaa296ea",
     "doi_destinations.py": "fa8db00f2499779fe566b40c67733dea29a0f2b8695c1d37fac8b25a2cc66be6",
     "evidence/doi-destinations.json": "d78f8faf3b1b682414e6b4ffeef3544b397451c2757863167b027750a736f5bd",
     "evidence/doi-destinations.pdf": "2aa4130e600cb7211f206b92f1d441858e60e2ff50498e806d225a3de3e41d26",
-    "browser_lines.js": "6a767a84e391685010f41507c4fa726e5fb5ab4e30e57bf5691d979eea68863d",
-    "browser_line_checks.cjs": "fd705a4353097909b02f3cec29c2f01b8a79d82d5a1fd6c2690e5c2ccb04c7c3",
+    "browser_lines.js": "dbe935af2cb79bab433677796a5ee2ff711058c641f75cf299352385b95a8aa7",
+    "browser_line_checks.cjs": "93c1d59e6eb2989131a87a50dbbc7ca0fe4dedbe7e7a4b0fa6ee567ee027e738",
     "test_doi_destinations.py": "d403cbb1c28539bcd514f5989ca589d198104212fa409b38fdb9652c9965da1a"
   },
   "checked": "2026-12-29",
@@ -5500,6 +5500,7 @@
       "opened_papers": 56,
       "other": 15
     },
+    "wrapped_line_control": [[100, 130, 0, 2], [111, 119, 0, 0], [0, 210, 1, 0]],
     "doi_destinations": {
       "initial": {
         "papers": 95,

@@ -722,3 +722,21 @@ cases separately from a fresh 60-candidate comparison. Keep all abstentions.
 
 保留首次测量。短链接框按纵向中心互含、横向至少覆盖较窄一方的一半来判断。
 复测首批时标明为事后修正，另取随后 60 篇独立报告。
+
+### Wrapped link regression · 2027-01-01
+
+A single rectangle may tightly enclose both marked lines with its centre
+in the gap. Accept both only when the rectangle spans both centres,
+fits the outer edges of the two lines and passes the width test for each.
+Leave gaps and page-sized boxes out. Preserve the midpoint test for
+individual links. Exercise synthetic PDFs separately from the archived
+measurements. The display, evidence format and comparison units stay fixed.
+
+单个紧贴两行的链接框可同时覆盖两行，即使中心落在行间。只覆盖行间或
+远超文字范围的框不计。保留原有单行中心判断。合成回归用例与历史记录分开。
+
+For the vertical control, the lines occupy [100, 110] and [120, 130].
+The four columns are top, bottom, original covered count, revised count.
+The link and lines share the same horizontal extent. Python checks these
+intervals independently. The Node test compares the actual reader to the
+same three rows. These synthetic cases do not estimate population rates.

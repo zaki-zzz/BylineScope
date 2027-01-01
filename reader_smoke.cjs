@@ -69,6 +69,15 @@ async function smoke(){
   await fixture.setContent('<p>References</p><p>[1] 10.1234/repeat.</p><p>2024</p>'+
     '<p style="break-before:page">[1] 10.1234/repeat.</p><p>2024</p>');
   const repeated=await fixture.pdf({format:"A4"});
+  // One link rectangle per page. The last covers the whole page.
+  const rectangles=[["wrapped",162,44,32,180],["gap",183,2,32,180],["page",0,360,0,520]];
+  await fixture.setContent('<style>@page{margin:0}body{margin:0;font:16px/22px monospace}'+
+    'section{position:relative;height:360px;padding-left:32px}p{margin:0;padding-top:140px}a{position:absolute}</style>'+
+    rectangles.map(([key,y,h,x,w],i)=>
+      '<section><p>References<br>['+(i+1)+'] 10.5555/'+key+'.<br>2024</p>'+
+      '<a href="https://doi.org/10.5555/'+key+'.2024" style="top:'+y+'px;height:'+h+'px;left:'+x+'px;width:'+w+'px"></a></section>'
+    ).join(""));
+  const wrapped=await fixture.pdf({width:"520px",height:"360px"});
   const digest=createHash("sha256").update(pdf).digest("hex");
   await fixture.close();
   await file("#readFile",pdf);
@@ -230,6 +239,25 @@ async function smoke(){
     await page.keyboard.press("Escape");
     await sheet.waitFor({state:"detached"});
     assert.deepEqual(await form(),untouched,"Inspecting a destination changed row "+(i+1));
+  }
+  await page.click("#refClear");
+  await file("#refFile",wrapped);
+  await anchors.first().waitFor();
+  assert.equal(await anchors.count(),rectangles.length);
+  const beforeWrapped=await form();
+  for(const [i,[key]] of rectangles.entries()){
+    await anchors.nth(i).click();
+    const sheet=page.locator("#refSheet[open]");
+    await sheet.locator("canvas").waitFor();
+    assert.match(await sheet.innerText(),/2 lines marked/);
+    const evidence=sheet.locator(".refTarget");
+    assert.equal(await evidence.count(),1);
+    assert.deepEqual(await evidence.locator("code").allTextContents(),
+      key==="wrapped"?["10.5555/wrapped.2024"]:[],key+" link rectangle");
+    if(key==="wrapped")assert.match(await evidence.innerText(),/2\/2/);
+    await page.keyboard.press("Escape");
+    await sheet.waitFor({state:"detached"});
+    assert.deepEqual(await form(),beforeWrapped,"Inspecting the "+key+" link changed a field");
   }
   await page.click("#refClear");
   await click("#people");await click("#readTofigAFiles");

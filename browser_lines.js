@@ -126,6 +126,18 @@ const BrowserLines=(()=>{
   flush();
   return {lines,notes:[...notes]}
  }
+ function spansPair(lines,left,top,right,bottom){
+  if(lines.length!==2)return false;
+  const [first,last]=lines[0].y<=lines[1].y?lines:[lines[1],lines[0]];
+  // A single tight rectangle may have its centre in the interline gap.
+  // A page-wide annotation must not turn two unrelated marks into evidence.
+  return first.y+first.h<=last.y&&
+   last.y-first.y-first.h<=1.5*Math.max(first.h,last.h)&&
+   Math.abs(top-first.y)<=first.h/2&&Math.abs(bottom-last.y-last.h)<=last.h/2&&
+   lines.every(l=>Math.min(right,l.x+l.w)-Math.max(left,l.x)>=l.w/2)&&
+   left>=Math.min(first.x,last.x)-2*Math.max(first.h,last.h)&&
+   right<=Math.max(first.x+first.w,last.x+last.w)+2*Math.max(first.h,last.h)
+ }
  // Work in the same viewport as the printed lines. Link rectangles are
  // independent of their visible labels, so never complete a DOI from text.
  function destination(annotations,view,lines){
@@ -142,12 +154,15 @@ const BrowserLines=(()=>{
    const x=xx*u+yx*v+dx,y=xy*u+yy*v+dy;
    const x2=xx*u2+yx*v2+dx,y2=xy*u2+yy*v2+dy;
    if(![x,y,x2,y2].every(Number.isFinite)||x===x2||y===y2)return {state:"unreadable"};
+   const pair=!a.quadPoints?.length&&spansPair(lines,Math.min(x,x2),Math.min(y,y2),Math.max(x,x2),Math.max(y,y2));
    for(const line of lines){
     const w=Math.min(line.x+line.w,Math.max(x,x2))-Math.max(line.x,Math.min(x,x2));
     // Thin continuation links can fit completely inside a taller line.
     // Each vertical interval must contain the centre of the other.
     const separation=Math.abs(y+y2-(2*line.y+line.h));
-    if(w<Math.min(line.w,Math.abs(x2-x))*.5||separation>Math.min(line.h,Math.abs(y2-y)))continue;
+    const height=Math.abs(y2-y);
+    if(!pair&&(height>2*line.h||w<Math.min(line.w,Math.abs(x2-x))*.5||
+       separation>Math.min(line.h,height)))continue;
     if(doi&&doi.toLowerCase()!==match[1].toLowerCase())return {state:"multiple"};
     doi=doi||match[1];
     hits.add(line)

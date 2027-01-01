@@ -18,6 +18,8 @@ For a verified file, page and matching line text, the reader projects PDF.js lin
 
 The destination is inert text. There is no automatic correction, resolution or upload. Close with Escape. The query preview and saved report stay as they were.
 
+**Two lines in one rectangle.** In a follow-up regression check on January 1, 2027, a link around two lines placed its centre in the gap. The rule above missed it. The reader now accepts a tight two-line rectangle without separate quadrilaterals when it overlaps at least half of each marked line horizontally. Its top and bottom must each be within half a line height of the corresponding outer edge. With the taller line as the unit, the gap may be at most 1.5 units and horizontal overhang at most 2. Individual matches reject rectangles taller than twice the line height. [PDF.js issue 6811](https://github.com/mozilla/pdf.js/issues/6811) discusses explicit quadrilaterals. This fix concerns a single rectangle. Run `node reader_smoke.cjs` for three generated pages with a tight link, an empty gap and a full-page link. The archived comparison below predates this fix.
+
 ## A measured failure and a separate check
 
 On 2027-01-01 we used [a fixed archive of JOSS papers](https://github.com/openjournals/joss-papers/tree/5321f6481ffc95e0a8165565d08119100ca77108). Sort the 3,841 root names matching `joss.[0-9]{5}` by the SHA-256 of ASCII `links01/` plus the name, breaking ties by name. Take ranks 281-376, then 377-436, counting from 1. One file in each group exceeded the 6 MiB trial limit. Neither was replaced. All other PDFs opened.
@@ -39,6 +41,8 @@ Run `python doi_destinations.py` to recount saved observations, or `python repro
 [PDFx](https://github.com/metachris/pdfx) extracts links, [GROBID](https://github.com/grobidOrg/grobid/blob/master/doc/Coordinates-in-PDF.md) exposes PDF coordinates and [Metacheck issue 411](https://github.com/scienceverse/metacheck/issues/411) describes split identifiers. This comparison measures visibility of inert link evidence on held rows against the previous BylineScope viewer.
 
 ## 中文
+
+2027 年 1 月 1 日补测。单个链接框紧贴两行时，中心可能落在行间。针对没有分段四边形的两行框，现单独检查每行横向覆盖、外边界和行距。单行匹配排除高度超过行高两倍的框。运行 `node reader_smoke.cjs` 可生成紧框、行间框和整页框三页样例。下方的实测记录保留修复前的版本。
 
 在电脑上解压后打开 `index.html`，进入「参考文献」，导入 `evidence/doi-destinations.pdf`，点击第二条的原页按钮。印刷编号以 **2025** 结尾，PDF 里的链接却以 **2026** 结尾。看看第五条，数字 1 是页码，链接只覆盖上一行。第一条是正常跨行，第三条有冲突，第四条没有链接。按 Esc 退出，输入框、查询预览和报告都保持原样。
 
