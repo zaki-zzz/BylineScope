@@ -23,15 +23,28 @@ const CitationDoi=(()=>{
  // PDF text extraction can put the SICI item number on the next line.
  const wrapped=/(10\.\d{4,9}(?:\/|%2f)[^\s<>"，。；、【】]{1,510})\s+(?=(?:<|%3c)[a-z0-9.:%-]{1,96}(?:::|%3a%3a))/ig;
  function continues(previous,line){
-  if(!/^(?:<|%3c)/i.test(line))return false;
   const last=previous.slice(-525).match(/\S+$/)?.[0];
-  return !!last&&(last+" "+line.slice(0,105)).search(wrapped)!==-1
+  if(!last)return false;
+  if(/^(?:<|%3c)/i.test(line))return (last+" "+line.slice(0,105)).search(wrapped)!==-1;
+  if(/^-\d{1,32}$/.test(line))return /\b10\.\d{4,9}(?:\/|%2f)[a-z0-9._+/-]+$/i.test(last);
+  // Require a standalone suffix. A second DOI starts a new token.
+  return /\b10\.\d{4,9}(?:\/|%2f)(?:[^\s，。；、【】]*[-/])?$/i.test(last)&&
+   !/^10\.\d{4,9}(?:\/|%2f)/i.test(line)&&/^[a-z0-9][a-z0-9._+%/-]{0,510}[.,;]?$/i.test(line)
  }
  function scan(text,cv=false){
+  if(text.includes("\n")){
+   const lines=[];
+   for(const line of text.split(/\r?\n/)){
+    if(lines.length&&continues(lines.at(-1).trimEnd(),line.trim())){
+     lines[lines.length-1]=lines.at(-1).trimEnd()+line.trim()
+    }else lines.push(line)
+   }
+   text=lines.join("\n")
+  }
   text=text.replace(wrapped,"$1");
   const tokens=[];
   const tail=text.replace(token,(raw,at)=>{
-   const split=cv?raw.search(/[\u3000-\u303f\u3400-\u9fff，。：；！]/u):-1;
+   const split=cv?raw.search(/[\u3000-\u303f，。：；！]/u):-1;
    const rest=split<0?"":raw.slice(split);
    if(rest)raw=raw.slice(0,split);
    let value=raw.replace(/[.,;:!?'’”]+$/g,"");
@@ -133,7 +146,7 @@ const CiteMap=(()=>{
   }
   if(!lines.some(s=>s.text.trim()))throw Error("请粘贴包含正文与参考文献的文字。");
   const split=lines.findIndex(s=>s.text.length<160&&heading.test(s.text));
-  const entries=[],groups=new Map(),rows=[];
+  const entries=[],groups=new Map(),rows=[],incomplete=new Set();
   let current=null,unparsed=0,spans=0,links=0;
   function refsFor(number){
    const ids=groups.get(number)||[];
@@ -165,6 +178,9 @@ const CiteMap=(()=>{
    }else if(!current){unparsed++}
    else if(/^\s*[\[【［(（][^\]】］）)]{1,32}[\]】］）)]\s+\S/.test(text)){
     unparsed++;current=null
+   }else if(CitationDoi.continues(current.text.trimEnd(),text.trim())){
+    if(current.endPage!==page||current.endLine+1!==line)incomplete.add(current.id);
+    append(loc)
    }else if(!/^\s*[-–—]?\s*\d{1,4}\s*[-–—]?\s*$/.test(text))append(loc)
   }
   const coverage=split<0?"no_heading":!entries.length?"no_keys":truncated||layoutPartial||unparsed?"partial":"numbered";
@@ -202,9 +218,9 @@ const CiteMap=(()=>{
    }
   }
   const mentions=rows.filter(row=>row.number).length;
-  const frequency=new Map(),incomplete=new Set();
+  const frequency=new Map();
   for(const e of entries){
-   const {tokens}=CitationDoi.scan(e.text);
+   const tokens=incomplete.has(e.id)?[]:CitationDoi.scan(e.text).tokens;
    if(tokens.some(t=>!t.doi))incomplete.add(e.id);
    e.dois=[...new Set(tokens.map(t=>t.doi).filter(Boolean))];
    for(const d of e.dois)frequency.set(d,(frequency.get(d)||0)+1);

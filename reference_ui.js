@@ -94,7 +94,7 @@
       else if(grouped.length)grouped.at(-1).push(line);
       else if(/10\.\d{4,9}(?:\/|%2f)/i.test(line))grouped.push([line])
     }
-    let items=grouped.flatMap(g=>draft(g.join("\n").replace(/(10\.\d{4,9}\/(?:\S*[-/])?)\n\s*/g,"$1").replace(/\s+/g," ")));
+    let items=grouped.flatMap(g=>draft(g.join("\n")));
     let hint=start>=0?"从参考文献标题后提取。":"未找到独立的参考文献标题。";
     if(pdf && !numbered){
       items=items.filter(x=>x.data.doi);

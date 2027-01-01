@@ -102,6 +102,34 @@ test("ambiguous, title-only, unavailable and inconsistent records cannot import 
  const malformed=snapshot();malformed.rows[0].checks={...checks,title:"different"};
  assert.equal(state(malformed),"unverified")
 });
+test("wrapped DOI does not inherit the short identifier's evidence",()=>{
+ const read=(s,d)=>parse("Paper [1].\nReferences\n[1] "+s,{snapshot:snapshot(d)});
+ for(const prefix of ["10.0000/part-","10.0000/part/","10.0000/"]){
+  for(const gap of ["\n","\r\n  "]){
+   const text=prefix+gap+"2",id=prefix+"2",r=read(text,id);
+   assert.equal(r.summary.attached,1);
+   if(prefix.endsWith("-"))assert.equal(read(text,prefix).summary.attached,0);
+   assert.deepEqual(r.entries[0].dois,[id]);
+   assert.equal(r.entries[0].endLine,4)
+  }
+ }
+ const r=read("10.0000/part-\n10.0000/other","10.0000/part-");
+ assert.equal(r.entries[0].reference.state,"multiple_dois")
+});
+test("a page footer does not extend an otherwise complete DOI",()=>{
+ const id="10.0000/part";
+ const r=parse("Study [1].\nReferences\n[1] "+id+"\n-2-",{snapshot:snapshot(id)});
+ assert.equal(r.summary.attached,1)
+});
+test("a possible page number never completes an identifier across a page or section gap",()=>{
+ for(const gap of ["\f","\n\n"]){
+  for(const doi of ["10.0000/part-","10.0000/part-2"]){
+   const r=parse("Paper [1].\nReferences\n[1] 10.0000/part-"+gap+"2",{snapshot:snapshot(doi)});
+   assert.equal(r.summary.attached,0);
+   assert.deepEqual(r.entries[0].dois,[])
+  }
+ }
+});
 test("legacy suffixes never inherit a prefix's field comparisons",()=>{
  const prefix="10.1002/(SICI)1521-3951(199911)216:1";
  const doi=prefix+"<135::AID-PSSB135>3.0.CO;2-#";
