@@ -29,6 +29,32 @@ test("correction notices are directional, never proof of non-disclosure",()=>{
 test("a preprint DOI cannot be replaced by a different DOI",()=>{
  const r=row(title+" 10.48550/arxiv.1234.56789 第一作者");assert.equal(r.match,"candidate");assert.equal(r.checks.length,0)
 });
+test("a wrapped DOI selects the same work and preserves its line range",()=>{
+ const prefix="10.0000/part-",full=prefix+"2";
+ const short={...base,doi:prefix},right={...base,doi:full,byline:{position:1,count:3}};
+ for(const gap of ["\n","\n  ","\r\n"]){
+  const s="[1] "+title+" First author "+prefix+gap+"2";
+  const out=compare(s,prepare(doc([short,right]))).rows;
+  assert.equal(out.length,1);
+  assert.deepEqual([out[0].line,out[0].last,out[0].match,out[0].work.doi],[1,2,"aligned",full]);
+  const other=row(s,{},[short]);
+  assert.equal(other.work,null);assert.deepEqual(other.checks,[])
+ }
+ for(const next of ["[2] Next paper","10.0000/other","Another paper title","--- PDF 2 ---\n2"]){
+  assert.equal(entries(title+" "+prefix+"\n"+next).length,2)
+ }
+});
+test("a hyphen and digits moved to the next line stay with the DOI",()=>{
+ const raw=title+" First author "+doi+"\n-2";
+ assert.equal(row(raw).work,null);
+ assert.equal(row(raw,{},[base,{...base,doi:doi+"-2"}]).work.doi,doi+"-2")
+});
+test("a Han suffix never falls back to a shorter DOI",()=>{
+ const id=doi+"中文",text=title+" First author "+id;
+ assert.equal(row(text).work,null);
+ assert.deepEqual(row(text).checks,[]);
+ assert.equal(row(text,{},[base,{...base,doi:id}]).work.doi,id)
+});
 test("a DOI suffix cannot transfer authorship checks to a prefix or title match",()=>{
  const prefix="10.1002/(sici)1521-3951(199911)216:1";
  const id=prefix+"<135::aid-pssb135>3.0.co;2-#";

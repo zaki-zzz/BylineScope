@@ -30,10 +30,10 @@ const CvDiff=(()=>{
    const prev=rows.at(-1),marker=outline.test(s)&&!/^10\.\d{4,9}(?:\/|%2f)/i.test(s);
    const doiOnly=/^(?:doi\s*[:：]|https?:\/\/(?:dx\.)?doi\.org\/)/i.test(s);
    if(prev&&!marker&&prev.page===page&&(
-      identifiers.continues(prev.raw,s)||
+      (prev.last===index&&identifiers.continues(prev.raw,s))||
       (doiOnly&&!prev.raw.match(doiPattern)&&prev.raw.length>=8)||
       (prev.numbered&&/^\s{2,}/.test(value)&&!prev.raw.match(doiPattern)&&!/^10\.\d{4,9}(?:\/|%2f)/i.test(s)))){
-    prev.raw+=" "+s;prev.last=index+1
+    prev.raw+="\n"+s;prev.last=index+1
    }else rows.push({line:index+1,last:index+1,page,raw:s,numbered:marker});
    if(rows.length>300)throw Error("超过 300 条，请分批对账，或先删除非论文文字。");
    if(rows.at(-1).raw.length>2500)throw Error("单条超过 2500 字符，请按论文分行。")
