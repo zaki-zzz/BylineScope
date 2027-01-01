@@ -344,6 +344,9 @@ def replay():
     if recorded != matrix_reference.replay(matrix_study.ROOT):
         raise ValueError("disagreement between the two matrix replays")
     baseline, observed = sentence_budget.comparison(sentences)
+    exercise = doi_exercise.replay()
+    if exercise["annotated_missing"] != exercise["conflicts"] + exercise["empty"]:
+        raise ValueError("every unresolved exercise row needs a reason")
     return dict(baseline=baseline, observed=observed, revision_bounds=revisions,
                 sentence_budget=sentences,
                 typed_counts=typed, archive_counts=archive_counts.replay(),
@@ -360,7 +363,7 @@ def replay():
                 published_drop=drop_study.replay(), printed_location=printed_location.replay(),
                 wrapped_line_control=wrapped_line_control(),
                 doi_destinations=doi_destinations.replay(),
-                doi_exercise=doi_exercise.replay())
+                doi_exercise=exercise)
 
 
 if __name__ == "__main__":

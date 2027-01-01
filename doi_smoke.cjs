@@ -49,9 +49,12 @@ async function demo(page,language,width,rows){
   const preview=page.locator("#preview");
   const check=async(n,lang=language)=>{
     await page.waitForURL(url+"#"+lang+"/"+n);
-    await page.locator(buttons+'[data-row="'+n+'"][aria-current="true"]').waitFor();
+    // A hash update can precede its handler, especially when the row stays selected.
+    await page.locator('html[lang|="'+lang+'"] '+buttons+'[data-row="'+n+'"][aria-current="true"]').waitFor();
     assert.equal(await page.locator(buttons+'[aria-current="true"]').count(),1);
     assert.equal((await page.locator("html").getAttribute("lang")).split("-")[0],lang);
+    assert.equal(await page.locator("#paperTitle").innerText(),lang==="zh"?"原文":"Printed page");
+    assert.equal(await page.locator("#language").innerText(),lang==="zh"?"English":"中文");
     const row=rows[n-1];
     assert.deepEqual((await page.locator("#targets code").allInnerTexts()).sort(),[...row.targets].sort());
     assert.ok((await page.locator("#coverage").innerText()).includes(row.covered+"/2"),"coverage on row "+n);

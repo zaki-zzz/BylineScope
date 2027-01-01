@@ -762,3 +762,9 @@ with the previous observations on published articles.
 中英文演示复用离线工具的判定程序。仅用五条合成样例，切换语言、标注和
 整页时保留当前条目。链接只作文本显示。对照原始 PDF 核对坐标和结果，
 仅统计示例中无法唯一识别链接目标的行数。实际论文核查仍在下载版完成。
+
+After a language change the URL can change before the browser handles
+the hash event. Check the rendered language and the selected row together
+before reading the translated controls. The counts are language independent.
+
+切换语言后同时核对页面语言和选中行，确认译文已显示。两种语言的读数应一致。

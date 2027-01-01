@@ -160,7 +160,7 @@
     "paired_smoke.cjs": "1177863018b666c42645936ce0cef62961ba1b2736256721c611dcf3eaaf5570",
     "test_paired_report.py": "8deca30942fe1bc8d59c4cbfc4fc11b310e78a9b4398418bc47594ad4f8a1b16",
     "PAIRED.md": "27e1cc915b9a6af899a5620fd5d2ac3f6922c351a8ba8b7dfe0595301b200e43",
-    "proof_case.py": "53d2f930b0444f3edd62d070f6cfd5411c43e7958ff423cc71018c4c42c2ea52",
+    "proof_case.py": "9a0ec5c19edce9f189a961c60248ad3dbb0990894de9f91fdaffe7fe2214fec3",
     "joint_control.py": "308559963ba89495ec122fbd8a3c1e9fee60a189ead060f24ae3a0aff1708603",
     "joint_report.py": "c36d45adcb8a5dff1ee3e7e982efaa5bd8c86003e7dcfd5d8863c99223d82979",
     "test_joint_report.py": "de3fd8c3d7829c7c75657cb3152656ae0521b9085e52b24931910855c8ea6391",
@@ -216,7 +216,7 @@
     "docs/doi.html": "0645f6098da4093fa98db2136b9a2a7c60b6a2f74fa1d0165bb2963cb507ae38",
     "docs/doi.js": "7d5bf60bd4f33192579f130e7df34a8a4665fa218f69513a4270f75df8b29f64",
     "doi_exercise.py": "a33e48cb7f2e26315c7b84852d7752a0be25de055d28d0c786a7fcce99935b98",
-    "doi_smoke.cjs": "92ed20bb11988457329fd863cabdbe11f02af6428593e5157689a6c3f9f7bc31",
+    "doi_smoke.cjs": "2bd1788b036909fd9ecfc7757d9defa7762359858bd2e5f349643e424df30fa5",
     "test_doi_exercise.py": "aeffcc4302c0ea9178a1a46e4e06e79587021390cb787ccd112cdeae922131e0",
     "test_doi_destinations.py": "d403cbb1c28539bcd514f5989ca589d198104212fa409b38fdb9652c9965da1a"
   },
