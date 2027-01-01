@@ -196,6 +196,42 @@ async function smoke(){
   if(process.env.BYLINE_QA_DIR)await page.locator("#refSheet").screenshot({path:path.join(process.env.BYLINE_QA_DIR,"printed.png")});
   await page.keyboard.press("Escape");
   await page.click("#refClear");
+  await file("#refFile",fs.readFileSync(path.join(__dirname,"evidence","doi-destinations.pdf")));
+  await anchors.first().waitFor();
+  const targets=[
+    ["10.5555/split.2024",2],
+    ["10.5555/print.2026",2], // The paper prints 2025.
+    [null,0,/Multiple DOI targets/],
+    [null,0,/No readable DOI link/],
+    ["10.5555/footer",1] // The next digit is the physical page number.
+  ];
+  assert.equal(await anchors.count(),targets.length);
+  const form=async()=>page.evaluate(()=>({
+    fields:Array.from(document.querySelectorAll("#refRows input"),el=>el.value),
+    preview:document.querySelector("#refPreview").innerText,
+    report:document.querySelector("#refReport").innerText
+  }));
+  const untouched=await form();
+  assert.deepEqual(await page.locator('#refRows input[name="doi"]').evaluateAll(xs=>xs.map(x=>x.value)),targets.map(()=>""));
+  assert.match(await page.locator("#refRows .refSource").nth(1).innerText(),/10\.5555\/print\.\s+2025/);
+  for(const [i,[destination,covered,reason]] of targets.entries()){
+    await anchors.nth(i).click();
+    const sheet=page.locator("#refSheet[open]");
+    await sheet.locator("canvas").waitFor();
+    const evidence=sheet.locator(".refTarget");
+    assert.equal(await evidence.count(),1,"Missing DOI evidence on row "+(i+1));
+    assert.equal(await sheet.locator("a").count(),0);
+    assert.deepEqual(await evidence.locator("code").allTextContents(),destination?[destination]:[]);
+    if(destination){
+      assert.equal(await evidence.getAttribute("data-covered"),String(covered));
+      assert.ok((await evidence.innerText()).includes(covered+"/2"));
+    }else assert.match(await evidence.innerText(),reason);
+    if(process.env.BYLINE_QA_DIR&&i===1)await sheet.screenshot({path:path.join(process.env.BYLINE_QA_DIR,"doi-target.png")});
+    await page.keyboard.press("Escape");
+    await sheet.waitFor({state:"detached"});
+    assert.deepEqual(await form(),untouched,"Inspecting a destination changed row "+(i+1));
+  }
+  await page.click("#refClear");
   await click("#people");await click("#readTofigAFiles");
   await page.waitForFunction(()=>document.querySelector("#figAList").options.length&&document.querySelector("#figurePanel").innerText.includes("PDF.js"));
   await page.fill("#figBPages","2");await file("#figBFiles",pdf);

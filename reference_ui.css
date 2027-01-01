@@ -27,6 +27,12 @@
 #refSheet button{min-height:44px;font-size:14px}
 #refSheet .refDigest{overflow-wrap:anywhere;font:12px/1.6 Consolas,monospace;color:var(--zz-ink-muted)}
 #refSheet .refViewport{overflow:auto;background:#fff;border:1px solid var(--zz-border)}
+#refSheet .refTarget{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;background:var(--zz-surface-muted);
+ padding:9px 12px;margin:10px 0;border-left:3px solid var(--zz-pine);font-size:14px;color:var(--zz-ink-muted)}
+#refSheet .refTarget b{color:var(--zz-pine)}
+#refSheet .refTarget code{flex:1 1 100%;min-width:0;font:600 15px/1.45 Consolas,monospace;
+ color:var(--zz-ink);overflow-wrap:anywhere;user-select:all}
+#refSheet .refTarget small{font-size:13px}
 #refSheet canvas{display:block;width:100%;height:auto;margin:auto}
 #refSheet .refDetail canvas{width:auto;max-width:none}
 #refSheet button:focus-visible,#refRows .refOrigin:focus-visible,#refSheet .refViewport:focus-visible{outline:3px solid var(--zz-focus);outline-offset:2px}

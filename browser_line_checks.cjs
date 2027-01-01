@@ -10,6 +10,46 @@ const run=(str,x,y,width=20,em=10,extra={})=>({
 const rows=(items,v=view)=>read({items,styles},v);
 const texts=items=>rows(items).lines.map(l=>l.text);
 
+test("the link evidence follows only the marked rows, even when the print differs",()=>{
+ const {destination}=require("./browser_lines.js");
+ const view={transform:[0,2,-2,0,600,0]};
+ const lines=[{x:90,y:20,w:210,h:12,text:"10.5555/print."},{x:100,y:40,w:60,h:12,text:"905"}];
+ const link=(url,y=20)=>({subtype:"Link",url,rect:[y/2,230,(y+10)/2,249]});
+ const a=link("https://doi.org/10.5555/other.905");
+ const b=link("http://dx.doi.org/10.5555/other.905",40);
+ const unrelated=link("https://doi.org/10.5555/nearby",30);
+ assert.deepEqual(destination([a,unrelated],view,lines),{doi:"10.5555/other.905",covered:1});
+ assert.deepEqual(destination([a,a,b],view,lines),{doi:"10.5555/other.905",covered:2});
+ assert.deepEqual(destination([a,link("https://doi.org/10.5555/other",40)],view,lines),{state:"multiple"});
+ assert.deepEqual(destination([a],view,[{...lines[0],x:300}]),{state:"absent"});
+});
+
+test("the continuation link can be thinner than half a text line",()=>{
+ const {destination}=require("./browser_lines.js");
+ const lines=[{x:90,y:0,w:500,h:32},{x:90,y:26,w:70,h:32}];
+ const link=rect=>({subtype:"Link",rect,url:"https://doi.org/10.5555/abc.1234"});
+ const start=link([310,7,590,33]), continuation=link([91,36,159,51]);
+ const viewport={transform:[1,0,0,1,0,0]};
+ assert.equal(destination([start,continuation],viewport,lines).covered,2);
+ assert.equal(destination([start],viewport,lines).covered,1);
+ assert.deepEqual(destination([link([91,28,159,30])],viewport,lines),{state:"absent"});
+});
+
+test("unreadable rectangles, unsupported actions and unrelated sites cannot supply a DOI",()=>{
+ const {destination}=require("./browser_lines.js");
+ const view={transform:[1,0,0,1,0,0]},lines=[{x:10,y:10,w:60,h:12}];
+ const value={subtype:"Link",url:"https://doi.org/10.5555/one",rect:[11,10,70,19]};
+ for(const rect of [[10,10,60],[10,10,NaN,18],[10,10,60,10]]){
+  assert.deepEqual(destination([value,{...value,rect}],view,lines),{state:"unreadable"});
+ }
+ for(const url of ["https://doi.org.example.org/10.5555/one","https://example.org/10.5555/one",
+   "https://doi.org/10.5555/x?q=y","https://doi.org/10.5555/","file:///paper.pdf",
+   "https://doi.org/https://doi.org/10.5555/one"]){
+  assert.deepEqual(destination([{...value,url}],view,lines),{state:"absent"});
+ }
+ assert.deepEqual(destination([{...value,subtype:"Text"}],view,lines),{state:"absent"});
+});
+
 test("stream order, fractional positions, affine offset and actual font metrics",()=>{
  const v={width:419.2,height:340.2,transform:new Float32Array([2,0,0,-2,-5,350])};
  const t=run("A",0,0,12.25,10,{transform:new Float32Array([10,0,0,10,30.25,150])});

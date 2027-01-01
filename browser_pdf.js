@@ -117,11 +117,23 @@ window.BrowserPdf=(()=>{
    return {pages,notes,truncated:doc.numPages>160,layoutPartial:notes.length>0}
   })
  }
- async function raster(file,n,signal,withLines=false){
+ async function raster(file,n,signal,withLines=false,marks=[]){
   return run(file,signal,async(doc,lib)=>{
    if(!Number.isInteger(n)||n<1||n>doc.numPages)throw error("page");
    const page=await doc.getPage(n),view=dimension(page);
    const boxes=withLines?await layout(page,view):{};
+   if(withLines&&marks.length){
+    const lines=marks.map(m=>boxes.lines[m.index]);
+    if(lines.every((line,i)=>line&&line.text===marks[i].text)){
+     try{
+      const annotations=await page.getAnnotations({intent:"display"});
+      boxes.destination=BrowserLines.destination(annotations,view,lines)
+     }catch{
+      // Preserve the page review even when annotation decoding fails.
+      boxes.destination={state:"unreadable"}
+     }
+    }
+   }
    return {...await render(page,view,lib),...boxes,page:n}
   })
  }
